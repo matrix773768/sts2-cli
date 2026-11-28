@@ -1,0 +1,92 @@
+{
+  "legacy_core": "8dc8c9a70cee9d0246c8ef8c7ae856f33710200b",
+  "legacy_asset_sha256": {
+    "roots.gz": "ecfebf9c795d5f9e6d2eb13fa65df724671051abfc93693083755a565b4b96bd",
+    "results.json": "5d9d43e0d8525bc5c745c44483023816e46888df38b2a94e3a78a77ad1654498",
+    "review.json": "184efe9777e63298435a57c0c1eb057262c8709c3d3415df8f397ace807b32a0",
+    "fixtures.json": "eb2c4834faa34fd8cdea94e734120f64917c429bc77d4e9ab8891b99ed0321cb"
+  },
+  "legacy_cases": {
+    "basic": {
+      "raw_stops": 9,
+      "reduced_stops": 9,
+      "missing": 0,
+      "extra": 0,
+      "calls": {
+        "tree": 85,
+        "no_dominance": 8,
+        "reduced": 8
+      },
+      "kinds": {
+        "decision": 86
+      },
+      "finite": {
+        "raw": 86,
+        "bisimulation": 9,
+        "ordered_paths": 9,
+        "allocation_trials": 10,
+        "missing": 0,
+        "missing_example": null,
+        "allocation_outcomes": 9,
+        "set_hash": "a487834f5ee7695169caaf88b731548afe74e9d2d581a64b7413d285a63e2795"
+      }
+    },
+    "multi_target": {
+      "raw_stops": 19,
+      "reduced_stops": 19,
+      "missing": 0,
+      "extra": 0,
+      "calls": {
+        "tree": 286,
+        "no_dominance": 18,
+        "reduced": 18
+      },
+      "kinds": {
+        "decision": 287
+      },
+      "finite": {
+        "raw": 287,
+        "bisimulation": 19,
+        "ordered_paths": 19,
+        "allocation_trials": 20,
+        "missing": 0,
+        "missing_example": null,
+        "allocation_outcomes": 19,
+        "set_hash": "75b445c0a44a17c8467d3737b362dbdfb613c870c879bfc1676e5d310346015b"
+      }
+    },
+    "upgrade": {
+      "raw_stops": 23,
+      "reduced_stops": 9,
+      "missing": 14,
+      "extra": 0,
+      "calls": {
+        "tree": 85,
+        "no_dominance": 18,
+        "reduced": 8
+      },
+      "kinds": {
+        "decision": 86
+      },
+      "finite": {
+        "raw": 86,
+        "bisimulation": 23,
+        "ordered_paths": 19,
+        "allocation_trials": 35,
+        "missing": 4,
+        "missing_example": "19e5007ee1c434ac49116c58bf2c0d568a8d99a3580b280f8969d36bcad06148",
+        "allocation_outcomes": 19,
+        "set_hash": "20a913c76a52532a8c9b17ba3f8668483a9656014d36f3878003055b55bc3dd5"
+      }
+    }
+  },
+  "exact_J_comparisons": 0,
+  "version_pair": [
+    "0.113.1",
+    "0.113.0"
+  ],
+  "candidate_fixture": "fixed-ten-v1",
+  "menu_size": 10,
+  "headbutt_choice_edges_verified": 66,
+  "scope": "semantic migration fixtures only; independently constructed roots; ordered hand, target bindings, conditional draw and choice."
+}

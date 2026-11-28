@@ -1,0 +1,325 @@
+[
+  {
+    "batch": "infra3a-pilot",
+    "mode": "C",
+    "workers": [
+      {
+        "exit": 0,
+        "trace_bytes": 3705888,
+        "sha256": "bf06ac3db050fff70a16f6be7a080de153dc7a87811591ea640f69c9163e9db2",
+        "cpu_s": 0.109375,
+        "peak_rss": 10493952,
+        "lifetime_s": 0.2758053
+      }
+    ],
+    "wall": 0.8588753000076395,
+    "attempts": [
+      [
+        1,
+        "lost",
+        12
+      ],
+      [
+        2,
+        "cap",
+        6
+      ],
+      [
+        3,
+        "lost",
+        4
+      ],
+      [
+        4,
+        "lost",
+        7
+      ]
+    ],
+    "stderr": ""
+  },
+  {
+    "batch": "infra3a-pilot16",
+    "mode": "C",
+    "workers": [
+      {
+        "exit": 0,
+        "trace_bytes": 20665200,
+        "sha256": "50fb0a467c91ff933631637d09a504c4b1279ea0ca783a3eab551a3a69257c2c",
+        "cpu_s": 0.546875,
+        "peak_rss": 10375168,
+        "lifetime_s": 0.5691773
+      }
+    ],
+    "wall": 1.1762902999762446,
+    "attempts": [
+      [
+        20,
+        "cap",
+        7
+      ],
+      [
+        21,
+        "lost",
+        31
+      ],
+      [
+        22,
+        "lost",
+        16
+      ],
+      [
+        23,
+        "lost",
+        14
+      ],
+      [
+        24,
+        "lost",
+        6
+      ],
+      [
+        25,
+        "lost",
+        4
+      ],
+      [
+        26,
+        "lost",
+        8
+      ],
+      [
+        27,
+        "cap",
+        7
+      ],
+      [
+        28,
+        "cap",
+        5
+      ],
+      [
+        29,
+        "lost",
+        16
+      ],
+      [
+        30,
+        "cap",
+        8
+      ],
+      [
+        31,
+        "lost",
+        11
+      ],
+      [
+        32,
+        "cap",
+        6
+      ],
+      [
+        33,
+        "lost",
+        6
+      ],
+      [
+        34,
+        "lost",
+        16
+      ],
+      [
+        35,
+        "lost",
+        8
+      ]
+    ],
+    "stderr": ""
+  },
+  {
+    "batch": "infra3a-probe0",
+    "mode": "C",
+    "workers": [
+      {
+        "exit": 0,
+        "trace_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cpu_s": 0.046875,
+        "peak_rss": 6955008,
+        "lifetime_s": 0.0683521
+      }
+    ],
+    "wall": 0.6681274000147823,
+    "attempts": [
+      [
+        1,
+        "panic",
+        null
+      ],
+      [
+        2,
+        "panic",
+        null
+      ],
+      [
+        3,
+        "panic",
+        null
+      ]
+    ],
+    "stderr": "\nthread 'main' (33092) panicked at probe\\src\\fixture.rs:18:9:\nassertion `left == right` failed\n  left: 0\n right: 2\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (33092) panicked at probe\\src\\fixture.rs:18:9:\nassertion `left == right` failed\n  left: 0\n right: 2\n\nthread 'main' (33092) panicked at probe\\src\\fixture.rs:18:9:\nassertion `left == right` failed\n  left: 0\n right: 2\n"
+  },
+  {
+    "batch": "infra3a-pilot-fixed",
+    "mode": "C",
+    "workers": [
+      {
+        "exit": 0,
+        "trace_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cpu_s": 0.09375,
+        "peak_rss": 9220096,
+        "lifetime_s": 0.0879434
+      }
+    ],
+    "wall": 0.6290481999749318,
+    "attempts": [
+      [
+        1,
+        "panic",
+        null
+      ],
+      [
+        2,
+        "panic",
+        null
+      ],
+      [
+        3,
+        "panic",
+        null
+      ],
+      [
+        4,
+        "panic",
+        null
+      ]
+    ],
+    "stderr": "\nthread 'main' (34144) panicked at probe\\src\\belief.rs:190:5:\nassertion failed: draw > 0 && pending > 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (34144) panicked at probe\\src\\belief.rs:190:5:\nassertion failed: draw > 0 && pending > 0\n\nthread 'main' (34144) panicked at probe\\src\\belief.rs:190:5:\nassertion failed: draw > 0 && pending > 0\n\nthread 'main' (34144) panicked at probe\\src\\belief.rs:190:5:\nassertion failed: draw > 0 && pending > 0\n"
+  },
+  {
+    "batch": "infra3a-engineering",
+    "mode": "C",
+    "workers": [
+      {
+        "exit": 0,
+        "trace_bytes": 1121760,
+        "sha256": "fb7cfb29fc8d6b7ea04797af5dbcf707d510ee298a0eee85c967af5e4d66c583",
+        "cpu_s": 0.140625,
+        "peak_rss": 11190272,
+        "lifetime_s": 0.1524253
+      }
+    ],
+    "wall": 0.1772781999898143,
+    "attempts": [
+      [
+        1,
+        "lost",
+        12
+      ],
+      [
+        2,
+        "lost",
+        14
+      ],
+      [
+        3,
+        "lost",
+        4
+      ],
+      [
+        4,
+        "lost",
+        7
+      ],
+      [
+        5,
+        "lost",
+        8
+      ],
+      [
+        6,
+        "lost",
+        7
+      ],
+      [
+        7,
+        "lost",
+        14
+      ],
+      [
+        8,
+        "lost",
+        22
+      ]
+    ],
+    "stderr": ""
+  },
+  {
+    "batch": "infra3a-engineering",
+    "mode": "L2C",
+    "workers": [
+      {
+        "exit": 0,
+        "trace_bytes": 1886722,
+        "sha256": "447ead878e596797d74df088e3591f340472fd41d6bd29117b0587057760821f",
+        "cpu_s": 0.203125,
+        "peak_rss": 11395072,
+        "lifetime_s": 0.2030916
+      }
+    ],
+    "wall": 0.22966769998311065,
+    "attempts": [
+      [
+        1,
+        "lost",
+        12
+      ],
+      [
+        2,
+        "lost",
+        14
+      ],
+      [
+        3,
+        "lost",
+        6
+      ],
+      [
+        4,
+        "lost",
+        7
+      ],
+      [
+        5,
+        "lost",
+        8
+      ],
+      [
+        6,
+        "lost",
+        7
+      ],
+      [
+        7,
+        "lost",
+        14
+      ],
+      [
+        8,
+        "lost",
+        16
+      ]
+    ],
+    "stderr": ""
+  }
+]

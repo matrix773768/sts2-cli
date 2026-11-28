@@ -1,0 +1,321 @@
+{
+  "rules_pin": "7d6d9e97d5a21e307c4afcd0b2d3eca1c4fecbbb",
+  "start": "80ca8165fee768ba4e2b55bfd367ee00df650616",
+  "run_lane": "0.113.0 Ironclad A0",
+  "experiment_binary_sha256": "7b1b85f13499710131a981a35604d2c6f86ec202a857f7961a63d5f4c31f9aef",
+  "rustc": "1.100.1 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf / windows-gnu / LLVM 23.1.5",
+  "device": "Intel Core i5-13500H; Windows build 26300; 16 logical CPUs; single-threaded workers; OS schedules cores; disk cache enabled",
+  "crates_lock_sha256": "4f5d151baea1ffd5a1ce794c889eeade4392dbe7e81e53d84d084f66049383b4",
+  "upstream_source_manifest_sha256": "eafec92eece5b94d34260c0300afc6f14427c4fb9c134f8652b6df2301b30017",
+  "kernel_with_observer_sha256": "4c0718c4cdd4948bef75c445b34036821e932bf862457f1c5db5c59fe4a5bc72",
+  "source_sha256": {
+    "src/battle.rs": "de75a6433568959ac5235d24b93fc3897db692a7fb49fcb3e405987f932796d3",
+    "src/belief.rs": "fdb5ed93d5a1cb02159b08bd844167790e050d3baae67dbad94f7773fc2a4272",
+    "src/environment.rs": "33921d3f07a7a7af2d3ee2cc398f1ac51e4a8f06bd372923ece02a11717d4cae",
+    "src/fixture.rs": "3cf872f32136054ff76330ea38193cabeb562fd038418da285a04d036aa208ca",
+    "src/lib.rs": "a27cbbe3cde920ef9997110743c7a19d72ab196bf7231ec905a493c41663c2ae",
+    "src/main.rs": "5cde221ca3e20d52ef2d55add4ecff53e4dc20d6e2db6516a7e341668bd2162c",
+    "src/meter.rs": "07dc26289d52bb18450fef63d153f8c3d78a4d86e666e9beffbae1c410b62658",
+    "src/policy.rs": "c56d5497da705afe777008435e7f4afaa552ad5e1d617aa1b396f35dc064e948",
+    "src/probe.rs": "1db91d40d4f6923d35fb2aa47adf82c5206f268a1ba2045718831a49213f02b2",
+    "examples/frontier.rs": "9cd0aa2726cbc32b56f8d68bce72690dad113b0e925b33b4a7c6bd611370ed7a"
+  },
+  "workload_stages": {
+    "infra3a-pilot": {
+      "arms": 1,
+      "attempts": 4,
+      "seeds": [
+        1,
+        4
+      ],
+      "process_wall_s": 0.8588753000076395,
+      "worker_s": 0.2758053,
+      "cpu_s": 0.109375,
+      "attempts_by_outcome": {
+        "lost": 3,
+        "cap": 1
+      }
+    },
+    "infra3a-pilot16": {
+      "arms": 1,
+      "attempts": 16,
+      "seeds": [
+        20,
+        35
+      ],
+      "process_wall_s": 1.1762902999762446,
+      "worker_s": 0.5691773,
+      "cpu_s": 0.546875,
+      "attempts_by_outcome": {
+        "cap": 5,
+        "lost": 11
+      }
+    },
+    "infra3a-probe0": {
+      "arms": 1,
+      "attempts": 3,
+      "seeds": [
+        1,
+        3
+      ],
+      "process_wall_s": 0.6681274000147823,
+      "worker_s": 0.0683521,
+      "cpu_s": 0.046875,
+      "attempts_by_outcome": {
+        "panic": 3
+      }
+    },
+    "infra3a-pilot-fixed": {
+      "arms": 1,
+      "attempts": 4,
+      "seeds": [
+        1,
+        4
+      ],
+      "process_wall_s": 0.6290481999749318,
+      "worker_s": 0.0879434,
+      "cpu_s": 0.09375,
+      "attempts_by_outcome": {
+        "panic": 4
+      }
+    },
+    "infra3a-engineering": {
+      "arms": 2,
+      "attempts": 16,
+      "seeds": [
+        1,
+        8
+      ],
+      "process_wall_s": 0.40694589997292496,
+      "worker_s": 0.3555169,
+      "cpu_s": 0.34375,
+      "attempts_by_outcome": {
+        "lost": 16
+      }
+    },
+    "infra3a-frozen": {
+      "arms": 18,
+      "attempts": 2304,
+      "seeds": [
+        1000,
+        1127
+      ],
+      "process_wall_s": 18.238947399979224,
+      "worker_s": 27.908453500000004,
+      "cpu_s": 27.109375,
+      "attempts_by_outcome": {
+        "lost": 2304
+      }
+    },
+    "infra3a-diag": {
+      "arms": 1,
+      "attempts": 1,
+      "seeds": [
+        1011,
+        1011
+      ],
+      "process_wall_s": 0.8169607000018004,
+      "worker_s": 0.291379,
+      "cpu_s": 0.296875,
+      "attempts_by_outcome": {
+        "lost": 1
+      }
+    },
+    "infra3a-qa-final": {
+      "arms": 1,
+      "attempts": 1,
+      "seeds": [
+        1011,
+        1011
+      ],
+      "process_wall_s": 1.0592261999845505,
+      "worker_s": 0.5602007,
+      "cpu_s": 0.34375,
+      "attempts_by_outcome": {
+        "lost": 1
+      }
+    },
+    "infra3a-final": {
+      "arms": 18,
+      "attempts": 2304,
+      "seeds": [
+        1000,
+        1127
+      ],
+      "process_wall_s": 20.87916720006615,
+      "worker_s": 32.26740220000001,
+      "cpu_s": 31.453125,
+      "attempts_by_outcome": {
+        "lost": 2304
+      }
+    },
+    "infra3a-diag-final": {
+      "arms": 1,
+      "attempts": 1,
+      "seeds": [
+        1011,
+        1011
+      ],
+      "process_wall_s": 1.041242000006605,
+      "worker_s": 0.4784707,
+      "cpu_s": 0.453125,
+      "attempts_by_outcome": {
+        "lost": 1
+      }
+    },
+    "infra3a-accepted": {
+      "arms": 18,
+      "attempts": 2304,
+      "seeds": [
+        1000,
+        1127
+      ],
+      "process_wall_s": 20.04681220004568,
+      "worker_s": 30.728248199999996,
+      "cpu_s": 29.734375,
+      "attempts_by_outcome": {
+        "lost": 2289,
+        "unresolved_crystal_sphere": 15
+      }
+    },
+    "infra3a-accepted-probe": {
+      "arms": 1,
+      "attempts": 1,
+      "seeds": [
+        1011,
+        1011
+      ],
+      "process_wall_s": 0.15137120001600124,
+      "worker_s": 0.1295438,
+      "cpu_s": 0.125,
+      "attempts_by_outcome": {
+        "lost": 1
+      }
+    },
+    "infra3a-course-screen": {
+      "arms": 2,
+      "attempts": 512,
+      "seeds": [
+        1128,
+        1383
+      ],
+      "process_wall_s": 1.6477291999617592,
+      "worker_s": 5.967103700000001,
+      "cpu_s": 5.875,
+      "attempts_by_outcome": {
+        "lost": 508,
+        "unresolved_crystal_sphere": 4
+      }
+    },
+    "infra3a-release-evidence": {
+      "arms": 18,
+      "attempts": 2304,
+      "seeds": [
+        1000,
+        1127
+      ],
+      "process_wall_s": 21.613978200010024,
+      "worker_s": 32.542001600000006,
+      "cpu_s": 31.53125,
+      "attempts_by_outcome": {
+        "lost": 2289,
+        "unresolved_crystal_sphere": 15
+      }
+    },
+    "infra3a-release-deep": {
+      "arms": 4,
+      "attempts": 4,
+      "seeds": [
+        1011,
+        1011
+      ],
+      "process_wall_s": 1.690412700001616,
+      "worker_s": 1.5829949,
+      "cpu_s": 1.5625,
+      "attempts_by_outcome": {
+        "lost": 4
+      }
+    },
+    "infra3a-release-allocation": {
+      "arms": 1,
+      "attempts": 1,
+      "seeds": [
+        1011,
+        1011
+      ],
+      "process_wall_s": 1.0917008999967948,
+      "worker_s": 0.5366555,
+      "cpu_s": 0.515625,
+      "attempts_by_outcome": {
+        "lost": 1
+      }
+    }
+  },
+  "formal_stage": "infra3a-release-evidence",
+  "formal_offline_check_wall_s": 14.504437300027348,
+  "formal_offline_check_cpu_s": 14.296875,
+  "native_reference_s": 14.894658999983221,
+  "notes": [
+    "Worker lifetime includes process startup through exit. Raw trace writes use buffered OS files and explicit flush. Admission is a separate single-process pass. No disk fsync or GPU.",
+    "Earlier pilots and capacity reruns are engineering-only. The initial reduced-menu 1011 trajectory reached act 3. With lethal options exposed the first-option policy died in act 1. The final policy explicitly scores the game-visible lethal warning. The Crystal Sphere minigame is unresolved.",
+    "The 256-seed course screening pass used the intermediate first-option policy, 512 attempts across B and C, no act 3. The separately reported final deep course replays already identified seed 1011. No independent win-rate inference.",
+    "Build and download attempts were not individually profiled for CPU time. Build logs provide release wall where available; concurrent lock waits overlap. Do not add them to measured simulation worker seconds."
+  ],
+  "build_log_wall_lines": [
+    [
+      "build2.log",
+      [
+        "Finished `release` profile [optimized] target(s) in 5m 42s"
+      ]
+    ],
+    [
+      "build3.log",
+      [
+        "Finished `release` profile [optimized] target(s) in 2m 28s"
+      ]
+    ],
+    [
+      "build4.log",
+      [
+        "Finished `release` profile [optimized] target(s) in 1m 47s"
+      ]
+    ],
+    [
+      "build5.log",
+      [
+        "Finished `release` profile [optimized] target(s) in 1m 42s"
+      ]
+    ],
+    [
+      "compile.log",
+      []
+    ],
+    [
+      "diagbuild.log",
+      [
+        "Finished `release` profile [optimized] target(s) in 1m 35s"
+      ]
+    ],
+    [
+      "finalbuild.log",
+      [
+        "Finished `release` profile [optimized] target(s) in 1m 37s"
+      ]
+    ],
+    [
+      "offline.log",
+      []
+    ],
+    [
+      "validation.log",
+      [
+        "Finished `release` profile [optimized] target(s) in 1m 23s"
+      ]
+    ]
+  ],
+  "allocation_binary_sha256": "d04e8d5eae7b3ab041e8d2dfe98ec08ceb6c0766d22a09b8c91dfa5dce751a0c",
+  "frontier_meter_binary_sha256": "9d46a0f584f94fba257d9e1de786c9b742b3f7c2da01614b72a7cd06647ed1a4",
+  "cold_subprocess_wall_s": 0.8697528,
+  "scope": "Production run/worker measurements, offline admission and contemporary native baseline; compilation and preflight/network latency outside production totals. No training.",
+  "source_digest_encoding": "UTF-8 file bytes with CRLF normalized to LF"
+}
