@@ -1,0 +1,8 @@
+{
+  "frozen_before_formal_fits": true,
+  "primary": "Two Small initializations averaged at 100k, with paired root-level scores across branches. Report each initialization separately.",
+  "panel_estimand": "Separate broad and pilot-enriched strata. Equal roots plus equal species for C and equal encounters for B.",
+  "precision": "Family bootstrap for A, encounter/held-out-species bootstrap for B/C, root half-split references. Groups with no reliable survivor histogram excluded from conditional metrics only.",
+  "capacity": "Compare 128/384/800 at 25k, 128/384 at 100k. Expand data per freeze. Final both-mode choice by mean development NLL across initializations, final epoch.",
+  "promotion": "Require paired 95% upper endpoint below zero for C enemy-macro and B encounter-macro joint NLL differences (Small both vs ID on broad), and A upper endpoint below +0.02. Require selected model improves on frozen D1 on overlapping known-encounter fresh A broad roots. Otherwise retain previous baseline."
+}
