@@ -1,0 +1,520 @@
+{
+ "6b2": {
+  "arms": {
+   "L0": {
+    "n": 384,
+    "wins": 126,
+    "complete": 384,
+    "win": 0.328125,
+    "utility": -12.643229166666666,
+    "win_missing_range": [
+     0.328125,
+     0.328125
+    ],
+    "utility_missing_scenarios": [
+     -12.643229166666666,
+     -12.643229166666666
+    ],
+    "opening": 62.604166666666664,
+    "end": 9.700520833333334,
+    "steps": 20.989583333333332,
+    "turn": 5.203125,
+    "l0_reward": 0.38891205658783784,
+    "reasons": {},
+    "win_ci": [
+     0.265625,
+     0.3906901041666657
+    ],
+    "utility_ci": [
+     -19.971484375,
+     -5.194335937500014
+    ],
+    "process_wall_s": 3.449148300000161
+   },
+   "v2": {
+    "n": 384,
+    "wins": 169,
+    "complete": 356,
+    "win": 0.4401041666666667,
+    "utility": 6.985955056179775,
+    "win_missing_range": [
+     0.4401041666666667,
+     0.5130208333333334
+    ],
+    "utility_missing_scenarios": [
+     2.8307291666666665,
+     15.0078125
+    ],
+    "opening": 62.604166666666664,
+    "end": 16.75561797752809,
+    "steps": 22.721910112359552,
+    "turn": 5.769662921348314,
+    "l0_reward": 0.579652710796369,
+    "reasons": {
+     "policy/observation_outside_evaluated_program": 13,
+     "conditional_policy/realized_boundary_outside_law": 4,
+     "AddCard/random_insert_known_positions @ Play": 3,
+     "HotPiles.RemoveCard/direct_draw_pile_remove @ Play": 7,
+     "Index was outside the bounds of the array. @ ThrowIndexOutOfRangeException": 1
+    },
+    "win_ci": [
+     0.3723958333333333,
+     0.5078125
+    ],
+    "utility_ci": [
+     -1.6348692002368719,
+     15.649748858447483
+    ],
+    "process_wall_s": 440.25479999999516
+   },
+   "low": {
+    "n": 384,
+    "wins": 173,
+    "complete": 358,
+    "win": 0.4505208333333333,
+    "utility": 7.720670391061453,
+    "win_missing_range": [
+     0.4505208333333333,
+     0.5182291666666666
+    ],
+    "utility_missing_scenarios": [
+     3.8125,
+     15.166666666666666
+    ],
+    "opening": 62.604166666666664,
+    "end": 16.83240223463687,
+    "steps": 22.620111731843576,
+    "turn": 5.717877094972067,
+    "l0_reward": 0.5886694663492847,
+    "reasons": {
+     "policy/observation_outside_evaluated_program": 12,
+     "conditional_policy/realized_boundary_outside_law": 3,
+     "AddCard/random_insert_known_positions @ Play": 3,
+     "HotPiles.RemoveCard/direct_draw_pile_remove @ Play": 7,
+     "Index was outside the bounds of the array. @ ThrowIndexOutOfRangeException": 1
+    },
+    "win_ci": [
+     0.3828125,
+     0.515625
+    ],
+    "utility_ci": [
+     -0.8606403013182672,
+     16.18085938091274
+    ],
+    "process_wall_s": 293.42187489999924
+   },
+   "general": {
+    "n": 384,
+    "wins": 170,
+    "complete": 357,
+    "win": 0.4427083333333333,
+    "utility": 7.078431372549019,
+    "win_missing_range": [
+     0.4427083333333333,
+     0.5130208333333334
+    ],
+    "utility_missing_scenarios": [
+     3.0651041666666665,
+     14.8515625
+    ],
+    "opening": 62.604166666666664,
+    "end": 16.910364145658264,
+    "steps": 22.49579831932773,
+    "turn": 5.686274509803922,
+    "l0_reward": 0.5821251231177702,
+    "reasons": {
+     "policy/observation_outside_evaluated_program": 13,
+     "conditional_policy/realized_boundary_outside_law": 3,
+     "AddCard/random_insert_known_positions @ Play": 3,
+     "HotPiles.RemoveCard/direct_draw_pile_remove @ Play": 7,
+     "Index was outside the bounds of the array. @ ThrowIndexOutOfRangeException": 1
+    },
+    "win_ci": [
+     0.375,
+     0.5078125
+    ],
+    "utility_ci": [
+     -1.557710113960114,
+     15.622303051077045
+    ],
+    "process_wall_s": 383.30838150001364
+   }
+  },
+  "historic_only": {
+   "low_minus_v2": {
+    "n": 384,
+    "common": 356,
+    "win_delta": 0.010416666666666666,
+    "win_ci": [
+     -0.005208333333333333,
+     0.026041666666666668
+    ],
+    "utility_delta": 0.6741573033707865,
+    "utility_ci": [
+     -1.0778163361661945,
+     2.446713483146066
+    ],
+    "flip_to_win": 7,
+    "flip_to_loss": 4,
+    "co_wins": 165,
+    "co_win_mean_hp_losses": [
+     30.133333333333333,
+     29.684848484848484
+    ],
+    "co_win_hp_loss_delta": 0.4484848484848485,
+    "co_win_loss_ci": [
+     -0.44103451786987063,
+     1.3289589783281732
+    ]
+   },
+   "general_minus_v2": {
+    "n": 384,
+    "common": 356,
+    "win_delta": 0.0026041666666666665,
+    "win_ci": [
+     -0.015625,
+     0.020833333333333332
+    ],
+    "utility_delta": -0.13202247191011235,
+    "utility_ci": [
+     -2.3646915285451198,
+     1.8829285714285704
+    ],
+    "flip_to_win": 5,
+    "flip_to_loss": 5,
+    "co_wins": 164,
+    "co_win_mean_hp_losses": [
+     29.79268292682927,
+     29.701219512195124
+    ],
+    "co_win_hp_loss_delta": 0.09146341463414634,
+    "co_win_loss_ci": [
+     -0.9315111035480302,
+     1.0451883274286775
+    ]
+   }
+  },
+  "rust_infer_s": 0.2493672,
+  "rust_encode_s": 0.17022040000000013,
+  "rust_actions": 8060,
+  "both_engines_multiplayer_flags_disagree": 0
+ },
+ "6a": {
+  "arms": {
+   "L0": {
+    "n": 640,
+    "wins": 223,
+    "complete": 640,
+    "win": 0.3484375,
+    "utility": -10.65,
+    "win_missing_range": [
+     0.3484375,
+     0.3484375
+    ],
+    "utility_missing_scenarios": [
+     -10.65,
+     -10.65
+    ],
+    "opening": 62.675,
+    "end": 9.509375,
+    "steps": 22.040625,
+    "turn": 5.3875,
+    "l0_reward": 0.40792921496975804,
+    "reasons": {},
+    "win_ci": [
+     0.2984375,
+     0.396875
+    ],
+    "utility_ci": [
+     -16.434609375,
+     -4.9671875
+    ],
+    "process_wall_s": 5.648390700000164
+   },
+   "v2": {
+    "n": 640,
+    "wins": 290,
+    "complete": 594,
+    "win": 0.453125,
+    "utility": 8.168350168350168,
+    "win_missing_range": [
+     0.453125,
+     0.525
+    ],
+    "utility_missing_scenarios": [
+     3.9875,
+     16.0125
+    ],
+    "opening": 62.675,
+    "end": 16.161616161616163,
+    "steps": 23.602693602693602,
+    "turn": 5.978114478114478,
+    "l0_reward": 0.5894670257720304,
+    "reasons": {
+     "policy/observation_outside_evaluated_program": 18,
+     "AddCard/random_insert_known_positions @ Play": 13,
+     "conditional_policy/realized_boundary_outside_law": 7,
+     "HotPiles.RemoveCard/direct_draw_pile_remove @ Play": 7,
+     "OUTRAGE/modified @ ResolveMovedCardInPlay": 1
+    },
+    "win_ci": [
+     0.403125,
+     0.5046875
+    ],
+    "utility_ci": [
+     1.6509773348699524,
+     14.737384772090653
+    ],
+    "process_wall_s": 966.086550899985
+   },
+   "low": {
+    "n": 640,
+    "wins": 284,
+    "complete": 599,
+    "win": 0.44375,
+    "utility": 6.429048414023372,
+    "win_missing_range": [
+     0.44375,
+     0.5078125
+    ],
+    "utility_missing_scenarios": [
+     2.8140625,
+     13.5296875
+    ],
+    "opening": 62.675,
+    "end": 15.741235392320535,
+    "steps": 23.604340567612688,
+    "turn": 5.891485809682805,
+    "l0_reward": 0.5727588091982667,
+    "reasons": {
+     "policy/observation_outside_evaluated_program": 16,
+     "AddCard/random_insert_known_positions @ Play": 9,
+     "conditional_policy/realized_boundary_outside_law": 8,
+     "HotPiles.RemoveCard/direct_draw_pile_remove @ Play": 7,
+     "OUTRAGE/modified @ ResolveMovedCardInPlay": 1
+    },
+    "win_ci": [
+     0.39375,
+     0.49375
+    ],
+    "utility_ci": [
+     -0.06935668366407284,
+     12.861827838063437
+    ],
+    "process_wall_s": 623.9136451999366
+   },
+   "g2": {
+    "n": 640,
+    "wins": 269,
+    "complete": 626,
+    "win": 0.4203125,
+    "utility": 0.3801916932907348,
+    "win_missing_range": [
+     0.4203125,
+     0.4421875
+    ],
+    "utility_missing_scenarios": [
+     -0.721875,
+     2.965625
+    ],
+    "opening": 62.675,
+    "end": 13.463258785942491,
+    "steps": 22.51916932907348,
+    "turn": 5.667731629392971,
+    "l0_reward": 0.5140889094552593,
+    "reasons": {
+     "AddCard/random_insert_known_positions @ Play": 6,
+     "HotPiles.RemoveCard/direct_draw_pile_remove @ Play": 7,
+     "OUTRAGE/modified @ ResolveMovedCardInPlay": 1
+    },
+    "win_ci": [
+     0.36875,
+     0.471875
+    ],
+    "utility_ci": [
+     -5.93200946680306,
+     6.636985827773122
+    ],
+    "process_wall_s": 313.31258649998927
+   },
+   "clone": {
+    "n": 640,
+    "wins": 257,
+    "complete": 622,
+    "win": 0.4015625,
+    "utility": -1.1688102893890675,
+    "win_missing_range": [
+     0.4015625,
+     0.4296875
+    ],
+    "utility_missing_scenarios": [
+     -2.5421875,
+     2.2640625
+    ],
+    "opening": 62.675,
+    "end": 13.329581993569132,
+    "steps": 22.790996784565916,
+    "turn": 5.654340836012862,
+    "l0_reward": 0.49665957069603006,
+    "reasons": {
+     "AddCard/random_insert_known_positions @ Play": 9,
+     "HotPiles.RemoveCard/direct_draw_pile_remove @ Play": 7,
+     "OUTRAGE/modified @ ResolveMovedCardInPlay": 2
+    },
+    "win_ci": [
+     0.3515625,
+     0.4515625
+    ],
+    "utility_ci": [
+     -7.44468085655448,
+     5.036094853420191
+    ],
+    "process_wall_s": 182.20795969996834
+   },
+   "direct": {
+    "n": 640,
+    "wins": 272,
+    "complete": 617,
+    "win": 0.425,
+    "utility": 1.079416531604538,
+    "win_missing_range": [
+     0.425,
+     0.4609375
+    ],
+    "utility_missing_scenarios": [
+     -0.75625,
+     5.365625
+    ],
+    "opening": 62.675,
+    "end": 13.432739059967584,
+    "steps": 23.583468395461914,
+    "turn": 5.881685575364668,
+    "l0_reward": 0.5250039871569727,
+    "reasons": {
+     "AddCard/random_insert_known_positions @ Play": 14,
+     "HotPiles.RemoveCard/direct_draw_pile_remove @ Play": 7,
+     "OUTRAGE/modified @ ResolveMovedCardInPlay": 2
+    },
+    "win_ci": [
+     0.3734375,
+     0.4765625
+    ],
+    "utility_ci": [
+     -5.207589442791798,
+     7.3684632034632
+    ],
+    "process_wall_s": 234.29493190004723
+   }
+  },
+  "historic_only": {
+   "low_minus_v2": {
+    "n": 640,
+    "common": 589,
+    "win_delta": -0.009375,
+    "win_ci": [
+     -0.025,
+     0.00625
+    ],
+    "utility_delta": -1.0594227504244482,
+    "utility_ci": [
+     -2.779123290880744,
+     0.5962724161829672
+    ],
+    "flip_to_win": 10,
+    "flip_to_loss": 15,
+    "co_wins": 273,
+    "co_win_mean_hp_losses": [
+     30.113553113553113,
+     29.937728937728938
+    ],
+    "co_win_hp_loss_delta": 0.17582417582417584,
+    "co_win_loss_ci": [
+     -0.44226655018443023,
+     0.7927460474308298
+    ]
+   },
+   "g2_minus_v2": {
+    "n": 640,
+    "common": 594,
+    "win_delta": -0.0328125,
+    "win_ci": [
+     -0.05625,
+     -0.009375
+    ],
+    "utility_delta": -6.047138047138047,
+    "utility_ci": [
+     -8.714018753976912,
+     -3.501582770270271
+    ],
+    "flip_to_win": 12,
+    "flip_to_loss": 38,
+    "co_wins": 252,
+    "co_win_mean_hp_losses": [
+     32.46031746031746,
+     28.746031746031747
+    ],
+    "co_win_hp_loss_delta": 3.7142857142857144,
+    "co_win_loss_ci": [
+     2.3092879449885637,
+     5.096236708763579
+    ]
+   },
+   "clone_minus_v2": {
+    "n": 640,
+    "common": 590,
+    "win_delta": -0.0515625,
+    "win_ci": [
+     -0.0765625,
+     -0.028125
+    ],
+    "utility_delta": -7.438983050847457,
+    "utility_ci": [
+     -10.261533768812408,
+     -4.765028803603564
+    ],
+    "flip_to_win": 15,
+    "flip_to_loss": 50,
+    "co_wins": 238,
+    "co_win_mean_hp_losses": [
+     31,
+     27.361344537815125
+    ],
+    "co_win_hp_loss_delta": 3.638655462184874,
+    "co_win_loss_ci": [
+     2.0530912103243812,
+     5.218023255813953
+    ]
+   },
+   "direct_minus_v2": {
+    "n": 640,
+    "common": 590,
+    "win_delta": -0.028125,
+    "win_ci": [
+     -0.053125,
+     -0.003125
+    ],
+    "utility_delta": -5.5288135593220336,
+    "utility_ci": [
+     -8.257667922159447,
+     -2.8365974576271196
+    ],
+    "flip_to_win": 20,
+    "flip_to_loss": 40,
+    "co_wins": 249,
+    "co_win_mean_hp_losses": [
+     33.18473895582329,
+     28.285140562248998
+    ],
+    "co_win_hp_loss_delta": 4.899598393574297,
+    "co_win_loss_ci": [
+     3.0597437255198616,
+     6.768023484848484
+    ]
+   }
+  },
+  "rust_infer_s": 0.4219785000000002,
+  "rust_encode_s": 0.29391519999999977,
+  "rust_actions": 14106,
+  "both_engines_multiplayer_flags_disagree": 0
+ }
+}

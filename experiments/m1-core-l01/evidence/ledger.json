@@ -1,0 +1,25 @@
+{
+ "cpu": "i5-13500H",
+ "gpu": false,
+ "rust_workers": 1,
+ "build_jobs": 2,
+ "experiment_span_from_prepare_s": 686.5995519161224,
+ "cold_build_window_s": 135.00722575187683,
+ "stages_s": {
+  "h5_replay": 11.255342799999198,
+  "dev_batches": [
+   1.1729900000009366,
+   0.24649520000093617,
+   0.24309940000057395
+  ],
+  "main": 3.449148300000161,
+  "secondary": 5.648390700000164,
+  "cases": 3.2137700999992376,
+  "final_analysis": 9.517388099999152,
+  "coverage": 1.270280199998524,
+  "negative_and_replay": 0.12602180000067165
+ },
+ "accounting": "Upper estimate charges the full elapsed experiment window (includes idle/editing) plus a second compile slot during cold build, 90 seconds for incremental builds and concurrent checks, and a 60-second allowance for source inspection before prepare. Archived policy production excluded.",
+ "estimated_worker_min_upper": 16.193446294466654,
+ "hard_cap_worker_min": 30
+}

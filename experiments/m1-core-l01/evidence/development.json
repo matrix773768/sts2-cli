@@ -1,0 +1,150 @@
+{
+ "jobs": 12,
+ "forward_max_abs": 2.384185791015625e-07,
+ "play_bindings": 14,
+ "menu_size": 15,
+ "outcomes": {
+  "Victory": 4,
+  "Defeat": 8
+ },
+ "floor_sensitivity": {
+  "-7": {
+   "first_changed": 0,
+   "outcome_changed": 0,
+   "hp_changed": 0
+  },
+  "7": {
+   "first_changed": 0,
+   "outcome_changed": 0,
+   "hp_changed": 1
+  }
+ },
+ "public_steps": 216,
+ "missing_board_fields": {
+  "max_energy": 216,
+  "play": 216,
+  "relics": 216
+ },
+ "nonempty_bag_steps": 207,
+ "hand_instances": 837,
+ "missing_card_fields": {
+  "tags": 837,
+  "keywords": 837,
+  "replay": 837,
+  "base_cost": 837,
+  "card_type": 837
+ },
+ "opening_matches": {
+  "hp": 12,
+  "max_hp": 12,
+  "block": 12,
+  "energy": 12,
+  "stars": 12,
+  "gold": 12,
+  "turn": 12,
+  "round": 12,
+  "hand_ids_and_levels": 12,
+  "enemy_hp_vector": 11
+ },
+ "example": {
+  "rust_card": {
+   "affliction": "None",
+   "base_cost": 0,
+   "block": 0,
+   "card_type": "Attack",
+   "cost": 0,
+   "cost_modifiers": [],
+   "damage": 13,
+   "enchantments": [],
+   "keywords": "None",
+   "kind": "Outrage",
+   "level": 1,
+   "replay": 0,
+   "tags": "CardTags(0)",
+   "target": "Enemy",
+   "variables": []
+  },
+  "h5_card": {
+   "index": 0,
+   "id": "OUTRAGE",
+   "upgrade": 1,
+   "cost": 0,
+   "star_cost": -1,
+   "energy_x": false,
+   "target_type": "AnyEnemy",
+   "damage": 13,
+   "hits": 1,
+   "block": 0,
+   "vars": {
+    "Damage": 13
+   },
+   "cost_layers": {
+    "energy": [],
+    "stars": []
+   },
+   "cost_mods": 0,
+   "enchantment": null,
+   "affliction": null,
+   "enchantment_amount": 0,
+   "affliction_amount": 0
+  },
+  "rust_enemy": {
+   "attack": [
+    1,
+    3
+   ],
+   "block": 0,
+   "consecutive": 0,
+   "hp": 29,
+   "intent": "MultiAttack",
+   "kind": "MonsterId(\"PhantasmalGardener\")",
+   "max_hp": 29,
+   "powers": [
+    [
+     "Skittish",
+     6
+    ]
+   ],
+   "previous_intent": null,
+   "visible_intents": [
+    "MultiAttack"
+   ]
+  },
+  "h5_enemy": {
+   "slot": 0,
+   "species": "PHANTASMAL_GARDENER",
+   "hp": 29,
+   "max_hp": 29,
+   "block": 0,
+   "move": "FLAIL_MOVE",
+   "intents": [
+    "Attack"
+   ],
+   "attack_hits": [
+    1,
+    1,
+    1
+   ],
+   "powers": [
+    {
+     "id": "SKITTISH_POWER",
+     "amount": 6
+    }
+   ]
+  }
+ },
+ "receipts": [
+  {
+   "wall": 1.1729900000009366,
+   "stderr": ""
+  },
+  {
+   "wall": 0.24649520000093617,
+   "stderr": ""
+  },
+  {
+   "wall": 0.24309940000057395,
+   "stderr": ""
+  }
+ ]
+}
