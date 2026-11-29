@@ -1,0 +1,163 @@
+{
+ "panels": {
+  "initial": {
+   "attempts": 256,
+   "terminal": 256,
+   "wins": 5,
+   "mean_utility": 0.022485351655632257,
+   "drinks": 1.03515625,
+   "max_hp_change": 0.0,
+   "gold_change": -2.26171875,
+   "relic_changes": 3,
+   "reasons": {}
+  },
+  "final": {
+   "attempts": 256,
+   "terminal": 256,
+   "wins": 234,
+   "mean_utility": 1.2415359779261053,
+   "drinks": 1.38671875,
+   "max_hp_change": 0.01171875,
+   "gold_change": -0.546875,
+   "relic_changes": 7,
+   "reasons": {}
+  },
+  "lightweight": {
+   "attempts": 256,
+   "terminal": 256,
+   "wins": 228,
+   "mean_utility": 1.203596177045256,
+   "drinks": 0.40625,
+   "max_hp_change": 0.0,
+   "gold_change": -1.24609375,
+   "relic_changes": 7,
+   "reasons": {}
+  }
+ },
+ "comparisons": {
+  "initial": {
+   "donors": 60,
+   "joint_terminal": 256,
+   "utility": [
+    1.219050626270473,
+    1.1749801822040933,
+    1.2620006659628202
+   ],
+   "win_difference": [
+    0.89453125,
+    0.860901438378555,
+    0.9256505576208178
+   ],
+   "flips": [
+    229,
+    0
+   ],
+   "joint_wins": 5,
+   "joint_hp_loss": [
+    5.8,
+    41.8
+   ],
+   "missing_bounds": [
+    1.219050626270473,
+    1.219050626270473
+   ]
+  },
+  "lightweight": {
+   "donors": 60,
+   "joint_terminal": 256,
+   "utility": [
+    0.03793980088084936,
+    0.0060817133586202965,
+    0.07279363907117205
+   ],
+   "win_difference": [
+    0.0234375,
+    -0.0035460992907801418,
+    0.05138636787731764
+   ],
+   "flips": [
+    10,
+    4
+   ],
+   "joint_wins": 224,
+   "joint_hp_loss": [
+    7.696428571428571,
+    9.133928571428571
+   ],
+   "missing_bounds": [
+    0.03793980088084936,
+    0.03793980088084936
+   ]
+  }
+ },
+ "confirm_rooms": {
+  "1/Monster": 178,
+  "1/Unknown": 18,
+  "1/Boss": 15,
+  "2/Unknown": 3,
+  "1/Elite": 17,
+  "2/Elite": 3,
+  "2/Monster": 20,
+  "2/Boss": 2
+ },
+ "train": {
+  "attempts": 5288,
+  "terminal": 5288,
+  "wins": 3808,
+  "mean_utility": 0.9518775536415256,
+  "drinks": 1.2931164901664145,
+  "max_hp_change": 0.028366111951588502,
+  "gold_change": -0.9205748865355522,
+  "relic_changes": 226,
+  "reasons": {}
+ },
+ "train_rooms": {
+  "2/Unknown": 131,
+  "1/Monster": 2903,
+  "1/Elite": 657,
+  "1/Boss": 498,
+  "1/Unknown": 461,
+  "2/Elite": 150,
+  "2/Monster": 351,
+  "2/Boss": 68,
+  "3/Boss": 21,
+  "3/Elite": 20,
+  "3/Monster": 21,
+  "3/Unknown": 7
+ },
+ "stratified": 1570,
+ "unique_train": 4121,
+ "speed": {
+  "worker_wall_s": 21.096650799996496,
+  "donor_s": 13.6092044,
+  "valid": 102819,
+  "decisions_s": 4873.711992237985,
+  "timing_s": [
+   1.8245337000000004,
+   3.246642999999999,
+   0.45649390000000056,
+   0.5943912999999986
+  ]
+ },
+ "pilot_speed": {
+  "worker_wall_s": 2.6169860000009066,
+  "donor_s": 1.6889055,
+  "valid": 12355,
+  "decisions_s": 4721.079898782691,
+  "timing_s": [
+   0.22211960000000003,
+   0.40578620000000065,
+   0.060438899999999976,
+   0.07933319999999994
+  ]
+ },
+ "real_donors": 800,
+ "produced_roots": 6261,
+ "peak_producer_bytes": 27901952,
+ "child_cpu_s": 26.515625,
+ "panel_wall_s": {
+  "initial": 0.9836729999988165,
+  "final": 1.35959449999973,
+  "lightweight": 1.3855555999998614
+ }
+}
