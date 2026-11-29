@@ -1,0 +1,58 @@
+{
+ "training": {
+  "seed": 1000007364,
+  "mode": "trace-sample",
+  "file": "first-train-sampled.json.gz",
+  "weights": "fa9d3494cd3b25dd98ec2bb1af78a9d9d43c61d1b1b0c13290aef865809c5f55",
+  "steps": 703,
+  "hp": 44,
+  "new_training_game": true
+ },
+ "independent": {
+  "seed": 65005361,
+  "mode": "trace-sample",
+  "file": "sample-panel-first-sampled.gz",
+  "weights": "7c48b7ccda503fadd1e411778b8517b77988f26cca1a10f246dd2f2986364a96",
+  "steps": 588,
+  "hp": 19,
+  "new_training_game": false
+ },
+ "independent_greedy": {
+  "seed": 60020198,
+  "mode": "trace",
+  "file": "discovery-first-greedy.gz",
+  "weights": "5e45499611b9297767aa19678cea836cfd47e3270dbdc7637b99bd319aca61a6",
+  "steps": 473,
+  "hp": 26,
+  "new_training_game": false
+ },
+ "witnessed": [
+  {
+   "seed": 65005361,
+   "mode": "trace-sample",
+   "file": "sample-panel-first-sampled.gz",
+   "weights": "7c48b7ccda503fadd1e411778b8517b77988f26cca1a10f246dd2f2986364a96",
+   "steps": 588,
+   "hp": 19,
+   "new_training_game": false
+  },
+  {
+   "seed": 60020198,
+   "mode": "trace",
+   "file": "discovery-first-greedy.gz",
+   "weights": "5e45499611b9297767aa19678cea836cfd47e3270dbdc7637b99bd319aca61a6",
+   "steps": 473,
+   "hp": 26,
+   "new_training_game": false
+  },
+  {
+   "seed": 1000007364,
+   "mode": "trace-sample",
+   "file": "first-train-sampled.json.gz",
+   "weights": "fa9d3494cd3b25dd98ec2bb1af78a9d9d43c61d1b1b0c13290aef865809c5f55",
+   "steps": 703,
+   "hp": 44,
+   "new_training_game": true
+  }
+ ]
+}

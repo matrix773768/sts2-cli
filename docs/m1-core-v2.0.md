@@ -2,6 +2,8 @@
 
 ## 战斗策略、搜索与自主学习
 
+CORE-FW1 已在 v0.113.0 单人 Ironclad A0 跑通统一策略 PPO。新开局、训练专用后期重启和专项战斗沿同一主轨迹更新，当前封存模型、Rust 胜局证据与恢复命令见 [CORE-FW1 报告](m1-core-fw1-first-win.md)。D1.2、D2、MCS 与 V2 搜索升级暂停。
+
 **版本 2.0 | 2026-11-28 | 总体架构与后续研究任务**
 
 项目：`matrix773768/sts2-cli`。冻结已审阅起点为 CORE-5H，`011e9df493450d031dacbf1268eaaa21e38863f4`，研究分支 `research/m1-core5a`。CORE-5H 已完成，未通过基线升级，保留 V2。CORE-6A 已交付学习策略与选择性搜索。本版继承 CORE v1.4 的 C 边界、机制约简、公开信息与证据管理，新增策略引导、多步搜索、交互网络及真实跑局接口。总原则见 [PROJECT-VISION v2.0](project-vision-v2.0.md)。
