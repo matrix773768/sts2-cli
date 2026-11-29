@@ -1,0 +1,245 @@
+{
+  "run": {
+    "batch_calls": 729,
+    "decision_json_write_ns": 224268900,
+    "inference_ns": 699400,
+    "legal_bind_and_rule_ns": 26167400,
+    "max_batch": 4,
+    "projection_menu_encoding_ns": 46858900,
+    "runs": [
+      {
+        "battles": 20,
+        "floor": 45,
+        "outcome": "Death",
+        "run": 0,
+        "seed": 1011,
+        "steps": 590
+      },
+      {
+        "battles": 10,
+        "floor": 16,
+        "outcome": "Death",
+        "run": 1,
+        "seed": 1000,
+        "steps": 216
+      },
+      {
+        "battles": 5,
+        "floor": 6,
+        "outcome": "Death",
+        "run": 2,
+        "seed": 1001,
+        "steps": 99
+      },
+      {
+        "battles": 9,
+        "floor": 12,
+        "outcome": "Death",
+        "run": 3,
+        "seed": 1002,
+        "steps": 150
+      }
+    ],
+    "samples": 1055,
+    "wall_ns": 363261300
+  },
+  "core": {
+    "C_resume_ns": 9267200,
+    "C_sample_ns": 101900,
+    "C_support": 500,
+    "actions": 6,
+    "c": 1,
+    "children": 6,
+    "expand_ns": 590200,
+    "floor": 1,
+    "mechanism_cases": [
+      {
+        "action": "PlayCard { hand_index: 0, target: Some(0) }",
+        "decisions": [
+          {
+            "action": "ResolveChoice { selection: [0] }",
+            "tops": [
+              [
+                {
+                  "affliction": "None",
+                  "base_cost": 1,
+                  "block": 0,
+                  "card_type": "Attack",
+                  "cost": 1,
+                  "cost_modifiers": [],
+                  "damage": 6,
+                  "enchantments": [],
+                  "keywords": "None",
+                  "kind": "StrikeIronclad",
+                  "level": 0,
+                  "replay": 0,
+                  "tags": "CardTags(1)",
+                  "target": "Enemy",
+                  "variables": []
+                }
+              ]
+            ],
+            "unresolved": 0.0
+          },
+          {
+            "action": "ResolveChoice { selection: [1] }",
+            "tops": [
+              [
+                {
+                  "affliction": "None",
+                  "base_cost": 1,
+                  "block": 8,
+                  "card_type": "Skill",
+                  "cost": 1,
+                  "cost_modifiers": [],
+                  "damage": 0,
+                  "enchantments": [],
+                  "keywords": "None",
+                  "kind": "DefendIronclad",
+                  "level": 1,
+                  "replay": 0,
+                  "tags": "CardTags(2)",
+                  "target": "Self_",
+                  "variables": []
+                }
+              ]
+            ],
+            "unresolved": 0.0
+          }
+        ],
+        "hand_slot": 0,
+        "mass": 1.0,
+        "outcomes": 1,
+        "physical": 1,
+        "unresolved": 0.0
+      },
+      {
+        "action": "PlayCard { hand_index: 1, target: Some(0) }",
+        "decisions": [],
+        "hand_slot": 1,
+        "mass": 1.0,
+        "outcomes": 3,
+        "physical": 3,
+        "unresolved": 0.0
+      },
+      {
+        "action": "PlayCard { hand_index: 2, target: None }",
+        "decisions": [],
+        "hand_slot": 2,
+        "mass": 1.0,
+        "outcomes": 8,
+        "physical": 15,
+        "unresolved": 0.0
+      },
+      {
+        "action": "PlayCard { hand_index: 3, target: None }",
+        "decisions": [],
+        "hand_slot": 3,
+        "mass": 0.9999999999999993,
+        "outcomes": 33,
+        "physical": 34,
+        "unresolved": 0.0
+      }
+    ],
+    "physical": 6,
+    "root_ns": 67100,
+    "two_edge_leaf": true
+  },
+  "fork": {
+    "fork_verified": true
+  },
+  "benchmark": {
+    "batch_n": 32,
+    "batch_wall_ns": 6550,
+    "natural_turns": [
+      {
+        "act": 1,
+        "actions": 12,
+        "batch1_model_ns": 384,
+        "combat_clone_drop_ns": 1009,
+        "deck": 14,
+        "detached_ns": 253300,
+        "detached_outcome": "Victory",
+        "detached_steps": 6,
+        "feature_key_ns": 196,
+        "floor": 6,
+        "legal_ns": 196,
+        "public_board_ns": 13718,
+        "round": 2,
+        "rule": "PlayCard { hand_index: 0, target: None }",
+        "rule_ns": 500,
+        "run_checkpoint_drop_ns": 12562
+      },
+      {
+        "act": 2,
+        "actions": 6,
+        "batch1_model_ns": 246,
+        "combat_clone_drop_ns": 765,
+        "deck": 17,
+        "detached_ns": 432700,
+        "detached_outcome": "Victory",
+        "detached_steps": 12,
+        "feature_key_ns": 118,
+        "floor": 17,
+        "legal_ns": 75,
+        "public_board_ns": 10381,
+        "round": 2,
+        "rule": "PlayCard { hand_index: 0, target: Some(0) }",
+        "rule_ns": 500,
+        "run_checkpoint_drop_ns": 10118
+      },
+      {
+        "act": 3,
+        "actions": 7,
+        "batch1_model_ns": 203,
+        "combat_clone_drop_ns": 868,
+        "deck": 21,
+        "detached_ns": 88000,
+        "detached_outcome": "Victory",
+        "detached_steps": 1,
+        "feature_key_ns": 93,
+        "floor": 32,
+        "legal_ns": 100,
+        "public_board_ns": 14312,
+        "round": 2,
+        "rule": "PlayCard { hand_index: 0, target: Some(0) }",
+        "rule_ns": 900,
+        "run_checkpoint_drop_ns": 9787
+      }
+    ],
+    "root": {
+      "C_exact_500_ns": 7387600,
+      "C_make_ns": 7912,
+      "C_sample_ns": 6618,
+      "replay_ns": 130475,
+      "root_ns": 20287,
+      "root_replay_steps": 10,
+      "sample_resume_ns": 1668,
+      "semantic_key_and_equal_ns": 65,
+      "shared_parent_ns": 104812,
+      "shared_parent_steps": 6
+    },
+    "seed": 1011,
+    "unit": "nanoseconds"
+  },
+  "verified_draw_mass": 0.9999999999999968,
+  "unique_draw_successors": 500,
+  "raw_files": {
+    "bench.json": {
+      "bytes": 1806,
+      "sha256": "d4da4addf00643c84bae206367aa1c7bdc7fdbae2cade127601289025f8d2aa8"
+    },
+    "core.jsonl": {
+      "bytes": 1855588,
+      "sha256": "a58179a2ca72f7ce78ddfd70f9a1c6ea3f561abcb067a6fa737dbd0a3c6b1ff7"
+    },
+    "fork.json": {
+      "bytes": 8882,
+      "sha256": "365344115fa3c4ca0b984b8680bd0c07622683c0d080688fff5f1884a97e845c"
+    },
+    "run.jsonl": {
+      "bytes": 12771436,
+      "sha256": "9a20ed2ff5530be8fe03982d5a1e90c88ccd73267b5b78100bfe394548abc3a5"
+    }
+  }
+}

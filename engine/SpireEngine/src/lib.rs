@@ -1,0 +1,16 @@
+pub mod belief;
+mod encoding;
+pub mod environment;
+pub mod inference;
+pub mod production;
+pub mod public;
+mod setup;
+pub const ENGINE: &str = "spire-engine/0.1.0";
+pub const RULES: &str = "7d6d9e97d5a21e307c4afcd0b2d3eca1c4fecbbb/0.113.0/solo-ironclad-a0/c1";
+pub const PROTOCOL: &str = "public-experience/1";
+pub mod battle;
+pub mod benchmark;
+pub mod mechanism;
+mod reference;
+mod search_input;
+pub mod strategy;
