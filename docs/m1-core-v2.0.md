@@ -155,3 +155,5 @@ CORE-5H、CORE-6A、CORE-6B.1 和 CORE-6B.2 已结束。6B.2 保留回合内分�
 - [INFRA-2A 生产及分区](https://github.com/matrix773768/sts2-cli/blob/80ca8165fee768ba4e2b55bfd367ee00df650616/docs/m1-infra2a-learning-scale-production.md)
 
 6B 可复用 6A 的公开菜单评分、合法候选提案与独立低成本对照，检验选择性多回合教师的新增收益。CORE-5 的从头交互、分歧监督、条件世界噪声与参考覆盖问题继续开放。后续算法、样本量和实验合同按证据冻结，保留历史模型、原始记录和基准。
+
+FW2 已封存共同起点的局外 GAE 对照，精确决策预算、确认结果及推荐续训检查点见 [FW2 报告](m1-core-fw2-gae.md)。

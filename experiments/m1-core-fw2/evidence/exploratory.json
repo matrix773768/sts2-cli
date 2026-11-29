@@ -1,0 +1,387 @@
+{
+ "greedy": {
+  "A": {
+   "n": 1024,
+   "status": {
+    "Death": 933,
+    "Truncated": 72,
+    "Unresolved(\"CrystalSphereDigMenu\")": 18,
+    "Victory": 1
+   },
+   "mean_floor": 16.8740234375,
+   "median_floor": 16.0,
+   "reach": [
+    1024,
+    314,
+    13
+   ],
+   "bosses": [
+    [
+     677,
+     314
+    ],
+    [
+     98,
+     13
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "policy_calls": {
+    "BossRelic": 327,
+    "CardReward": 8782,
+    "Combat": 182969,
+    "Event": 3917,
+    "MapChoice": 18302,
+    "RestSite": 177390,
+    "Rewards": 23057,
+    "Shop": 4096
+   },
+   "end_resource_means": {
+    "hp": 6.2626953125,
+    "max_hp": 82.927734375,
+    "gold": 172.89453125,
+    "deck": 14.44140625,
+    "relics": 4.896484375,
+    "potions": 0.146484375
+   }
+  },
+  "B": {
+   "n": 1024,
+   "status": {
+    "Death": 981,
+    "Unresolved(\"CrystalSphereDigMenu\")": 41,
+    "Victory": 2
+   },
+   "mean_floor": 22.498046875,
+   "median_floor": 22.0,
+   "reach": [
+    1024,
+    619,
+    66
+   ],
+   "bosses": [
+    [
+     914,
+     619
+    ],
+    [
+     250,
+     66
+    ],
+    [
+     16,
+     2
+    ]
+   ],
+   "policy_calls": {
+    "BossRelic": 781,
+    "CardReward": 11792,
+    "Combat": 214613,
+    "Event": 5250,
+    "MapChoice": 24779,
+    "RestSite": 4390,
+    "Rewards": 31392,
+    "Shop": 5566
+   },
+   "end_resource_means": {
+    "hp": 2.642578125,
+    "max_hp": 82.458984375,
+    "gold": 177.71484375,
+    "deck": 23.673828125,
+    "relics": 6.6572265625,
+    "potions": 0.046875
+   }
+  },
+  "strict_reference": {
+   "n": 1024,
+   "status": {
+    "Death": 986,
+    "Unresolved(\"CrystalSphereDigMenu\")": 37,
+    "Victory": 1
+   },
+   "mean_floor": 19.724609375,
+   "median_floor": 16.0,
+   "reach": [
+    1024,
+    467,
+    22
+   ],
+   "bosses": [
+    [
+     867,
+     467
+    ],
+    [
+     140,
+     22
+    ],
+    [
+     10,
+     1
+    ]
+   ],
+   "policy_calls": {
+    "BossRelic": 495,
+    "CardReward": 10019,
+    "Combat": 200300,
+    "Event": 4540,
+    "MapChoice": 22952,
+    "RestSite": 3664,
+    "Rewards": 26890,
+    "Shop": 4727
+   },
+   "end_resource_means": {
+    "hp": 2.310546875,
+    "max_hp": 83.7685546875,
+    "gold": 180.3701171875,
+    "deck": 19.8544921875,
+    "relics": 5.775390625,
+    "potions": 0.2275390625
+   }
+  },
+  "reference_arm": "A",
+  "paired_B_minus_A": {
+   "win": [
+    0.0009765625,
+    -0.001953125,
+    0.0048828125
+   ],
+   "act2": [
+    0.2978515625,
+    0.259765625,
+    0.3349609375
+   ],
+   "act3": [
+    0.0517578125,
+    0.0361328125,
+    0.068359375
+   ],
+   "floor": [
+    5.6240234375,
+    4.9872802734375,
+    6.226611328125
+   ]
+  },
+  "paired_B_minus_reference": {
+   "win": [
+    0.0009765625,
+    -0.001953125,
+    0.00390625
+   ],
+   "act2": [
+    0.1484375,
+    0.109375,
+    0.1865234375
+   ],
+   "act3": [
+    0.04296875,
+    0.025390625,
+    0.0595703125
+   ],
+   "floor": [
+    2.7734375,
+    2.17578125,
+    3.3760009765625
+   ]
+  },
+  "truncated_phases": {
+   "A": {
+    "RestSite": 72
+   },
+   "B": {}
+  }
+ },
+ "stochastic": {
+  "A": {
+   "n": 512,
+   "status": {
+    "Death": 504,
+    "Unresolved(\"CrystalSphereDigMenu\")": 8
+   },
+   "mean_floor": 17.0625,
+   "median_floor": 16.0,
+   "reach": [
+    512,
+    156,
+    7
+   ],
+   "bosses": [
+    [
+     337,
+     156
+    ],
+    [
+     47,
+     7
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "policy_calls": {
+    "BossRelic": 163,
+    "CardReward": 4455,
+    "Combat": 91097,
+    "Event": 1975,
+    "MapChoice": 9220,
+    "RestSite": 1729,
+    "Rewards": 11826,
+    "Shop": 2086
+   },
+   "end_resource_means": {
+    "hp": 0.9609375,
+    "max_hp": 82.45703125,
+    "gold": 174.34765625,
+    "deck": 14.724609375,
+    "relics": 4.92578125,
+    "potions": 0.02734375
+   }
+  },
+  "B": {
+   "n": 512,
+   "status": {
+    "Death": 484,
+    "Unresolved(\"CrystalSphereDigMenu\")": 26,
+    "Victory": 2
+   },
+   "mean_floor": 22.087890625,
+   "median_floor": 20.5,
+   "reach": [
+    512,
+    292,
+    35
+   ],
+   "bosses": [
+    [
+     438,
+     292
+    ],
+    [
+     130,
+     35
+    ],
+    [
+     12,
+     2
+    ]
+   ],
+   "policy_calls": {
+    "CardReward": 5799,
+    "Combat": 106323,
+    "Event": 2656,
+    "MapChoice": 12189,
+    "Rewards": 15622,
+    "BossRelic": 371,
+    "RestSite": 2117,
+    "Shop": 2574
+   },
+   "end_resource_means": {
+    "hp": 3.388671875,
+    "max_hp": 82.55859375,
+    "gold": 185.564453125,
+    "deck": 23.537109375,
+    "relics": 6.716796875,
+    "potions": 0.0703125
+   }
+  },
+  "strict_reference": {
+   "n": 512,
+   "status": {
+    "Death": 497,
+    "Unresolved(\"CrystalSphereDigMenu\")": 15
+   },
+   "mean_floor": 19.638671875,
+   "median_floor": 16.0,
+   "reach": [
+    512,
+    220,
+    13
+   ],
+   "bosses": [
+    [
+     429,
+     220
+    ],
+    [
+     72,
+     13
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "policy_calls": {
+    "BossRelic": 236,
+    "CardReward": 5005,
+    "Combat": 99425,
+    "Event": 2274,
+    "MapChoice": 11360,
+    "RestSite": 1790,
+    "Rewards": 13474,
+    "Shop": 2445
+   },
+   "end_resource_means": {
+    "hp": 1.7421875,
+    "max_hp": 83.072265625,
+    "gold": 172.44140625,
+    "deck": 19.859375,
+    "relics": 5.806640625,
+    "potions": 0.21875
+   }
+  },
+  "reference_arm": "A",
+  "paired_B_minus_A": {
+   "win": [
+    0.00390625,
+    0.0,
+    0.009765625
+   ],
+   "act2": [
+    0.265625,
+    0.21479492187500002,
+    0.31640625
+   ],
+   "act3": [
+    0.0546875,
+    0.03125,
+    0.078125
+   ],
+   "floor": [
+    5.025390625,
+    4.12490234375,
+    5.904345703125
+   ]
+  },
+  "paired_B_minus_reference": {
+   "win": [
+    0.00390625,
+    0.0,
+    0.009765625
+   ],
+   "act2": [
+    0.140625,
+    0.083984375,
+    0.1953125
+   ],
+   "act3": [
+    0.04296875,
+    0.01953125,
+    0.068359375
+   ],
+   "floor": [
+    2.44921875,
+    1.501904296875,
+    3.36328125
+   ]
+  },
+  "truncated_phases": {
+   "A": {},
+   "B": {}
+  }
+ }
+}

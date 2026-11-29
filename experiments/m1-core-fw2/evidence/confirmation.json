@@ -1,0 +1,240 @@
+{
+ "panels": {
+  "greedy": {
+   "A": {
+    "n": 1024,
+    "status": {
+     "Death": 996,
+     "Unresolved(\"CrystalSphereDigMenu\")": 28
+    },
+    "mean_floor": 19.65625,
+    "median_floor": 16.0,
+    "reach": [
+     1024,
+     452,
+     27
+    ],
+    "bosses": [
+     [
+      845,
+      452
+     ],
+     [
+      153,
+      27
+     ],
+     [
+      11,
+      0
+     ]
+    ],
+    "policy_calls": {
+     "BossRelic": 482,
+     "CardReward": 9832,
+     "Combat": 198538,
+     "Event": 4483,
+     "MapChoice": 22810,
+     "RestSite": 3685,
+     "Rewards": 26613,
+     "Shop": 4764
+    },
+    "end_resource_means": {
+     "hp": 1.7568359375,
+     "max_hp": 83.4306640625,
+     "gold": 172.9306640625,
+     "deck": 19.9091796875,
+     "relics": 5.794921875,
+     "potions": 0.2275390625
+    }
+   },
+   "B": {
+    "n": 1024,
+    "status": {
+     "Death": 992,
+     "Unresolved(\"CrystalSphereDigMenu\")": 31,
+     "Victory": 1
+    },
+    "mean_floor": 21.53515625,
+    "median_floor": 21.0,
+    "reach": [
+     1024,
+     576,
+     48
+    ],
+    "bosses": [
+     [
+      882,
+      576
+     ],
+     [
+      216,
+      48
+     ],
+     [
+      11,
+      1
+     ]
+    ],
+    "policy_calls": {
+     "BossRelic": 634,
+     "CardReward": 11273,
+     "Combat": 201902,
+     "Event": 5360,
+     "MapChoice": 23654,
+     "RestSite": 3850,
+     "Rewards": 30563,
+     "Shop": 4786
+    },
+    "end_resource_means": {
+     "hp": 1.83984375,
+     "max_hp": 82.5361328125,
+     "gold": 170.6982421875,
+     "deck": 22.3701171875,
+     "relics": 6.4404296875,
+     "potions": 0.08203125
+    }
+   }
+  },
+  "stochastic": {
+   "A": {
+    "n": 512,
+    "status": {
+     "Death": 499,
+     "Unresolved(\"CrystalSphereDigMenu\")": 12,
+     "Victory": 1
+    },
+    "mean_floor": 19.62109375,
+    "median_floor": 16.0,
+    "reach": [
+     512,
+     222,
+     8
+    ],
+    "bosses": [
+     [
+      432,
+      222
+     ],
+     [
+      71,
+      8
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "policy_calls": {
+     "CardReward": 4975,
+     "Combat": 98698,
+     "Event": 2214,
+     "MapChoice": 11340,
+     "RestSite": 1822,
+     "Rewards": 13457,
+     "Shop": 2418,
+     "BossRelic": 234
+    },
+    "end_resource_means": {
+     "hp": 1.529296875,
+     "max_hp": 83.109375,
+     "gold": 179.28125,
+     "deck": 19.771484375,
+     "relics": 5.771484375,
+     "potions": 0.251953125
+    }
+   },
+   "B": {
+    "n": 512,
+    "status": {
+     "Death": 494,
+     "Unresolved(\"CrystalSphereDigMenu\")": 18
+    },
+    "mean_floor": 20.853515625,
+    "median_floor": 19.0,
+    "reach": [
+     512,
+     266,
+     22
+    ],
+    "bosses": [
+     [
+      435,
+      266
+     ],
+     [
+      92,
+      22
+     ],
+     [
+      7,
+      0
+     ]
+    ],
+    "policy_calls": {
+     "CardReward": 5509,
+     "Combat": 99201,
+     "Event": 2581,
+     "MapChoice": 11485,
+     "RestSite": 1872,
+     "Rewards": 14774,
+     "Shop": 2232,
+     "BossRelic": 293
+    },
+    "end_resource_means": {
+     "hp": 1.919921875,
+     "max_hp": 82.111328125,
+     "gold": 172.728515625,
+     "deck": 22.109375,
+     "relics": 6.197265625,
+     "potions": 0.1015625
+    }
+   }
+  }
+ },
+ "paired_B_minus_A": {
+  "greedy": {
+   "win": [
+    0.0009765625,
+    0.0,
+    0.0029296875
+   ],
+   "act2": [
+    0.12109375,
+    0.0810546875,
+    0.16015625
+   ],
+   "act3": [
+    0.0205078125,
+    0.0048828125,
+    0.03615722656250009
+   ],
+   "floor": [
+    1.87890625,
+    1.261669921875,
+    2.5029541015625
+   ]
+  },
+  "stochastic": {
+   "win": [
+    -0.001953125,
+    -0.005859375,
+    0.0
+   ],
+   "act2": [
+    0.0859375,
+    0.029296875,
+    0.14453125
+   ],
+   "act3": [
+    0.02734375,
+    0.005859375,
+    0.048828125
+   ],
+   "floor": [
+    1.232421875,
+    0.37104492187500004,
+    2.115283203125
+   ]
+  }
+ }
+}

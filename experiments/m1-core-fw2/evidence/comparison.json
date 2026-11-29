@@ -1,0 +1,1331 @@
+[
+ {
+  "target": 300300,
+  "additional": 198497,
+  "arm": "A",
+  "source": "decisions-300000.pt",
+  "sha": "3d1e924572d45413823499ecbc28835697a3b9a48dda7f18ec28a19a10336542",
+  "update": 72,
+  "wall_s": 128.86000000000058,
+  "dev": {
+   "update": 72,
+   "decisions": 300300,
+   "weights": "7c48b7ccda503fadd1e411778b8517b77988f26cca1a10f246dd2f2986364a96",
+   "n": 96,
+   "status": {
+    "Death": 95,
+    "Unresolved(\"CrystalSphereDigMenu\")": 1
+   },
+   "mean_floor": 16.75,
+   "median_floor": 16.0,
+   "reach": [
+    96,
+    21,
+    1
+   ],
+   "bosses": [
+    [
+     65,
+     21
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "policy_calls": {
+    "CardReward": 824,
+    "Combat": 15705,
+    "Event": 389,
+    "MapChoice": 1748,
+    "RestSite": 371,
+    "Rewards": 2125,
+    "BossRelic": 23,
+    "Shop": 202
+   },
+   "end_resource_means": {
+    "hp": 0.71875,
+    "max_hp": 82.97916666666667,
+    "gold": 205.69791666666666,
+    "deck": 17.46875,
+    "relics": 5.239583333333333,
+    "potions": 0.07291666666666667
+   }
+  },
+  "restarts": {
+   "Death": 747,
+   "Unresolved(\"CrystalSphereDigMenu\")": 37
+  },
+  "diag": {
+   "scale": 1.0,
+   "parity": 2.1457672119140625e-06,
+   "episodes": {
+    "n": 48,
+    "status": {
+     "Death": 45,
+     "Unresolved(\"CrystalSphereDigMenu\")": 3
+    },
+    "mean_floor": 15.833333333333334,
+    "median_floor": 16.0,
+    "reach": [
+     48,
+     10,
+     0
+    ],
+    "bosses": [
+     [
+      33,
+      10
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "policy_calls": {
+     "BossRelic": 10,
+     "CardReward": 366,
+     "Combat": 7569,
+     "Event": 193,
+     "MapChoice": 823,
+     "RestSite": 154,
+     "Rewards": 1019,
+     "Shop": 130
+    },
+    "end_resource_means": {
+     "hp": 4.541666666666667,
+     "max_hp": 81.16666666666667,
+     "gold": 181.66666666666666,
+     "deck": 17.1875,
+     "relics": 5.083333333333333,
+     "potions": 0.25
+    }
+   },
+   "gradient_cosine": -0.0214516744017601,
+   "outside": {
+    "n": 2486,
+    "mse": 5.676485307049006e-05,
+    "ev": 0.4334597587585449,
+    "advantage_mean": -0.0013842073967680335,
+    "advantage_sd": 0.007407488767057657,
+    "normalized_sd": 0.7676219940185547,
+    "shared_grad": 0.004410161636769772
+   },
+   "combat": {
+    "n": 7038,
+    "mse": 0.00010627620213199407,
+    "ev": 0.4647175073623657,
+    "advantage_mean": -0.0001758960133884102,
+    "advantage_sd": 0.010308265686035156,
+    "normalized_sd": 1.068223237991333,
+    "shared_grad": 0.01456148736178875
+   }
+  },
+  "comparison_type": "strict_fixed_reward"
+ },
+ {
+  "target": 300300,
+  "additional": 198497,
+  "arm": "B",
+  "source": "decisions-300300.pt",
+  "sha": "e3b8b0ac3253d41f1d12c7bbb403ee9106956389fc978515fff00b1f75648b9b",
+  "update": 72,
+  "wall_s": 94.51600000000326,
+  "dev": {
+   "update": 72,
+   "decisions": 300300,
+   "weights": "d6c52c11ce01245a4818b7f743c876d012c7bbc69b86aef6b2775991003a5bee",
+   "n": 96,
+   "status": {
+    "Death": 95,
+    "Unresolved(\"CrystalSphereDigMenu\")": 1
+   },
+   "mean_floor": 19.291666666666668,
+   "median_floor": 16.0,
+   "reach": [
+    96,
+    39,
+    2
+   ],
+   "bosses": [
+    [
+     78,
+     39
+    ],
+    [
+     19,
+     2
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "policy_calls": {
+    "BossRelic": 41,
+    "CardReward": 927,
+    "Combat": 17989,
+    "Event": 446,
+    "MapChoice": 2018,
+    "RestSite": 500,
+    "Rewards": 2486,
+    "Shop": 363
+   },
+   "end_resource_means": {
+    "hp": 0.5833333333333334,
+    "max_hp": 81.625,
+    "gold": 152.40625,
+    "deck": 20.53125,
+    "relics": 6.145833333333333,
+    "potions": 0.052083333333333336
+   }
+  },
+  "restarts": {
+   "Death": 759,
+   "Unresolved(\"CrystalSphereDigMenu\")": 35
+  },
+  "diag": {
+   "scale": 1.0,
+   "parity": 1.9073486328125e-06,
+   "episodes": {
+    "n": 48,
+    "status": {
+     "Death": 47,
+     "Unresolved(\"CrystalSphereDigMenu\")": 1
+    },
+    "mean_floor": 16.583333333333332,
+    "median_floor": 16.0,
+    "reach": [
+     48,
+     11,
+     1
+    ],
+    "bosses": [
+     [
+      35,
+      11
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "policy_calls": {
+     "BossRelic": 12,
+     "CardReward": 387,
+     "Combat": 8070,
+     "Event": 205,
+     "MapChoice": 878,
+     "RestSite": 172,
+     "Rewards": 1061,
+     "Shop": 152
+    },
+    "end_resource_means": {
+     "hp": 1.6666666666666667,
+     "max_hp": 81.89583333333333,
+     "gold": 175.70833333333334,
+     "deck": 18.875,
+     "relics": 5.354166666666667,
+     "potions": 0.22916666666666666
+    }
+   },
+   "gradient_cosine": -0.00754540367051959,
+   "outside": {
+    "n": 2803,
+    "mse": 0.00032379236654378474,
+    "ev": 0.18771016597747803,
+    "advantage_mean": 0.0007071330328471959,
+    "advantage_sd": 0.017983540892601013,
+    "normalized_sd": 1.357601523399353,
+    "shared_grad": 0.009352941066026688
+   },
+   "combat": {
+    "n": 7861,
+    "mse": 0.00012256343325134367,
+    "ev": 0.4347723722457886,
+    "advantage_mean": -0.0002984614111483097,
+    "advantage_sd": 0.011067517101764679,
+    "normalized_sd": 0.8355017304420471,
+    "shared_grad": 0.009988063015043736
+   }
+  },
+  "comparison_type": "strict_fixed_reward"
+ },
+ {
+  "target": 1003039,
+  "additional": 901236,
+  "arm": "A",
+  "source": "decisions-1000000.pt",
+  "sha": "219d120ac9508a2c92f69ab4b4db1a7c40e7e0d6f3cde42bff67fde4b3139720",
+  "update": 242,
+  "wall_s": 703.125,
+  "dev": {
+   "update": 242,
+   "decisions": 1003039,
+   "weights": "5e45499611b9297767aa19678cea836cfd47e3270dbdc7637b99bd319aca61a6",
+   "n": 96,
+   "status": {
+    "Death": 95,
+    "Unresolved(\"CrystalSphereDigMenu\")": 1
+   },
+   "mean_floor": 19.677083333333332,
+   "median_floor": 16.0,
+   "reach": [
+    96,
+    38,
+    4
+   ],
+   "bosses": [
+    [
+     76,
+     38
+    ],
+    [
+     18,
+     4
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "policy_calls": {
+    "CardReward": 973,
+    "Combat": 19916,
+    "Event": 429,
+    "MapChoice": 2168,
+    "RestSite": 349,
+    "Rewards": 2625,
+    "Shop": 352,
+    "BossRelic": 44
+   },
+   "end_resource_means": {
+    "hp": 0.3854166666666667,
+    "max_hp": 82.29166666666667,
+    "gold": 179.29166666666666,
+    "deck": 18.010416666666668,
+    "relics": 5.927083333333333,
+    "potions": 0.11458333333333333
+   }
+  },
+  "restarts": {
+   "Death": 2847,
+   "Unresolved(\"CrystalSphereDigMenu\")": 93,
+   "Victory": 1
+  },
+  "diag": {
+   "scale": 1.0,
+   "parity": 2.86102294921875e-06,
+   "episodes": {
+    "n": 48,
+    "status": {
+     "Death": 48
+    },
+    "mean_floor": 16.604166666666668,
+    "median_floor": 16.0,
+    "reach": [
+     48,
+     10,
+     0
+    ],
+    "bosses": [
+     [
+      39,
+      10
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "policy_calls": {
+     "CardReward": 383,
+     "Combat": 8107,
+     "Event": 188,
+     "MapChoice": 918,
+     "RestSite": 145,
+     "Rewards": 1097,
+     "Shop": 180,
+     "BossRelic": 10
+    },
+    "end_resource_means": {
+     "hp": 0,
+     "max_hp": 81.5625,
+     "gold": 171.4375,
+     "deck": 17.3125,
+     "relics": 5.020833333333333,
+     "potions": 0
+    }
+   },
+   "gradient_cosine": 0.0024499271530658007,
+   "outside": {
+    "n": 2921,
+    "mse": 0.00010572520113782957,
+    "ev": 0.53908771276474,
+    "advantage_mean": -0.0022621555253863335,
+    "advantage_sd": 0.010032064281404018,
+    "normalized_sd": 0.8863261342048645,
+    "shared_grad": 0.00573216937482357
+   },
+   "combat": {
+    "n": 8107,
+    "mse": 0.0001401245390297845,
+    "ev": 0.5986248254776001,
+    "advantage_mean": -0.0015060992445796728,
+    "advantage_sd": 0.011741941794753075,
+    "normalized_sd": 1.0373926162719727,
+    "shared_grad": 0.013686380349099636
+   }
+  },
+  "comparison_type": "strict_fixed_reward"
+ },
+ {
+  "target": 1003039,
+  "additional": 901236,
+  "arm": "B",
+  "source": "decisions-1003039.pt",
+  "sha": "1d7cc31d7c67411a241d510fbbf09b9444a76e230ffd1c6100e8fe3dcfc7b556",
+  "update": 243,
+  "wall_s": 595.6409999999996,
+  "dev": {
+   "update": 243,
+   "decisions": 1003039,
+   "weights": "7da1c37d64aaeb99bae47eb26334390554d9983bf288d168f745746a3edf15b6",
+   "n": 96,
+   "status": {
+    "Death": 94,
+    "Unresolved(\"CrystalSphereDigMenu\")": 2
+   },
+   "mean_floor": 21.3125,
+   "median_floor": 20.0,
+   "reach": [
+    96,
+    50,
+    2
+   ],
+   "bosses": [
+    [
+     82,
+     50
+    ],
+    [
+     21,
+     2
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "policy_calls": {
+    "CardReward": 1027,
+    "Combat": 19784,
+    "Event": 474,
+    "MapChoice": 2219,
+    "Rewards": 2798,
+    "BossRelic": 52,
+    "RestSite": 540,
+    "Shop": 449
+   },
+   "end_resource_means": {
+    "hp": 1.53125,
+    "max_hp": 80.23958333333333,
+    "gold": 153.30208333333334,
+    "deck": 21.6875,
+    "relics": 6.520833333333333,
+    "potions": 0.13541666666666666
+   }
+  },
+  "restarts": {
+   "Death": 2803,
+   "Unresolved(\"CrystalSphereDigMenu\")": 95,
+   "Victory": 5
+  },
+  "diag": {
+   "scale": 1.0,
+   "parity": 2.9206275939941406e-06,
+   "episodes": {
+    "n": 48,
+    "status": {
+     "Unresolved(\"CrystalSphereDigMenu\")": 2,
+     "Death": 45,
+     "Truncated": 1
+    },
+    "mean_floor": 18.6875,
+    "median_floor": 16.0,
+    "reach": [
+     48,
+     17,
+     1
+    ],
+    "bosses": [
+     [
+      38,
+      17
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "policy_calls": {
+     "BossRelic": 18,
+     "CardReward": 428,
+     "Combat": 11329,
+     "Event": 225,
+     "MapChoice": 966,
+     "RestSite": 236,
+     "Rewards": 1201,
+     "Shop": 194
+    },
+    "end_resource_means": {
+     "hp": 4.833333333333333,
+     "max_hp": 81.45833333333333,
+     "gold": 157.89583333333334,
+     "deck": 19.625,
+     "relics": 5.708333333333333,
+     "potions": 0.3333333333333333
+    }
+   },
+   "gradient_cosine": 0.005617067683488131,
+   "outside": {
+    "n": 3047,
+    "mse": 0.0004047270049341023,
+    "ev": 0.3165695071220398,
+    "advantage_mean": -0.0013684039004147053,
+    "advantage_sd": 0.020074529573321342,
+    "normalized_sd": 1.3631056547164917,
+    "shared_grad": 0.007031286135315895
+   },
+   "combat": {
+    "n": 8377,
+    "mse": 0.00014861774980090559,
+    "ev": 0.5349559783935547,
+    "advantage_mean": 0.0008314414299093187,
+    "advantage_sd": 0.01216322835534811,
+    "normalized_sd": 0.8259105086326599,
+    "shared_grad": 0.009329011663794518
+   }
+  },
+  "comparison_type": "strict_fixed_reward"
+ },
+ {
+  "target": 3000043,
+  "additional": 2898240,
+  "arm": "A",
+  "source": "decisions-3000000.pt",
+  "sha": "3f7504d2cc0a0654827e359909a7e410ae984f81ef843cf592686bd647661d28",
+  "update": 727,
+  "wall_s": 2086.313000000002,
+  "dev": {
+   "update": 727,
+   "decisions": 3000043,
+   "weights": "c21c6dda0f2554abbcbf7f2f8630b218c25ce0040aabd8433ea1325922cba5d4",
+   "n": 96,
+   "status": {
+    "Death": 95,
+    "Unresolved(\"CrystalSphereDigMenu\")": 1
+   },
+   "mean_floor": 20.770833333333332,
+   "median_floor": 17.5,
+   "reach": [
+    96,
+    48,
+    2
+   ],
+   "bosses": [
+    [
+     79,
+     48
+    ],
+    [
+     17,
+     2
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "policy_calls": {
+    "CardReward": 998,
+    "Combat": 18847,
+    "Event": 451,
+    "MapChoice": 2367,
+    "RestSite": 374,
+    "Rewards": 2695,
+    "BossRelic": 51,
+    "Shop": 449
+   },
+   "end_resource_means": {
+    "hp": 0.71875,
+    "max_hp": 84.52083333333333,
+    "gold": 142.52083333333334,
+    "deck": 21.416666666666668,
+    "relics": 5.78125,
+    "potions": 0.14583333333333334
+   }
+  },
+  "restarts": {
+   "Death": 8627,
+   "Unresolved(\"CrystalSphereDigMenu\")": 290,
+   "Victory": 8
+  },
+  "diag": {
+   "scale": 1.0,
+   "parity": 4.291534423828125e-06,
+   "episodes": {
+    "n": 48,
+    "status": {
+     "Unresolved(\"CrystalSphereDigMenu\")": 2,
+     "Death": 46
+    },
+    "mean_floor": 19.4375,
+    "median_floor": 16.0,
+    "reach": [
+     48,
+     21,
+     3
+    ],
+    "bosses": [
+     [
+      41,
+      21
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "policy_calls": {
+     "BossRelic": 24,
+     "CardReward": 457,
+     "Combat": 8778,
+     "Event": 214,
+     "MapChoice": 1064,
+     "RestSite": 160,
+     "Rewards": 1288,
+     "Shop": 216
+    },
+    "end_resource_means": {
+     "hp": 2.1041666666666665,
+     "max_hp": 82.54166666666667,
+     "gold": 186.08333333333334,
+     "deck": 19.645833333333332,
+     "relics": 5.541666666666667,
+     "potions": 0.041666666666666664
+    }
+   },
+   "gradient_cosine": 0.00974100362509489,
+   "outside": {
+    "n": 3204,
+    "mse": 0.00014044932322576642,
+    "ev": 0.6258304119110107,
+    "advantage_mean": 0.00011642929166555405,
+    "advantage_sd": 0.01185240875929594,
+    "normalized_sd": 0.9002435207366943,
+    "shared_grad": 0.007941133342683315
+   },
+   "combat": {
+    "n": 8269,
+    "mse": 0.0001860627089627087,
+    "ev": 0.6355788707733154,
+    "advantage_mean": 1.4117606042418629e-05,
+    "advantage_sd": 0.013641297817230225,
+    "normalized_sd": 1.036117672920227,
+    "shared_grad": 0.012867824174463749
+   }
+  },
+  "comparison_type": "strict_fixed_reward"
+ },
+ {
+  "target": 3000043,
+  "additional": 2898240,
+  "arm": "B",
+  "source": "decisions-3000043.pt",
+  "sha": "3463f4cff431f9e351d5f5c71465021db4eda6b3220156285367fe3ba3ffb566",
+  "update": 727,
+  "wall_s": 1670.1409999999996,
+  "dev": {
+   "update": 727,
+   "decisions": 3000043,
+   "weights": "c8e1b96b13af71dd61d84b265232d9136898a24112a17c7f7a635fe55297ad09",
+   "n": 96,
+   "status": {
+    "Death": 94,
+    "Unresolved(\"CrystalSphereDigMenu\")": 2
+   },
+   "mean_floor": 20.5625,
+   "median_floor": 20.0,
+   "reach": [
+    96,
+    52,
+    5
+   ],
+   "bosses": [
+    [
+     80,
+     52
+    ],
+    [
+     18,
+     5
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "policy_calls": {
+    "CardReward": 1004,
+    "Combat": 18256,
+    "Event": 492,
+    "MapChoice": 2121,
+    "Rewards": 2723,
+    "BossRelic": 58,
+    "RestSite": 334,
+    "Shop": 450
+   },
+   "end_resource_means": {
+    "hp": 1.09375,
+    "max_hp": 81.30208333333333,
+    "gold": 155.0625,
+    "deck": 21.614583333333332,
+    "relics": 6.239583333333333,
+    "potions": 0.07291666666666667
+   }
+  },
+  "restarts": {
+   "Death": 7895,
+   "Unresolved(\"CrystalSphereDigMenu\")": 287,
+   "Victory": 21
+  },
+  "diag": {
+   "scale": 1.0,
+   "parity": 3.814697265625e-06,
+   "episodes": {
+    "n": 48,
+    "status": {
+     "Death": 45,
+     "Unresolved(\"CrystalSphereDigMenu\")": 3
+    },
+    "mean_floor": 19.791666666666668,
+    "median_floor": 16.0,
+    "reach": [
+     48,
+     23,
+     2
+    ],
+    "bosses": [
+     [
+      38,
+      23
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "policy_calls": {
+     "BossRelic": 25,
+     "CardReward": 478,
+     "Combat": 9198,
+     "Event": 247,
+     "MapChoice": 1027,
+     "RestSite": 158,
+     "Rewards": 1305,
+     "Shop": 242
+    },
+    "end_resource_means": {
+     "hp": 3.6875,
+     "max_hp": 82.04166666666667,
+     "gold": 139.79166666666666,
+     "deck": 20.875,
+     "relics": 6.145833333333333,
+     "potions": 0.14583333333333334
+    }
+   },
+   "gradient_cosine": 0.011559553444385529,
+   "outside": {
+    "n": 3214,
+    "mse": 0.0007771012606099248,
+    "ev": 0.2715502977371216,
+    "advantage_mean": -0.0037887878715991974,
+    "advantage_sd": 0.0276221614331007,
+    "normalized_sd": 1.2842540740966797,
+    "shared_grad": 0.006535210646688938
+   },
+   "combat": {
+    "n": 8512,
+    "mse": 0.0003696014464367181,
+    "ev": 0.5341135859489441,
+    "advantage_mean": -0.004530545324087143,
+    "advantage_sd": 0.018684662878513336,
+    "normalized_sd": 0.8687174320220947,
+    "shared_grad": 0.01208549551665783
+   }
+  },
+  "comparison_type": "strict_fixed_reward"
+ },
+ {
+  "target": 3392658,
+  "additional": 3290855,
+  "arm": "A",
+  "source": "first-train-sampled.pt",
+  "sha": "d65140e6195eee0419af5c2ae7f41d9f502c7ca939fcffa85a66ce5636bba0ef",
+  "update": 822,
+  "wall_s": 2399.1410000000033,
+  "dev": {
+   "decisions": 3392658,
+   "update": 822,
+   "weights": "fa9d3494cd3b25dd98ec2bb1af78a9d9d43c61d1b1b0c13290aef865809c5f55",
+   "n": 96,
+   "status": {
+    "Death": 94,
+    "Unresolved(\"CrystalSphereDigMenu\")": 2
+   },
+   "mean_floor": 19.604166666666668,
+   "median_floor": 16.0,
+   "reach": [
+    96,
+    42,
+    2
+   ],
+   "bosses": [
+    [
+     82,
+     42
+    ],
+    [
+     13,
+     2
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "policy_calls": {
+    "CardReward": 929,
+    "Combat": 18914,
+    "Event": 436,
+    "MapChoice": 2134,
+    "RestSite": 339,
+    "Rewards": 2473,
+    "BossRelic": 45,
+    "Shop": 448
+   },
+   "end_resource_means": {
+    "hp": 1.2604166666666667,
+    "max_hp": 84.44791666666667,
+    "gold": 152.85416666666666,
+    "deck": 19.864583333333332,
+    "relics": 5.520833333333333,
+    "potions": 0.3125
+   }
+  },
+  "restarts": {
+   "Death": 9758,
+   "Unresolved(\"CrystalSphereDigMenu\")": 320,
+   "Victory": 8
+  },
+  "diag": {
+   "scale": 1.0,
+   "parity": 6.079673767089844e-06,
+   "episodes": {
+    "n": 48,
+    "status": {
+     "Death": 46,
+     "Unresolved(\"CrystalSphereDigMenu\")": 2
+    },
+    "mean_floor": 20.104166666666668,
+    "median_floor": 16.0,
+    "reach": [
+     48,
+     23,
+     0
+    ],
+    "bosses": [
+     [
+      45,
+      23
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "policy_calls": {
+     "BossRelic": 23,
+     "CardReward": 460,
+     "Combat": 9701,
+     "Event": 219,
+     "MapChoice": 1101,
+     "RestSite": 172,
+     "Rewards": 1262,
+     "Shop": 250
+    },
+    "end_resource_means": {
+     "hp": 2.8125,
+     "max_hp": 83.27083333333333,
+     "gold": 158.33333333333334,
+     "deck": 19.208333333333332,
+     "relics": 5.583333333333333,
+     "potions": 0.2916666666666667
+    }
+   },
+   "gradient_cosine": -0.01568007282912731,
+   "outside": {
+    "n": 3348,
+    "mse": 8.421068196184933e-05,
+    "ev": 0.6911720037460327,
+    "advantage_mean": 0.0007992825703695416,
+    "advantage_sd": 0.009143128991127014,
+    "normalized_sd": 0.7909044623374939,
+    "shared_grad": 0.004318957217037678
+   },
+   "combat": {
+    "n": 9383,
+    "mse": 0.00015127783990465105,
+    "ev": 0.6337510347366333,
+    "advantage_mean": -0.00015361707482952625,
+    "advantage_sd": 0.012299202382564545,
+    "normalized_sd": 1.0639129877090454,
+    "shared_grad": 0.01381030585616827
+   }
+  },
+  "comparison_type": "strict_fixed_reward"
+ },
+ {
+  "target": 3392658,
+  "additional": 3290855,
+  "arm": "B",
+  "source": "decisions-3392658.pt",
+  "sha": "5892f531fb83198b0a911ff0e34696996b9bb757c6cfe04c9cb1b4db288c2728",
+  "update": 823,
+  "wall_s": 1853.9530000000013,
+  "dev": {
+   "update": 823,
+   "decisions": 3392658,
+   "weights": "111d7c53807eb0c58124f9e6b560030d492420e4c2b7193e726b62a2ffdd8c7a",
+   "n": 96,
+   "status": {
+    "Death": 94,
+    "Unresolved(\"CrystalSphereDigMenu\")": 2
+   },
+   "mean_floor": 21.802083333333332,
+   "median_floor": 21.0,
+   "reach": [
+    96,
+    57,
+    4
+   ],
+   "bosses": [
+    [
+     82,
+     57
+    ],
+    [
+     19,
+     4
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "policy_calls": {
+    "CardReward": 1060,
+    "Combat": 19347,
+    "Event": 502,
+    "MapChoice": 2254,
+    "RestSite": 376,
+    "Rewards": 2895,
+    "BossRelic": 62,
+    "Shop": 455
+   },
+   "end_resource_means": {
+    "hp": 1.375,
+    "max_hp": 81.67708333333333,
+    "gold": 153.19791666666666,
+    "deck": 22.239583333333332,
+    "relics": 6.3125,
+    "potions": 0.07291666666666667
+   }
+  },
+  "restarts": {
+   "Death": 8877,
+   "Unresolved(\"CrystalSphereDigMenu\")": 314,
+   "Victory": 21
+  },
+  "diag": {
+   "scale": 1.0,
+   "parity": 4.5299530029296875e-06,
+   "episodes": {
+    "n": 48,
+    "status": {
+     "Unresolved(\"CrystalSphereDigMenu\")": 2,
+     "Death": 46
+    },
+    "mean_floor": 20.729166666666668,
+    "median_floor": 19.0,
+    "reach": [
+     48,
+     25,
+     2
+    ],
+    "bosses": [
+     [
+      42,
+      25
+     ],
+     [
+      11,
+      2
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "policy_calls": {
+     "BossRelic": 28,
+     "CardReward": 506,
+     "Combat": 9309,
+     "Event": 261,
+     "MapChoice": 1073,
+     "RestSite": 173,
+     "Rewards": 1366,
+     "Shop": 206
+    },
+    "end_resource_means": {
+     "hp": 2.4791666666666665,
+     "max_hp": 82.83333333333333,
+     "gold": 164.83333333333334,
+     "deck": 21.354166666666668,
+     "relics": 5.979166666666667,
+     "potions": 0.125
+    }
+   },
+   "gradient_cosine": 0.012170840986073017,
+   "outside": {
+    "n": 3423,
+    "mse": 0.0004603460256475955,
+    "ev": 0.42894983291625977,
+    "advantage_mean": -0.0017977420939132571,
+    "advantage_sd": 0.02138335257768631,
+    "normalized_sd": 1.2914859056472778,
+    "shared_grad": 0.00762665132060647
+   },
+   "combat": {
+    "n": 8831,
+    "mse": 0.0002020314132096246,
+    "ev": 0.5829079151153564,
+    "advantage_mean": 0.0003275610797572881,
+    "advantage_sd": 0.014210804365575314,
+    "normalized_sd": 0.8582870364189148,
+    "shared_grad": 0.012676580809056759
+   }
+  },
+  "comparison_type": "strict_fixed_reward"
+ },
+ {
+  "target": 5037164,
+  "additional": 4935361,
+  "arm": "A",
+  "source": "resume.pt",
+  "sha": "e4ad84c1bd9758119d44d292a88f36d5ca74be98e2f667e2a0fe640aa60a0d95",
+  "update": 1221,
+  "wall_s": 3530.7350000000006,
+  "dev": {
+   "update": 1221,
+   "decisions": 5037164,
+   "weights": "2d2c20ba24ed5d504b6b4a8a20a58d0a1d5e3a28c264488afe6b34254c005b87",
+   "n": 96,
+   "status": {
+    "Death": 91,
+    "Truncated": 4,
+    "Unresolved(\"CrystalSphereDigMenu\")": 1
+   },
+   "mean_floor": 16.552083333333332,
+   "median_floor": 16.0,
+   "reach": [
+    96,
+    24,
+    0
+   ],
+   "bosses": [
+    [
+     69,
+     24
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "policy_calls": {
+    "CardReward": 795,
+    "Combat": 17146,
+    "Event": 347,
+    "MapChoice": 1696,
+    "RestSite": 9907,
+    "Rewards": 2104,
+    "Shop": 359,
+    "BossRelic": 24
+   },
+   "end_resource_means": {
+    "hp": 3.4166666666666665,
+    "max_hp": 83.77083333333333,
+    "gold": 170.32291666666666,
+    "deck": 14.145833333333334,
+    "relics": 4.65625,
+    "potions": 0.03125
+   }
+  },
+  "restarts": {
+   "Death": 14355,
+   "Unresolved(\"CrystalSphereDigMenu\")": 487,
+   "Victory": 16
+  },
+  "diag": {
+   "scale": 0.05,
+   "parity": 6.079673767089844e-06,
+   "episodes": {
+    "n": 48,
+    "status": {
+     "Death": 47,
+     "Unresolved(\"CrystalSphereDigMenu\")": 1
+    },
+    "mean_floor": 16.645833333333332,
+    "median_floor": 16.0,
+    "reach": [
+     48,
+     13,
+     0
+    ],
+    "bosses": [
+     [
+      33,
+      13
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "policy_calls": {
+     "BossRelic": 13,
+     "CardReward": 380,
+     "Combat": 8534,
+     "Event": 190,
+     "MapChoice": 854,
+     "RestSite": 167,
+     "Rewards": 1041,
+     "Shop": 174
+    },
+    "end_resource_means": {
+     "hp": 1.8125,
+     "max_hp": 83,
+     "gold": 202.85416666666666,
+     "deck": 14.770833333333334,
+     "relics": 4.625,
+     "potions": 0.041666666666666664
+    }
+   },
+   "gradient_cosine": -0.005683155730366707,
+   "outside": {
+    "n": 2743,
+    "mse": 4.228328407407389e-07,
+    "ev": 0.2453683614730835,
+    "advantage_mean": -0.00025779815041460097,
+    "advantage_sd": 0.0005970786442048848,
+    "normalized_sd": 0.8641762137413025,
+    "shared_grad": 0.005836707539856434
+   },
+   "combat": {
+    "n": 8320,
+    "mse": 4.96539939831564e-07,
+    "ev": 0.36340463161468506,
+    "advantage_mean": 0.00012563244672492146,
+    "advantage_sd": 0.0006934076664038002,
+    "normalized_sd": 1.0035970211029053,
+    "shared_grad": 0.012505961582064629
+   }
+  },
+  "comparison_type": "exploratory_different_rewards"
+ },
+ {
+  "target": 5037164,
+  "additional": 4935361,
+  "arm": "B",
+  "source": "decisions-5037164.pt",
+  "sha": "7c176b745f3e74d71138806bf216724a16c92dd5fd8f479bf9e42d425694ef45",
+  "update": 1222,
+  "wall_s": 2623.7970000000023,
+  "dev": {
+   "update": 1222,
+   "decisions": 5037164,
+   "weights": "9c389acbe21240bf984d3493bd06a4676ab8c85c291dab1c40d91b68ce450478",
+   "n": 96,
+   "status": {
+    "Death": 95,
+    "Unresolved(\"CrystalSphereDigMenu\")": 1
+   },
+   "mean_floor": 22.760416666666668,
+   "median_floor": 22.5,
+   "reach": [
+    96,
+    62,
+    1
+   ],
+   "bosses": [
+    [
+     87,
+     62
+    ],
+    [
+     26,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "policy_calls": {
+    "BossRelic": 67,
+    "CardReward": 1116,
+    "Combat": 21225,
+    "Event": 493,
+    "MapChoice": 2373,
+    "RestSite": 412,
+    "Rewards": 2951,
+    "Shop": 489
+   },
+   "end_resource_means": {
+    "hp": 0.3020833333333333,
+    "max_hp": 81.70833333333333,
+    "gold": 160.4375,
+    "deck": 23.447916666666668,
+    "relics": 6.385416666666667,
+    "potions": 0.010416666666666666
+   }
+  },
+  "restarts": {
+   "Death": 12834,
+   "Unresolved(\"CrystalSphereDigMenu\")": 495,
+   "Victory": 45
+  },
+  "diag": {
+   "scale": 1.0,
+   "parity": 4.887580871582031e-06,
+   "episodes": {
+    "n": 48,
+    "status": {
+     "Death": 44,
+     "Unresolved(\"CrystalSphereDigMenu\")": 4
+    },
+    "mean_floor": 21.291666666666668,
+    "median_floor": 20.5,
+    "reach": [
+     48,
+     28,
+     1
+    ],
+    "bosses": [
+     [
+      40,
+      28
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "policy_calls": {
+     "BossRelic": 31,
+     "CardReward": 507,
+     "Combat": 9644,
+     "Event": 260,
+     "MapChoice": 1128,
+     "RestSite": 187,
+     "Rewards": 1364,
+     "Shop": 242
+    },
+    "end_resource_means": {
+     "hp": 5.8125,
+     "max_hp": 83,
+     "gold": 188.72916666666666,
+     "deck": 22.3125,
+     "relics": 6.145833333333333,
+     "potions": 0.020833333333333332
+    }
+   },
+   "gradient_cosine": 0.02876627817749977,
+   "outside": {
+    "n": 3354,
+    "mse": 0.0007872623391449451,
+    "ev": 0.22022771835327148,
+    "advantage_mean": 0.004559325985610485,
+    "advantage_sd": 0.027689410373568535,
+    "normalized_sd": 1.0183427333831787,
+    "shared_grad": 0.004766440950334072
+   },
+   "combat": {
+    "n": 8660,
+    "mse": 0.0007206940208561718,
+    "ev": 0.30703067779541016,
+    "advantage_mean": -0.0016443856293335557,
+    "advantage_sd": 0.02679688110947609,
+    "normalized_sd": 0.9855178594589233,
+    "shared_grad": 0.012262171134352684
+   }
+  },
+  "comparison_type": "exploratory_different_rewards"
+ }
+]

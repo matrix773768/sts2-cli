@@ -1,0 +1,12 @@
+{
+  "purpose": "exploratory deployment selection, separate from equal-budget fixed-reward inference",
+  "design_time": "after strict 72M/73M confirmation, before 74M-79M runs and before hour-end model",
+  "strict_primary_total": 3392658,
+  "late_matched_total": 5037164,
+  "exploratory_matched_panels": {"greedy": [74000000, 1024], "stochastic": [75000000, 512]},
+  "additional_selection_panels": {"greedy": [76000000, 1024], "stochastic": [77000000, 512]},
+  "challenger_order": ["strict B if distinct", "first independent greedy B win", "hour-end B if later than last matched budget"],
+  "replace_incumbent": "In both policy modes require a positive lower paired-bootstrap bound on Act 3 reach with nonnegative observed win difference, or a positive lower bound on win difference.",
+  "locked_candidate_confirmation": {"greedy": [78000000, 512], "stochastic": [79000000, 512]},
+  "reselect_after_locked_confirmation": false
+}
