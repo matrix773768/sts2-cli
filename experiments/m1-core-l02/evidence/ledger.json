@@ -1,0 +1,27 @@
+{
+ "formal_wall_s": 194.4369203999995,
+ "formal_arms_s": {
+  "light": 5.858678299999156,
+  "l0": 5.617828700000246,
+  "g2": 140.40616180000143,
+  "guide": 41.01845830000093
+ },
+ "pilot_final_s": 4.890776900001583,
+ "previous_successful_pilot_s": 5.2983,
+ "validation_before_freeze_s": 2.425624900000912,
+ "v2_probe_including_output_s": 1.367929500000173,
+ "rerun_verified_attempts": 512,
+ "replay_wall_estimate_min": [
+  3,
+  4
+ ],
+ "cold_build_parallel_jobs": 2,
+ "assembly_to_ready_executable_s": 154.7,
+ "assembly_to_full_replay_wall_s": 1406.9,
+ "v2_incremental_cargo_s": 5.7,
+ "allowance_extra_compiler_slot_min": 3,
+ "allowance_overlapping_checks_and_before_assembly_min": 5,
+ "conservative_worker_min_estimate": 31.4,
+ "worker_min_cap": 45,
+ "accounting": "One serial slot charged continuously from build assembly to independent full replay, including idle and report preparation. Add one 3-minute slot for parallel cold build and five minutes for preflight, overlapping tools, and final audit/packaging. Wall estimates include failed engineering runs. No per-process CPU timing for the first failed pilot or full repeat."
+}
