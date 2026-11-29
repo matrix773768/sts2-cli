@@ -1,0 +1,244 @@
+--- a/engine/SpireEngine/src/lib.rs
++++ b/engine/SpireEngine/src/lib.rs
+@@ -14,3 +14,5 @@
+ mod reference;
+ mod search_input;
+ pub mod strategy;
++
++pub mod natural;
+--- /dev/null
++++ b/engine/SpireEngine/src/natural.rs
+@@ -0,0 +1,154 @@
++//! Independent public reconstruction for ordinary Act 1 fights.
++use crate::public::{board, card, Board, RunFacts};
++use serde_json::{json, Value};
++use sts2_core::{Action, CombatState, GameVersion, RelicId, StepResult};
++use sts2_core::cards::CardId;
++use sts2_core::runstate::{RoomType, RunState};
++use sts2_core::potions::PotionKind;
++
++pub fn bind(a: &Action) -> Value {
++    match a {
++        Action::PlayCard {hand_index,target} => json!(["play",hand_index,target]),
++        Action::EndTurn => json!(["end"]),
++        Action::ResolveChoice {selection} if selection.len() <= 1 => json!(["choice",selection.first()]),
++        Action::DrinkPotion {potion_slot,target} => json!(["drink",potion_slot,target]),
++        _ => Value::Null,
++    }
++}
++
++#[derive(Clone)]
++pub struct World {
++    state: CombatState,
++    boundary: Option<(i32,bool)>,
++    pub exact: bool,
++}
++impl World {
++    pub fn opening(b: &Board, r: &RunFacts) -> Result<Self,&'static str> {
++        if r.act != 1 || b.round != 1 || b.choice.is_some() {return Err("opening phase");}
++        let names = b.enemies.iter().map(|e|e.kind.strip_prefix("MonsterId(\"").and_then(|n|n.strip_suffix("\")")).unwrap_or("")).collect::<Vec<_>>();
++        let id = match names.as_slice() {
++            ["CorpseSlug","CorpseSlug"] => "CORPSE_SLUGS_WEAK",
++            ["CorpseSlug","CorpseSlug","CorpseSlug"] => "CORPSE_SLUGS_NORMAL",
++            ["SewerClam"] => "SEWER_CLAM_NORMAL",
++            ["PunchConstruct"] => "PUNCH_CONSTRUCT_NORMAL",
++            ["Seapunk"] => "SEAPUNK_WEAK",
++            ["SludgeSpinner"] => "SLUDGE_SPINNER_WEAK",
++            ["ShrinkerBeetle"] => "SHRINKER_BEETLE_WEAK",
++            ["Nibbit"] => "NIBBITS_WEAK",
++            ["Nibbit","Nibbit"] => "NIBBITS_NORMAL",
++            ["FuzzyWurmCrawler"] => "FUZZY_WURM_CRAWLER_WEAK",
++            ["ShrinkerBeetle","FuzzyWurmCrawler"] => "OVERGROWTH_CRAWLERS",
++            ["Toadpole","Toadpole"] => "TOADPOLES_WEAK",
++            ["CalcifiedCultist","Seapunk"] => "SEAPUNK_NORMAL",
++            _ => return Err("encounter"),
++        };
++        let enc = sts2_content::encounters::find(id).ok_or("encounter table")?;
++        let mut rs = RunState::default();
++        rs.game_version=GameVersion::V0_113_0;
++        rs.rng=sts2_core::run_rng_set::RunRngSet::new_for(rs.game_version,0);
++        rs.set_agent_decisions();
++        rs.current_hp=r.hp; rs.max_hp=r.max_hp; rs.gold=r.gold; rs.act_index=r.act;
++        rs.total_floor=r.floor; rs.max_potion_slots=r.belt_capacity;
++        rs.relics.clear();
++        for (name,_) in &r.relics {
++            if !matches!(name.as_str(),"BurningBlood"|"Pomander"|"ScrollBoxes"|"GoldenPearl"|"LostCoffer"|"ArcaneScroll"|"SmallCapsule"|"PhialHolster"|"PreciseScissors"|"LeadPaperweight"|"NewLeaf"|"BoomingConch"|"NutritiousOyster"|"FishingRod"|"LavaRock"|"NeowsTalisman"|"NeowsTorment"|"StoneHumidifier"|"Strawberry"|"RegalPillow"|"WarPaint"|"OddlySmoothStone"|"Lantern"|"Kaleidoscope"|"WingedBoots"|"Anchor"|"Vajra"|"BagOfMarbles"|"PotionBelt") { return Err("relic"); }
++            rs.relics.push(*RelicId::all().iter().find(|k|format!("{k:?}")==*name).ok_or("relic id")?);
++        }
++        rs.potions=r.potions.iter().map(|name|PotionKind::ALL.into_iter().chain(PotionKind::V0113_ONLY).find(|k|format!("{k:?}")==*name).ok_or("potion")).collect::<Result<_,_>>()?;
++        rs.potion_slot_indices=r.potion_slots.clone();
++        rs.master_deck.clear();
++        let mut exact=id!="SLUDGE_SPINNER_WEAK" && !id.starts_with("CORPSE_SLUG") && !r.relics.iter().any(|(k,_)|k=="ArcaneScroll");
++        for c in &r.deck {
++            if !c.enchantments.is_empty() || c.affliction!="None" || c.level>1 {return Err("instance");}
++            use CardId::*;
++            let kind = match c.kind.as_str() {
++                "StrikeIronclad"=>StrikeIronclad,"DefendIronclad"=>DefendIronclad,"Bash"=>Bash,
++                "Inflame"=>Inflame,"BodySlam"=>BodySlam,"Anger"=>Anger,"IronWave"=>IronWave,
++                "TwinStrike"=>TwinStrike,"Uppercut"=>Uppercut,"Bludgeon"=>Bludgeon,
++                "Headbutt"=>Headbutt,"SetupStrikeCard"=>SetupStrikeCard,
++                "NeowsFury"=>NeowsFury,"SpoilsMap"=>SpoilsMap,"Hemokinesis"=>Hemokinesis,
++                "EvilEye"=>EvilEye,"RageCard"=>RageCard,"BarricadeCard"=>BarricadeCard,"PrepTime"=>PrepTime,
++                "ChargeBattery"=>ChargeBattery,"Hologram"=>Hologram,"RuptureCard"=>RuptureCard,"StoneArmor"=>StoneArmor,
++                "DarkEmbraceCard"=>{exact=false;DarkEmbraceCard},"SweepingBeam"=>{exact=false;SweepingBeam},
++                "Whirlwind"=>Whirlwind,"Thunderclap"=>Thunderclap,"Taunt"=>Taunt,"Tremble"=>Tremble,
++                "Breakthrough"=>Breakthrough,"BloodWall"=>BloodWall,"Bloodletting"=>Bloodletting,
++                "Injury"=>Injury,"PerfectedStrike"=>PerfectedStrike,"MoltenFist"=>MoltenFist,
++                "TrueGrit"=>{exact=false;TrueGrit},"SwordBoomerang"=>{exact=false;SwordBoomerang},
++                "Cinder"=>{exact=false;Cinder},"BattleTrance"=>{exact=false;BattleTrance},
++                "PommelStrike"=>{exact=false;PommelStrike},"ShrugItOff"=>{exact=false;ShrugItOff},
++                _=>return Err("deck mechanics"),
++            };
++            rs.master_deck.push(sts2_content::cards::v0111::card_pod_for(kind,c.level>0,rs.game_version).ok_or("card")?);
++        }
++        if r.relics.iter().any(|(k,_)|k=="ArcaneScroll") && rs.master_deck.iter().any(|c| !matches!(c.card_id,CardId::StrikeIronclad|CardId::DefendIronclad|CardId::Bash)) {return Err("exhaust generation");}
++        let mut roster=Vec::new();
++        for (&(kind,args),e) in enc.monsters.iter().zip(&b.enemies) {
++            let spawn=if kind==sts2_core::MonsterKind::CorpseSlug {
++                let starter_idx=match e.intent.as_deref(){Some("MultiAttack")=>0,Some("Attack")=>1,Some("Debuff")=>2,_=>return Err("slug rotation")};
++                sts2_content::monster_dispatch::MonsterSpawnArgs::CorpseSlug{starter_idx}
++            }else{args};
++            roster.push((kind,spawn,e.max_hp));
++        }
++        let mut s=sts2_content::run_bridge::enter_combat_from_roster_for_encounter(&rs,&roster,enc.member_slots_in(rs.game_mode),RoomType::Monster,sts2_core::run_room_gen::encounter_is_weak(id));
++        // Exchangeable opening cards. No innate, draw listener, or deck-instance reference
++        // observable by any admitted card. The full Board is checked after installation.
++        if !s.player.pinned_top.is_empty() || !s.player.pinned_bottom.is_empty() || b.hand.len()!=s.player.hand.len(){return Err("opening deal");}
++        let mut pool=s.player.draw.iter().chain(&s.player.hand).copied().collect::<Vec<_>>();
++        s.player.hand.clear();
++        for fact in &b.hand {
++            let i=pool.iter().position(|u|card(&s,*u)==*fact).ok_or("dealt instance")?;
++            s.player.hand.push(pool.remove(i));
++        }
++        s.player.draw=pool.into_iter().collect();
++        if board(&s)!=*b{return Err("opening projection");}
++        Ok(Self{state:s,boundary:None,exact})
++    }
++    pub fn sample(&self,seed:u64)->Self{
++        let mut n=self.clone();
++        n.state.run_rng=sts2_core::run_rng_set::RunRngSet::new_for(n.state.game_version,seed);
++        use rand::{SeedableRng,seq::SliceRandom};
++        sts2_core::blindfold::belief_root(&mut n.state,seed);
++        n.state.player.deferred_draw_order=false;
++        let start=n.state.player.pinned_top.len();
++        let end=n.state.player.draw.len()-n.state.player.pinned_bottom.len();
++        let mut bag=n.state.player.draw[start..end].to_vec();
++        bag.sort_by_cached_key(|u|card(&n.state,*u));
++        bag.shuffle(&mut rand::rngs::StdRng::seed_from_u64(seed ^ 0xd193b5ac));
++        n.state.player.draw[start..end].copy_from_slice(&bag);
++        n
++    }
++    fn action(&self,key:&Value)->Result<Action,&'static str>{
++        if key.is_null() || self.boundary.is_some() || self.state.is_over{return Err("binding");}
++        sts2_core::legal_actions(&self.state).into_iter().find(|a|bind(a)==*key).ok_or("binding")
++    }
++    pub fn step(&self,key:&Value)->Result<Self,&'static str>{
++        let a=self.action(key)?;
++        // Potion choice remains L0.2's responsibility. Its branch can introduce
++        // new card mechanics outside this posterior domain.
++        if matches!(a,Action::DrinkPotion{..}){return Err("potion transition");}
++        let mut n=self.clone();
++        let (step,c)=sts2_core::combat_loop::engine_step(&mut n.state,a);
++        if matches!(step,StepResult::IllegalPlay|StepResult::InvalidTarget){return Err("kernel binding");}
++        n.boundary=c;Ok(n)
++    }
++    pub fn condition(&self,key:&Value,b:&Board)->Result<Self,&'static str>{
++        let tries=if key==&json!(["end"]) || !self.exact {192} else {1};
++        for i in 0..tries {
++            let mut n=self.sample(0x41e10000+i).step(key)?;
++            if let Some((draw,side))=n.boundary.take(){sts2_core::combat_loop::engine_resume_draw(&mut n.state,draw,side);}
++            if board(&n.state)==*b{return Ok(n);}
++        }
++        Err("observation rejection budget")
++    }
++    pub fn packet(&self,r:&RunFacts)->Value{
++        use crate::inference::{Lightweight,Model};
++        let b=board(&self.state);
++        let legal=if b.terminal.is_some() || self.boundary.is_some(){vec![]}else{sts2_core::legal_actions(&self.state).into_vec()};
++        let suggested=crate::search_input::input(b.clone(),legal.clone(),&[],Some(r)).and_then(|o|Lightweight.batch(&[&o])[0].best());
++        json!({"board":b,"bindings":legal.iter().map(bind).collect::<Vec<_>>(),"suggested":suggested,"boundary":self.boundary})
++    }
++}
++
++#[cfg(test)]
++#[path="posterior_tests.rs"]
++mod posterior_tests;
+--- /dev/null
++++ b/engine/SpireEngine/src/posterior_tests.rs
+@@ -0,0 +1,76 @@
++use super::*;
++use crate::environment::Environment;
++use crate::inference::{Lightweight, Model};
++use std::collections::BTreeMap;
++
++fn opening() -> (World,RunFacts) {
++    for seed in 941000..941040 {
++        let mut e=Environment::new(seed);
++        for _ in 0..60 {
++            let o=e.observe();
++            if let Some(b)=o.combat.as_ref(){
++                if let Ok(w)=World::opening(b,&o.run){return (w,o.run);}
++                break;
++            }
++            let i=Lightweight.batch(&[&o])[0].best().unwrap();
++            e.step(&o,i).unwrap();
++        }
++    }
++    panic!("no supported root")
++}
++#[test]
++fn posterior_draws_and_invariance(){
++    let (mut w,r)=opening();
++    // Construct distinguishable types with one duplicate in an independent fixture.
++    let mut cards=w.state.player.draw.to_vec();
++    cards.extend_from_slice(&w.state.player.hand);
++    let mut by_type=BTreeMap::new();
++    for u in cards {by_type.entry(card(&w.state,u).kind).or_insert_with(Vec::new).push(u);}
++    let strike=&by_type["StrikeIronclad"];
++    let defend=&by_type["DefendIronclad"];
++    let p=&mut w.state.player;
++    p.hand.clear();p.draw.clear();p.discard.clear();
++    p.draw.extend([strike[0],strike[1],defend[0],strike[2],defend[1]]);
++    p.pinned_top.push(strike[0]);p.pinned_bottom.push(defend[1]);
++    p.discard.extend([strike[3],defend[2]]);
++    let mut perturbed=w.clone();
++    perturbed.state.player.draw[1..4].reverse();
++    perturbed.state.run_rng=sts2_core::run_rng_set::RunRngSet::new_for(w.state.game_version,987654);
++    let mut pairs=[0;3];
++    for seed in 0..1200{
++        let mut n=w.sample(seed);
++        let other=perturbed.sample(seed);
++        assert_eq!(n.state.player.draw,other.state.player.draw);
++        if seed==0 {assert_eq!(n.packet(&r),other.packet(&r));}
++        n.state.draw_into_hand(2);
++        let hand=&n.state.player.hand;
++        assert_eq!(hand[0],strike[0]);
++        let a=card(&n.state,hand[1]).kind=="DefendIronclad";
++        n.state.draw_into_hand(4);
++        let hand=&n.state.player.hand;
++        let b=card(&n.state,hand[2]).kind=="DefendIronclad";
++        assert!(!(a&&b));
++        pairs[if a{0}else if b{1}else{2}]+=1;
++        assert_eq!(hand[4],defend[1]);
++        assert!([strike[3],defend[2]].contains(&hand[5]));
++    }
++    assert!(pairs.iter().all(|n|(340..460).contains(n)),"{pairs:?}");
++    println!("pair strata {pairs:?}");
++}
++#[test]
++fn condition_after_real_observations(){
++    let (mut belief,r)=opening();
++    for seed in [13,31,791]{
++        let mut actual=belief.sample(seed).step(&json!(["end"])).unwrap();
++        let Some((draw,side))=actual.boundary.take() else {break};
++        sts2_core::combat_loop::engine_resume_draw(&mut actual.state,draw,side);
++        let observed=board(&actual.state);
++        belief=belief.condition(&json!(["end"]),&observed).unwrap();
++        assert_eq!(belief.sample(92).packet(&r)["board"],json!(observed));
++        assert!(belief.step(&json!(["play",0,999])).is_err());
++        let menu=belief.packet(&r);
++        for key in menu["bindings"].as_array().unwrap().iter().filter(|a|a[0]=="play"){
++            assert!(belief.step(key).is_ok());
++        }
++    }
++}

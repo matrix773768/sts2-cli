@@ -1,0 +1,53 @@
+{
+ "run_worker_seconds": {
+  "confirm-g2.jsonl.gz": 79.79451190000691,
+  "confirm-v2.jsonl.gz": 157.40767540000343,
+  "dev-final-l0.jsonl.gz": 1.290973799999847,
+  "dev-final-v2.jsonl.gz": 32.93104139999741,
+  "dev-g2.jsonl.gz": 19.502705000006245,
+  "dev-guide.jsonl.gz": 7.424444800002675,
+  "dev-v2.jsonl.gz": 36.885282799996276,
+  "pilot-v2.jsonl.gz": 2.6998229999990144,
+  "final/confirm-g2.jsonl.gz": 32.371154799997385,
+  "final/confirm-v2.jsonl.gz": 119.47799480001959,
+  "final/dev-v2.jsonl.gz": 44.99983190000967
+ },
+ "natural_root_worker_seconds": {
+  "natural-g2.gz": 13.247818600000755,
+  "natural-guide.gz": 4.790718500005823,
+  "natural-l0.gz": 2.727081299995916,
+  "natural-v2-k32.gz": 44.83659770000122,
+  "natural-v2.gz": 34.725656699993124,
+  "final/natural-k32.gz": 21.824838099999397,
+  "final/natural-k8.gz": 16.432192700003725
+ },
+ "synthetic_arm_seconds": {
+  "first": [
+   36.57,
+   36.0,
+   13.31,
+   3.51,
+   57.06,
+   48.58,
+   40.86,
+   7.13
+  ],
+  "refreshed_v2": [
+   74.92,
+   95.29
+  ],
+  "final_v2": [
+   26.76,
+   48.81
+  ]
+ },
+ "replay_seconds": 9.578115900001649,
+ "measured_campaign_worker_minutes": 19.529140985000666,
+ "cold_compiler_jobs": 2,
+ "compiler_allowance_worker_minutes": 16,
+ "setup_and_validation_allowance_worker_minutes": 10,
+ "misc_failed_starts_reporting_and_checks_allowance_worker_minutes": 12,
+ "accounted_worker_minutes": 57.529140985000666,
+ "hard_limit_worker_minutes": 90,
+ "accounting": "Measured arm wall seconds per serial Rust/Python pipeline, summed even across overlapping campaigns. Cold + incremental builds charged separately including both compiler slots. Allowances are estimates, not CPU-meter readings."
+}

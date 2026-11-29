@@ -1,0 +1,190 @@
+{
+  "CHARGE_BATTERY": {
+    "BaseBlock": 7,
+    "BaseCost": 1,
+    "BaseDamage": 0,
+    "BaseHits": 0,
+    "BaseMagic": 1,
+    "BaseVarValues": [
+      1
+    ],
+    "OrderedVarNames": [
+      "Energy"
+    ],
+    "Target": "Self",
+    "Type": "Skill",
+    "UpgradedBlock": 10,
+    "UpgradedCost": 1,
+    "UpgradedDamage": 0,
+    "UpgradedHits": 0,
+    "UpgradedMagic": 1,
+    "UpgradedVarValues": [
+      1
+    ],
+    "operations": [
+      {
+        "Op": "GainBlock"
+      },
+      {
+        "Op": "ApplyPowerSelf"
+      }
+    ]
+  },
+  "HOLOGRAM": {
+    "BaseBlock": 3,
+    "BaseCost": 1,
+    "BaseDamage": 0,
+    "BaseHits": 0,
+    "BaseMagic": 1,
+    "BaseVarValues": [
+      1
+    ],
+    "OrderedVarNames": [
+      "Return"
+    ],
+    "Target": "Self",
+    "Type": "Skill",
+    "UpgradedBlock": 5,
+    "UpgradedCost": 1,
+    "UpgradedDamage": 0,
+    "UpgradedHits": 0,
+    "UpgradedMagic": 1,
+    "UpgradedVarValues": [
+      1
+    ],
+    "operations": [
+      {
+        "Op": "GainBlock"
+      },
+      {
+        "Op": "ReturnFromDiscard"
+      }
+    ]
+  },
+  "INJURY": {
+    "BaseBlock": 0,
+    "BaseCost": -1,
+    "BaseDamage": 0,
+    "BaseHits": 0,
+    "BaseMagic": 0,
+    "BaseVarValues": [],
+    "OrderedVarNames": [],
+    "Target": "None",
+    "Type": "Curse",
+    "UpgradedBlock": 0,
+    "UpgradedCost": -1,
+    "UpgradedDamage": 0,
+    "UpgradedHits": 0,
+    "UpgradedMagic": 0,
+    "UpgradedVarValues": [],
+    "operations": []
+  },
+  "NEOWS_FURY": {
+    "BaseBlock": 0,
+    "BaseCost": 1,
+    "BaseDamage": 10,
+    "BaseHits": 1,
+    "BaseMagic": 2,
+    "BaseVarValues": [
+      2
+    ],
+    "OrderedVarNames": [
+      "Return"
+    ],
+    "Target": "Enemy",
+    "Type": "Attack",
+    "UpgradedBlock": 0,
+    "UpgradedCost": 1,
+    "UpgradedDamage": 14,
+    "UpgradedHits": 1,
+    "UpgradedMagic": 3,
+    "UpgradedVarValues": [
+      3
+    ],
+    "operations": [
+      {
+        "Op": "Attack"
+      },
+      {
+        "Op": "ReturnFromDiscard"
+      }
+    ]
+  },
+  "PREP_TIME": {
+    "BaseBlock": 0,
+    "BaseCost": 1,
+    "BaseDamage": 0,
+    "BaseHits": 0,
+    "BaseMagic": 4,
+    "BaseVarValues": [
+      4
+    ],
+    "OrderedVarNames": [
+      "PrepTime"
+    ],
+    "Target": "Self",
+    "Type": "Power",
+    "UpgradedBlock": 0,
+    "UpgradedCost": 1,
+    "UpgradedDamage": 0,
+    "UpgradedHits": 0,
+    "UpgradedMagic": 6,
+    "UpgradedVarValues": [
+      6
+    ],
+    "operations": [
+      {
+        "Op": "ApplyPowerSelf"
+      }
+    ]
+  },
+  "SPOILS_MAP": {
+    "BaseBlock": 0,
+    "BaseCost": -1,
+    "BaseDamage": 0,
+    "BaseHits": 0,
+    "BaseMagic": 0,
+    "BaseVarValues": [],
+    "OrderedVarNames": [],
+    "Target": "Self",
+    "Type": "Quest",
+    "UpgradedBlock": 0,
+    "UpgradedCost": -1,
+    "UpgradedDamage": 0,
+    "UpgradedHits": 0,
+    "UpgradedMagic": 0,
+    "UpgradedVarValues": [],
+    "operations": []
+  },
+  "SWEEPING_BEAM": {
+    "BaseBlock": 0,
+    "BaseCost": 1,
+    "BaseDamage": 6,
+    "BaseHits": 1,
+    "BaseMagic": 1,
+    "BaseVarValues": [
+      1
+    ],
+    "OrderedVarNames": [
+      "Cards"
+    ],
+    "Target": "AllEnemies",
+    "Type": "Attack",
+    "UpgradedBlock": 0,
+    "UpgradedCost": 1,
+    "UpgradedDamage": 9,
+    "UpgradedHits": 1,
+    "UpgradedMagic": 1,
+    "UpgradedVarValues": [
+      1
+    ],
+    "operations": [
+      {
+        "Op": "AttackAll"
+      },
+      {
+        "Op": "Draw"
+      }
+    ]
+  }
+}
