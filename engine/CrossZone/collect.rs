@@ -65,6 +65,23 @@ pub fn run(a: &Assets, f: &Features, r: &Rules, net: &Policy, work: &Path, jobs:
         let mut rng = StdRng::seed_from_u64(job["rng"].as_u64().unwrap());
         let mut d = Driver::new(seed);
         let mut frame = d.observe();
+        let task = job["task"].as_str().unwrap_or("A");
+        let practice = task == "C";
+        let mut tape = vec![];
+        let mut acts = vec![];
+        if let Some(prefix) = job["prefix"].as_array() {
+            for physical in prefix {
+                let native = physical.as_u64().unwrap() as usize;
+                let local = (0..frame.view().menu.len())
+                    .find(|&i| frame.native_index(i) == Some(native)).expect("prefix binding");
+                frame = d.step(&frame, local).expect("natural prefix replay");
+            }
+            assert_eq!(frame.view().run.floor as i64, job["floor"].as_i64().unwrap());
+            assert_eq!(frame.view().run.act as u64, job["act"].as_u64().unwrap());
+            assert_eq!(d.environment().encounter().map(|x| x.0), job["enc"].as_str());
+            assert!(frame.view().combat.is_some() && d.environment().outcome().is_none());
+        }
+        assert!(!practice || job["prefix"].is_array());
         let mut enc = Encoder::default();
         let mut high = frame.view().run.floor;
         let mut steps = 0;
@@ -128,6 +145,10 @@ pub fn run(a: &Assets, f: &Features, r: &Rules, net: &Policy, work: &Path, jobs:
             };
             let native = frame.native_index(idx).unwrap();
             assert_eq!(p.actions[idx][2], native as i32);
+            if job.get("task").is_some() {
+                acts.push(v.run.act);
+                if task == "A" && train { tape.push(native); }
+            }
             let next = match d.step(&frame, idx) {
                 Ok(x) => x,
                 Err(e) => break format!("{e:?}"),
@@ -170,6 +191,13 @@ pub fn run(a: &Assets, f: &Features, r: &Rules, net: &Policy, work: &Path, jobs:
                     matches!(d.environment().outcome(), Some(Outcome::Victory)),
                 );
             }
+            let fight_end = practice && (v.combat.is_none() || d.environment().outcome().is_some());
+            let fight_won = fight_end && !matches!(d.environment().outcome(), Some(Outcome::Death));
+            if practice {
+                reward = if fight_won {
+                    1. + 0.5 * (v.run.hp as f32 / v.run.max_hp as f32).clamp(0., 1.)
+                } else { 0. };
+            }
             reward_sum += reward;
             if train {
                 write_frame(
@@ -178,22 +206,30 @@ pub fn run(a: &Assets, f: &Features, r: &Rules, net: &Policy, work: &Path, jobs:
                     &g,
                     idx,
                     pred.prob[idx].ln(),
-                    pred.values[0],
+                    pred.values[usize::from(practice)],
                     reward,
                     combat,
                 )
             }
             frame = next;
+            if fight_end { break if fight_won { "BattleVictory" } else { "Death" }.into(); }
         };
         assert!(
             !matches!(status.as_str(), "EmptyMenu" | "Illegal" | "EnginePanic"),
             "collector {seed}: {status}"
         );
-        let valid = status == "Death" || status == "Victory";
+        let valid = status == "Death" || status == "Victory" || (practice && status == "BattleVictory");
         if valid && train {
             file.write_all(&data).unwrap()
         }
-        report.push(json!({"seed":seed,"steps":steps,"valid":valid,"status":status,"floor":high,"act":frame.view().run.act,"reward":reward_sum,"boss":bosses,"pass":passed,"actions_hash":format!("{fingerprint:016x}")}));
+        let mut row = json!({"seed":seed,"steps":steps,"valid":valid,"status":status,"floor":high,"act":frame.view().run.act,"reward":reward_sum,"boss":bosses,"pass":passed,"actions_hash":format!("{fingerprint:016x}")});
+        if job.get("task").is_some() {
+            row["task"] = json!(task);
+            row["rng"] = job["rng"].clone();
+            row["acts"] = json!(acts);
+            if task == "A" && train && status == "Victory" { row["tape"] = json!(tape); }
+        }
+        report.push(row);
     }
     file.flush().unwrap();
     save(&work.join("episodes.json"), &json!(report))
