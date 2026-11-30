@@ -2,7 +2,9 @@
 import argparse
 from collections import Counter
 from contextlib import contextmanager
+import gzip
 import hashlib
+import json
 import math
 import msvcrt
 import os
@@ -10,9 +12,10 @@ import random
 import shutil
 import threading
 from time import perf_counter
-from session import (Path, HERE, RESULT, torch, np, read, save, bank, boot, export, Workers,
+from session import (Path, HERE, RESULT, torch, np, read, save, boot, export, Workers,
     BANK, NATIVE, EXP, prior, REWARD, START, DEV, run_jobs, admitted, develop)
 from curriculum_ppo import update, diagnostics
+import online_pool
 
 PRESETS = {"A":("B2",768,384,384,4), "B":("B2",4096,768,768,4), "C":("C+2",4096,768,768,8)}
 
@@ -92,7 +95,7 @@ def first_win(row, jobs, workers, out, state):
             alias(out/name,temp/name)
         save(temp/"trajectory.json",dict(job=job,episode=row,weights=digest,
             previous_update=state["update"],verified_replay=True,
-            rollout_sha256=prior.digest(temp/"rollout.bin"),native=prior.digest(NATIVE)))
+            rollout_sha256=prior.digest(temp/"rollout.bin"),native=prior.digest(workers.exe)))
         os.replace(temp,dest)
     state["first_win"]=dict(seed=row["seed"],update=state["update"],weights=prior.digest(out/"capacity.bin"))
 
@@ -101,6 +104,11 @@ def train(args):
     mode,count,mb,micro,nworker=PRESETS[args.arm]
     count,mb,micro,nworker=[v if v is not None else default for v,default in
         zip((args.rollout,args.minibatch,args.microbatch,args.workers),(count,mb,micro,nworker))]
+    online=args.online_pool
+    if online and (args.arm!="B" or (mode,count,mb,micro,nworker)!=PRESETS["B"] or not args.start):
+        raise ValueError("online curriculum requires the frozen B configuration and a checkpoint")
+    if args.migrate_4a and not (online and args.fork):
+        raise ValueError("explicit migration requires --online-pool --fork")
     if not (2<=micro<=mb<=count and count>=10 and 1<=nworker<=32):
         raise ValueError("invalid training dimensions")
     out=args.out.resolve()
@@ -114,7 +122,19 @@ def train(args):
         torch=str(torch.__version__),dev=list(DEV),eval_every=args.eval_every,
         source={p.name:hashlib.sha256(p.read_bytes().replace(b"\r\n",b"\n")).hexdigest() for p in
             (HERE/"curriculum_ppo.py",HERE/"session.py",HERE.parent/"Cuda/rollout.py",HERE.parent/"Capacity/capacity.py")})
-    roots=bank()
+    legacy_seal=seal.copy()
+    exe=online_pool.EXE if online else NATIVE
+    fixed_path=online_pool.FIXED if online else BANK
+    fixed_bytes=fixed_path.read_bytes()
+    if online:
+        fixed_sha=hashlib.sha256(fixed_bytes).hexdigest()
+        audit=read(online_pool.OUT/"fixed-audit.json")
+        if audit["bank"]!=fixed_sha or audit["native"]!=prior.digest(exe) or audit["old_bank"]!=seal["bank"]:
+            raise ValueError("expanded bank audit mismatch")
+        seal=dict(seal,version="rep4a.1/1",bank=fixed_sha,native=audit["native"],
+                  online_sampler=hashlib.sha256((HERE/"online_pool.py").read_bytes().replace(b"\r\n",b"\n")).hexdigest())
+    roots=json.loads(gzip.decompress(fixed_bytes))["roots"]
+    pool_rng=random.Random(418019)
     rng,choose=random.Random(301051),random.Random(99317)
     state=dict(total=0,update=0,seed=START,elapsed=0.,window=dict(selected=0,executed=0),
         bad=0,stop=None,best=None,best_update=None,first_win=None,evals=[],avg=dict(A=120.,B=65.,C=20.))
@@ -126,10 +146,15 @@ def train(args):
     if not args.fork and source and source.resolve()!=cp_path:
         raise ValueError("use --fork to start a separate run from a saved checkpoint")
     if source:
+        if args.migrate_4a and prior.digest(source)!=online_pool.SOURCE:
+            raise ValueError("only the frozen REP-4A B/best may be migrated")
         cp=torch.load(source,map_location="cpu",weights_only=False)
         variable={"rollout","minibatch","microbatch","eval_every"} if args.fork else set()
-        if (set(cp["seal"])!=set(seal) or any(cp["seal"][k]!=v for k,v in seal.items() if k not in variable)
-                or cp["bank"]!=BANK.read_bytes()):
+        expected=legacy_seal if args.migrate_4a else seal
+        if online:
+            variable={"eval_every"} if args.fork and not args.migrate_4a else set()
+        if (set(cp["seal"])!=set(expected) or any(cp["seal"][k]!=v for k,v in expected.items() if k not in variable)
+                or cp["bank"]!=(BANK.read_bytes() if args.migrate_4a else fixed_bytes)):
             raise ValueError("checkpoint contract or root bank mismatch")
         state=cp["state"]
         if state["stop"]:
@@ -140,6 +165,14 @@ def train(args):
         torch.cuda.set_rng_state(cp["cuda_rng"])
         rng.setstate(cp["rng"])
         choose.setstate(cp["choose"])
+        if online:
+            if args.migrate_4a:
+                assert state["total"]==147456 and state["update"]==36
+                state["online_roots"]=[]
+            else:
+                pool_rng.setstate(cp["pool_rng"])
+                online_pool.validate(state["online_roots"])
+            online_pool.check_restore(cp,net,opt,rng,choose,pool_rng,state,out,args.migrate_4a)
     if (args.target-state["total"])<0 or (args.target-state["total"])%count:
         raise ValueError("target minus starting effective decisions must be a multiple of rollout")
     if args.fork:
@@ -173,7 +206,7 @@ def train(args):
             cpu_rng_equal=torch.equal(torch.get_rng_state(),cp["cpu_rng"]),
             cuda_rng_equal=torch.equal(torch.cuda.get_rng_state(),cp["cuda_rng"])))
     eligible={"C":roots,"B":[r for r in roots if r["act"]>=2 or r["boss"]]}
-    workers=Workers(NATIVE,EXP.parent,out,nworker)
+    workers=Workers(exe,EXP.parent,out,nworker)
     def sync_aliases():
         idx=state["update"]
         if idx==state["best_update"]:
@@ -184,7 +217,7 @@ def train(args):
         state["elapsed"]=wall()
         prior.atomic(cp_path,dict(seal=seal,state=state,model=net.state_dict(),optimizer=opt.state_dict(),
             cpu_rng=torch.get_rng_state(),cuda_rng=torch.cuda.get_rng_state(),rng=rng.getstate(),
-            choose=choose.getstate(),bank=BANK.read_bytes(),weights=prior.digest(out/"capacity.bin")))
+            choose=choose.getstate(),bank=fixed_bytes,**({"pool_rng":pool_rng.getstate()} if online else {}),weights=prior.digest(out/"capacity.bin")))
         sync_aliases()
         save(marker,dict(update=state["update"],elapsed=wall()))
     def evaluate(repeated=False):
@@ -221,6 +254,11 @@ def train(args):
             attempts=Counter()
             episodes=[]
             prefix_steps=0
+            if online:
+                draws=online_pool.Draws(eligible,state["online_roots"],pool_rng)
+                behavior=prior.digest(out/"capacity.bin")
+                additions=[]
+                replay_us=0
             cap={t:max(4,math.ceil(x*count/768)) for t,x in zip("ABC",(32,42,80))}
             while any(len(pools[t])<goal[t] for t in "ABC"):
                 jobs=[]
@@ -235,8 +273,10 @@ def train(args):
                         if t=="A":
                             root=dict(seed=state["seed"])
                             state["seed"]+=1
+                            if online:
+                                root["record_roots"]=True
                         else:
-                            root=rng.choice(eligible[t])
+                            root=(dict(draws.pick(t),measure_prefix=True) if online else rng.choice(eligible[t]))
                             prefix_steps+=len(root["prefix"])
                         jobs.append(dict(**root,task=t,rng=rng.getrandbits(63),sample=True,reward=REWARD))
                     attempts[t]+=num
@@ -247,6 +287,10 @@ def train(args):
                     for t in "ABC":
                         pools[t].extend(parts[t])
                     episodes.extend(rows)
+                    if online:
+                        # A combat lacking public encounter metadata cannot pass physical replay.
+                        additions.extend(r for r in online_pool.harvest(rows,behavior) if r["enc"]!="unknown")
+                        replay_us+=sum(r.get("replay_us",0) for r in rows)
                     if state["first_win"] is None:
                         winner=next((r for r in rows if r["task"]=="A" and r["status"]=="Victory"),None)
                         if winner:
@@ -273,6 +317,13 @@ def train(args):
                 prefix_steps=prefix_steps,acts={t:Counter(d[10] for d in selected if d[9]==t) for t in "ABC"},
                 statuses={t:Counter(r["status"] for r in episodes if r["task"]==t) for t in "ABC"},
                 diagnostics=diag,ppo=metrics,collect_s=collect_s,wall_before_save=wall())
+            if online:
+                previous_ids={r["id"] for r in state["online_roots"]}
+                state["online_roots"]=online_pool.retain(state["online_roots"],additions)
+                record["curriculum"]=dict(starts=draws.report(),replay_worker_s=replay_us/1e6,
+                    behavior=behavior,committed_before=len(previous_ids),new_entries=[
+                        [r["id"],r["act"],r["boss"],r["prefix_len"]] for r in additions if r["id"] not in previous_ids],
+                    retained=Counter(r["act"] for r in state["online_roots"]))
             path=out/f"update-{state['update']:06d}.json"
             save(path,record)
             checkpoint()
@@ -303,6 +354,8 @@ if __name__=="__main__":
     p.add_argument("arm",choices=PRESETS)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--start",type=Path)
+    p.add_argument("--online-pool",action="store_true",help="REP-4A.1 B curriculum")
+    p.add_argument("--migrate-4a",action="store_true",help="allow-list migration from frozen REP-4A B/best")
     p.add_argument("--fork",action="store_true",help="start a separate timed run, retaining Adam, RNG and safety state; records changes in scale and evaluation cadence")
     p.add_argument("--wall-seconds",type=float,required=True,help="cumulative elapsed budget including restored training time")
     p.add_argument("--target",type=int,default=196608)
@@ -312,7 +365,7 @@ if __name__=="__main__":
     args=p.parse_args()
     if args.wall_seconds<=0 or args.eval_every<1 or args.target<1:
         p.error("positive budget, evaluation interval and target required")
-    if args.out.resolve().is_relative_to(RESULT):
+    if any(args.out.resolve().is_relative_to(p) for p in (RESULT,online_pool.OUT)):
         p.error("choose a working directory outside the archived experiment")
     args.out.mkdir(exist_ok=True,parents=True)
     with (args.out/"writer.lock").open("a+b") as lock:

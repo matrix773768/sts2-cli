@@ -77,7 +77,7 @@ def launch(args,options):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False,
-        epilog="Pass --start, --fork, --rollout, --minibatch, --microbatch, --workers, --target and --eval-every to train.py.")
+        epilog="Pass --start, --fork, --online-pool, --migrate-4a, --rollout, --minibatch, --microbatch, --workers, --target and --eval-every to train.py.")
     p.add_argument("arm",choices=("A","B","C"))
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--wall-seconds",type=float,required=True,help="hard budget for this invocation, including Python startup")
@@ -85,6 +85,6 @@ if __name__=="__main__":
     if not 0<args.wall_seconds<float("inf"):
         p.error("a positive finite wall-clock budget is required")
     archive=Path(__file__).resolve().parents[2]/"experiments/m1-rep-4a"
-    if args.out.resolve().is_relative_to(archive):
+    if any(args.out.resolve().is_relative_to(p) for p in (archive,archive.with_name("m1-rep-4a1"))):
         p.error("choose a working directory outside the archived experiment")
     sys.exit(launch(args,options))

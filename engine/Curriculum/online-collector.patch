@@ -1,0 +1,59 @@
+--- a/src/bin/collect.rs
++++ b/src/bin/collect.rs
+@@ -69,6 +69,10 @@
+         let practice = task == "C";
+         let mut tape = vec![];
+         let mut acts = vec![];
++        let harvest = job["record_roots"] == true;
++        assert!(!harvest || (train && task == "A" && job.get("prefix").is_none()));
++        let mut entries = vec![];
++        let replay_clock = std::time::Instant::now();
+         if let Some(prefix) = job["prefix"].as_array() {
+             for physical in prefix {
+                 let native = physical.as_u64().unwrap() as usize;
+@@ -80,6 +84,17 @@
+             assert_eq!(frame.view().run.act as u64, job["act"].as_u64().unwrap());
+             assert_eq!(d.environment().encounter().map(|x| x.0), job["enc"].as_str());
+             assert!(frame.view().combat.is_some() && d.environment().outcome().is_none());
++            if job["audit_root"] == true || job["measure_prefix"] == true {
++                let (_, room, boss) = d.environment().encounter().expect("natural encounter");
++                assert_eq!(Some(room), job["room"].as_str());
++                assert_eq!(Some(boss as u64), job["boss"].as_u64());
++            }
++        }
++        let replay_us = replay_clock.elapsed().as_micros() as u64;
++        if job["audit_root"] == true {
++            assert!(practice && !train && job["prefix"].is_array());
++            report.push(json!({"seed":seed,"rng":job["rng"],"task":task,"replay_us":replay_us}));
++            continue;
+         }
+         assert!(!practice || job["prefix"].is_array());
+         let mut enc = Encoder::default();
+@@ -104,10 +119,14 @@
+             let v = frame.view();
+             let combat = v.combat.is_some();
+             if combat && !inside {
+-                let (id, _, b) = d
++                let (id, room, b) = d
+                     .environment()
+                     .encounter()
+                     .unwrap_or(("unknown", "Special", 0));
++                if harvest && (v.run.act >= 2 || room == "Elite" || b > 0) {
++                    entries.push(json!({"pos":tape.len(),"floor":v.run.floor,"act":v.run.act,
++                        "enc":id,"room":room,"boss":b}));
++                }
+                 name = id;
+                 stage = b;
+                 turn = v.combat.unwrap().turn;
+@@ -227,6 +246,11 @@
+             row["task"] = json!(task);
+             row["rng"] = job["rng"].clone();
+             row["acts"] = json!(acts);
++            if job["measure_prefix"] == true { row["replay_us"] = json!(replay_us); }
++            if harvest && valid && !entries.is_empty() {
++                row["entries"] = json!(entries);
++                row["tape"] = json!(tape);
++            }
+             if task == "A" && train && status == "Victory" { row["tape"] = json!(tape); }
+         }
+         report.push(row);

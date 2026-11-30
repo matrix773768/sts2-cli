@@ -189,7 +189,10 @@ def deployments():
 
 def replay_win(proof):
     evidence=read(proof/"trajectory.json")
-    assert evidence["native"]==prior.digest(NATIVE)
+    candidates=(NATIVE,NATIVE.with_name("rep4a1.exe"))
+    exe=next((f for f in candidates if f.is_file() and evidence["native"]==prior.digest(f)),None)
+    if exe is None:
+        raise ValueError("collecting executable does not match first-win evidence")
     assert evidence["weights"]==prior.digest(proof/"capacity.bin")
     assert evidence["rollout_sha256"]==prior.digest(proof/"rollout.bin")
     with tempfile.TemporaryDirectory(dir=REPO.parent/"rep4a-build") as temp:
@@ -197,7 +200,7 @@ def replay_win(proof):
         for name in ("capacity.bin","capacity.json"):
             shutil.copyfile(proof/name,work/name)
         save(work/"jobs.json",[evidence["job"]])
-        subprocess.run([NATIVE,"collect",EXP.parent,work],check=True)
+        subprocess.run([exe,"collect",EXP.parent,work],check=True)
         assert read(work/"episodes.json")==[evidence["episode"]]
         assert prior.digest(work/"rollout.bin")==evidence["rollout_sha256"]
         print("Verified natural A victory",evidence["job"]["seed"])

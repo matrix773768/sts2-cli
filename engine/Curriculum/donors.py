@@ -14,14 +14,14 @@ OUT = REPO/"experiments/m1-rep-4a/roots.json.gz"
 SOURCE = REPO/"experiments/m1-core-fw5/A/latest.pt"
 FIRST = 94000000
 
-def main():
+def generate(first, worlds, directory, workers=4, batch_size=32):
     model, _, _ = init(SOURCE)
-    runner = Runner(ENGINE, REPO.parent/"rep4a-build/donors", 4)
+    runner = Runner(ENGINE, directory, workers)
     model.export(runner.weights)
     rng = random.Random(4701)
     roots = []
-    for offset in range(0, 512, 32):
-        rows, _ = runner.collect(runjobs(FIRST+offset, 32, "stochastic", "A"))
+    for offset in range(0, worlds, batch_size):
+        rows, _ = runner.collect(runjobs(first+offset, min(batch_size, worlds-offset), "stochastic", "A"))
         for row in rows:
             assert not row.get("skips") and row["task"] == "A"
             by_group = {}
@@ -32,6 +32,10 @@ def main():
                 pos, floor, encounter = rng.choice(choices)
                 roots.append(dict(seed=row["seed"], prefix=row["actions"][:pos], act=act,
                                   floor=floor, room=room, boss=boss, enc=encounter))
+    return roots
+
+def main():
+    roots = generate(FIRST, 512, REPO.parent/"rep4a-build/donors")
     assert roots and any(r["act"] >= 2 for r in roots)
     payload = dict(donor=digest(SOURCE), engine=digest(ENGINE), first=FIRST, worlds=512, roots=roots)
     if OUT.exists():
