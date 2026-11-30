@@ -71,6 +71,32 @@ impl CommonTable {
             powers,
         }
     }
+    pub fn hand_row(
+        &self,
+        slot: usize,
+        b: &Board,
+        c: &CardFact,
+        strike_count: &mut Option<Option<i32>>,
+    ) -> [i32; 5] {
+        let mut row = [slot as i32, c.base_cost.into(), c.cost, ABSENT, ABSENT];
+        match self.previews[slot] {
+            Preview::Unknown => {}
+            Preview::BlockDamage => row[3] = b.block,
+            Preview::StrikeDamage => {
+                if let Some(n) = *strike_count.get_or_insert_with(|| strikes(b)) {
+                    row[3] =
+                        c.damage
+                            .saturating_add(n.saturating_mul(if c.level > 0 { 3 } else { 2 }));
+                }
+            }
+            Preview::DiscardBlock => {
+                row[4] = c
+                    .block
+                    .saturating_add(i32::try_from(b.discard.len()).unwrap_or(i32::MAX))
+            }
+        }
+        row
+    }
     pub fn rules(&self, span: Span) -> &[[i16; WIDTH]] {
         &self.records[span.start as usize..(span.start + span.len) as usize]
     }
@@ -152,24 +178,9 @@ pub fn encode(
     state.hand.reserve_exact(b.hand.len());
     for c in &b.hand {
         let slot = slots[&c.kind] as usize;
-        let mut row = [slot as i32, c.base_cost.into(), c.cost, ABSENT, ABSENT];
-        match table.previews[slot] {
-            Preview::Unknown => {}
-            Preview::BlockDamage => row[3] = b.block,
-            Preview::StrikeDamage => {
-                if let Some(n) = *strike_count.get_or_insert_with(|| strikes(b)) {
-                    row[3] =
-                        c.damage
-                            .saturating_add(n.saturating_mul(if c.level > 0 { 3 } else { 2 }));
-                }
-            }
-            Preview::DiscardBlock => {
-                row[4] = c
-                    .block
-                    .saturating_add(i32::try_from(b.discard.len()).unwrap_or(i32::MAX))
-            }
-        }
-        state.hand.push(row);
+        state
+            .hand
+            .push(table.hand_row(slot, b, c, &mut strike_count));
     }
     state.intents = b
         .enemies
