@@ -171,9 +171,44 @@ fn main() {
     let args: Vec<_> = std::env::args().collect();
     let exp = Path::new(&args[2]);
     let work = Path::new(&args[3]);
+    if args[1] == "kernels" {
+        save(
+            &work.join("kernels.json"),
+            &spire_engine::capacity::model::kernels(),
+        );
+        return;
+    }
     let a = Assets::load();
     let f = Features::frozen(&a);
     let r = Rules::load();
+    if args[1] == "worker" {
+        use std::io::{BufRead, Write};
+        let stdin = std::io::stdin();
+        let mut lines = stdin.lock().lines();
+        loop {
+            let net = Net::load(work, &f, &r);
+            let policy = Policy::new(&net);
+            loop {
+                match lines.next().transpose().unwrap().as_deref() {
+                    Some("run") => {
+                        collect::run(
+                            &a,
+                            &f,
+                            &r,
+                            &policy,
+                            work,
+                            &read_json(&work.join("jobs.json")),
+                        );
+                        println!("done");
+                        std::io::stdout().flush().unwrap();
+                    }
+                    Some("reload") => break,
+                    None => return,
+                    other => panic!("invalid worker request {other:?}"),
+                }
+            }
+        }
+    }
     if args[1] == "collect" {
         let net = Net::load(work, &f, &r);
         let policy = Policy::new(&net);
@@ -189,6 +224,29 @@ fn main() {
     }
     let mut cases = fixtures::cases(exp, &a);
     cases.extend(witness::directed(&a));
+    if args[1] == "cache-bench" {
+        let mut report = json!({});
+        for mode in ["B2", "C+2"] {
+            let net = Net::load(&work.join(mode), &f, &r);
+            let policy = Policy::new(&net);
+            let mut seq = Session::new(&net);
+            let mut samples = [vec![], vec![], vec![], vec![]];
+            for case in &cases {
+                let p = prepare(&case.sample, &a, &f);
+                let g = policy.graph(&case.sample, &p, &r);
+                let mut cold = Session::new(&net);
+                for (i, session) in [&mut cold, &mut seq].into_iter().enumerate() {
+                    let (_, _, ns) = session.profile(&p, &g);
+                    samples[2 * i].push(ns[1]);
+                    let (_, _, ns) = session.profile(&p, &g);
+                    samples[2 * i + 1].push(ns[1]);
+                }
+            }
+            report[mode] = json!(samples.map(stats));
+        }
+        save(&exp.join("cache-bench.json"), &report);
+        return;
+    }
     let panel: Vec<_> = cases.iter().filter(|c| c.group == "frozen").collect();
     let stress: Vec<_> = cases.iter().filter(|c| c.name == "stress").collect();
     let mut report = json!({});

@@ -41,14 +41,31 @@ impl Default for BaseSlot {
 pub struct Session<'a> {
     net: &'a Net,
     slots: Vec<BaseSlot>,
+    messages: Messages,
 }
 impl<'a> Session<'a> {
     pub fn new(net: &'a Net) -> Self {
-        Self { net, slots: vec![] }
+        Self {
+            net,
+            slots: vec![],
+            messages: Messages::default(),
+        }
     }
     pub fn profile(&mut self, p: &Packed, g: &Graph) -> (Prediction, Vec<Row>, [u64; 6]) {
-        self.net.evaluate(p, g, Some(&mut self.slots))
+        self.net
+            .evaluate(p, g, Some(&mut self.slots), &mut self.messages)
     }
+}
+#[derive(Default)]
+struct Messages {
+    free: Vec<[f32; 16]>,
+    scores: Vec<f32>,
+    direct: Vec<Row>,
+    ready: Vec<bool>,
+    hubs: Vec<Row>,
+    mass: Vec<f32>,
+    msgs: Vec<Row>,
+    degree: Vec<usize>,
 }
 struct Weights {
     doc: Value,
@@ -75,13 +92,30 @@ impl Weights {
             .collect()
     }
 }
+#[cfg(target_arch = "x86_64")]
+fn has_avx2() -> bool {
+    std::is_x86_feature_detected!("avx2")
+}
+#[cfg(not(target_arch = "x86_64"))]
+fn has_avx2() -> bool {
+    false
+}
 struct Linear<const I: usize, const O: usize> {
     weight: Vec<[f32; O]>,
     bias: [f32; O],
+    avx2: bool,
+    sparse: bool,
 }
 impl<const I: usize, const O: usize> Linear<I, O> {
     fn load(w: &Weights, k: &str, bias: bool) -> Self {
         Self {
+            avx2: cfg!(target_arch = "x86_64")
+                && std::env::var_os("REP3D_GENERIC").is_none()
+                && has_avx2(),
+            sparse: matches!(
+                k,
+                "numerical" | "port" | "source" | "target" | "actor_ctx.0" | "value_ctx.0"
+            ),
             weight: w.rows(&format!("{k}.weight"), I),
             bias: if bias {
                 w.get(&format!("{k}.bias"), &[O]).try_into().unwrap()
@@ -91,6 +125,29 @@ impl<const I: usize, const O: usize> Linear<I, O> {
         }
     }
     fn run(&self, x: &[f32; I]) -> [f32; O] {
+        #[cfg(target_arch = "x86_64")]
+        if self.avx2 && O >= 16 {
+            // Detected once at model load. Preserve input accumulation order.
+            return unsafe { self.vector(x) };
+        }
+        self.generic(x)
+    }
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2")]
+    unsafe fn vector(&self, x: &[f32; I]) -> [f32; O] {
+        if self.sparse {
+            return self.generic(x);
+        }
+        let mut y = self.bias;
+        for (row, &v) in self.weight.iter().zip(x) {
+            for j in 0..O {
+                y[j] += row[j] * v;
+            }
+        }
+        y
+    }
+    #[inline(always)]
+    fn generic(&self, x: &[f32; I]) -> [f32; O] {
         let mut y = self.bias;
         for (row, &v) in self.weight.iter().zip(x) {
             if v != 0. {
@@ -236,10 +293,29 @@ impl Net {
             forms: serde_json::from_slice(include_bytes!("operands.json")).unwrap(),
         }
     }
-    fn interact(&self, x: &mut [Row], raw: &[[f32; RAW]], p: &Packed, g: &Graph) {
+    fn interact(
+        &self,
+        x: &mut [Row],
+        raw: &[[f32; RAW]],
+        p: &Packed,
+        g: &Graph,
+        scratch: &mut Messages,
+        senders_only: bool,
+    ) {
         let Some(port) = &self.port else { return };
-        let mut free = vec![[0.; 16]; p.focus.len()];
-        let mut scores = vec![0.; p.focus.len()];
+        let Messages {
+            free,
+            scores,
+            direct,
+            ready,
+            hubs,
+            mass,
+            msgs,
+            degree,
+        } = scratch;
+        free.resize(p.focus.len(), [0.; 16]);
+        free.fill([0.; 16]);
+        scores.resize(p.focus.len(), 0.);
         for (i, &q) in p.focus.iter().enumerate() {
             for (j, &k) in p.focus.iter().enumerate() {
                 scores[j] = (0..16)
@@ -250,7 +326,7 @@ impl Net {
             }
             let max = scores.iter().copied().fold(f32::NEG_INFINITY, f32::max);
             let mut sum = 0.;
-            for s in &mut scores {
+            for s in scores.iter_mut() {
                 *s = (*s - max).exp();
                 sum += *s
             }
@@ -268,12 +344,26 @@ impl Net {
         if g.kinds.is_empty() {
             return;
         }
-        let direct: Vec<_> = raw.iter().map(|v| port.run(v)).collect();
-        let mut hubs = vec![[0.; H]; g.kinds.len()];
-        let mut mass = vec![0.; hubs.len()];
-        let mut msgs = vec![[0.; H]; x.len()];
-        let mut degree = vec![0usize; x.len()];
-        for &[_, h, c] in &g.send {
+        direct.resize(x.len(), [0.; H]);
+        ready.resize(x.len(), false);
+        ready.fill(false);
+        if !senders_only {
+            for (out, v) in direct.iter_mut().zip(raw) {
+                *out = port.run(v);
+            }
+        }
+        hubs.resize(g.kinds.len(), [0.; H]);
+        mass.resize(hubs.len(), 0.);
+        mass.fill(0.);
+        msgs.resize(x.len(), [0.; H]);
+        degree.resize(x.len(), 0);
+        degree.fill(0);
+        for &[e, h, c] in &g.send {
+            let i = e as usize;
+            if senders_only && !ready[i] {
+                direct[i] = port.run(&raw[i]);
+                ready[i] = true;
+            }
             mass[h as usize] += c as f32
         }
         for &[e, _] in &g.recv {
@@ -308,13 +398,14 @@ impl Net {
         self.profile(p, g).0
     }
     pub fn profile(&self, p: &Packed, g: &Graph) -> (Prediction, Vec<Row>, [u64; 6]) {
-        self.evaluate(p, g, None)
+        self.evaluate(p, g, None, &mut Messages::default())
     }
     fn evaluate(
         &self,
         p: &Packed,
         g: &Graph,
         mut reuse: Option<&mut Vec<BaseSlot>>,
+        scratch: &mut Messages,
     ) -> (Prediction, Vec<Row>, [u64; 6]) {
         let mut ns = [0; 6];
         let mut t = Instant::now();
@@ -394,7 +485,7 @@ impl Net {
             add(&mut x[i], &correction, 0.5)
         }
         tick(&mut ns[1]);
-        self.interact(&mut x, &raw, p, g);
+        self.interact(&mut x, &raw, p, g, scratch, reuse.is_some());
         tick(&mut ns[2]);
         let mut pooled = [0.; CTX];
         let mut counts = [0usize; 7];
@@ -488,4 +579,67 @@ impl Roles {
         }
         &self.rows[self.indices[i]]
     }
+}
+/// Per-entity vs four-row weight reuse on actual network dimensions.
+pub fn kernels() -> serde_json::Value {
+    fn bench<const I: usize, const O: usize>(sparse: bool) -> serde_json::Value {
+        use std::hint::black_box;
+        let mut layer = Linear {
+            weight: (0..I)
+                .map(|i| std::array::from_fn(|j| ((i + j) % 13) as f32 / 13.))
+                .collect(),
+            bias: [0.; O],
+            avx2: false,
+            sparse,
+        };
+        let rows: Vec<[f32; I]> = (0..32)
+            .map(|i| {
+                std::array::from_fn(|k| {
+                    if sparse && (k + i) % 9 != 0 {
+                        0.
+                    } else {
+                        ((k + i) % 7) as f32 / 7.
+                    }
+                })
+            })
+            .collect();
+        let mut results = serde_json::json!({});
+        for &count in &[1usize, 32] {
+            for variant in ["generic", "avx2", "batch4"] {
+                layer.avx2 = variant == "avx2" && has_avx2();
+                let mut ns = vec![];
+                for _ in 0..11 {
+                    let start = Instant::now();
+                    for _ in 0..64 {
+                        for chunk in black_box(&rows[..count]).chunks(4) {
+                            if variant == "batch4" && chunk.len() == 4 {
+                                let mut out = [layer.bias; 4];
+                                for (i, w) in layer.weight.iter().enumerate() {
+                                    for r in 0..4 {
+                                        let v = chunk[r][i];
+                                        if !sparse || v != 0. {
+                                            for j in 0..O {
+                                                out[r][j] += w[j] * v;
+                                            }
+                                        }
+                                    }
+                                }
+                                black_box(out);
+                            } else {
+                                for row in chunk {
+                                    black_box(layer.run(row));
+                                }
+                            }
+                        }
+                    }
+                    ns.push(start.elapsed().as_nanos() as u64 / (64 * count as u64));
+                }
+                ns.sort();
+                results[count.to_string()][variant] = serde_json::json!(ns);
+            }
+        }
+        results
+    }
+    serde_json::json!({"dense64x64":bench::<64,64>(false),"sparse72x64":bench::<72,64>(true),
+                       "dense96x64":bench::<96,64>(false),"sparse152x96":bench::<152,96>(true)})
 }

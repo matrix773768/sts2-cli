@@ -107,6 +107,8 @@ class Policy(nn.Module):
     def forward(self,d,direct_actor=False):
         n=len(d["identity"]);b=d["size"];num=d["num"]
         sparse=F.embedding_bag(d["ids"],self.emb.weight,d["offsets"],per_sample_weights=d["weights"],mode="sum",include_last_offset=True)
+        if "bag_inverse" in d:
+            sparse=sparse[d["bag_inverse"]]
         ident,mech=self.static(d["identity"],d["static"])
         raw=torch.cat((num,mech),1)
         independent=(ident+self.cat(sparse[:n])+self.numerical(num)+self.mechanism(mech)).tanh()

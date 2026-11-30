@@ -18,6 +18,8 @@ struct Document {
 pub struct Rules {
     pub names: Vec<String>,
     forms: Vec<Option<Ports>>,
+    damage: Vec<bool>,
+    apply: Vec<bool>,
     access: Vec<Option<u16>>,
     acquire: u16,
     next: u16,
@@ -51,6 +53,12 @@ impl Rules {
             next: index("access/next_top"),
             current: index("availability/current"),
             potential: index("availability/potential"),
+            damage: doc
+                .names
+                .iter()
+                .map(|n| n.ends_with("/damage_pipeline"))
+                .collect(),
+            apply: doc.names.iter().map(|n| n.starts_with("apply/")).collect(),
             names: doc.names,
             forms,
             access,
@@ -159,9 +167,10 @@ impl Graph {
             let Some(port) = &r.forms[p.static_rows[i] as usize] else {
                 continue;
             };
+            let mut targets = None;
             for (produce, keys) in [(true, &port.send), (false, &port.receive)] {
                 for &key in keys {
-                    let name = &r.names[key as usize];
+                    let damage = r.damage[key as usize];
                     let mut add = |owner| {
                         let ch = channels.entry((key, owner)).or_default();
                         if produce {
@@ -172,29 +181,29 @@ impl Graph {
                     };
                     // Damage modifiers and enemy-targeted applications bind only to the
                     // corresponding enemy, using exact menu targets for actionable sources.
-                    let targeted = !power
-                        && combat
-                        && ((port.enemy && name.starts_with("apply/"))
-                            || name.ends_with("/damage_pipeline"));
+                    let targeted =
+                        !power && combat && ((port.enemy && r.apply[key as usize]) || damage);
                     if targeted {
-                        let targeted_enemies: Vec<_> = enemies
-                            .iter()
-                            .copied()
-                            .filter(|&j| {
-                                s.actions
-                                    .iter()
-                                    .any(|a| a.source == i as i32 && a.target == j)
-                            })
-                            .collect();
+                        let targeted_enemies = targets.get_or_insert_with(|| {
+                            enemies
+                                .iter()
+                                .copied()
+                                .filter(|&j| {
+                                    s.actions
+                                        .iter()
+                                        .any(|a| a.source == i as i32 && a.target == j)
+                                })
+                                .collect::<Vec<_>>()
+                        });
                         for &j in if targeted_enemies.is_empty() {
                             &enemies
                         } else {
-                            &targeted_enemies
+                            targeted_enemies.as_slice()
                         } {
                             add(j)
                         }
                     }
-                    if !targeted || name.ends_with("/damage_pipeline") {
+                    if !targeted || damage {
                         add(scope)
                     }
                 }

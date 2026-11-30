@@ -1,0 +1,98 @@
+{
+ "mode": "B2",
+ "threads": 4,
+ "affinity": 85,
+ "performance_cores": [
+  1,
+  4,
+  16,
+  64
+ ],
+ "torch": "2.12.0+cpu",
+ "cuda": false,
+ "updates": [
+  {
+   "wall": 15.954304099999717,
+   "native": 1.0249529000138864,
+   "collection": 1.1836242999997921,
+   "rollout_bytes": 7089924,
+   "learner": 14.749115899991011,
+   "export": 0.02156390000891406,
+   "peak": 369295360,
+   "admitted": 831,
+   "worker_peak_bytes": [],
+   "attempted": 831,
+   "valid": 20,
+   "episodes": 20,
+   "weights": "2c44a30001a754629218559f26c847698ea2d68ff41a72ff1a5d1fc351d5dd0e",
+   "metrics": {
+    "policy": -0.0048532066866755486,
+    "value_mse": 0.10039111277243744,
+    "entropy": 1.3429745088020961,
+    "kl": 0.01073372441654404,
+    "parity": 2.384185791015625e-07
+   },
+   "checkpoint": 0.04626529999950435
+  },
+  {
+   "wall": 15.431898000009824,
+   "native": 0.8031469999841647,
+   "collection": 1.1009519000072032,
+   "rollout_bytes": 7278894,
+   "learner": 14.302541900004144,
+   "export": 0.028404199998476543,
+   "peak": 383713280,
+   "admitted": 834,
+   "worker_peak_bytes": [],
+   "attempted": 834,
+   "valid": 16,
+   "episodes": 16,
+   "weights": "b2888f0ff089dc8491cc2544051bc50bcd979d5b2eb40a0aac0848b15f9b65f1",
+   "metrics": {
+    "policy": -0.0010043471896400054,
+    "value_mse": 0.0234688658771726,
+    "entropy": 1.2942727332313855,
+    "kl": 0.0003863731593204041,
+    "parity": 2.384185791015625e-07
+   },
+   "checkpoint": 0.04759129999729339
+  },
+  {
+   "wall": 17.54678309999872,
+   "native": 0.6621572999865748,
+   "collection": 0.789602200005902,
+   "rollout_bytes": 6848068,
+   "learner": 16.73945759999333,
+   "export": 0.017723299999488518,
+   "peak": 387178496,
+   "admitted": 789,
+   "worker_peak_bytes": [],
+   "attempted": 789,
+   "valid": 14,
+   "episodes": 14,
+   "weights": "fecf15cd57ad2de918e93db6d2fab28e2e1b680f26d6d8346afe43ac77192f91",
+   "metrics": {
+    "policy": -0.0037222904696439705,
+    "value_mse": 0.005167976189113688,
+    "entropy": 1.288511961698532,
+    "kl": 0.0028699612012133002,
+    "parity": 3.5762786865234375e-07
+   },
+   "checkpoint": 0.027040500004659407
+  }
+ ],
+ "workers": 0,
+ "micro": 0,
+ "unique_bags": false,
+ "evaluation_32_s": 1.572693399997661,
+ "evaluation": {
+  "n": 32,
+  "floor": 5.375,
+  "wins": 0,
+  "act2": 0,
+  "boss1": 0,
+  "valid": 32,
+  "steps": 3357,
+  "return_mean": 0.0026875002040469553
+ }
+}

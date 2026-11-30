@@ -32,6 +32,7 @@ def stage(build=BUILD, relations=None):
     snippets=[REPO/"engine/MechanismIR/common/fixture_engine.inc",REPO/"engine/EntityInput/fixtures.inc",A/"fixture.inc",HERE/"cards.inc"]
     (src/"rep3_witness.rs").write_text("use crate::{environment,public};\n"+"\n".join(p.read_text(encoding="utf8") for p in snippets),encoding="utf8")
     shutil.copyfile(A/"fixtures.rs",src/"bin/fixtures.rs")
+    shutil.copyfile(HERE.parent/"Capacity/early_reward.rs",src/"bin/early_reward.rs")
     for f in ["probe.rs","collect.rs","witness.rs"]:shutil.copyfile(HERE/f,src/"bin"/f)
     with (build/"engine/Cargo.toml").open("a") as f:f.write('\n[features]\nrep3-probe=[]\n[[bin]]\nname="rep3b"\npath="src/bin/probe.rs"\nrequired-features=["rep3-probe"]\n')
 if __name__=="__main__":stage()

@@ -25,6 +25,7 @@ def build():
     (src/"main.rs").write_text(data,encoding="utf8")
     # Replay the two retained REP-2 boss trajectories with the unmodified new
     # collection/reward code, injecting the same native menu choices in tests only.
+    shutil.copyfile(REPO/"engine/Capacity/early_reward.rs",src/"early_reward.rs")
     collector=(Path(__file__).with_name("collect.rs")).read_text(encoding="utf8")
     mark="let native = frame.native_index(idx).unwrap();"
     assert collector.count(mark)==1

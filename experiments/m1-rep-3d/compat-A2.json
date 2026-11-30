@@ -1,0 +1,63 @@
+{
+ "mode": "A2",
+ "threads": 1,
+ "affinity": 1,
+ "performance_cores": [
+  1,
+  4,
+  16,
+  64
+ ],
+ "torch": "2.12.0+cpu",
+ "cuda": false,
+ "updates": [
+  {
+   "wall": 4.411516499996651,
+   "native": 0.5317466999986209,
+   "collection": 0.7710889999871142,
+   "rollout_bytes": 6675055,
+   "learner": 3.619629500011797,
+   "export": 0.02079799999773968,
+   "peak": 404234240,
+   "admitted": 775,
+   "worker_peak_bytes": [
+    20611072
+   ],
+   "attempted": 775,
+   "valid": 18,
+   "episodes": 18,
+   "weights": "c569c276ab4258dbd3730f1cbce08c22125a918a180e93526cece0177cbe86e3",
+   "metrics": {
+    "policy": -0.0040462929755449295,
+    "value_mse": 0.10000310093164444,
+    "entropy": 1.3265777826309204,
+    "kl": 0.004995322786271572,
+    "parity": 2.384185791015625e-07,
+    "seconds": {
+     "prepare": 0.33059519999369513,
+     "collate": 0.2653040999866789,
+     "behavior_including_collate": 0.5893913999898359,
+     "forward_loss_including_collate": 1.2414879000134533,
+     "backward": 1.3379773999768076,
+     "clip": 0.00678500001959037,
+     "adam": 0.04764809999323916
+    }
+   },
+   "checkpoint": 0.03598760000022594
+  }
+ ],
+ "workers": 1,
+ "micro": 32,
+ "unique_bags": false,
+ "evaluation_32_s": 1.4547384000034072,
+ "evaluation": {
+  "n": 32,
+  "floor": 5.09375,
+  "wins": 0,
+  "act2": 0,
+  "boss1": 0,
+  "valid": 32,
+  "steps": 3383,
+  "return_mean": 0.0025468751755397534
+ }
+}
