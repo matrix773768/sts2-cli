@@ -1,0 +1,165 @@
+{
+ "evaluation_overhead": [
+  {
+   "evaluations": 31,
+   "median_extra_eval_body_s": 1.6565000000027794,
+   "mean_extra_eval_body_s": 3.08691666666673,
+   "median_body_s": 2.8430000000007567
+  },
+  {
+   "evaluations": 60,
+   "median_extra_eval_body_s": 8.327999999994063,
+   "mean_extra_eval_body_s": 8.039754237288065,
+   "median_body_s": 5.453000000001339
+  },
+  {
+   "evaluations": 30,
+   "median_extra_eval_body_s": 9.218500000002678,
+   "mean_extra_eval_body_s": 9.240155172413607,
+   "median_body_s": 7.0939999999973224
+  }
+ ],
+ "panels": {
+  "greedy": {
+   "n": 1024,
+   "pairs_loss_gain_both_neither": {
+    "win": [
+     0,
+     0,
+     0,
+     1024
+    ],
+    "act2": [
+     529,
+     36,
+     69,
+     390
+    ],
+    "act3": [
+     62,
+     3,
+     0,
+     959
+    ]
+   },
+   "zero_discordance_95": {
+    "win": [
+     -0.0029212446353880095,
+     0.0029212446353880095
+    ]
+   },
+   "trunc_end_FW3": {
+    "RestSite": 860
+   }
+  },
+  "stochastic": {
+   "n": 512,
+   "pairs_loss_gain_both_neither": {
+    "win": [
+     0,
+     0,
+     0,
+     512
+    ],
+    "act2": [
+     240,
+     22,
+     39,
+     211
+    ],
+    "act3": [
+     24,
+     3,
+     0,
+     485
+    ]
+   },
+   "zero_discordance_95": {
+    "win": [
+     -0.005833955600556329,
+     0.005833955600556329
+    ]
+   },
+   "trunc_end_FW3": {
+    "RestSite": 420
+   }
+  }
+ },
+ "throughput_windows": [
+  {
+   "period": "first_100_logged_updates",
+   "dps": 1211.6565804589784
+  },
+  {
+   "period": "last_100_logged_updates",
+   "dps": 417.9702742714264
+  }
+ ],
+ "overlap_with_prior_FW2_tail": {
+  "end_update": 1561,
+  "updates": 339,
+  "matched_eval_hashes": 9,
+  "decisions": 1397795,
+  "beyond_prior_endpoint": 18504403,
+  "A_worlds": 2607,
+  "A_wins": 0
+ },
+ "dev_best_with_no_weights": {
+  "update": 1240,
+  "decisions": 5110369,
+  "weights": "dd30995e2bf2c85749a10ab5ad2066648b7cdfc933c5a28da7b6fb280e6e18c7",
+  "n": 96,
+  "status": {
+   "Death": 93,
+   "Unresolved(\"CrystalSphereDigMenu\")": 3
+  },
+  "mean_floor": 22.770833333333332,
+  "median_floor": 22.0,
+  "reach": [
+   96,
+   59,
+   9
+  ],
+  "bosses": [
+   [
+    89,
+    59
+   ],
+   [
+    22,
+    9
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "policy_calls": {
+   "BossRelic": 75,
+   "CardReward": 1116,
+   "Combat": 21101,
+   "Event": 506,
+   "MapChoice": 2367,
+   "RestSite": 393,
+   "Rewards": 2966,
+   "Shop": 510
+  },
+  "end_resource_means": {
+   "hp": 2.1354166666666665,
+   "max_hp": 81.98958333333333,
+   "gold": 156.51041666666666,
+   "deck": 23.510416666666668,
+   "relics": 6.427083333333333,
+   "potions": 0.052083333333333336
+  }
+ },
+ "night_dev_attempts": 11616,
+ "night_dev_wins": 0,
+ "reference": {
+  "file": "../m1-core-fw2/evidence/decisions-5037164.pt",
+  "sha256": "7c176b745f3e74d71138806bf216724a16c92dd5fd8f479bf9e42d425694ef45",
+  "decisions": 5037164
+ },
+ "chosen_overnight": "decisions-20000000.pt",
+ "continuation": "../m1-core-fw2/evidence/decisions-5037164.pt"
+}
