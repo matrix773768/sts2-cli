@@ -4,7 +4,8 @@ import re
 import textwrap
 import sys
 
-root, dest = map(Path, sys.argv[1:])
+root, dest = map(Path, sys.argv[1:3])
+extension = Path(sys.argv[3]) if len(sys.argv)>3 else None
 groups = [
     ("cards", "crates/sts2-content/src/cards/ironclad/tests.rs", """
 use sts2_core::{*, cards::*, card_effects::dispatch};
@@ -23,7 +24,12 @@ groups.append(("powers","crates/sts2-core/src/hooks.rs",
     "use sts2_core::{*, hooks::*}; use std::num::NonZeroU32;",
     "state_with_player_power power_uid",
     "corruption_zeroes_skill_cost feel_no_pain_grants_block_on_exhaust dark_embrace_draws_on_exhaust"))
+if extension:
+    module,path,imports,helpers,cases=groups[0]
+    groups[0]=(module,path,imports,helpers,cases+" headbutt_moves_discard_card_to_top_of_draw")
 code = ["#![allow(unused_imports,dead_code)]"]
+if extension:
+    code.append("mod online;")
 tests = []
 for module, path, imports, helpers, cases in groups:
     source = (root / path).read_text(encoding="utf8")
@@ -41,6 +47,8 @@ for module, path, imports, helpers, cases in groups:
         code.append("pub " + body)
     if module=="cards":
         extra=Path(__file__).with_name("extra.inc").read_text(encoding="utf8")
+        if extension:
+            extra += "\n" + extension.read_text(encoding="utf8")
         code.append(extra)
         tests.extend("cards::"+n for n in re.findall(r"pub fn (\w+)\(", extra))
     tests += [module + "::" + c for c in cases.split()]
