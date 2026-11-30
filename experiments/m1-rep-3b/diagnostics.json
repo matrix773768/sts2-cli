@@ -1,0 +1,84 @@
+{
+ "fixtures": {
+  "five": {
+   "entities": 103,
+   "incidence": 64,
+   "hubs": 10,
+   "participants": 18,
+   "retained_graph_bytes": 660,
+   "rust_round_scratch_bytes": 15328,
+   "free_pairs": 289,
+   "dense_incidence_bytes": 8240,
+   "dense_vs_scatter_max_error": 2.384185791015625e-07,
+   "dense_build_and_two_rounds_us": [
+    710.05,
+    937.39
+   ],
+   "scatter_two_rounds_us": [
+    1136.05,
+    1401.46
+   ]
+  },
+  "deck_synergy": {
+   "entities": 74,
+   "incidence": 30,
+   "hubs": 10,
+   "participants": 3,
+   "retained_graph_bytes": 320,
+   "rust_round_scratch_bytes": 11384,
+   "free_pairs": 1,
+   "dense_incidence_bytes": 5920,
+   "dense_vs_scatter_max_error": 4.76837158203125e-07,
+   "dense_build_and_two_rounds_us": [
+    619.75,
+    976.65
+   ],
+   "scatter_two_rounds_us": [
+    1044.4,
+    1239.43
+   ]
+  },
+  "stress": {
+   "entities": 303,
+   "incidence": 1834,
+   "hubs": 72,
+   "participants": 130,
+   "retained_graph_bytes": 18484,
+   "rust_round_scratch_bytes": 50712,
+   "free_pairs": 1849,
+   "dense_incidence_bytes": 174528,
+   "dense_vs_scatter_max_error": 4.76837158203125e-07,
+   "dense_build_and_two_rounds_us": [
+    1010.5,
+    1423.9
+   ],
+   "scatter_two_rounds_us": [
+    2523.85,
+    3448.68
+   ]
+  }
+ },
+ "event_cut": {
+  "synergy": {
+   "card_bound_rows": 1,
+   "max_action_logit_delta": 0.008522003889083862,
+   "menu_unchanged": true
+  },
+  "deck_synergy": {
+   "card_bound_rows": 1,
+   "max_action_logit_delta": 0.02357923984527588,
+   "menu_unchanged": true
+  }
+ },
+ "batch16_two_rounds_us": {
+  "dense_per_sample": [
+   13810.25,
+   17124.25
+  ],
+  "packed_scatter": [
+   3172.45,
+   4323.66
+  ]
+ },
+ "torch_fixture_process_peak_bytes": 306475008
+}

@@ -109,6 +109,9 @@ impl Model {
         }
     }
     pub fn encode(&self, p: &Packed, f: &Features) -> Hidden {
+        self.encode_with(p, f, |_| {})
+    }
+    pub fn encode_with(&self, p: &Packed, f: &Features, interact: impl FnOnce(&mut [[f32; H]])) -> Hidden {
         let n = p.groups.len();
         let mut rows = Vec::with_capacity(p.ends.len());
         let mut start = 0;
@@ -184,6 +187,7 @@ impl Model {
                 add(&mut rows[r as usize], &updates[i], 1.)
             }
         }
+        interact(&mut rows[..n]);
         let mut pool = [[0.; H]; GROUPS];
         let mut counts = [0usize; GROUPS];
         for (i, &g) in p.groups.iter().enumerate() {

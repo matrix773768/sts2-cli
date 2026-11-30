@@ -117,6 +117,8 @@ class Network(nn.Module):
         index=(starts-offsets[:-1]).repeat_interleave(lengths)+torch.arange(ends[-1],device=indices.device)
         vec=F.embedding_bag(self.sid[index],self.emb,offsets,mode="sum",per_sample_weights=self.sw[index],include_last_offset=True)
         return vec[inverse]
+    def interact(self,x,d):
+        return x
     def forward(self,d):
         ids=d["ids"]
         w=d["weights"] if self.mode!="A" else d["weights"]*(ids<PREVIEW)
@@ -136,6 +138,7 @@ class Network(nn.Module):
             scores=scores+torch.stack((torch.zeros_like(guide),guide),dim=1)
             w=torch.stack([normalized(scores[:,j],r,n).exp() for j in (0,1)],dim=1)
             x=x+0.5*aggregate((w[:,:,None]*k).reshape(-1,H),r,n)
+        x=self.interact(x,d)
         pool=aggregate(x,d["groups"],n_batch*GROUPS)/d["group_norm"]
         ctx=(pool.reshape(n_batch,GROUPS,H)*self.group_weight).sum(1).tanh()
         def gather(idx):return x[idx.clamp_min(0)]*(idx>=0)[:,None]
