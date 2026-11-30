@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mechanism IR offline asset",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "rep/0.1"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "version": {
+      "type": "string"
+    },
+    "entities": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/Entity"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "source",
+    "version",
+    "entities"
+  ],
+  "$defs": {
+    "Entity": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "Card",
+            "Relic",
+            "Potion",
+            "Power",
+            "Monster"
+          ]
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Rule"
+          }
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Variable"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "rules",
+        "variables"
+      ]
+    },
+    "Variable": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "lifetime": {
+          "type": "string"
+        },
+        "resets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "owner",
+        "field",
+        "lifetime",
+        "resets"
+      ]
+    },
+    "Event": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ]
+    },
+    "Expression": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "dependencies": {
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "language",
+        "text",
+        "dependencies"
+      ]
+    },
+    "Rule": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "event": {
+          "$ref": "#/$defs/Event"
+        },
+        "phase": {
+          "type": "string"
+        },
+        "priority": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Effect"
+          }
+        }
+      },
+      "required": [
+        "owner",
+        "event",
+        "phase",
+        "priority",
+        "effects"
+      ]
+    },
+    "Effect": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "type": "string"
+        },
+        "source": {
+          "type": "array",
+          "items": {}
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "guards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Expression"
+          }
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Expression"
+          }
+        },
+        "operand": {
+          "$ref": "#/$defs/Expression"
+        },
+        "unresolved": {
+          "$ref": "#/$defs/Unresolved"
+        }
+      },
+      "required": [
+        "op",
+        "source",
+        "order",
+        "guards"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "OpaqueEffect"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "unresolved"
+            ]
+          }
+        }
+      ]
+    },
+    "Unresolved": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "known_reads": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "known_writes": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "impact": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "known_reads",
+        "known_writes",
+        "impact"
+      ]
+    }
+  }
+}
