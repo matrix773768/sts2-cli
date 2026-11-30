@@ -141,6 +141,18 @@ fn group(z: i32, k: i32, par: Option<u8>) -> u8 {
 }
 pub fn prepare(s: &Sample, a: &Assets, features: &Features) -> Packed {
     let mut p = Packed::default();
+    prepare_into(&mut p, s, a, features);
+    p
+}
+pub fn prepare_into(p: &mut Packed, s: &Sample, a: &Assets, features: &Features) {
+    p.ids.clear();
+    p.weights.clear();
+    p.ends.clear();
+    p.groups.clear();
+    p.static_rows.clear();
+    p.links.clear();
+    p.focus.clear();
+    p.actions.clear();
     let es = &s.entities;
     let map_start = es
         .iter()
@@ -265,7 +277,6 @@ pub fn prepare(s: &Sample, a: &Assets, features: &Features) -> Packed {
         p.actions.push([ac.source, ac.target, ac.native_menu_index]);
         p.done();
     }
-    p
 }
 pub fn bias(a: [u32; 5], b: [u32; 5]) -> usize {
     usize::from(a[0] & b[1] != 0 || a[1] & b[0] != 0)

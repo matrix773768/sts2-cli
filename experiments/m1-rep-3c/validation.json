@@ -1,0 +1,330 @@
+{
+ "cases": 305,
+ "pathways": {
+  "Headbutt/1": 0.02558150701224804,
+  "Headbutt/2": 0.04996196925640106,
+  "ShrugItOff/1": 0.0,
+  "ShrugItOff/2": 0.006337441504001617,
+  "without/access/discard": 0.0,
+  "without/arrival/top": 0.0,
+  "synergy/DarkEmbrace": 1.125702142715454,
+  "synergy/FeelNoPain": 1.125702142715454,
+  "deck_synergy/DarkEmbrace": 2.3779232501983643,
+  "deck_synergy/FeelNoPain": 2.3779232501983643
+ },
+ "direct_numeric": {
+  "source_current_cost": 0.008194571360945702,
+  "critic_current_cost": 0.0003747725859284401,
+  "discard_count_to_hand_hidden": 0.10622840374708176
+ },
+ "explicit": {
+  "BurningPact_draw": [
+   2.0,
+   3.0
+  ],
+  "conditional_other_exhaust": 1.0,
+  "known_unknown_na": true
+ },
+ "threads": 1,
+ "affinity": 1,
+ "torch": "2.12.0+cpu",
+ "A2": {
+  "checks": {
+   "contrast": {
+    "block": 0.00010479241609573364,
+    "instance": 0.0017605200409889221,
+    "ownership": 4.416704177856445e-05,
+    "top": 0.003179311752319336,
+    "discard": 0.002768099308013916,
+    "exhaust": 0.00270795077085495,
+    "reward_2": 0.007702618837356567
+   },
+   "actor_factorization": 4.76837158203125e-07,
+   "batch_isolation": 8.195638656616211e-08,
+   "grad_norm": {
+    "emb.weight": 0.05235617607831955,
+    "ident.weight": 0.01241947989910841,
+    "numerical.weight": 0.10753899067640305,
+    "residual.weight": 0.04558078944683075,
+    "actor_ctx.0.weight": 0.26470112800598145,
+    "value_ctx.0.weight": 0.2543158531188965,
+    "source.weight": 0.1915951818227768,
+    "target.weight": 0.19913306832313538,
+    "actor.weight": 0.24321231245994568,
+    "critic.weight": 0.2835101783275604,
+    "raw_input": 0.009266098029911518
+   }
+  },
+  "parameters": {
+   "total": 620611,
+   "embedding": 447840,
+   "non_embedding": 172771,
+   "observed_nonzero_derivatives": [
+    148675.0,
+    151017.4
+   ],
+   "referenced_embedding_dense_upper_bound_dense_MAC_p50_p95": [
+    [
+     7936.0,
+     9190.4
+    ],
+    [
+     179683.0,
+     180937.4
+    ],
+    [
+     1495424.0,
+     1810816.0
+    ]
+   ]
+  },
+  "ms": {
+   "1": [
+    [
+     0.34,
+     0.5
+    ],
+    [
+     1.45,
+     2.85
+    ]
+   ],
+   "8": [
+    [
+     0.81,
+     2.69
+    ],
+    [
+     4.09,
+     5.69
+    ]
+   ],
+   "32": [
+    [
+     2.72,
+     4.98
+    ],
+    [
+     13.61,
+     22.55
+    ]
+   ],
+   "train16_forward_backward_adam_ms": [
+    [
+     12.24,
+     19.97
+    ],
+    [
+     11.43,
+     36.06
+    ],
+    [
+     8.21,
+     31.84
+    ]
+   ]
+  }
+ },
+ "B2": {
+  "checks": {
+   "contrast": {
+    "block": 0.00016322731971740723,
+    "instance": 0.001770511269569397,
+    "ownership": 1.4252960681915283e-05,
+    "top": 0.0024738088250160217,
+    "discard": 0.001955881714820862,
+    "exhaust": 0.0020535439252853394,
+    "reward_2": 0.0052881985902786255
+   },
+   "actor_factorization": 4.76837158203125e-07,
+   "batch_isolation": 5.960464477539063e-08,
+   "grad_norm": {
+    "emb.weight": 0.05978931859135628,
+    "ident.weight": 0.013787416741251945,
+    "numerical.weight": 0.14039812982082367,
+    "residual.weight": 0.05459500104188919,
+    "actor_ctx.0.weight": 0.3253898024559021,
+    "value_ctx.0.weight": 0.30986663699150085,
+    "source.weight": 0.25695866346359253,
+    "target.weight": 0.2184721976518631,
+    "actor.weight": 0.3090873062610626,
+    "critic.weight": 0.340138703584671,
+    "memb.weight": 0.01445892546325922,
+    "mechanism.weight": 0.010826974175870419,
+    "raw_input": 0.009633596986532211
+   }
+  },
+  "parameters": {
+   "total": 628803,
+   "embedding": 456032,
+   "non_embedding": 172771,
+   "observed_nonzero_derivatives": [
+    154851.0,
+    158179.0
+   ],
+   "referenced_embedding_dense_upper_bound_dense_MAC_p50_p95": [
+    [
+     9488.0,
+     10979.2
+    ],
+    [
+     182259.0,
+     183750.2
+    ],
+    [
+     1495424.0,
+     1810816.0
+    ]
+   ]
+  },
+  "ms": {
+   "1": [
+    [
+     0.43,
+     0.8
+    ],
+    [
+     1.98,
+     3.16
+    ]
+   ],
+   "8": [
+    [
+     0.87,
+     2.34
+    ],
+    [
+     4.67,
+     6.25
+    ]
+   ],
+   "32": [
+    [
+     2.99,
+     5.95
+    ],
+    [
+     17.63,
+     34.52
+    ]
+   ],
+   "train16_forward_backward_adam_ms": [
+    [
+     9.17,
+     16.32
+    ],
+    [
+     10.03,
+     10.84
+    ],
+    [
+     6.64,
+     8.64
+    ]
+   ]
+  }
+ },
+ "C+2": {
+  "checks": {
+   "contrast": {
+    "block": 9.086728096008301e-05,
+    "instance": 0.001590639352798462,
+    "ownership": 0.0001436769962310791,
+    "top": 0.00367765873670578,
+    "discard": 0.0030040964484214783,
+    "exhaust": 0.0031054243445396423,
+    "reward_2": 0.005601257085800171
+   },
+   "actor_factorization": 2.384185791015625e-07,
+   "batch_isolation": 8.940696716308594e-08,
+   "grad_norm": {
+    "emb.weight": 0.09289906173944473,
+    "ident.weight": 0.01587696745991707,
+    "numerical.weight": 0.2472074180841446,
+    "residual.weight": 0.0844188779592514,
+    "actor_ctx.0.weight": 0.5212317705154419,
+    "value_ctx.0.weight": 0.3537485599517822,
+    "source.weight": 0.4267992079257965,
+    "target.weight": 0.2317969650030136,
+    "actor.weight": 0.40883272886276245,
+    "critic.weight": 0.3637455105781555,
+    "memb.weight": 0.027889100834727287,
+    "mechanism.weight": 0.02276933752000332,
+    "port.weight": 0.1291821151971817,
+    "gain": 0.008495131507515907,
+    "offset": 0.02327454648911953,
+    "free_scale": 5.5468877690145746e-05,
+    "raw_input": 0.01092693954706192
+   }
+  },
+  "parameters": {
+   "total": 687684,
+   "embedding": 456032,
+   "non_embedding": 231652,
+   "observed_nonzero_derivatives": [
+    159812.0,
+    163306.4
+   ],
+   "referenced_embedding_dense_upper_bound_dense_MAC_p50_p95": [
+    [
+     9488.0,
+     10979.2
+    ],
+    [
+     188932.0,
+     190663.2
+    ],
+    [
+     2188064.0,
+     2668960.0
+    ]
+   ]
+  },
+  "ms": {
+   "1": [
+    [
+     0.55,
+     2.32
+    ],
+    [
+     2.5,
+     4.07
+    ]
+   ],
+   "8": [
+    [
+     1.57,
+     3.57
+    ],
+    [
+     8.02,
+     10.81
+    ]
+   ],
+   "32": [
+    [
+     4.31,
+     6.32
+    ],
+    [
+     23.01,
+     31.29
+    ]
+   ],
+   "train16_forward_backward_adam_ms": [
+    [
+     20.91,
+     27.89
+    ],
+    [
+     19.75,
+     26.73
+    ],
+    [
+     10.53,
+     19.07
+    ]
+   ]
+  }
+ }
+}

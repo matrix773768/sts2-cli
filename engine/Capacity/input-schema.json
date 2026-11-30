@@ -1,0 +1,27 @@
+{
+  "schema": "rep/capacity-input-1",
+  "public_input": "rep/entities-2.0",
+  "role": "One row per observation-local entity, followed by one row per legal native menu entry",
+  "categorical": "kind, zone, identity, public ordered position, printed categories and keywords, kind-qualified enum values, opaque cost symbols, action verb and arguments",
+  "identity": "32-dimensional identity lookup separate from summed categorical bag, shared base embedding weights",
+  "numeric_layout": "24 kind-qualified columns, consecutive triples of scaled value, known flag, applicability flag",
+  "numeric_columns": [
+    "kind_field_0", "kind_field_1", "kind_field_2", "kind_field_3", "kind_field_4", "kind_field_5", "kind_field_6",
+    "kind_field_7", "kind_field_8", "kind_field_9", "kind_field_10", "kind_field_11", "kind_field_12",
+    "preview_damage", "preview_block", "printed_cost", "printed_damage", "printed_block",
+    "usual_draw_request", "energy_operand", "hp_loss_operand", "hit_count", "usual_other_hand_exhaust_count", "printed_self_exhaust"
+  ],
+  "units": {
+    "typed_public_fields": "signed v/8 up to absolute value 32, then sign(v)*(4+ln(abs(v)/32)); identifiers stay categorical",
+    "preview": "v/16, upgraded and instance-bound",
+    "printed_and_operands": "v/8, conditional quantities describe requests, not resolved outcomes",
+    "printed_self_exhaust": "0 or 1"
+  },
+  "masks": {"known_zero":[0,1,1],"unknown":[0,0,1],"inapplicable_or_channel_disabled":[0,0,0]},
+  "groups": ["run", "permanent_deck", "map_route_history", "player_hand_power", "enemy_and_power", "other_combat_piles", "candidates_and_choices"],
+  "bindings": "REP-2 parent/child and option links, signed local source and target with missing sentinel; offsets rebuilt per batch. Public unknown draw multiset has no position embedding.",
+  "forms": "REP-3A sorted card and power forms, shared across samples; form 0 is unknown, keeps identity",
+  "relations": "REP-3B directed public resource, event, modifier, movement, acquisition and availability channels; current and potential scopes stay distinct",
+  "architectures": {"A2":"public fields, printed forms and keywords","B2":"A2 with previews, known mechanism operands and sparse static forms","C+2":"B2 with free local interaction and one or two shared directed propagation rounds"},
+  "values": ["full_run","reserved_specialist"]
+}

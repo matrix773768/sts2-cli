@@ -5,6 +5,15 @@ use crate::entity_network::{
 };
 use std::{fs, path::Path};
 type Row = [f32; H];
+#[derive(Default)]
+pub struct Scratch {
+    result: Vec<[f32; 16]>,
+    logits: Vec<f32>,
+    hub: Vec<Row>,
+    count: Vec<f32>,
+    sum: Vec<Row>,
+    degree: Vec<usize>,
+}
 pub struct Cross {
     base: Model,
     gain: Vec<Row>,
@@ -36,8 +45,14 @@ impl Cross {
         }
     }
     fn free(&self, x: &mut [Row], focus: &[u32]) {
-        let mut result = vec![[0.; 16]; focus.len()];
-        let mut logits = vec![0.; focus.len()];
+        self.free_into(x, focus, &mut Scratch::default())
+    }
+    fn free_into(&self, x: &mut [Row], focus: &[u32], scratch: &mut Scratch) {
+        let result = &mut scratch.result;
+        result.clear();
+        result.resize(focus.len(), [0.; 16]);
+        let logits = &mut scratch.logits;
+        logits.resize(focus.len(), 0.);
         for (i, &q) in focus.iter().enumerate() {
             for (j, &k) in focus.iter().enumerate() {
                 logits[j] = (0..16)
@@ -48,7 +63,7 @@ impl Cross {
             }
             let max = logits.iter().copied().fold(f32::NEG_INFINITY, f32::max);
             let mut sum = 0.;
-            for l in &mut logits {
+            for l in logits.iter_mut() {
                 *l = (*l - max).exp();
                 sum += *l
             }
@@ -65,8 +80,15 @@ impl Cross {
         }
     }
     pub fn propagate(&self, x: &mut [Row], g: &Graph) {
-        let mut hub = vec![[0.; H]; g.kinds.len()];
-        let mut count = vec![0.; hub.len()];
+        self.propagate_into(x, g, &mut Scratch::default())
+    }
+    fn propagate_into(&self, x: &mut [Row], g: &Graph, scratch: &mut Scratch) {
+        let hub = &mut scratch.hub;
+        hub.clear();
+        hub.resize(g.kinds.len(), [0.; H]);
+        let count = &mut scratch.count;
+        count.clear();
+        count.resize(hub.len(), 0.);
         for &[s, k, c] in &g.send {
             let k = k as usize;
             count[k] += c as f32;
@@ -81,8 +103,12 @@ impl Cross {
                     .tanh();
             }
         }
-        let mut sum = vec![[0.; H]; x.len()];
-        let mut degree = vec![0usize; x.len()];
+        let sum = &mut scratch.sum;
+        sum.clear();
+        sum.resize(x.len(), [0.; H]);
+        let degree = &mut scratch.degree;
+        degree.clear();
+        degree.resize(x.len(), 0);
         for &[d, k] in &g.recv {
             degree[d as usize] += 1;
             for h in 0..H {
@@ -105,5 +131,21 @@ impl Cross {
             }
         });
         self.base.score(p, &hidden)
+    }
+    pub fn base(&self) -> &Model {
+        &self.base
+    }
+    pub fn interact_into(
+        &self,
+        rows: &mut [Row],
+        p: &Packed,
+        g: &Graph,
+        rounds: usize,
+        s: &mut Scratch,
+    ) {
+        self.free_into(rows, &p.focus, s);
+        for _ in 0..rounds {
+            self.propagate_into(rows, g, s)
+        }
     }
 }

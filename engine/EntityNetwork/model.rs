@@ -2,6 +2,8 @@ use super::prepare::{bias, Features, Packed, PREVIEW, TOKENS};
 use std::{fs, path::Path};
 pub const H: usize = 32;
 pub const GROUPS: usize = 7;
+#[path="reuse.rs"]
+pub mod reuse;
 type Row = [f32; H];
 fn add(dst: &mut Row, src: &Row, scale: f32) {
     for j in 0..H {

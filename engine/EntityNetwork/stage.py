@@ -25,7 +25,7 @@ def stage():
         assert hashlib.sha256((src/"entity_input"/filename).read_bytes()).hexdigest()==expected,filename
     module=src/"entity_network"
     module.mkdir(exist_ok=True)
-    for fname in ["prepare.rs","model.rs","mod.rs"]:
+    for fname in ["prepare.rs","model.rs","mod.rs","reuse.rs"]:
         shutil.copyfile(HERE/fname,module/fname)
     compiled=(OUT/"mechanisms.json").read_bytes()
     (module/"mechanisms.json").write_bytes(compiled)
