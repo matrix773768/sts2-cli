@@ -1,0 +1,199 @@
+{
+ "mode": "C+2",
+ "threads": 1,
+ "affinity": 1,
+ "performance_cores": [
+  1,
+  4,
+  16,
+  64
+ ],
+ "torch": "2.12.0+cpu",
+ "cuda": false,
+ "updates": [
+  {
+   "wall": 3.3256124000035925,
+   "native": 0.5787325999990571,
+   "collection": 0.8216643000050681,
+   "rollout_bytes": 7294643,
+   "learner": 2.491952399999718,
+   "export": 0.01199569999880623,
+   "peak": 551956480,
+   "admitted": 769,
+   "worker_peak_bytes": [
+    20955136
+   ],
+   "attempted": 769,
+   "valid": 18,
+   "episodes": 18,
+   "weights": "aa48f0a692087571c18819cffa09b050effb438cdc77cdb82133627808838a71",
+   "metrics": {
+    "policy": -0.002898148028180003,
+    "value_mse": 0.12927095592021942,
+    "entropy": 1.336788535118103,
+    "kl": 0.005057542584836483,
+    "parity": 2.384185791015625e-07,
+    "seconds": {
+     "prepare": 0.2390834999969229,
+     "collate": 0.11595650001254398,
+     "behavior_including_collate": 0.39994030000525527,
+     "forward_loss_including_collate": 0.8497349000099348,
+     "backward": 0.9555056000099285,
+     "clip": 0.005683299998054281,
+     "adam": 0.02661989998887293
+    }
+   },
+   "checkpoint": 0.02536790000158362
+  },
+  {
+   "wall": 2.98240770000848,
+   "native": 0.48751789999369066,
+   "collection": 0.6740151999983937,
+   "rollout_bytes": 8052622,
+   "learner": 2.296903000009479,
+   "export": 0.011489500000607222,
+   "peak": 561451008,
+   "admitted": 852,
+   "worker_peak_bytes": [
+    23670784
+   ],
+   "attempted": 852,
+   "valid": 20,
+   "episodes": 20,
+   "weights": "ee9e33e5d3706ddbcd279292bfb669f01dc411f59e9591078afe22c47496b7a0",
+   "metrics": {
+    "policy": -0.0005487750167958438,
+    "value_mse": 0.03261236846446991,
+    "entropy": 1.3043948411941528,
+    "kl": 0.0008751319837756455,
+    "parity": 2.384185791015625e-07,
+    "seconds": {
+     "prepare": 0.2081006999942474,
+     "collate": 0.10910420001891907,
+     "behavior_including_collate": 0.3536925000080373,
+     "forward_loss_including_collate": 0.7955370000272524,
+     "backward": 0.9038693999900715,
+     "clip": 0.004042700005811639,
+     "adam": 0.02302490001602564
+    }
+   },
+   "checkpoint": 0.020876399998087436
+  },
+  {
+   "wall": 2.9362186000071233,
+   "native": 0.43031509999127593,
+   "collection": 0.5955151000089245,
+   "rollout_bytes": 8051418,
+   "learner": 2.328916099999333,
+   "export": 0.011787399998866022,
+   "peak": 561451008,
+   "admitted": 871,
+   "worker_peak_bytes": [
+    23842816
+   ],
+   "attempted": 871,
+   "valid": 17,
+   "episodes": 17,
+   "weights": "5a5480f2648f4215be6f9d0aae724b122c7b7debe0584415632c6fb49baf3d58",
+   "metrics": {
+    "policy": -0.0006473083049058914,
+    "value_mse": 0.005540562327951193,
+    "entropy": 1.2823622226715088,
+    "kl": 0.0025468911044299603,
+    "parity": 2.384185791015625e-07,
+    "seconds": {
+     "prepare": 0.20944320000126027,
+     "collate": 0.11276230000657961,
+     "behavior_including_collate": 0.3953124999970896,
+     "forward_loss_including_collate": 0.8079610999848228,
+     "backward": 0.8779926999704912,
+     "clip": 0.005361299990909174,
+     "adam": 0.023757799994200468
+    }
+   },
+   "checkpoint": 0.0182935000048019
+  },
+  {
+   "wall": 3.215464399996563,
+   "native": 0.45884059999661986,
+   "collection": 0.7008758000010857,
+   "rollout_bytes": 8163472,
+   "learner": 2.5029850999999326,
+   "export": 0.011603499995544553,
+   "peak": 561451008,
+   "admitted": 855,
+   "worker_peak_bytes": [
+    24125440
+   ],
+   "attempted": 855,
+   "valid": 15,
+   "episodes": 15,
+   "weights": "a5120fbb3376bbee377a8c5468322e5ddffafe63ac7584a2d563b4b1816ba3e7",
+   "metrics": {
+    "policy": 0.00039532469236291945,
+    "value_mse": 0.0023923779372125864,
+    "entropy": 1.2764384746551514,
+    "kl": 0.008739608339965343,
+    "parity": 3.5762786865234375e-07,
+    "seconds": {
+     "prepare": 0.22054409999691416,
+     "collate": 0.12157590000424534,
+     "behavior_including_collate": 0.37838660000124946,
+     "forward_loss_including_collate": 0.8746325999527471,
+     "backward": 0.9931365999800619,
+     "clip": 0.003830499990726821,
+     "adam": 0.02292559998750221
+    }
+   },
+   "checkpoint": 0.019061600003624335
+  },
+  {
+   "wall": 3.1591189000027953,
+   "native": 0.4991992999712238,
+   "collection": 0.6685361999989254,
+   "rollout_bytes": 7858365,
+   "learner": 2.4799347999942256,
+   "export": 0.010647900009644218,
+   "peak": 561451008,
+   "admitted": 810,
+   "worker_peak_bytes": [
+    24317952
+   ],
+   "attempted": 810,
+   "valid": 20,
+   "episodes": 20,
+   "weights": "b873e37e5aba33a8405258d8551276af542315ce28698693ec0b4bea5aa4044c",
+   "metrics": {
+    "policy": -0.0051734265871346,
+    "value_mse": 0.0018168807728216052,
+    "entropy": 1.3476003408432007,
+    "kl": 0.004325666930526495,
+    "parity": 2.384185791015625e-07,
+    "seconds": {
+     "prepare": 0.22652039999957196,
+     "collate": 0.11882289999630302,
+     "behavior_including_collate": 0.37532069999724627,
+     "forward_loss_including_collate": 0.8800165999564342,
+     "backward": 0.9609511000162456,
+     "clip": 0.004622699983883649,
+     "adam": 0.023691099981078878
+    }
+   },
+   "checkpoint": 0.018979999993462116
+  }
+ ],
+ "workers": 1,
+ "micro": 192,
+ "unique_bags": false,
+ "evaluation_32_s": 0.3980430000083288,
+ "evaluation": {
+  "n": 32,
+  "floor": 1.0,
+  "wins": 0,
+  "act2": 0,
+  "boss1": 0,
+  "valid": 32,
+  "steps": 308,
+  "return_mean": 0.0005000000237487257
+ }
+}
