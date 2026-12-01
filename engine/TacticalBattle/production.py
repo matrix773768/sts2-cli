@@ -10,16 +10,16 @@ from learning import prior,credit,update
 from train_support import root_key
 from rollout import Rollout,Corpus,typed,transfer,FORMS
 
-def collect(w,groups,state,rng,mask):
+def collect(w,groups,state,rng,mask,observed=False,draw_factory=Draw):
     started=time.perf_counter()
-    draw=Draw(groups,state,rng)
+    draw=draw_factory(groups,state,rng)
     samples=[];pending=[];logs=[];futures=[];successes=defaultdict(list)
     prep_s=worker_s=0.
     with ThreadPoolExecutor(2) as pool:
         while len(samples)<4096:
             count=min(64,max(8,(4096-len(samples)+20)//21))
             jobs=[dict(**draw.get(),task="C",sample=True,rng=rng.getrandbits(63),prune=True,temperature=1.5,
-                       local=True,upgrade=True,labels=True) for _ in range(count)]
+                       local=True,upgrade=True,labels=not observed,observed=observed) for _ in range(count)]
             tick=time.perf_counter()
             rows,shards=run_jobs(w,jobs)
             worker_s+=time.perf_counter()-tick
@@ -33,10 +33,16 @@ def collect(w,groups,state,rng,mask):
                     if not r["valid"]:continue
                     ep=[reader.frame(mask) for _ in range(r["steps"])]
                     credit(ep,r)
-                    for row,y in zip(ep,r["labels"],strict=True):
-                        a=np.asarray(y,np.float32)
-                        if a.shape!=(row[1].m,6):raise ValueError("candidate alignment")
-                        row.append(a)
+                    targets=r["observed"] if observed else r["labels"]
+                    for row,y in zip(ep,targets,strict=True):
+                        if observed:
+                            status,values=y
+                            if len(values)!=7 or status not in (0,1,2,3):raise ValueError("observed transition")
+                            row.append((status,np.asarray(values,np.float32)))
+                        else:
+                            a=np.asarray(y,np.float32)
+                            if a.shape!=(row[1].m,6):raise ValueError("candidate alignment")
+                            row.append(a)
                         pending.append(row[1])
                     samples.extend(ep)
                     if len(pending)>=256:

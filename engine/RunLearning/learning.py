@@ -119,7 +119,7 @@ def center(spans):
                 for i,d in enumerate(reversed(rows)): d[8]-=.95**i*mean
     return report
 
-def update(heads,opt,data,sd,temperature,warm=False,*,corpus=None,candidate_loss=None):
+def update(heads,opt,data,sd,temperature,warm=False,*,corpus=None,candidate_loss=None,future_slots=None):
     net=heads.net
     for d in data:
         r=d[1]
@@ -185,7 +185,10 @@ def update(heads,opt,data,sd,temperature,warm=False,*,corpus=None,candidate_loss
                 aux=.25*F.binary_cross_entropy_with_logits(pred[:,0],y[:,0])+F.mse_loss(pred[:,1],y[:,1])
                 if len(y)>16:
                     with torch.no_grad(): sd.lerp_(y[:,2:].std(0,unbiased=False).clamp_min(.001),.01)
-                future=((heads.future[chosen[mask]]-y[:,2:])/sd).square().mean()
+                residual=(heads.future[chosen[mask]]-y[:,2:])/sd
+                if future_slots is not None:
+                    residual=residual[:,future_slots]
+                future=residual.square().mean()
             loss=.5*mse+.05*hl+aux+.05*future
             if candidate_loss is not None:
                 loss=loss+candidate_loss(heads,idx)

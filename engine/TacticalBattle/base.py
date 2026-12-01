@@ -85,9 +85,9 @@ class Battle(TacticalHeads):
                 elif self.rho>0 and not name.startswith(("memory.","mechanism_aux.","value","critic","classes.","outcome.")):train=False
             p.requires_grad_(train)
 
-def learner(arm,parent):
+def learner(arm,parent,head_type=Battle):
     db,net,_,_=boot("B2")
-    heads=Battle(net,arm)
+    heads=head_type(net,arm)
     missing,unexpected=net.load_state_dict(parent["model"],strict=False)
     assert not unexpected and set(missing)==(set() if "rep6b" in parent else {"mechanism_aux.weight","mechanism_aux.bias"})
     groups=[{"params":[p for k,p in net.named_parameters() if not k.startswith(("future.","readout.","memory.","mechanism_aux."))]},
