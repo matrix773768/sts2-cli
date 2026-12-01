@@ -32,7 +32,7 @@ def job_api():
         fn.restype,fn.argtypes=result,params
     return lib
 
-def launch(args,options):
+def launch(args,options,command=None):
     start=time.monotonic()
     kernel=job_api()
     job=kernel.CreateJobObjectW(None,None)
@@ -47,8 +47,9 @@ def launch(args,options):
         args.out.mkdir(exist_ok=True,parents=True)
         marker=args.out/"timing.json"
         previous=json.loads(marker.read_bytes())["elapsed"] if marker.exists() else 0.
-        command=[sys.executable,"-B",Path(__file__).with_name("train.py"),args.arm,"--out",args.out,
-                 "--wall-seconds",str(previous+args.wall_seconds),*options]
+        if command is None:
+            command=[sys.executable,"-B",Path(__file__).with_name("train.py"),args.arm,"--out",args.out,
+                     "--wall-seconds",str(previous+args.wall_seconds),*options]
         proc=subprocess.Popen(command)
         if not kernel.AssignProcessToJobObject(job,int(proc._handle)):
             error=ctypes.WinError(ctypes.get_last_error())

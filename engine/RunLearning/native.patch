@@ -1,0 +1,113 @@
+--- a/src/capacity/model.rs
++++ b/src/capacity/model.rs
+@@ -51,9 +51,12 @@
+             messages: Messages::default(),
+         }
+     }
++    pub fn run_phase(&mut self,p:&Packed,g:&Graph,outside:bool,temp:f32,audit:bool)->Prediction {
++        self.net.evaluate(p,g,Some(&mut self.slots),&mut self.messages,outside,temp,audit).0
++    }
+     pub fn profile(&mut self, p: &Packed, g: &Graph) -> (Prediction, Vec<Row>, [u64; 6]) {
+         self.net
+-            .evaluate(p, g, Some(&mut self.slots), &mut self.messages)
++            .evaluate(p, g, Some(&mut self.slots), &mut self.messages,false,1.,false)
+     }
+ }
+ #[derive(Default)]
+@@ -194,6 +197,14 @@
+     tgt: Linear<ROLE, 96>,
+     global: Linear<H, 96>,
+     actor: Linear<96, H>,
++    outside_actor: Linear<96,H>,
++    outside_logit: Linear<H,1>,
++    outside_critic: Linear<{2*H+RAW},H>,
++    outside_value: Linear<H,2>,
++    classes:Linear<H,384>,
++    outcome:Linear<H,2>,
++    future: Linear<H,5>,
++    readout: Linear<5,1>,
+     logit: Linear<H, 1>,
+     critic: Linear<{ 2 * H + RAW }, H>,
+     value: Linear<H, 2>,
+@@ -232,7 +243,7 @@
+                 .map(|v| f32::from_le_bytes(v.try_into().unwrap()))
+                 .collect(),
+         };
+-        let emb = w.rows("emb.weight", 13995);
++        let emb = w.rows("emb.weight", 14006);
+         let id = Linear::<32, H>::load(&w, "ident", true);
+         let mechanism = Linear::<M, H>::load(&w, "mechanism", false);
+         let start = Instant::now();
+@@ -279,6 +290,9 @@
+             tgt: l!("target", false),
+             global: l!("global_action", false),
+             actor: l!("actor", true),
++            outside_actor:l!("outside_actor",true), outside_logit:l!("outside_logit",true),
++            outside_critic:l!("outside_critic",true), outside_value:l!("outside_value",true),
++            classes:l!("classes",true),outcome:l!("outcome",true),future:l!("future",true), readout:l!("readout",true),
+             logit: l!("logit", true),
+             critic: l!("critic", true),
+             value: l!("value", true),
+@@ -398,14 +412,14 @@
+         self.profile(p, g).0
+     }
+     pub fn profile(&self, p: &Packed, g: &Graph) -> (Prediction, Vec<Row>, [u64; 6]) {
+-        self.evaluate(p, g, None, &mut Messages::default())
++        self.evaluate(p, g, None, &mut Messages::default(),false,1.,false)
+     }
+     fn evaluate(
+         &self,
+         p: &Packed,
+         g: &Graph,
+         mut reuse: Option<&mut Vec<BaseSlot>>,
+-        scratch: &mut Messages,
++        scratch: &mut Messages, outside:bool, temp:f32, audit:bool,
+     ) -> (Prediction, Vec<Row>, [u64; 6]) {
+         let mut ns = [0; 6];
+         let mut t = Instant::now();
+@@ -519,6 +533,7 @@
+         let mut tr = Roles::new(n);
+         let mut menu = [0.; H];
+         let mut logits = vec![];
++        let mut aux=vec![];
+         for (i, &[s, d, _]) in p.actions.iter().enumerate() {
+             let mut z = self.action.run(&cats[n + i]);
+             if let Ok(i) = usize::try_from(s) {
+@@ -528,9 +543,11 @@
+                 add(&mut z, tr.get(i, || self.tgt.run(&role(i))), 1.)
+             }
+             add(&mut z, &ac, 1.);
+-            let a = self.actor.run(&z.map(f32::tanh)).map(f32::tanh);
++            let a = (if outside {&self.outside_actor} else {&self.actor}).run(&z.map(f32::tanh)).map(f32::tanh);
+             add(&mut menu, &a, 1.);
+-            logits.push(self.logit.run(&a)[0]);
++            let future=self.future.run(&a);
++            if audit {aux.extend(future.map(|x|[x,0.]));}
++            logits.push(if outside {self.outside_logit.run(&a)[0]/temp} else {self.logit.run(&a)[0]+self.readout.run(&future)[0]});
+         }
+         let max = logits.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+         let mut prob: Vec<_> = logits.iter().map(|v| (v - max).exp()).collect();
+@@ -545,16 +562,19 @@
+         for z in &mut avg {
+             *z /= n.max(1) as f32
+         }
+-        let values = self
+-            .value
+-            .run(&self.critic.run(&concat(&[&vc, &menu, &avg])).map(f32::tanh));
++        let state=(if outside {&self.outside_critic} else {&self.critic}).run(&concat(&[&vc,&menu,&avg])).map(f32::tanh);
++        let values=(if outside {&self.outside_value} else {&self.value}).run(&state);
++        if audit {
++            aux.extend(self.classes.run(&state).map(|x|[x,0.]));
++            aux.extend(self.outcome.run(&state).map(|x|[x,0.]));
++        }
+         tick(&mut ns[5]);
+         (
+             Prediction {
+                 logits,
+                 prob,
+                 values,
+-                aux: vec![],
++                aux,
+             },
+             x,
+             ns,

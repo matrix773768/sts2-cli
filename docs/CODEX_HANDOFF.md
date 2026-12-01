@@ -1,5 +1,9 @@
 # Codex 交接
 
+## research/m1-rep 工作树
+
+REP-5 从 `7b26ccb` 及 REP-4B.1 ready-best 迁移，使用 v0.113.0 Rust 模拟器。训练、检查点身份、独立配对评测、未覆盖的动作预览和分叉命令集中在 [REP-5 报告](m1-rep-5-results.md)。既有 ready-best 保留在相邻 `rep4b1-work`；REP-5 工作产物位于相邻 `rep5-work`。继续运行前以归档 SHA-256 和恢复合同核对部署。C+2 等资源比较尚待独立运行。
+
 ## 当前基线
 
 - 仓库 `matrix773768/sts2-cli`，分支 `port/v0.113.1`。每次启动先执行 `git status -sb` 和 `git rev-parse HEAD`。稳定化起点为 `5043f95467ee88a9e41375c51278a651b93ad14d`。

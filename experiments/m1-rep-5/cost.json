@@ -1,0 +1,177 @@
+{
+  "history": 7962624,
+  "engineering": {
+    "trial": {
+      "warm": 4096,
+      "ppo": 4096,
+      "executed": 9851,
+      "prefix": 49611
+    },
+    "accept": {
+      "warm": 4096,
+      "ppo": 4096,
+      "executed": 9851,
+      "prefix": 49611
+    },
+    "gate": {
+      "warm": 4096,
+      "ppo": 8192,
+      "executed": 14954,
+      "prefix": 71827
+    },
+    "engineering": {
+      "warm": 4096,
+      "ppo": 8192,
+      "executed": 14954,
+      "prefix": 71827
+    }
+  },
+  "warm": 4096,
+  "warm_executed": 4785,
+  "warm_prefix": 25239,
+  "updates": 1340,
+  "ppo": 5488640,
+  "production_executed": 6701857,
+  "committed_elapsed": 11841.734999999986,
+  "best_step": 0,
+  "best_rank": [
+    0,
+    4,
+    21,
+    15.666666666666666
+  ],
+  "elapsed_at_best": 12.203999999997905,
+  "warm_rank": {
+    "step": 0,
+    "decisions": 0,
+    "n": 96,
+    "status": {
+      "Death": 95,
+      "Unresolved(\"CrystalSphereDigMenu\")": 1
+    },
+    "steps": 15778,
+    "mean_floor": 15.666666666666666,
+    "reach": [
+      96,
+      21,
+      4
+    ],
+    "seen": [
+      56,
+      8,
+      1,
+      1
+    ],
+    "passed": [
+      21,
+      4,
+      1,
+      0
+    ]
+  },
+  "median_update_s": 9.25,
+  "prefix": 28834243,
+  "dev_steps": 1761036,
+  "peak_cuda_bytes": 798761472,
+  "board_samples": 382,
+  "sampled_peak_board_mib": 1452,
+  "sampled_board_wh": 30.600124041666646,
+  "max_parity": 2.5391578674316406e-05,
+  "invocations": [
+    {
+      "reason": "wall budget",
+      "exit_code": 0,
+      "budget_s": 11850.0,
+      "elapsed_s": 11850.016000000003,
+      "pid": 5868,
+      "last_timing": null
+    }
+  ],
+  "fault": null,
+  "all_collected_natural": {
+    "n": 29526,
+    "status": {
+      "Death": 29390,
+      "Unresolved(\"CrystalSphereDigMenu\")": 136
+    },
+    "steps": 3837556,
+    "mean_floor": 12.644550565603197,
+    "reach": [
+      29526,
+      2628,
+      27
+    ],
+    "seen": [
+      12142,
+      303,
+      2,
+      0
+    ],
+    "passed": [
+      2628,
+      27,
+      0,
+      0
+    ]
+  },
+  "post_commit_natural": 22,
+  "classification": {
+    "3/elite": 2959,
+    "2/elite": 31933,
+    "1/elite": 5828,
+    "3/boss3": 948,
+    "1/boss1": 10895,
+    "2/regular": 20473,
+    "3/regular": 6872,
+    "2/boss2": 12358,
+    "3/boss4": 36
+  },
+  "coverage": {
+    "cost": {
+      "known": 18219077,
+      "unknown": 12490953
+    },
+    "end_turn_telegraph_after_block": {
+      "known": 5178390,
+      "unknown": 25531640
+    },
+    "defend_block": {
+      "known": 342288,
+      "unknown": 30367742
+    },
+    "after_defend_telegraph": {
+      "known": 342288,
+      "unknown": 30367742
+    },
+    "strike_hp_damage": {
+      "known": 333616,
+      "unknown": 30376414
+    },
+    "strike_lethal_target": {
+      "known": 333616,
+      "unknown": 30376414
+    },
+    "capped_heal": {
+      "known": 14481,
+      "unknown": 30695549
+    },
+    "offered_gold": {
+      "known": 458826,
+      "unknown": 30251204
+    },
+    "reflect_amount": {
+      "known": 333616,
+      "unknown": 30376414
+    },
+    "hand_strike_subtotal": {
+      "known": 333616,
+      "unknown": 30376414
+    },
+    "after_energy": {
+      "known": 826301,
+      "unknown": 29883729
+    }
+  },
+  "preview_ns_per_candidate": 265.62799189710984,
+  "preview_total_s": 8.1574436
+}

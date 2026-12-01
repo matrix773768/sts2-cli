@@ -1,0 +1,3107 @@
+{
+  "migration": {
+    "rows": {
+      "A": 533,
+      "C": 87
+    },
+    "max_error": {
+      "labels": 1.1920928955078125e-07,
+      "reward": 4.470348362317633e-10,
+      "gae": 1.1920928955078125e-07,
+      "logits": 9.5367431640625e-06,
+      "lp": 1.0768854881604284e-05,
+      "values": 2.0563602447509766e-06,
+      "probability": 3.3974647521972656e-06,
+      "migration": 1.9073486328125e-06,
+      "native_aux": 8.374452590942383e-06
+    },
+    "hidden": [
+      {
+        "hidden_test": true,
+        "rng": 2991,
+        "seed": 94000001,
+        "task": "C"
+      }
+    ],
+    "menus": 620,
+    "candidates": 2793,
+    "greedy_disagreements": 0
+  },
+  "trained": {
+    "rows": {
+      "A": 513,
+      "C": 89
+    },
+    "max_error": {
+      "labels": 1.1920928955078125e-07,
+      "reward": 4.470348362317633e-10,
+      "gae": 7.85418849957864e-08,
+      "logits": 7.62939453125e-06,
+      "lp": 9.155588479359267e-06,
+      "values": 2.9802322387695312e-06,
+      "probability": 1.8477439880371094e-06,
+      "native_aux": 7.573515176773071e-06
+    },
+    "hidden": [
+      {
+        "hidden_test": true,
+        "rng": 2991,
+        "seed": 94000001,
+        "task": "C"
+      }
+    ],
+    "menus": 602,
+    "candidates": 2584,
+    "greedy_disagreements": 0,
+    "controls": {
+      "nonfinite_rejected": true,
+      "nonfinite_gradient_rejected": true,
+      "kl_stop": {
+        "parity": 5.4836273193359375e-06,
+        "epochs": 1,
+        "steps": 4,
+        "metrics": {
+          "policy": 0.05615127346543378,
+          "mse": 2.203574443576344,
+          "class_ce": 3.0440087009505974,
+          "combat_aux": 1.5183393825526252,
+          "future_mse": 2.7879829834465966,
+          "entropy": 0.3737663866277549,
+          "grad_norm": 14.104074379930465,
+          "kl": 0.4484325341333744
+        },
+        "groups": {
+          "full_combat": {
+            "decisions": 1296,
+            "entropy": 0.39842774838577083,
+            "kl": 0.5060870796403172
+          },
+          "outside": {
+            "decisions": 756,
+            "entropy": 0.33742014693204686,
+            "kl": 0.2914886621647967
+          },
+          "specialist": {
+            "decisions": 356,
+            "entropy": 0.3611725193730901,
+            "kl": 0.5718294256990614
+          }
+        },
+        "peak_gpu_bytes": 616678912
+      }
+    }
+  },
+  "trajectories": {
+    "matches": 96,
+    "episodes": [
+      [
+        84700000,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        166,
+        "62852404dd57c8d8"
+      ],
+      [
+        84700001,
+        "Death",
+        8,
+        1,
+        [],
+        [],
+        85,
+        "a88dcc081106e2b5"
+      ],
+      [
+        84700002,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        149,
+        "af44c480bf6f2a32"
+      ],
+      [
+        84700003,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        155,
+        "9cc5b2ca9fb6654f"
+      ],
+      [
+        84700004,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        167,
+        "e1e31e3a034de9b5"
+      ],
+      [
+        84700005,
+        "Death",
+        20,
+        2,
+        [
+          1
+        ],
+        [
+          1
+        ],
+        222,
+        "9ab5e619131232e4"
+      ],
+      [
+        84700006,
+        "Death",
+        7,
+        1,
+        [],
+        [],
+        63,
+        "50b04f559bf30700"
+      ],
+      [
+        84700007,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        156,
+        "0450dbece8d2c6d4"
+      ],
+      [
+        84700008,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        172,
+        "742789428b87c40f"
+      ],
+      [
+        84700009,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        162,
+        "6c944d4640725679"
+      ],
+      [
+        84700010,
+        "Death",
+        28,
+        2,
+        [
+          1
+        ],
+        [
+          1
+        ],
+        261,
+        "5b0ed55871472796"
+      ],
+      [
+        84700011,
+        "Death",
+        12,
+        1,
+        [],
+        [],
+        105,
+        "494e8fd32542ea5e"
+      ],
+      [
+        84700012,
+        "Death",
+        23,
+        2,
+        [
+          1
+        ],
+        [
+          1
+        ],
+        276,
+        "5335189cffde6c14"
+      ],
+      [
+        84700013,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        145,
+        "e51251fdaa132ade"
+      ],
+      [
+        84700014,
+        "Death",
+        5,
+        1,
+        [],
+        [],
+        63,
+        "0458b65a6bf5b0fe"
+      ],
+      [
+        84700015,
+        "Death",
+        13,
+        1,
+        [],
+        [],
+        166,
+        "8400cac7537542e8"
+      ],
+      [
+        84700016,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        182,
+        "130b76855a974ae2"
+      ],
+      [
+        84700017,
+        "Death",
+        6,
+        1,
+        [],
+        [],
+        63,
+        "20c484db2bc20f98"
+      ],
+      [
+        84700018,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        147,
+        "6f4769ac2693b9aa"
+      ],
+      [
+        84700019,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        158,
+        "a5ced7a5adf578f4"
+      ],
+      [
+        84700020,
+        "Death",
+        14,
+        1,
+        [],
+        [],
+        114,
+        "316aa829714c299a"
+      ],
+      [
+        84700021,
+        "Death",
+        8,
+        1,
+        [],
+        [],
+        77,
+        "d5267d9c14635078"
+      ],
+      [
+        84700022,
+        "Death",
+        11,
+        1,
+        [],
+        [],
+        101,
+        "9bd223912f0e4d10"
+      ],
+      [
+        84700023,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        108,
+        "12e6718e2050036b"
+      ],
+      [
+        84700024,
+        "Death",
+        10,
+        1,
+        [],
+        [],
+        119,
+        "29a38738b5deb199"
+      ],
+      [
+        84700025,
+        "Death",
+        20,
+        2,
+        [
+          1
+        ],
+        [
+          1
+        ],
+        232,
+        "f4737d258a541099"
+      ],
+      [
+        84700026,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        154,
+        "c2e19297168de82b"
+      ],
+      [
+        84700027,
+        "Death",
+        10,
+        1,
+        [],
+        [],
+        105,
+        "b28d010718618645"
+      ],
+      [
+        84700028,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        183,
+        "e710237e47127dca"
+      ],
+      [
+        84700029,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        197,
+        "f90fb475bf4f9896"
+      ],
+      [
+        84700030,
+        "Death",
+        8,
+        1,
+        [],
+        [],
+        94,
+        "22b5c8d0c9b12d71"
+      ],
+      [
+        84700031,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        185,
+        "9f88f29d45fb9ed9"
+      ],
+      [
+        84700032,
+        "Death",
+        20,
+        2,
+        [
+          1
+        ],
+        [
+          1
+        ],
+        196,
+        "be164db9eab09d84"
+      ],
+      [
+        84700033,
+        "Death",
+        31,
+        2,
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        302,
+        "5f905eda03164728"
+      ],
+      [
+        84700034,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        170,
+        "a63317cfbcbdc08c"
+      ],
+      [
+        84700035,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        160,
+        "61d321819d111e0a"
+      ],
+      [
+        84700036,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        147,
+        "23a70d5a1870acf9"
+      ],
+      [
+        84700037,
+        "Death",
+        8,
+        1,
+        [],
+        [],
+        73,
+        "b2fb40df01c18e58"
+      ],
+      [
+        84700038,
+        "Death",
+        8,
+        1,
+        [],
+        [],
+        88,
+        "e07480f1cacb719c"
+      ],
+      [
+        84700039,
+        "Death",
+        7,
+        1,
+        [],
+        [],
+        61,
+        "420bc40286ebcb00"
+      ],
+      [
+        84700040,
+        "Death",
+        20,
+        2,
+        [
+          1
+        ],
+        [
+          1
+        ],
+        238,
+        "06532e18327d3db7"
+      ],
+      [
+        84700041,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        154,
+        "b324f7bad251ff24"
+      ],
+      [
+        84700042,
+        "Death",
+        20,
+        2,
+        [
+          1
+        ],
+        [
+          1
+        ],
+        233,
+        "06059d3682d44898"
+      ],
+      [
+        84700043,
+        "Death",
+        14,
+        1,
+        [],
+        [],
+        144,
+        "203adfe5051d92dd"
+      ],
+      [
+        84700044,
+        "Death",
+        25,
+        2,
+        [
+          1
+        ],
+        [
+          1
+        ],
+        255,
+        "974c3ba8d4ec4e1d"
+      ],
+      [
+        84700045,
+        "Death",
+        7,
+        1,
+        [],
+        [],
+        82,
+        "52faa651164f1c9e"
+      ],
+      [
+        84700046,
+        "Death",
+        7,
+        1,
+        [],
+        [],
+        67,
+        "d48e4fc8cc07d0da"
+      ],
+      [
+        84700047,
+        "Death",
+        12,
+        1,
+        [],
+        [],
+        87,
+        "bb2550c418acf089"
+      ],
+      [
+        84700048,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        195,
+        "49d2fec2592f30d4"
+      ],
+      [
+        84700049,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        152,
+        "cb6bd920f4c43a77"
+      ],
+      [
+        84700050,
+        "Death",
+        13,
+        1,
+        [],
+        [],
+        119,
+        "de7d8cea45f8a849"
+      ],
+      [
+        84700051,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        192,
+        "bace32487d74d0d8"
+      ],
+      [
+        84700052,
+        "Death",
+        31,
+        2,
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        312,
+        "917727db85910a74"
+      ],
+      [
+        84700053,
+        "Death",
+        7,
+        1,
+        [],
+        [],
+        84,
+        "6ce18714a211e061"
+      ],
+      [
+        84700054,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        147,
+        "bc0d9c42e6730a47"
+      ],
+      [
+        84700055,
+        "Death",
+        7,
+        1,
+        [],
+        [],
+        105,
+        "fa9fa4a08fac6dbc"
+      ],
+      [
+        84700056,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        187,
+        "a3d6af0be40a3f9e"
+      ],
+      [
+        84700057,
+        "Death",
+        5,
+        1,
+        [],
+        [],
+        72,
+        "42bddb1022a86299"
+      ],
+      [
+        84700058,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        176,
+        "6962b57d97a87874"
+      ],
+      [
+        84700059,
+        "Death",
+        8,
+        1,
+        [],
+        [],
+        113,
+        "301427e259841011"
+      ],
+      [
+        84700060,
+        "Death",
+        11,
+        1,
+        [],
+        [],
+        93,
+        "09d73224040af195"
+      ],
+      [
+        84700061,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        152,
+        "834edd7fc1eaa79e"
+      ],
+      [
+        84700062,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        180,
+        "5e00c2a018746ee6"
+      ],
+      [
+        84700063,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        212,
+        "820b350bde403dac"
+      ],
+      [
+        84700064,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        116,
+        "9b2b24bb96a3a868"
+      ],
+      [
+        84700065,
+        "Death",
+        31,
+        2,
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        368,
+        "81a51545344a2729"
+      ],
+      [
+        84700066,
+        "Death",
+        7,
+        1,
+        [],
+        [],
+        80,
+        "016202f1e9397a57"
+      ],
+      [
+        84700067,
+        "Death",
+        11,
+        1,
+        [],
+        [],
+        112,
+        "e50160ef7f5c8718"
+      ],
+      [
+        84700068,
+        "Death",
+        6,
+        1,
+        [],
+        [],
+        61,
+        "b5e10b500f4040e8"
+      ],
+      [
+        84700069,
+        "Death",
+        10,
+        1,
+        [],
+        [],
+        123,
+        "8fd0514ffd46edb5"
+      ],
+      [
+        84700070,
+        "Death",
+        7,
+        1,
+        [],
+        [],
+        80,
+        "0d0b8a462b09435e"
+      ],
+      [
+        84700071,
+        "Death",
+        6,
+        1,
+        [],
+        [],
+        79,
+        "5e640c54dd171714"
+      ],
+      [
+        84700072,
+        "Death",
+        31,
+        2,
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        288,
+        "0bd9aa1e456274dd"
+      ],
+      [
+        84700073,
+        "Death",
+        19,
+        2,
+        [
+          1
+        ],
+        [
+          1
+        ],
+        225,
+        "ad368cb0bf987861"
+      ],
+      [
+        84700074,
+        "Death",
+        31,
+        2,
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        241,
+        "abee025d69effea3"
+      ],
+      [
+        84700075,
+        "Death",
+        14,
+        1,
+        [],
+        [],
+        136,
+        "e35ffc4f2aba3833"
+      ],
+      [
+        84700076,
+        "Death",
+        8,
+        1,
+        [],
+        [],
+        100,
+        "9b4b1b43d29d692b"
+      ],
+      [
+        84700077,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        130,
+        "f00e2a46d090606c"
+      ],
+      [
+        84700078,
+        "Death",
+        14,
+        1,
+        [],
+        [],
+        184,
+        "a3593438f02c012e"
+      ],
+      [
+        84700079,
+        "Death",
+        31,
+        2,
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        244,
+        "e70c9090f7adf8f5"
+      ],
+      [
+        84700080,
+        "Death",
+        35,
+        3,
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        430,
+        "c248a42b83b3e601"
+      ],
+      [
+        84700081,
+        "Death",
+        8,
+        1,
+        [],
+        [],
+        85,
+        "ee64b64709be9d4c"
+      ],
+      [
+        84700082,
+        "Death",
+        6,
+        1,
+        [],
+        [],
+        68,
+        "823a380a0d4592c1"
+      ],
+      [
+        84700083,
+        "Death",
+        13,
+        1,
+        [],
+        [],
+        181,
+        "0db24d031c74cf0b"
+      ],
+      [
+        84700084,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        221,
+        "48eeec8707c43b44"
+      ],
+      [
+        84700085,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        179,
+        "914f032ca3633742"
+      ],
+      [
+        84700086,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        179,
+        "07c8486ee86c21ca"
+      ],
+      [
+        84700087,
+        "Death",
+        14,
+        1,
+        [],
+        [],
+        90,
+        "9647d290f43926e7"
+      ],
+      [
+        84700088,
+        "Death",
+        31,
+        2,
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        289,
+        "527d1f4a4fb5b64c"
+      ],
+      [
+        84700089,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        148,
+        "052a94729f0c0762"
+      ],
+      [
+        84700090,
+        "Death",
+        8,
+        1,
+        [],
+        [],
+        96,
+        "caca02a693be6695"
+      ],
+      [
+        84700091,
+        "Death",
+        37,
+        3,
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        434,
+        "05f7a45656959ad4"
+      ],
+      [
+        84700092,
+        "Death",
+        14,
+        1,
+        [],
+        [],
+        110,
+        "84c75136304920a0"
+      ],
+      [
+        84700093,
+        "Death",
+        27,
+        2,
+        [
+          1
+        ],
+        [
+          1
+        ],
+        243,
+        "6670a5f6bcf31ac8"
+      ],
+      [
+        84700094,
+        "Death",
+        13,
+        1,
+        [],
+        [],
+        131,
+        "329f5a0ea4ed2b0f"
+      ],
+      [
+        84700095,
+        "Death",
+        16,
+        1,
+        [
+          1
+        ],
+        [],
+        201,
+        "fe5169486fd49489"
+      ]
+    ]
+  },
+  "engineering_invocations": [
+    {
+      "reason": "trainer exit",
+      "exit_code": 75,
+      "budget_s": 180.0,
+      "elapsed_s": 21.48399999999674,
+      "pid": 30216,
+      "last_timing": null
+    },
+    {
+      "reason": "wall budget",
+      "exit_code": 0,
+      "budget_s": 3.0,
+      "elapsed_s": 3.0160000000032596,
+      "pid": 20264,
+      "last_timing": null
+    },
+    {
+      "reason": "trainer exit",
+      "exit_code": 0,
+      "budget_s": 120.0,
+      "elapsed_s": 12.437000000005355,
+      "pid": 37372,
+      "last_timing": null
+    }
+  ],
+  "production_fork_restore": {
+    "parent": {
+      "parent": "C:\\Users\\31830\\Documents\\ChatGPT\\Slay the Spire 2 AI\\rep5-work\\production\\best.pt",
+      "sha256": "a29e2a4d80d557c95f63caf620d87a550d98735698bcddd6d1f72a0828ca9642",
+      "step": 0,
+      "inherited_effective": 0
+    },
+    "exit": {
+      "reason": "trainer exit",
+      "exit_code": 0,
+      "budget_s": 90.0,
+      "elapsed_s": 16.95299999997951,
+      "pid": 38080,
+      "last_timing": null
+    },
+    "checkpoint_sha256": "a29e2a4d80d557c95f63caf620d87a550d98735698bcddd6d1f72a0828ca9642"
+  },
+  "recommended_latest_restore": {
+    "parent": {
+      "parent": "C:\\Users\\31830\\Documents\\ChatGPT\\Slay the Spire 2 AI\\sts2-rep\\experiments\\m1-rep-5\\latest.pt.gz",
+      "sha256": "ccb7d89b83c0fd49242a6e32749f86d16961049d80d3bf93cdbf632b2069c73a",
+      "step": 1340,
+      "inherited_effective": 5488640
+    },
+    "exit": {
+      "reason": "trainer exit",
+      "exit_code": 0,
+      "budget_s": 90.0,
+      "elapsed_s": 10.937999999994645,
+      "pid": 19968,
+      "last_timing": null
+    },
+    "checkpoint_sha256": "ccb7d89b83c0fd49242a6e32749f86d16961049d80d3bf93cdbf632b2069c73a"
+  },
+  "boundaries": {
+    "max_lambda_return_error": 8.881784197001252e-16,
+    "act_centering": {
+      "1": [
+        31,
+        2.36075
+      ],
+      "2": [
+        32,
+        2.36075
+      ]
+    },
+    "truncation_rejected": true
+  },
+  "exact_native_migration": {
+    "worlds": 8,
+    "menus": 938,
+    "candidates": 4187,
+    "max_error": {
+      "logits": 0.0,
+      "prob": 0.0,
+      "values": 0.0
+    },
+    "actions_match": true
+  },
+  "late_boss_suffix_checks": {
+    "rows": [
+      {
+        "seed": 94107536,
+        "rng": 72180001,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180002,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180003,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180004,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180005,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180006,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180007,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180008,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180009,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180010,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180011,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180012,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180013,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180014,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180015,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180016,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180017,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180018,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180019,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180020,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180021,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180022,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180023,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180024,
+        "status": "Death",
+        "steps": 18,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180025,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180026,
+        "status": "Death",
+        "steps": 20,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180027,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180028,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180029,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180030,
+        "status": "Death",
+        "steps": 20,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180031,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180032,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180033,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180034,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180035,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180036,
+        "status": "Death",
+        "steps": 18,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180037,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180038,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180039,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180040,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180041,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180042,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180043,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180044,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180045,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180046,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180047,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180048,
+        "status": "Death",
+        "steps": 18,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180049,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180050,
+        "status": "Death",
+        "steps": 20,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180051,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180052,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180053,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180054,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180055,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180056,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180057,
+        "status": "Death",
+        "steps": 35,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180058,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180059,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180060,
+        "status": "Death",
+        "steps": 18,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180061,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180062,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180063,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180064,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180065,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180066,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180067,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180068,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180069,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180070,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180071,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180072,
+        "status": "Death",
+        "steps": 20,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180073,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180074,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180075,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180076,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180077,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180078,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180079,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180080,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180081,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180082,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180083,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180084,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180085,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180086,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180087,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180088,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180089,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180090,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180091,
+        "status": "Death",
+        "steps": 35,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180092,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180093,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180094,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180095,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180096,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180097,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180098,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180099,
+        "status": "Death",
+        "steps": 35,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180100,
+        "status": "Death",
+        "steps": 20,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180101,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180102,
+        "status": "Death",
+        "steps": 18,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180103,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180104,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180105,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180106,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180107,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180108,
+        "status": "Death",
+        "steps": 18,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180109,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180110,
+        "status": "Death",
+        "steps": 17,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180111,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180112,
+        "status": "Death",
+        "steps": 18,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180113,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180114,
+        "status": "Death",
+        "steps": 18,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180115,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180116,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180117,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180118,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180119,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180120,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180121,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180122,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180123,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180124,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180125,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180126,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107536,
+        "rng": 72180127,
+        "status": "Death",
+        "steps": 30,
+        "boss": [
+          3
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 45,
+        "start_floor": 45,
+        "expected": 0.0
+      },
+      {
+        "seed": 94107907,
+        "rng": 72180128,
+        "status": "Death",
+        "steps": 19,
+        "boss": [
+          4
+        ],
+        "pass": [],
+        "reward": 0.0,
+        "floor": 46,
+        "start_floor": 46,
+        "expected": 0.0
+      }
+    ],
+    "seconds": 9.60899999999674,
+    "decisions": 3146,
+    "prefix_steps": 86848
+  },
+  "engineering_checkpoints": {
+    "best.pt": "1b7d015b5c4af488631fca04afcbaa0d67bfe846e695d463aacb988ed1157f7a",
+    "latest.pt": "2bad82f4e9e254a8d931a6a5007c7b14a8bcfe823743c0fd2e0b3d5e7d6d8a9a",
+    "start.pt": "1b7d015b5c4af488631fca04afcbaa0d67bfe846e695d463aacb988ed1157f7a"
+  }
+}
