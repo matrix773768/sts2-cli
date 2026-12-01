@@ -119,7 +119,7 @@ def center(spans):
                 for i,d in enumerate(reversed(rows)): d[8]-=.95**i*mean
     return report
 
-def update(heads,opt,data,sd,temperature,warm=False):
+def update(heads,opt,data,sd,temperature,warm=False,*,corpus=None,candidate_loss=None):
     net=heads.net
     for d in data:
         r=d[1]
@@ -128,7 +128,8 @@ def update(heads,opt,data,sd,temperature,warm=False):
         if (not 0<=d[4]<r.m or (np.diff(r.act[:,2])<=0).any() or r.act[0,2]<0 or
             ((r.act[:,:2]!=np.iinfo(np.int32).min)&((r.act[:,:2]<0)|(r.act[:,:2]>=r.n))).any()):
             raise ValueError("physical menu binding")
-    corpus=Rollout([d[1] for d in data],net.mode,"cuda",True,False)
+    if corpus is None:
+        corpus=Rollout([d[1] for d in data],net.mode,"cuda",True,False)
     def tensor(a):return torch.as_tensor(a,device="cuda")
     group=tensor([2 if d[9]=="C" else int(d[0][0]!=prior.COMBAT) for d in data])
     act=tensor([d[4] for d in data])
@@ -186,6 +187,8 @@ def update(heads,opt,data,sd,temperature,warm=False):
                     with torch.no_grad(): sd.lerp_(y[:,2:].std(0,unbiased=False).clamp_min(.001),.01)
                 future=((heads.future[chosen[mask]]-y[:,2:])/sd).square().mean()
             loss=.5*mse+.05*hl+aux+.05*future
+            if candidate_loss is not None:
+                loss=loss+candidate_loss(heads,idx)
             if not warm: loss=loss+pg-(ent*torch.where(g==1,.05,.01)).mean()
             loss.backward()
             gn=nn.utils.clip_grad_norm_(net.parameters(),1.,error_if_nonfinite=True)
