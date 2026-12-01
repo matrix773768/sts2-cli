@@ -13,3 +13,15 @@ obj/
 .obsidian/
 logs/
 saves/*
+
+# Large research assets live under STS2_ASSET_ROOT. Scope new defaults to future runs.
+/sts2-assets/
+/target/
+**/__pycache__/
+/experiments/**/*.pt
+/experiments/**/*.pt.gz
+/experiments/**/*.jsonl*
+/experiments/**/target/
+/experiments/**/*.safetensors
+/experiments/**/rollout*.bin
+/experiments/**/capacity.bin

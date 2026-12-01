@@ -1,5 +1,9 @@
 # Codex 交接
 
+## research/m1-rep-7a 工作树
+
+REP-7A 冻结于 REP-6B 完成提交 8470099。512 个自然状态上的 128 转移预算得到 400 个 D2+、188 个 D3+ 组合候选。外置训练库 rep7a-certified-v2 可供独立辅助 minibatch 读取。下一步等待 REP-7B 正式授权。[研究结果](m1-rep-7a-results.md) · [资产管理](research-asset-management.md)
+
 ## research/m1-rep 工作树
 
 REP-6B 正式训练已停止。R0 和 R3 分别完成 346 和 301 次更新，各用满原定 1,800 秒；第 300 次更新用于等有效决策比较。R1、R2 按用户指令分别暂停于第 190、13 次更新，已取消的预算留给下一阶段。等墙钟、共同战斗根、同动作序列重放和 A10 新开局结果见[研究报告](m1-rep-6b-results.md)，全部正式检查点见[恢复索引](../experiments/m1-rep-6b/archives.json)。后续工作等待研究决策。

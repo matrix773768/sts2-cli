@@ -5,11 +5,11 @@ from base import *
 from with_rare import contract
 from runner import seal
 
-def restore(arm,which,dest):
+def restore(arm,which,dest,packed=None):
     if dest.exists() and any(dest.iterdir()):raise ValueError("choose an empty recovery directory")
     dest.mkdir(exist_ok=True,parents=True)
     item=read(OUT/"archives.json")["arms"][arm][which]
-    packed=OUT/item["file"]
+    packed=packed if packed is not None else OUT/item["file"]
     if file_hash(packed)!=item["gzip"]:raise ValueError("archive hash")
     raw=gzip.decompress(packed.read_bytes())
     if hashlib.sha256(raw).hexdigest()!=item["raw"]:raise ValueError("checkpoint hash")
@@ -25,4 +25,5 @@ def restore(arm,which,dest):
                 optimizer_states=len(opt.state),sha=item["raw"])
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("arm",choices=ARMS);p.add_argument("which");p.add_argument("out",type=Path)
-    args=p.parse_args();print(json.dumps(restore(args.arm,args.which,args.out),ensure_ascii=False))
+    p.add_argument("--archive",type=Path,help="external sealed checkpoint with the indexed gzip hash")
+    args=p.parse_args();print(json.dumps(restore(args.arm,args.which,args.out,args.archive),ensure_ascii=False))
