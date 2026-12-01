@@ -1,5 +1,9 @@
 # Codex 交接
 
+## research/m1-rep-7a1 工作树
+
+REP-7A.1 从 39baaa8 冻结。512 个自然根、每根 128 转移的 D2+/D3+ 分别为 401/2,817 和 189/2,817。全身撞击的公开伤害预览正常，40 格挡时 R3 将可击杀的最佳全身撞击排第 7。复放、模型数值通路和外置资产入口见[研究报告](m1-rep-7a1-results.md)。下一步等待 REP-7B 训练授权。
+
 ## research/m1-rep-7a 工作树
 
 REP-7A 冻结于 REP-6B 完成提交 8470099。512 个自然状态上的 128 转移预算得到 400 个 D2+、188 个 D3+ 组合候选。外置训练库 rep7a-certified-v2 可供独立辅助 minibatch 读取。下一步等待 REP-7B 正式授权。[研究结果](m1-rep-7a-results.md) · [资产管理](research-asset-management.md)

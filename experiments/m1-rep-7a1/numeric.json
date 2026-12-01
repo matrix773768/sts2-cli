@@ -1,0 +1,3295 @@
+{
+  "REP5": {
+    "weights": "dac56d11321f0f8f9050a375df1bc4462756fda3b3dd6b60897b27d1683760c2",
+    "detail": {
+      "path": "experiment-logs/rep7a1/numeric-1796129587307159600/REP5/activations.json",
+      "size": 407921,
+      "sha256": "e57c4408a9c8190f764ae11854c1e6f13f4da9c65668f6e0fb132a6639c24291"
+    },
+    "episodes": {
+      "path": "experiment-logs/rep7a1/numeric-1796129587307159600/REP5/episodes.json",
+      "size": 17020018,
+      "sha256": "d745e7e56aa33ed23d74d97cc7fb77504d8485146e8a2e37bf3d8eb2ba3d976f"
+    },
+    "packed": {
+      "path": "experiment-logs/rep7a1/numeric-1796129587307159600/REP5/rollout.bin",
+      "size": 895843,
+      "sha256": "90632b6f7868adfe884880fdc2c7055a3b2819116a5f0c1a084f133f47400634"
+    },
+    "states": {
+      "BodySlam-5": {
+        "block": 40,
+        "energy": 1,
+        "enemy_hp": [
+          25,
+          25,
+          21
+        ],
+        "instance": 0,
+        "preview": [
+          2.5,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            2.5
+          ]
+        ],
+        "src": 120,
+        "tgt": 131,
+        "ix": 13,
+        "delta": {
+          "source_numeric": 6.276248956316525,
+          "target_numeric": 0.0,
+          "logit": 0.3976583480834961,
+          "vs_end": 0.32943153381347656,
+          "vs_best_other": 0.39576053619384766
+        },
+        "native_logit_max_error": 4.291534423828125e-06,
+        "numeric_rows": 135,
+        "known": 388,
+        "applicable": 619,
+        "response": {
+          "observed": {
+            "chosen": 6.7786478996276855,
+            "vs_end": 13.661624908447266,
+            "vs_best_other": -11.754026889801025,
+            "best_focus_margin": 0.6069679260253906,
+            "rank": 12,
+            "aux": null
+          },
+          "preview_0": {
+            "chosen": 6.3809895515441895,
+            "vs_end": 13.332193374633789,
+            "vs_best_other": -12.149787425994873,
+            "best_focus_margin": 0.5951671600341797,
+            "rank": 12,
+            "aux": null
+          },
+          "preview_10": {
+            "chosen": 6.429835319519043,
+            "vs_end": 13.361361026763916,
+            "vs_best_other": -12.10149097442627,
+            "best_focus_margin": 0.6082038879394531,
+            "rank": 12,
+            "aux": null
+          },
+          "preview_20": {
+            "chosen": 6.499486446380615,
+            "vs_end": 13.412463665008545,
+            "vs_best_other": -12.032354831695557,
+            "best_focus_margin": 0.6117172241210938,
+            "rank": 12,
+            "aux": null
+          },
+          "preview_40": {
+            "chosen": 6.7786478996276855,
+            "vs_end": 13.661624908447266,
+            "vs_best_other": -11.754026889801025,
+            "best_focus_margin": 0.6069679260253906,
+            "rank": 12,
+            "aux": null
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -4.3829755783081055,
+          "target_hp_6": -4.328341484069824,
+          "target_hp_7": -4.279411315917969,
+          "target_block_0": -11.754026889801025,
+          "target_block_6": -11.645831108093262,
+          "energy_0": -11.752841472625732,
+          "energy_1": -11.754026889801025,
+          "energy_2": -11.755172729492188
+        },
+        "action": "PlayCard { hand_idx: 6, target: Some(1) }"
+      },
+      "BodySlam-12": {
+        "block": 0,
+        "energy": 3,
+        "enemy_hp": [
+          0,
+          25,
+          3
+        ],
+        "instance": 0,
+        "preview": [
+          0.0,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.0
+          ]
+        ],
+        "src": 125,
+        "tgt": 139,
+        "ix": 6,
+        "delta": {
+          "source_numeric": 6.276248956316525,
+          "target_numeric": 0.0,
+          "logit": 2.9144654273986816,
+          "vs_end": 2.5952582359313965,
+          "vs_best_other": 2.8860154151916504
+        },
+        "native_logit_max_error": 3.814697265625e-06,
+        "numeric_rows": 143,
+        "known": 391,
+        "applicable": 620,
+        "response": {
+          "observed": {
+            "chosen": 7.351069927215576,
+            "vs_end": 10.438295841217041,
+            "vs_best_other": -14.607412815093994,
+            "best_focus_margin": -1.4991950988769531,
+            "rank": 7,
+            "aux": null
+          },
+          "preview_0": {
+            "chosen": 7.351069927215576,
+            "vs_end": 10.438295841217041,
+            "vs_best_other": -14.607412815093994,
+            "best_focus_margin": -1.4991950988769531,
+            "rank": 7,
+            "aux": null
+          },
+          "preview_10": {
+            "chosen": 7.927290916442871,
+            "vs_end": 10.9169340133667,
+            "vs_best_other": -14.039973258972168,
+            "best_focus_margin": -1.503396987915039,
+            "rank": 7,
+            "aux": null
+          },
+          "preview_20": {
+            "chosen": 8.601142883300781,
+            "vs_end": 11.498893976211548,
+            "vs_best_other": -13.374359130859375,
+            "best_focus_margin": -1.510498046875,
+            "rank": 7,
+            "aux": null
+          },
+          "preview_40": {
+            "chosen": 10.265535354614258,
+            "vs_end": 13.033554077148438,
+            "vs_best_other": -11.721397399902344,
+            "best_focus_margin": -1.521566390991211,
+            "rank": 7,
+            "aux": null
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -8.834572792053223,
+          "target_hp_6": -8.903728485107422,
+          "target_hp_7": -8.971704483032227,
+          "target_block_0": -14.607412815093994,
+          "target_block_6": -15.159449100494385,
+          "energy_0": -14.536786079406738,
+          "energy_1": -14.562065601348877,
+          "energy_2": -14.586151599884033
+        },
+        "action": "PlayCard { hand_idx: 4, target: Some(1) }"
+      },
+      "BodySlam-13": {
+        "block": 6,
+        "energy": 2,
+        "enemy_hp": [
+          0,
+          25,
+          3
+        ],
+        "instance": 0,
+        "preview": [
+          0.375,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.375
+          ]
+        ],
+        "src": 125,
+        "tgt": 140,
+        "ix": 5,
+        "delta": {
+          "source_numeric": 6.276248956316525,
+          "target_numeric": 0.0,
+          "logit": 2.918550491333008,
+          "vs_end": 2.8147218227386475,
+          "vs_best_other": 2.9107437133789062
+        },
+        "native_logit_max_error": 3.814697265625e-06,
+        "numeric_rows": 144,
+        "known": 391,
+        "applicable": 620,
+        "response": {
+          "observed": {
+            "chosen": 10.353626251220703,
+            "vs_end": 13.574744701385498,
+            "vs_best_other": -11.670343399047852,
+            "best_focus_margin": -1.3949527740478516,
+            "rank": 6,
+            "aux": null
+          },
+          "preview_0": {
+            "chosen": 10.031251907348633,
+            "vs_end": 13.262981176376343,
+            "vs_best_other": -11.991889953613281,
+            "best_focus_margin": -1.4301185607910156,
+            "rank": 6,
+            "aux": null
+          },
+          "preview_10": {
+            "chosen": 10.62193489074707,
+            "vs_end": 13.834165096282959,
+            "vs_best_other": -11.40273666381836,
+            "best_focus_margin": -1.3661613464355469,
+            "rank": 6,
+            "aux": null
+          },
+          "preview_20": {
+            "chosen": 11.44310188293457,
+            "vs_end": 14.627977132797241,
+            "vs_best_other": -10.58371353149414,
+            "best_focus_margin": -1.2748985290527344,
+            "rank": 6,
+            "aux": null
+          },
+          "preview_40": {
+            "chosen": 12.94980239868164,
+            "vs_end": 16.07770299911499,
+            "vs_best_other": -9.081146240234375,
+            "best_focus_margin": -1.0326900482177734,
+            "rank": 6,
+            "aux": null
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -7.841621398925781,
+          "target_hp_6": -7.772663116455078,
+          "target_hp_7": -7.710193634033203,
+          "target_block_0": -11.670343399047852,
+          "target_block_6": -12.12162971496582,
+          "energy_0": -11.662090301513672,
+          "energy_1": -11.666616439819336,
+          "energy_2": -11.670343399047852
+        },
+        "action": "PlayCard { hand_idx: 3, target: Some(1) }"
+      },
+      "BodySlam-14": {
+        "block": 6,
+        "energy": 1,
+        "enemy_hp": [
+          0,
+          25,
+          0
+        ],
+        "instance": 0,
+        "preview": [
+          0.375,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.375
+          ]
+        ],
+        "src": 125,
+        "tgt": 141,
+        "ix": 2,
+        "delta": {
+          "source_numeric": 6.276248956316525,
+          "target_numeric": 0.0,
+          "logit": 0.5883712768554688,
+          "vs_end": 0.6589012145996094,
+          "vs_best_other": 0.60174560546875
+        },
+        "native_logit_max_error": 3.814697265625e-06,
+        "numeric_rows": 145,
+        "known": 391,
+        "applicable": 620,
+        "response": {
+          "observed": {
+            "chosen": 10.723286628723145,
+            "vs_end": 13.47455096244812,
+            "vs_best_other": -2.817342758178711,
+            "best_focus_margin": -2.817342758178711,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_0": {
+            "chosen": 10.702617645263672,
+            "vs_end": 13.445775747299194,
+            "vs_best_other": -2.839777946472168,
+            "best_focus_margin": -2.839777946472168,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_10": {
+            "chosen": 10.736921310424805,
+            "vs_end": 13.493386268615723,
+            "vs_best_other": -2.8025312423706055,
+            "best_focus_margin": -2.8025312423706055,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_20": {
+            "chosen": 10.790311813354492,
+            "vs_end": 13.561115026473999,
+            "vs_best_other": -2.746013641357422,
+            "best_focus_margin": -2.746013641357422,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_40": {
+            "chosen": 11.29098892211914,
+            "vs_end": 14.104676961898804,
+            "vs_best_other": -2.238032341003418,
+            "best_focus_margin": -2.238032341003418,
+            "rank": 2,
+            "aux": null
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -0.5052871704101562,
+          "target_hp_6": -0.3349132537841797,
+          "target_hp_7": -0.2094135284423828,
+          "target_block_0": -2.817342758178711,
+          "target_block_6": -2.200408935546875,
+          "energy_0": -2.820775032043457,
+          "energy_1": -2.817342758178711,
+          "energy_2": -2.813807487487793
+        },
+        "action": "PlayCard { hand_idx: 2, target: Some(1) }"
+      },
+      "BodySlam-15": {
+        "block": 6,
+        "energy": 3,
+        "enemy_hp": [
+          0,
+          25,
+          0
+        ],
+        "instance": 0,
+        "preview": [
+          0.375,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.375
+          ]
+        ],
+        "src": 126,
+        "tgt": 142,
+        "ix": 2,
+        "delta": {
+          "source_numeric": 6.276248956316525,
+          "target_numeric": 0.0,
+          "logit": 0.5677824020385742,
+          "vs_end": 0.6791448593139648,
+          "vs_best_other": 0.5805416107177734
+        },
+        "native_logit_max_error": 2.86102294921875e-06,
+        "numeric_rows": 146,
+        "known": 391,
+        "applicable": 620,
+        "response": {
+          "observed": {
+            "chosen": 10.740708351135254,
+            "vs_end": 13.77470350265503,
+            "vs_best_other": -2.80618953704834,
+            "best_focus_margin": -2.80618953704834,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_0": {
+            "chosen": 10.72134017944336,
+            "vs_end": 13.747328281402588,
+            "vs_best_other": -2.826504707336426,
+            "best_focus_margin": -2.826504707336426,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_10": {
+            "chosen": 10.753439903259277,
+            "vs_end": 13.793777465820312,
+            "vs_best_other": -2.7927236557006836,
+            "best_focus_margin": -2.7927236557006836,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_20": {
+            "chosen": 10.80380630493164,
+            "vs_end": 13.865234851837158,
+            "vs_best_other": -2.7399520874023438,
+            "best_focus_margin": -2.7399520874023438,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_40": {
+            "chosen": 11.289122581481934,
+            "vs_end": 14.426473140716553,
+            "vs_best_other": -2.2459630966186523,
+            "best_focus_margin": -2.2459630966186523,
+            "rank": 2,
+            "aux": null
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -0.2378826141357422,
+          "target_hp_6": -0.15686702728271484,
+          "target_hp_7": -0.12078094482421875,
+          "target_block_0": -2.80618953704834,
+          "target_block_6": -2.216670036315918,
+          "energy_0": -2.8031091690063477,
+          "energy_1": -2.8043718338012695,
+          "energy_2": -2.8054094314575195
+        },
+        "action": "PlayCard { hand_idx: 2, target: Some(1) }"
+      },
+      "BodySlam-16": {
+        "block": 6,
+        "energy": 2,
+        "enemy_hp": [
+          0,
+          19,
+          0
+        ],
+        "instance": 0,
+        "preview": [
+          0.375,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.375
+          ]
+        ],
+        "src": 126,
+        "tgt": 143,
+        "ix": 1,
+        "delta": {
+          "source_numeric": 6.276248956316525,
+          "target_numeric": 0.0,
+          "logit": 0.4766569137573242,
+          "vs_end": 0.4872913360595703,
+          "vs_best_other": 0.5040738582611084
+        },
+        "native_logit_max_error": 9.5367431640625e-07,
+        "numeric_rows": 147,
+        "known": 391,
+        "applicable": 620,
+        "response": {
+          "observed": {
+            "chosen": 8.318680763244629,
+            "vs_end": 10.756136417388916,
+            "vs_best_other": 6.780398607254028,
+            "best_focus_margin": 6.780398607254028,
+            "rank": 1,
+            "aux": null
+          },
+          "preview_0": {
+            "chosen": 8.233407020568848,
+            "vs_end": 10.669607162475586,
+            "vs_best_other": 6.690268874168396,
+            "best_focus_margin": 6.690268874168396,
+            "rank": 1,
+            "aux": null
+          },
+          "preview_10": {
+            "chosen": 8.371426582336426,
+            "vs_end": 10.810010194778442,
+            "vs_best_other": 6.836615204811096,
+            "best_focus_margin": 6.836615204811096,
+            "rank": 1,
+            "aux": null
+          },
+          "preview_20": {
+            "chosen": 8.498002052307129,
+            "vs_end": 10.939812898635864,
+            "vs_best_other": 6.9714096784591675,
+            "best_focus_margin": 6.9714096784591675,
+            "rank": 1,
+            "aux": null
+          },
+          "preview_40": {
+            "chosen": 8.710063934326172,
+            "vs_end": 11.156898498535156,
+            "vs_best_other": 7.194342732429504,
+            "best_focus_margin": 7.194342732429504,
+            "rank": 1,
+            "aux": null
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": 11.1203054189682,
+          "target_hp_6": 11.134318232536316,
+          "target_hp_7": 11.190177202224731,
+          "target_block_0": 6.780398607254028,
+          "target_block_6": 6.336981534957886,
+          "energy_0": 6.795096516609192,
+          "energy_1": 6.788281559944153,
+          "energy_2": 6.780398607254028
+        },
+        "action": "PlayCard { hand_idx: 1, target: Some(1) }"
+      },
+      "BodySlam-19": {
+        "block": 0,
+        "energy": 3,
+        "enemy_hp": [
+          0,
+          13,
+          0
+        ],
+        "instance": 0,
+        "preview": [
+          0.0,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.0
+          ]
+        ],
+        "src": 128,
+        "tgt": 143,
+        "ix": 0,
+        "delta": {
+          "source_numeric": 6.276248956316525,
+          "target_numeric": 0.0,
+          "logit": 1.0302705764770508,
+          "vs_end": 1.026651382446289,
+          "vs_best_other": 1.0303936004638672
+        },
+        "native_logit_max_error": 1.3113021850585938e-06,
+        "numeric_rows": 147,
+        "known": 368,
+        "applicable": 583,
+        "response": {
+          "observed": {
+            "chosen": 12.562142372131348,
+            "vs_end": 14.936915636062622,
+            "vs_best_other": -2.2169313430786133,
+            "best_focus_margin": -2.2169313430786133,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_0": {
+            "chosen": 12.562142372131348,
+            "vs_end": 14.936915636062622,
+            "vs_best_other": -2.2169313430786133,
+            "best_focus_margin": -2.2169313430786133,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_10": {
+            "chosen": 12.6425199508667,
+            "vs_end": 15.01663088798523,
+            "vs_best_other": -2.136528968811035,
+            "best_focus_margin": -2.136528968811035,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_20": {
+            "chosen": 12.769004821777344,
+            "vs_end": 15.142271995544434,
+            "vs_best_other": -2.010014533996582,
+            "best_focus_margin": -2.010014533996582,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_40": {
+            "chosen": 13.592412948608398,
+            "vs_end": 15.963567018508911,
+            "vs_best_other": -1.186537742614746,
+            "best_focus_margin": -1.186537742614746,
+            "rank": 2,
+            "aux": null
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -2.3020458221435547,
+          "target_hp_6": -2.32491397857666,
+          "target_hp_7": -2.341691017150879,
+          "target_block_0": -2.2169313430786133,
+          "target_block_6": -2.0757837295532227,
+          "energy_0": -2.216062545776367,
+          "energy_1": -2.216398239135742,
+          "energy_2": -2.2166872024536133
+        },
+        "action": "PlayCard { hand_idx: 0, target: Some(1) }"
+      },
+      "PerfectedStrike": {
+        "block": 0,
+        "energy": 2,
+        "enemy_hp": [
+          15,
+          35,
+          3
+        ],
+        "instance": 6,
+        "preview": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            1.0
+          ]
+        ],
+        "src": 98,
+        "tgt": 112,
+        "ix": 1,
+        "delta": {
+          "source_numeric": 6.276248528449268,
+          "target_numeric": 0.0,
+          "logit": 2.3948822021484375,
+          "vs_end": 2.420405149459839,
+          "vs_best_other": 2.413503646850586
+        },
+        "native_logit_max_error": 3.814697265625e-06,
+        "numeric_rows": 116,
+        "known": 270,
+        "applicable": 436,
+        "response": {
+          "observed": {
+            "chosen": 16.03565788269043,
+            "vs_end": 18.742316007614136,
+            "vs_best_other": -1.0538768768310547,
+            "best_focus_margin": -0.7632656097412109,
+            "rank": 6,
+            "aux": null
+          },
+          "preview_0": {
+            "chosen": 15.386054992675781,
+            "vs_end": 18.05511713027954,
+            "vs_best_other": -1.7086944580078125,
+            "best_focus_margin": -0.8098278045654297,
+            "rank": 6,
+            "aux": null
+          },
+          "preview_10": {
+            "chosen": 15.733692169189453,
+            "vs_end": 18.42830228805542,
+            "vs_best_other": -1.3581924438476562,
+            "best_focus_margin": -0.7702789306640625,
+            "rank": 6,
+            "aux": null
+          },
+          "preview_20": {
+            "chosen": 16.288896560668945,
+            "vs_end": 19.000661611557007,
+            "vs_best_other": -0.7987594604492188,
+            "best_focus_margin": -0.7640895843505859,
+            "rank": 6,
+            "aux": null
+          },
+          "preview_40": {
+            "chosen": 17.78093719482422,
+            "vs_end": 20.47552227973938,
+            "vs_best_other": 0.7048091888427734,
+            "best_focus_margin": 0.7048091888427734,
+            "rank": 1,
+            "aux": null
+          }
+        },
+        "threshold_margins": {},
+        "action": "PlayCard { hand_idx: 0, target: Some(1) }"
+      },
+      "Stack": {
+        "block": 0,
+        "energy": 2,
+        "enemy_hp": [
+          52
+        ],
+        "instance": 0,
+        "preview": [
+          0.3125,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13992,
+            1.0
+          ],
+          [
+            13993,
+            0.3125
+          ]
+        ],
+        "src": 112,
+        "tgt": -1,
+        "ix": 3,
+        "delta": {
+          "source_numeric": 5.9213052096762695,
+          "logit": 0.9566946029663086,
+          "vs_end": 0.5485835075378418,
+          "vs_best_other": 0.975611686706543
+        },
+        "native_logit_max_error": 1.9073486328125e-06,
+        "numeric_rows": 132,
+        "known": 372,
+        "applicable": 605,
+        "response": {
+          "observed": {
+            "chosen": 13.470769882202148,
+            "vs_end": 19.142608165740967,
+            "vs_best_other": -4.187627792358398,
+            "best_focus_margin": -4.187627792358398,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_0": {
+            "chosen": 13.401674270629883,
+            "vs_end": 19.121262550354004,
+            "vs_best_other": -4.2586517333984375,
+            "best_focus_margin": -4.2586517333984375,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_10": {
+            "chosen": 13.531427383422852,
+            "vs_end": 19.154763221740723,
+            "vs_best_other": -4.124914169311523,
+            "best_focus_margin": -4.124914169311523,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_20": {
+            "chosen": 13.661054611206055,
+            "vs_end": 19.183146953582764,
+            "vs_best_other": -3.990774154663086,
+            "best_focus_margin": -3.990774154663086,
+            "rank": 2,
+            "aux": null
+          },
+          "preview_40": {
+            "chosen": 14.358368873596191,
+            "vs_end": 19.669846057891846,
+            "vs_best_other": -3.2830400466918945,
+            "best_focus_margin": -3.2830400466918945,
+            "rank": 2,
+            "aux": null
+          }
+        },
+        "threshold_margins": {},
+        "action": "PlayCard { hand_idx: 3, target: None }"
+      },
+      "Rampage": {
+        "block": 0,
+        "energy": 3,
+        "enemy_hp": [
+          68
+        ],
+        "instance": 10,
+        "preview": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "packed": [],
+        "src": 111,
+        "tgt": 126,
+        "ix": 3,
+        "delta": {},
+        "native_logit_max_error": 5.7220458984375e-06,
+        "numeric_rows": 129,
+        "known": 372,
+        "applicable": 605,
+        "response": {
+          "observed": {
+            "chosen": 15.695640563964844,
+            "vs_end": 22.963376998901367,
+            "vs_best_other": -0.9175910949707031,
+            "best_focus_margin": -0.9175910949707031,
+            "rank": 2,
+            "aux": null
+          }
+        },
+        "threshold_margins": {},
+        "action": "PlayCard { hand_idx: 3, target: Some(0) }"
+      }
+    }
+  },
+  "R0": {
+    "weights": "4c3bf57e0780d244005436c3b8defa3077406aabc5c9463f1ad7e34b5f042abd",
+    "detail": {
+      "path": "experiment-logs/rep7a1/numeric-1796129587307159600/R0/activations.json",
+      "size": 419838,
+      "sha256": "fa0ab4e9641d5ae2909305f6f3ab833cd624037f18b250ceb281acf6a66f5e0f"
+    },
+    "episodes": {
+      "path": "experiment-logs/rep7a1/numeric-1796129587307159600/R0/episodes.json",
+      "size": 6201191,
+      "sha256": "2571b963fc4c65906a6a0c945e1f97aca9de71a2ffb97fd46776f6bec51d306a"
+    },
+    "packed": {
+      "path": "experiment-logs/rep7a1/numeric-1796129587307159600/R0/rollout.bin",
+      "size": 290491,
+      "sha256": "4804bf771dc435ee6e91b5c9c64745fd9acf5b9ee5eb8b86a987284f48afafb1"
+    },
+    "states": {
+      "BodySlam-5": {
+        "block": 40,
+        "energy": 1,
+        "enemy_hp": [
+          25,
+          25,
+          21
+        ],
+        "instance": 0,
+        "preview": [
+          2.5,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            2.5
+          ]
+        ],
+        "src": 7,
+        "tgt": 18,
+        "ix": 13,
+        "delta": {
+          "source_numeric": 6.412579506440995,
+          "target_numeric": 0.0,
+          "logit": 1.4973115921020508,
+          "vs_end": 1.492751121520996,
+          "vs_best_other": 1.4879064559936523
+        },
+        "native_logit_max_error": 3.814697265625e-06,
+        "numeric_rows": 22,
+        "known": 144,
+        "applicable": 230,
+        "native_aux_max_error": 4.76837158203125e-07,
+        "response": {
+          "observed": {
+            "chosen": 10.116582870483398,
+            "vs_end": 18.487552642822266,
+            "vs_best_other": -7.821327209472656,
+            "best_focus_margin": 1.1006908416748047,
+            "rank": 10,
+            "aux": [
+              0.23085513710975647,
+              -0.05311451852321625,
+              0.34967708587646484,
+              -4.7216339111328125,
+              0.23360197246074677,
+              -3.0371103286743164
+            ]
+          },
+          "preview_0": {
+            "chosen": 8.619271278381348,
+            "vs_end": 16.99480152130127,
+            "vs_best_other": -9.309233665466309,
+            "best_focus_margin": 1.1717243194580078,
+            "rank": 11,
+            "aux": [
+              0.16300062835216522,
+              0.022802673280239105,
+              0.30295467376708984,
+              -4.896950721740723,
+              0.1641630083322525,
+              -3.288465738296509
+            ]
+          },
+          "preview_10": {
+            "chosen": 9.435877799987793,
+            "vs_end": 17.811903953552246,
+            "vs_best_other": -8.491986274719238,
+            "best_focus_margin": 1.133768081665039,
+            "rank": 10,
+            "aux": [
+              0.19912873208522797,
+              -0.028450947254896164,
+              0.3290690779685974,
+              -4.791868686676025,
+              0.20904213190078735,
+              -3.146409273147583
+            ]
+          },
+          "preview_20": {
+            "chosen": 9.956487655639648,
+            "vs_end": 18.332030296325684,
+            "vs_best_other": -7.972545623779297,
+            "best_focus_margin": 1.1236495971679688,
+            "rank": 10,
+            "aux": [
+              0.21765492856502533,
+              -0.04718334972858429,
+              0.3432208299636841,
+              -4.726647853851318,
+              0.22833795845508575,
+              -3.0698435306549072
+            ]
+          },
+          "preview_40": {
+            "chosen": 10.116582870483398,
+            "vs_end": 18.487552642822266,
+            "vs_best_other": -7.821327209472656,
+            "best_focus_margin": 1.1006908416748047,
+            "rank": 10,
+            "aux": [
+              0.23085513710975647,
+              -0.05311451852321625,
+              0.34967708587646484,
+              -4.7216339111328125,
+              0.23360197246074677,
+              -3.0371103286743164
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -3.8907575607299805,
+          "target_hp_6": -3.450972557067871,
+          "target_hp_7": -3.1282739639282227,
+          "target_block_0": -7.821327209472656,
+          "target_block_6": -10.862164497375488,
+          "energy_0": -7.818709373474121,
+          "energy_1": -7.821327209472656,
+          "energy_2": -7.823823928833008
+        },
+        "action": "PlayCard { hand_idx: 6, target: Some(1) }"
+      },
+      "BodySlam-12": {
+        "block": 0,
+        "energy": 3,
+        "enemy_hp": [
+          0,
+          25,
+          3
+        ],
+        "instance": 0,
+        "preview": [
+          0.0,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.0
+          ]
+        ],
+        "src": 5,
+        "tgt": 19,
+        "ix": 6,
+        "delta": {
+          "source_numeric": 6.412579506440995,
+          "target_numeric": 0.0,
+          "logit": 0.4684619903564453,
+          "vs_end": 0.46856236457824707,
+          "vs_best_other": 0.4800300598144531
+        },
+        "native_logit_max_error": 3.814697265625e-06,
+        "numeric_rows": 23,
+        "known": 147,
+        "applicable": 231,
+        "native_aux_max_error": 7.152557373046875e-07,
+        "response": {
+          "observed": {
+            "chosen": 13.077752113342285,
+            "vs_end": 16.661651849746704,
+            "vs_best_other": -14.025389671325684,
+            "best_focus_margin": 0.3795814514160156,
+            "rank": 7,
+            "aux": [
+              0.12369231879711151,
+              0.11701355129480362,
+              0.3387335538864136,
+              -3.982884645462036,
+              0.1573176383972168,
+              -3.2172837257385254
+            ]
+          },
+          "preview_0": {
+            "chosen": 13.077752113342285,
+            "vs_end": 16.661651849746704,
+            "vs_best_other": -14.025389671325684,
+            "best_focus_margin": 0.3795814514160156,
+            "rank": 7,
+            "aux": [
+              0.12369231879711151,
+              0.11701355129480362,
+              0.3387335538864136,
+              -3.982884645462036,
+              0.1573176383972168,
+              -3.2172837257385254
+            ]
+          },
+          "preview_10": {
+            "chosen": 13.27094841003418,
+            "vs_end": 16.854384422302246,
+            "vs_best_other": -13.830146789550781,
+            "best_focus_margin": 0.9769058227539062,
+            "rank": 7,
+            "aux": [
+              0.12469756603240967,
+              0.11955515295267105,
+              0.3395078182220459,
+              -3.960353374481201,
+              0.15917997062206268,
+              -3.206535577774048
+            ]
+          },
+          "preview_20": {
+            "chosen": 13.448509216308594,
+            "vs_end": 17.031750202178955,
+            "vs_best_other": -13.650201797485352,
+            "best_focus_margin": 1.2807140350341797,
+            "rank": 7,
+            "aux": [
+              0.1256115734577179,
+              0.12217392772436142,
+              0.34045058488845825,
+              -3.9448530673980713,
+              0.15981921553611755,
+              -3.196312665939331
+            ]
+          },
+          "preview_40": {
+            "chosen": 13.54621410369873,
+            "vs_end": 17.13021421432495,
+            "vs_best_other": -13.54535961151123,
+            "best_focus_margin": 1.4041309356689453,
+            "rank": 7,
+            "aux": [
+              0.1263485997915268,
+              0.1295182704925537,
+              0.3424159288406372,
+              -3.984218120574951,
+              0.1541544795036316,
+              -3.189687967300415
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -12.74178695678711,
+          "target_hp_6": -12.711076736450195,
+          "target_hp_7": -12.70368766784668,
+          "target_block_0": -14.025389671325684,
+          "target_block_6": -14.732549667358398,
+          "energy_0": -14.04714298248291,
+          "energy_1": -14.038745880126953,
+          "energy_2": -14.031536102294922
+        },
+        "action": "PlayCard { hand_idx: 4, target: Some(1) }"
+      },
+      "BodySlam-13": {
+        "block": 6,
+        "energy": 2,
+        "enemy_hp": [
+          0,
+          25,
+          3
+        ],
+        "instance": 0,
+        "preview": [
+          0.375,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.375
+          ]
+        ],
+        "src": 4,
+        "tgt": 19,
+        "ix": 5,
+        "delta": {
+          "source_numeric": 6.412579506440995,
+          "target_numeric": 0.0,
+          "logit": 0.11789989471435547,
+          "vs_end": 0.11443233489990234,
+          "vs_best_other": 0.11589908599853516
+        },
+        "native_logit_max_error": 3.814697265625e-06,
+        "numeric_rows": 23,
+        "known": 147,
+        "applicable": 231,
+        "native_aux_max_error": 7.152557373046875e-07,
+        "response": {
+          "observed": {
+            "chosen": 14.763082504272461,
+            "vs_end": 20.348651885986328,
+            "vs_best_other": -14.065469741821289,
+            "best_focus_margin": -0.8940525054931641,
+            "rank": 4,
+            "aux": [
+              0.12521037459373474,
+              0.1212163195014,
+              0.35339659452438354,
+              -3.7941927909851074,
+              0.16865943372249603,
+              -3.1026902198791504
+            ]
+          },
+          "preview_0": {
+            "chosen": 14.731121063232422,
+            "vs_end": 20.317204475402832,
+            "vs_best_other": -14.09733772277832,
+            "best_focus_margin": -0.9479122161865234,
+            "rank": 4,
+            "aux": [
+              0.12958021461963654,
+              0.11612393707036972,
+              0.35212910175323486,
+              -3.791400671005249,
+              0.16983017325401306,
+              -3.100456476211548
+            ]
+          },
+          "preview_10": {
+            "chosen": 14.771334648132324,
+            "vs_end": 20.356608390808105,
+            "vs_best_other": -14.057244300842285,
+            "best_focus_margin": -0.8613662719726562,
+            "rank": 4,
+            "aux": [
+              0.12336649000644684,
+              0.12394047528505325,
+              0.3538779020309448,
+              -3.7974650859832764,
+              0.16761434078216553,
+              -3.104426383972168
+            ]
+          },
+          "preview_20": {
+            "chosen": 14.778364181518555,
+            "vs_end": 20.362945079803467,
+            "vs_best_other": -14.050359725952148,
+            "best_focus_margin": -0.8449611663818359,
+            "rank": 4,
+            "aux": [
+              0.12057873606681824,
+              0.12920495867729187,
+              0.35454678535461426,
+              -3.8061022758483887,
+              0.16497887670993805,
+              -3.108309268951416
+            ]
+          },
+          "preview_40": {
+            "chosen": 14.849020957946777,
+            "vs_end": 20.431636810302734,
+            "vs_best_other": -13.981438636779785,
+            "best_focus_margin": -1.316436767578125,
+            "rank": 4,
+            "aux": [
+              0.11575080454349518,
+              0.13672399520874023,
+              0.35632336139678955,
+              -3.811086654663086,
+              0.1621885448694229,
+              -3.10839581489563
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -13.37230396270752,
+          "target_hp_6": -13.3956937789917,
+          "target_hp_7": -13.49854850769043,
+          "target_block_0": -14.065469741821289,
+          "target_block_6": -14.397748947143555,
+          "energy_0": -14.063374519348145,
+          "energy_1": -14.064160346984863,
+          "energy_2": -14.065469741821289
+        },
+        "action": "PlayCard { hand_idx: 3, target: Some(1) }"
+      },
+      "BodySlam-14": {
+        "block": 6,
+        "energy": 1,
+        "enemy_hp": [
+          0,
+          25,
+          0
+        ],
+        "instance": 0,
+        "preview": [
+          0.375,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.375
+          ]
+        ],
+        "src": 3,
+        "tgt": 19,
+        "ix": 2,
+        "delta": {
+          "source_numeric": 6.412579506440995,
+          "target_numeric": 0.0,
+          "logit": 0.08613872528076172,
+          "vs_end": 0.08149337768554688,
+          "vs_best_other": 0.07397842407226562
+        },
+        "native_logit_max_error": 3.814697265625e-06,
+        "numeric_rows": 23,
+        "known": 147,
+        "applicable": 231,
+        "native_aux_max_error": 1.430511474609375e-06,
+        "response": {
+          "observed": {
+            "chosen": 12.74239444732666,
+            "vs_end": 18.298794269561768,
+            "vs_best_other": -1.594132423400879,
+            "best_focus_margin": -1.594132423400879,
+            "rank": 2,
+            "aux": [
+              0.11586801707744598,
+              0.1159667894244194,
+              0.3389332890510559,
+              -4.016965866088867,
+              0.15451762080192566,
+              -3.232609987258911
+            ]
+          },
+          "preview_0": {
+            "chosen": 12.74422550201416,
+            "vs_end": 18.30259132385254,
+            "vs_best_other": -1.5886421203613281,
+            "best_focus_margin": -1.5886421203613281,
+            "rank": 2,
+            "aux": [
+              0.11662502586841583,
+              0.11515779048204422,
+              0.33883458375930786,
+              -4.015913486480713,
+              0.1547192633152008,
+              -3.2323496341705322
+            ]
+          },
+          "preview_10": {
+            "chosen": 12.74413013458252,
+            "vs_end": 18.299272060394287,
+            "vs_best_other": -1.594529151916504,
+            "best_focus_margin": -1.594529151916504,
+            "rank": 2,
+            "aux": [
+              0.11549840867519379,
+              0.11661574989557266,
+              0.3389629125595093,
+              -4.017582893371582,
+              0.15427859127521515,
+              -3.2326807975769043
+            ]
+          },
+          "preview_20": {
+            "chosen": 12.758203506469727,
+            "vs_end": 18.31092643737793,
+            "vs_best_other": -1.5844545364379883,
+            "best_focus_margin": -1.5844545364379883,
+            "rank": 2,
+            "aux": [
+              0.11475734412670135,
+              0.11882326751947403,
+              0.3389648199081421,
+              -4.018965244293213,
+              0.153346449136734,
+              -3.2325799465179443
+            ]
+          },
+          "preview_40": {
+            "chosen": 12.830364227294922,
+            "vs_end": 18.384084701538086,
+            "vs_best_other": -1.5146636962890625,
+            "best_focus_margin": -1.5146636962890625,
+            "rank": 2,
+            "aux": [
+              0.11302092671394348,
+              0.1270262598991394,
+              0.33881890773773193,
+              -4.02191162109375,
+              0.14974582195281982,
+              -3.2309131622314453
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -0.451812744140625,
+          "target_hp_6": -0.6878595352172852,
+          "target_hp_7": -0.9944820404052734,
+          "target_block_0": -1.594132423400879,
+          "target_block_6": -0.7744522094726562,
+          "energy_0": -1.60272216796875,
+          "energy_1": -1.594132423400879,
+          "energy_2": -1.5862665176391602
+        },
+        "action": "PlayCard { hand_idx: 2, target: Some(1) }"
+      },
+      "BodySlam-15": {
+        "block": 6,
+        "energy": 3,
+        "enemy_hp": [
+          0,
+          25,
+          0
+        ],
+        "instance": 0,
+        "preview": [
+          0.375,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.375
+          ]
+        ],
+        "src": 3,
+        "tgt": 19,
+        "ix": 2,
+        "delta": {
+          "source_numeric": 6.412579506440995,
+          "target_numeric": 0.0,
+          "logit": 0.029695510864257812,
+          "vs_end": -0.03747892379760742,
+          "vs_best_other": 0.026421546936035156
+        },
+        "native_logit_max_error": 9.5367431640625e-07,
+        "numeric_rows": 23,
+        "known": 147,
+        "applicable": 231,
+        "native_aux_max_error": 9.5367431640625e-07,
+        "response": {
+          "observed": {
+            "chosen": 12.729236602783203,
+            "vs_end": 17.856050491333008,
+            "vs_best_other": -1.7271490097045898,
+            "best_focus_margin": -1.7271490097045898,
+            "rank": 2,
+            "aux": [
+              0.11651866137981415,
+              0.11336081475019455,
+              0.33899587392807007,
+              -4.014257907867432,
+              0.15593169629573822,
+              -3.23241925239563
+            ]
+          },
+          "preview_0": {
+            "chosen": 12.738389015197754,
+            "vs_end": 17.87501287460327,
+            "vs_best_other": -1.717513084411621,
+            "best_focus_margin": -1.717513084411621,
+            "rank": 2,
+            "aux": [
+              0.11705398559570312,
+              0.1131477877497673,
+              0.33890992403030396,
+              -4.012842655181885,
+              0.15604151785373688,
+              -3.2319774627685547
+            ]
+          },
+          "preview_10": {
+            "chosen": 12.726706504821777,
+            "vs_end": 17.84780979156494,
+            "vs_best_other": -1.7300128936767578,
+            "best_focus_margin": -1.7300128936767578,
+            "rank": 2,
+            "aux": [
+              0.1162792444229126,
+              0.1135798916220665,
+              0.33902615308761597,
+              -4.014895439147949,
+              0.15582308173179626,
+              -3.2325801849365234
+            ]
+          },
+          "preview_20": {
+            "chosen": 12.72970962524414,
+            "vs_end": 17.83761215209961,
+            "vs_best_other": -1.727799415588379,
+            "best_focus_margin": -1.727799415588379,
+            "rank": 2,
+            "aux": [
+              0.11586864292621613,
+              0.11447527259588242,
+              0.33904898166656494,
+              -4.015860080718994,
+              0.15542110800743103,
+              -3.2326886653900146
+            ]
+          },
+          "preview_40": {
+            "chosen": 12.768084526062012,
+            "vs_end": 17.837533950805664,
+            "vs_best_other": -1.691091537475586,
+            "best_focus_margin": -1.691091537475586,
+            "rank": 2,
+            "aux": [
+              0.11492781341075897,
+              0.11863262206315994,
+              0.3390048146247864,
+              -4.017275333404541,
+              0.15367236733436584,
+              -3.2321360111236572
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -0.40485095977783203,
+          "target_hp_6": -0.5634860992431641,
+          "target_hp_7": -0.803044319152832,
+          "target_block_0": -1.7271490097045898,
+          "target_block_6": -0.7888860702514648,
+          "energy_0": -1.7166519165039062,
+          "energy_1": -1.720850944519043,
+          "energy_2": -1.7242813110351562
+        },
+        "action": "PlayCard { hand_idx: 2, target: Some(1) }"
+      },
+      "BodySlam-16": {
+        "block": 6,
+        "energy": 2,
+        "enemy_hp": [
+          0,
+          19,
+          0
+        ],
+        "instance": 0,
+        "preview": [
+          0.375,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.375
+          ]
+        ],
+        "src": 2,
+        "tgt": 19,
+        "ix": 1,
+        "delta": {
+          "source_numeric": 6.412579506440995,
+          "target_numeric": 0.0,
+          "logit": 0.6059465408325195,
+          "vs_end": 0.6013398170471191,
+          "vs_best_other": 0.6162295341491699
+        },
+        "native_logit_max_error": 2.86102294921875e-06,
+        "numeric_rows": 23,
+        "known": 147,
+        "applicable": 231,
+        "native_aux_max_error": 2.384185791015625e-07,
+        "response": {
+          "observed": {
+            "chosen": 14.391895294189453,
+            "vs_end": 19.402963638305664,
+            "vs_best_other": 7.643087387084961,
+            "best_focus_margin": 7.643087387084961,
+            "rank": 1,
+            "aux": [
+              0.169397234916687,
+              0.11650044471025467,
+              0.35043656826019287,
+              -3.9562323093414307,
+              0.14599671959877014,
+              -3.106710910797119
+            ]
+          },
+          "preview_0": {
+            "chosen": 14.209846496582031,
+            "vs_end": 19.216957569122314,
+            "vs_best_other": 7.456921577453613,
+            "best_focus_margin": 7.456921577453613,
+            "rank": 1,
+            "aux": [
+              0.1657300591468811,
+              0.12100810557603836,
+              0.34869033098220825,
+              -3.9885647296905518,
+              0.1415833830833435,
+              -3.1260087490081787
+            ]
+          },
+          "preview_10": {
+            "chosen": 14.483370780944824,
+            "vs_end": 19.496789932250977,
+            "vs_best_other": 7.737179756164551,
+            "best_focus_margin": 7.737179756164551,
+            "rank": 1,
+            "aux": [
+              0.17172716557979584,
+              0.11273609846830368,
+              0.3512413501739502,
+              -3.939844846725464,
+              0.14871031045913696,
+              -3.095473289489746
+            ]
+          },
+          "preview_20": {
+            "chosen": 14.646560668945312,
+            "vs_end": 19.663267612457275,
+            "vs_best_other": 7.9053850173950195,
+            "best_focus_margin": 7.9053850173950195,
+            "rank": 1,
+            "aux": [
+              0.1780179738998413,
+              0.10103172808885574,
+              0.352236807346344,
+              -3.9113998413085938,
+              0.1547984480857849,
+              -3.0709924697875977
+            ]
+          },
+          "preview_40": {
+            "chosen": 14.81579303741455,
+            "vs_end": 19.818297386169434,
+            "vs_best_other": 8.073151111602783,
+            "best_focus_margin": 8.073151111602783,
+            "rank": 1,
+            "aux": [
+              0.1925172507762909,
+              0.07223186641931534,
+              0.35372352600097656,
+              -3.883631467819214,
+              0.16738687455654144,
+              -3.028823137283325
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": 9.195027351379395,
+          "target_hp_6": 9.239645957946777,
+          "target_hp_7": 9.241427421569824,
+          "target_block_0": 7.643087387084961,
+          "target_block_6": 6.703664779663086,
+          "energy_0": 7.6545090675354,
+          "energy_1": 7.648635387420654,
+          "energy_2": 7.643087387084961
+        },
+        "action": "PlayCard { hand_idx: 1, target: Some(1) }"
+      },
+      "BodySlam-19": {
+        "block": 0,
+        "energy": 3,
+        "enemy_hp": [
+          0,
+          13,
+          0
+        ],
+        "instance": 0,
+        "preview": [
+          0.0,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.0
+          ]
+        ],
+        "src": 1,
+        "tgt": 16,
+        "ix": 0,
+        "delta": {
+          "source_numeric": 6.412579506440995,
+          "target_numeric": 0.0,
+          "logit": 0.2845020294189453,
+          "vs_end": 0.2843818664550781,
+          "vs_best_other": 0.2845916748046875
+        },
+        "native_logit_max_error": 4.76837158203125e-06,
+        "numeric_rows": 20,
+        "known": 124,
+        "applicable": 194,
+        "native_aux_max_error": 2.384185791015625e-07,
+        "response": {
+          "observed": {
+            "chosen": 14.057494163513184,
+            "vs_end": 18.069542407989502,
+            "vs_best_other": -0.5293731689453125,
+            "best_focus_margin": -0.5293731689453125,
+            "rank": 3,
+            "aux": [
+              0.1503751575946808,
+              0.1387673318386078,
+              0.3404877781867981,
+              -3.9938390254974365,
+              0.12761402130126953,
+              -3.174420118331909
+            ]
+          },
+          "preview_0": {
+            "chosen": 14.057494163513184,
+            "vs_end": 18.069542407989502,
+            "vs_best_other": -0.5293731689453125,
+            "best_focus_margin": -0.5293731689453125,
+            "rank": 3,
+            "aux": [
+              0.1503751575946808,
+              0.1387673318386078,
+              0.3404877781867981,
+              -3.9938390254974365,
+              0.12761402130126953,
+              -3.174420118331909
+            ]
+          },
+          "preview_10": {
+            "chosen": 14.167070388793945,
+            "vs_end": 18.179076671600342,
+            "vs_best_other": -0.41976070404052734,
+            "best_focus_margin": -0.41976070404052734,
+            "rank": 3,
+            "aux": [
+              0.149918332695961,
+              0.13887092471122742,
+              0.3414008617401123,
+              -3.976963996887207,
+              0.1299811154603958,
+              -3.166517972946167
+            ]
+          },
+          "preview_20": {
+            "chosen": 14.234821319580078,
+            "vs_end": 18.246795177459717,
+            "vs_best_other": -0.35198497772216797,
+            "best_focus_margin": -0.35198497772216797,
+            "rank": 3,
+            "aux": [
+              0.15019714832305908,
+              0.13845476508140564,
+              0.3418692350387573,
+              -3.966456651687622,
+              0.13121265172958374,
+              -3.161393642425537
+            ]
+          },
+          "preview_40": {
+            "chosen": 14.341996192932129,
+            "vs_end": 18.35392427444458,
+            "vs_best_other": -0.244781494140625,
+            "best_focus_margin": -0.244781494140625,
+            "rank": 2,
+            "aux": [
+              0.15216059982776642,
+              0.13662341237068176,
+              0.3422308564186096,
+              -3.9504382610321045,
+              0.1325553059577942,
+              -3.152862071990967
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -0.012615203857421875,
+          "target_hp_6": -0.15569114685058594,
+          "target_hp_7": -0.3285961151123047,
+          "target_block_0": -0.5293731689453125,
+          "target_block_6": -0.5569944381713867,
+          "energy_0": -0.5295124053955078,
+          "energy_1": -0.5294570922851562,
+          "energy_2": -0.5294075012207031
+        },
+        "action": "PlayCard { hand_idx: 0, target: Some(1) }"
+      },
+      "PerfectedStrike": {
+        "block": 0,
+        "energy": 2,
+        "enemy_hp": [
+          15,
+          35,
+          3
+        ],
+        "instance": 6,
+        "preview": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            1.0
+          ]
+        ],
+        "src": 1,
+        "tgt": 15,
+        "ix": 1,
+        "delta": {
+          "source_numeric": 6.41257992849308,
+          "target_numeric": 0.0,
+          "logit": 1.7747020721435547,
+          "vs_end": 1.7787714004516602,
+          "vs_best_other": 1.6699275970458984
+        },
+        "native_logit_max_error": 4.76837158203125e-06,
+        "numeric_rows": 19,
+        "known": 119,
+        "applicable": 193,
+        "native_aux_max_error": 2.384185791015625e-07,
+        "response": {
+          "observed": {
+            "chosen": 18.775171279907227,
+            "vs_end": 23.18438720703125,
+            "vs_best_other": -2.261629104614258,
+            "best_focus_margin": -0.7314910888671875,
+            "rank": 5,
+            "aux": [
+              0.14255291223526,
+              -0.07193948328495026,
+              0.36352717876434326,
+              -3.049403429031372,
+              0.27955782413482666,
+              -2.7354469299316406
+            ]
+          },
+          "preview_0": {
+            "chosen": 17.597387313842773,
+            "vs_end": 22.00718116760254,
+            "vs_best_other": -3.39312744140625,
+            "best_focus_margin": -1.4454669952392578,
+            "rank": 7,
+            "aux": [
+              0.14736805856227875,
+              -0.0259869322180748,
+              0.3631211519241333,
+              -3.1318840980529785,
+              0.27551546692848206,
+              -2.8123085498809814
+            ]
+          },
+          "preview_10": {
+            "chosen": 18.44495391845703,
+            "vs_end": 22.853567600250244,
+            "vs_best_other": -2.57525634765625,
+            "best_focus_margin": -0.9770774841308594,
+            "rank": 5,
+            "aux": [
+              0.1439753770828247,
+              -0.058944471180438995,
+              0.36472058296203613,
+              -3.070650577545166,
+              0.2793225049972534,
+              -2.7564072608947754
+            ]
+          },
+          "preview_20": {
+            "chosen": 18.929363250732422,
+            "vs_end": 23.339314460754395,
+            "vs_best_other": -2.1180286407470703,
+            "best_focus_margin": -0.5918102264404297,
+            "rank": 5,
+            "aux": [
+              0.14167043566703796,
+              -0.07789112627506256,
+              0.36268192529678345,
+              -3.041510820388794,
+              0.2790677547454834,
+              -2.7264037132263184
+            ]
+          },
+          "preview_40": {
+            "chosen": 19.372089385986328,
+            "vs_end": 23.7859525680542,
+            "vs_best_other": -1.7231998443603516,
+            "best_focus_margin": -0.21540069580078125,
+            "rank": 4,
+            "aux": [
+              0.13795678317546844,
+              -0.09418898820877075,
+              0.3595685362815857,
+              -3.0278656482696533,
+              0.2751668095588684,
+              -2.7036690711975098
+            ]
+          }
+        },
+        "threshold_margins": {},
+        "action": "PlayCard { hand_idx: 0, target: Some(1) }"
+      },
+      "Stack": {
+        "block": 0,
+        "energy": 2,
+        "enemy_hp": [
+          52
+        ],
+        "instance": 0,
+        "preview": [
+          0.3125,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13992,
+            1.0
+          ],
+          [
+            13993,
+            0.3125
+          ]
+        ],
+        "src": 4,
+        "tgt": -1,
+        "ix": 3,
+        "delta": {
+          "source_numeric": 5.932865378928813,
+          "logit": 1.2568931579589844,
+          "vs_end": 1.2946929931640625,
+          "vs_best_other": 1.259103775024414
+        },
+        "native_logit_max_error": 5.7220458984375e-06,
+        "numeric_rows": 24,
+        "known": 179,
+        "applicable": 290,
+        "native_aux_max_error": 2.384185791015625e-07,
+        "response": {
+          "observed": {
+            "chosen": 17.453319549560547,
+            "vs_end": 21.461886882781982,
+            "vs_best_other": -1.9508800506591797,
+            "best_focus_margin": -1.9508800506591797,
+            "rank": 2,
+            "aux": [
+              0.23048436641693115,
+              -0.19025713205337524,
+              0.2900182604789734,
+              -2.7049055099487305,
+              0.2993743419647217,
+              -2.4424400329589844
+            ]
+          },
+          "preview_0": {
+            "chosen": 17.524978637695312,
+            "vs_end": 21.532508850097656,
+            "vs_best_other": -1.8791847229003906,
+            "best_focus_margin": -1.8791847229003906,
+            "rank": 2,
+            "aux": [
+              0.22963815927505493,
+              -0.18711674213409424,
+              0.28998929262161255,
+              -2.69168758392334,
+              0.30166906118392944,
+              -2.425177812576294
+            ]
+          },
+          "preview_10": {
+            "chosen": 17.411670684814453,
+            "vs_end": 21.422245502471924,
+            "vs_best_other": -1.9924964904785156,
+            "best_focus_margin": -1.9924964904785156,
+            "rank": 2,
+            "aux": [
+              0.23137161135673523,
+              -0.1937263309955597,
+              0.2907297611236572,
+              -2.7214250564575195,
+              0.29692208766937256,
+              -2.4645800590515137
+            ]
+          },
+          "preview_20": {
+            "chosen": 17.616348266601562,
+            "vs_end": 21.63485860824585,
+            "vs_best_other": -1.7874374389648438,
+            "best_focus_margin": -1.7874374389648438,
+            "rank": 2,
+            "aux": [
+              0.2305515706539154,
+              -0.20083653926849365,
+              0.2985038757324219,
+              -2.778083086013794,
+              0.29055219888687134,
+              -2.538675308227539
+            ]
+          },
+          "preview_40": {
+            "chosen": 18.781871795654297,
+            "vs_end": 22.82720184326172,
+            "vs_best_other": -0.6200809478759766,
+            "best_focus_margin": -0.6200809478759766,
+            "rank": 2,
+            "aux": [
+              0.20200465619564056,
+              -0.19092701375484467,
+              0.327126681804657,
+              -2.8371427059173584,
+              0.2779252827167511,
+              -2.604557752609253
+            ]
+          }
+        },
+        "threshold_margins": {},
+        "action": "PlayCard { hand_idx: 3, target: None }"
+      },
+      "Rampage": {
+        "block": 0,
+        "energy": 3,
+        "enemy_hp": [
+          68
+        ],
+        "instance": 10,
+        "preview": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "packed": [],
+        "src": 4,
+        "tgt": 19,
+        "ix": 3,
+        "delta": {},
+        "native_logit_max_error": 3.814697265625e-06,
+        "numeric_rows": 22,
+        "known": 167,
+        "applicable": 272,
+        "native_aux_max_error": 4.76837158203125e-07,
+        "response": {
+          "observed": {
+            "chosen": 21.080461502075195,
+            "vs_end": 29.67265033721924,
+            "vs_best_other": 1.3373851776123047,
+            "best_focus_margin": 1.3373851776123047,
+            "rank": 1,
+            "aux": [
+              0.07239574193954468,
+              0.022374004125595093,
+              0.4800025224685669,
+              -2.561925172805786,
+              0.3519885540008545,
+              -2.484640121459961
+            ]
+          }
+        },
+        "threshold_margins": {},
+        "action": "PlayCard { hand_idx: 3, target: Some(0) }"
+      }
+    }
+  },
+  "R3": {
+    "weights": "235a6efccfc139af5eb767cb561177c9f8cdd7d7d054fc912eccef353b3fe187",
+    "detail": {
+      "path": "experiment-logs/rep7a1/numeric-1796129587307159600/R3/activations.json",
+      "size": 815950,
+      "sha256": "66f85782bf6682107ad088e8f247cf44147cf2469b8df1a9ad6dd148d1c6228f"
+    },
+    "episodes": {
+      "path": "experiment-logs/rep7a1/numeric-1796129587307159600/R3/episodes.json",
+      "size": 5705372,
+      "sha256": "50ecb50dbb444d0fcbefd10f14e5c3adc09dde7b548796baad88b4cd25d848e7"
+    },
+    "packed": {
+      "path": "experiment-logs/rep7a1/numeric-1796129587307159600/R3/rollout.bin",
+      "size": 266506,
+      "sha256": "30f0ad9d59f114ee469cd23d2d39d18c1070a0dffe1690f7eb65ad42e55d71e9"
+    },
+    "states": {
+      "BodySlam-5": {
+        "block": 40,
+        "energy": 1,
+        "enemy_hp": [
+          25,
+          25,
+          21
+        ],
+        "instance": 0,
+        "preview": [
+          2.5,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            2.5
+          ]
+        ],
+        "src": 7,
+        "tgt": 18,
+        "ix": 13,
+        "delta": {
+          "source_entity": 1.908536439230674,
+          "target_entity": 0.0,
+          "q0": 0.8045293227221224,
+          "read1": 0.7949643845233682,
+          "q1": 0.5639596720315171,
+          "read2": 0.4943536543400063,
+          "q2": 0.34620350330867083,
+          "logit": 0.24363988637924194,
+          "vs_end": 0.25558871030807495,
+          "vs_best_other": 0.23222726583480835
+        },
+        "native_logit_max_error": 2.86102294921875e-06,
+        "numeric_rows": 22,
+        "known": 144,
+        "applicable": 230,
+        "native_aux_max_error": 4.76837158203125e-07,
+        "response": {
+          "observed": {
+            "chosen": 0.6593185663223267,
+            "vs_end": 3.46857750415802,
+            "vs_best_other": -7.491355299949646,
+            "best_focus_margin": -2.477698802947998,
+            "rank": 12,
+            "aux": [
+              0.05719059705734253,
+              0.1259499043226242,
+              0.13790178298950195,
+              -5.715814590454102,
+              0.15504933893680573,
+              -3.1564061641693115
+            ]
+          },
+          "preview_0": {
+            "chosen": 0.4156786799430847,
+            "vs_end": 3.212988793849945,
+            "vs_best_other": -7.723582565784454,
+            "best_focus_margin": -3.058091163635254,
+            "rank": 12,
+            "aux": [
+              0.04208846762776375,
+              0.14941269159317017,
+              0.13842067122459412,
+              -5.778973579406738,
+              0.16235984861850739,
+              -3.218501091003418
+            ]
+          },
+          "preview_10": {
+            "chosen": 0.4714508652687073,
+            "vs_end": 3.271079123020172,
+            "vs_best_other": -7.669361054897308,
+            "best_focus_margin": -2.912299156188965,
+            "rank": 12,
+            "aux": [
+              0.045750755816698074,
+              0.14312507212162018,
+              0.13419701159000397,
+              -5.768019199371338,
+              0.16245871782302856,
+              -3.2047133445739746
+            ]
+          },
+          "preview_20": {
+            "chosen": 0.5408891439437866,
+            "vs_end": 3.34254252910614,
+            "vs_best_other": -7.603368401527405,
+            "best_focus_margin": -2.756218910217285,
+            "rank": 12,
+            "aux": [
+              0.05022053420543671,
+              0.13698072731494904,
+              0.13323068618774414,
+              -5.751382350921631,
+              0.16121803224086761,
+              -3.1883773803710938
+            ]
+          },
+          "preview_40": {
+            "chosen": 0.6593185663223267,
+            "vs_end": 3.46857750415802,
+            "vs_best_other": -7.491355299949646,
+            "best_focus_margin": -2.477698802947998,
+            "rank": 12,
+            "aux": [
+              0.05719059705734253,
+              0.1259499043226242,
+              0.13790178298950195,
+              -5.715814590454102,
+              0.15504933893680573,
+              -3.1564061641693115
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -3.478515625,
+          "target_hp_6": -3.7028379440307617,
+          "target_hp_7": -3.919841766357422,
+          "target_block_0": -7.491355299949646,
+          "target_block_6": -7.679402053356171,
+          "energy_0": -7.496345043182373,
+          "energy_1": -7.491355299949646,
+          "energy_2": -7.486690402030945
+        },
+        "action": "PlayCard { hand_idx: 6, target: Some(1) }"
+      },
+      "BodySlam-12": {
+        "block": 0,
+        "energy": 3,
+        "enemy_hp": [
+          0,
+          25,
+          3
+        ],
+        "instance": 0,
+        "preview": [
+          0.0,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.0
+          ]
+        ],
+        "src": 5,
+        "tgt": 19,
+        "ix": 6,
+        "delta": {
+          "source_entity": 2.06259683690294,
+          "target_entity": 0.0,
+          "q0": 0.7837787332392379,
+          "read1": 1.0275885373631544,
+          "q1": 0.5861768885119457,
+          "read2": 0.5502512458991407,
+          "q2": 0.46453008279727476,
+          "logit": 0.26798999309539795,
+          "vs_end": 0.30859315395355225,
+          "vs_best_other": 0.2615851163864136
+        },
+        "native_logit_max_error": 3.814697265625e-06,
+        "numeric_rows": 23,
+        "known": 147,
+        "applicable": 231,
+        "native_aux_max_error": 9.5367431640625e-07,
+        "response": {
+          "observed": {
+            "chosen": 1.0288350582122803,
+            "vs_end": 5.464952230453491,
+            "vs_best_other": -20.72840142250061,
+            "best_focus_margin": -11.39099407196045,
+            "rank": 7,
+            "aux": [
+              0.15102867782115936,
+              0.15680071711540222,
+              0.11396725475788116,
+              -5.377277851104736,
+              0.16617245972156525,
+              -3.1842072010040283
+            ]
+          },
+          "preview_0": {
+            "chosen": 1.0288350582122803,
+            "vs_end": 5.464952230453491,
+            "vs_best_other": -20.72840142250061,
+            "best_focus_margin": -11.39099407196045,
+            "rank": 7,
+            "aux": [
+              0.15102867782115936,
+              0.15680071711540222,
+              0.11396725475788116,
+              -5.377277851104736,
+              0.16617245972156525,
+              -3.1842072010040283
+            ]
+          },
+          "preview_10": {
+            "chosen": 1.066065788269043,
+            "vs_end": 5.512101173400879,
+            "vs_best_other": -20.694653511047363,
+            "best_focus_margin": -10.947729110717773,
+            "rank": 7,
+            "aux": [
+              0.1510450690984726,
+              0.15062390267848969,
+              0.11046309769153595,
+              -5.360849380493164,
+              0.16805750131607056,
+              -3.1726083755493164
+            ]
+          },
+          "preview_20": {
+            "chosen": 1.1347267627716064,
+            "vs_end": 5.590253114700317,
+            "vs_best_other": -20.628409147262573,
+            "best_focus_margin": -10.439128875732422,
+            "rank": 7,
+            "aux": [
+              0.15338735282421112,
+              0.14352776110172272,
+              0.10926742851734161,
+              -5.335844039916992,
+              0.16912420094013214,
+              -3.158637285232544
+            ]
+          },
+          "preview_40": {
+            "chosen": 1.2968250513076782,
+            "vs_end": 5.7735453844070435,
+            "vs_best_other": -20.466816306114197,
+            "best_focus_margin": -9.496819496154785,
+            "rank": 7,
+            "aux": [
+              0.1612381935119629,
+              0.12815463542938232,
+              0.10990281403064728,
+              -5.284655570983887,
+              0.16883957386016846,
+              -3.1321523189544678
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -17.275463581085205,
+          "target_hp_6": -17.436262607574463,
+          "target_hp_7": -17.592648029327393,
+          "target_block_0": -20.72840142250061,
+          "target_block_6": -21.024168133735657,
+          "energy_0": -20.734408378601074,
+          "energy_1": -20.732274532318115,
+          "energy_2": -20.730285048484802
+        },
+        "action": "PlayCard { hand_idx: 4, target: Some(1) }"
+      },
+      "BodySlam-13": {
+        "block": 6,
+        "energy": 2,
+        "enemy_hp": [
+          0,
+          25,
+          3
+        ],
+        "instance": 0,
+        "preview": [
+          0.375,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.375
+          ]
+        ],
+        "src": 4,
+        "tgt": 19,
+        "ix": 5,
+        "delta": {
+          "source_entity": 1.623684616473343,
+          "target_entity": 0.0,
+          "q0": 0.5765506554661173,
+          "read1": 0.5843983804932377,
+          "q1": 0.44150647165734574,
+          "read2": 0.46429931492767285,
+          "q2": 0.3592330152512159,
+          "logit": 0.32103002071380615,
+          "vs_end": 0.3178316354751587,
+          "vs_best_other": 0.34336698055267334
+        },
+        "native_logit_max_error": 1.9073486328125e-06,
+        "numeric_rows": 23,
+        "known": 147,
+        "applicable": 231,
+        "native_aux_max_error": 4.76837158203125e-07,
+        "response": {
+          "observed": {
+            "chosen": 1.6831492185592651,
+            "vs_end": 5.004489541053772,
+            "vs_best_other": -14.03983223438263,
+            "best_focus_margin": -2.1400880813598633,
+            "rank": 7,
+            "aux": [
+              0.12433521449565887,
+              0.15568800270557404,
+              0.08823694288730621,
+              -5.503027439117432,
+              0.15772651135921478,
+              -3.215315580368042
+            ]
+          },
+          "preview_0": {
+            "chosen": 1.672320008277893,
+            "vs_end": 4.995248198509216,
+            "vs_best_other": -14.055596709251404,
+            "best_focus_margin": -2.2161998748779297,
+            "rank": 7,
+            "aux": [
+              0.12177737057209015,
+              0.1570856124162674,
+              0.09083808958530426,
+              -5.493376731872559,
+              0.15462510287761688,
+              -3.212125062942505
+            ]
+          },
+          "preview_10": {
+            "chosen": 1.7008190155029297,
+            "vs_end": 5.021071195602417,
+            "vs_best_other": -14.019234657287598,
+            "best_focus_margin": -2.0750198364257812,
+            "rank": 7,
+            "aux": [
+              0.12631364166736603,
+              0.1549801230430603,
+              0.08687621355056763,
+              -5.506667613983154,
+              0.15988348424434662,
+              -3.2168655395507812
+            ]
+          },
+          "preview_20": {
+            "chosen": 1.7745296955108643,
+            "vs_end": 5.092545509338379,
+            "vs_best_other": -13.93955111503601,
+            "best_focus_margin": -1.8735122680664062,
+            "rank": 7,
+            "aux": [
+              0.13201774656772614,
+              0.15366236865520477,
+              0.0843520313501358,
+              -5.506836891174316,
+              0.16536001861095428,
+              -3.218569755554199
+            ]
+          },
+          "preview_40": {
+            "chosen": 1.9933500289916992,
+            "vs_end": 5.313079833984375,
+            "vs_best_other": -13.71222972869873,
+            "best_focus_margin": -1.3895502090454102,
+            "rank": 7,
+            "aux": [
+              0.14510057866573334,
+              0.15008699893951416,
+              0.07922162115573883,
+              -5.477096080780029,
+              0.17424263060092926,
+              -3.21195387840271
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -9.842266082763672,
+          "target_hp_6": -10.052544116973877,
+          "target_hp_7": -10.258029460906982,
+          "target_block_0": -14.03983223438263,
+          "target_block_6": -14.187217116355896,
+          "energy_0": -14.070504426956177,
+          "energy_1": -14.054476857185364,
+          "energy_2": -14.03983223438263
+        },
+        "action": "PlayCard { hand_idx: 3, target: Some(1) }"
+      },
+      "BodySlam-14": {
+        "block": 6,
+        "energy": 1,
+        "enemy_hp": [
+          0,
+          25,
+          0
+        ],
+        "instance": 0,
+        "preview": [
+          0.375,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.375
+          ]
+        ],
+        "src": 3,
+        "tgt": 19,
+        "ix": 2,
+        "delta": {
+          "source_entity": 1.6789529647004335,
+          "target_entity": 0.0,
+          "q0": 0.5773579638036413,
+          "read1": 0.8205030647742299,
+          "q1": 0.42246904289982884,
+          "read2": 0.457236469878172,
+          "q2": 0.34958951214464035,
+          "logit": 0.5137639045715332,
+          "vs_end": 0.5286035537719727,
+          "vs_best_other": 0.4826211929321289
+        },
+        "native_logit_max_error": 1.6689300537109375e-06,
+        "numeric_rows": 23,
+        "known": 147,
+        "applicable": 231,
+        "native_aux_max_error": 2.384185791015625e-07,
+        "response": {
+          "observed": {
+            "chosen": 2.2562108039855957,
+            "vs_end": 5.55982780456543,
+            "vs_best_other": -4.475013732910156,
+            "best_focus_margin": -4.475013732910156,
+            "rank": 3,
+            "aux": [
+              0.18024004995822906,
+              0.16303589940071106,
+              0.10144193470478058,
+              -5.238765716552734,
+              0.15704241394996643,
+              -3.2255117893218994
+            ]
+          },
+          "preview_0": {
+            "chosen": 2.2180845737457275,
+            "vs_end": 5.521228551864624,
+            "vs_best_other": -4.509760141372681,
+            "best_focus_margin": -4.509760141372681,
+            "rank": 3,
+            "aux": [
+              0.17708681523799896,
+              0.16513189673423767,
+              0.10467885434627533,
+              -5.243770599365234,
+              0.15489330887794495,
+              -3.22359037399292
+            ]
+          },
+          "preview_10": {
+            "chosen": 2.29236102104187,
+            "vs_end": 5.596377849578857,
+            "vs_best_other": -4.441625356674194,
+            "best_focus_margin": -4.441625356674194,
+            "rank": 3,
+            "aux": [
+              0.18252457678318024,
+              0.1618015617132187,
+              0.09968774020671844,
+              -5.231852054595947,
+              0.15833918750286102,
+              -3.225855827331543
+            ]
+          },
+          "preview_20": {
+            "chosen": 2.4160540103912354,
+            "vs_end": 5.721951484680176,
+            "vs_best_other": -4.326224088668823,
+            "best_focus_margin": -4.326224088668823,
+            "rank": 3,
+            "aux": [
+              0.18881990015506744,
+              0.1590922623872757,
+              0.09639374911785126,
+              -5.202692031860352,
+              0.16110622882843018,
+              -3.2233831882476807
+            ]
+          },
+          "preview_40": {
+            "chosen": 2.7318484783172607,
+            "vs_end": 6.049832105636597,
+            "vs_best_other": -4.027138948440552,
+            "best_focus_margin": -4.027138948440552,
+            "rank": 3,
+            "aux": [
+              0.20230726897716522,
+              0.15363071858882904,
+              0.09258566796779633,
+              -5.112147808074951,
+              0.16353359818458557,
+              -3.2056689262390137
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -1.5504941940307617,
+          "target_hp_6": -1.4782819747924805,
+          "target_hp_7": -1.409733772277832,
+          "target_block_0": -4.475013732910156,
+          "target_block_6": -4.6757588386535645,
+          "energy_0": -4.476552248001099,
+          "energy_1": -4.475013732910156,
+          "energy_2": -4.473780393600464
+        },
+        "action": "PlayCard { hand_idx: 2, target: Some(1) }"
+      },
+      "BodySlam-15": {
+        "block": 6,
+        "energy": 3,
+        "enemy_hp": [
+          0,
+          25,
+          0
+        ],
+        "instance": 0,
+        "preview": [
+          0.375,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.375
+          ]
+        ],
+        "src": 3,
+        "tgt": 19,
+        "ix": 2,
+        "delta": {
+          "source_entity": 1.6789529647004335,
+          "target_entity": 0.0,
+          "q0": 0.5773579638036413,
+          "read1": 0.8279057786190649,
+          "q1": 0.4236388431807167,
+          "read2": 0.4614389143030446,
+          "q2": 0.3510633784927869,
+          "logit": 0.5171260833740234,
+          "vs_end": 0.5312469005584717,
+          "vs_best_other": 0.5004563331604004
+        },
+        "native_logit_max_error": 7.152557373046875e-07,
+        "numeric_rows": 23,
+        "known": 147,
+        "applicable": 231,
+        "native_aux_max_error": 4.76837158203125e-07,
+        "response": {
+          "observed": {
+            "chosen": 2.1513288021087646,
+            "vs_end": 5.477808952331543,
+            "vs_best_other": -0.8501896858215332,
+            "best_focus_margin": -0.8501896858215332,
+            "rank": 2,
+            "aux": [
+              0.1799781769514084,
+              0.1586417257785797,
+              0.08024357259273529,
+              -5.247859954833984,
+              0.1616343855857849,
+              -3.2345216274261475
+            ]
+          },
+          "preview_0": {
+            "chosen": 2.1133456230163574,
+            "vs_end": 5.439465045928955,
+            "vs_best_other": -0.886120080947876,
+            "best_focus_margin": -0.886120080947876,
+            "rank": 2,
+            "aux": [
+              0.1768394261598587,
+              0.16070745885372162,
+              0.08350007236003876,
+              -5.252937316894531,
+              0.15947192907333374,
+              -3.2326807975769043
+            ]
+          },
+          "preview_10": {
+            "chosen": 2.187559127807617,
+            "vs_end": 5.514371395111084,
+            "vs_best_other": -0.8156557083129883,
+            "best_focus_margin": -0.8156557083129883,
+            "rank": 2,
+            "aux": [
+              0.18225827813148499,
+              0.1574283093214035,
+              0.07848866283893585,
+              -5.240878582000732,
+              0.1629529893398285,
+              -3.234814405441284
+            ]
+          },
+          "preview_20": {
+            "chosen": 2.3119583129882812,
+            "vs_end": 5.6404829025268555,
+            "vs_best_other": -0.6961855888366699,
+            "best_focus_margin": -0.6961855888366699,
+            "rank": 2,
+            "aux": [
+              0.18855731189250946,
+              0.15476764738559723,
+              0.07523152232170105,
+              -5.211475372314453,
+              0.16581405699253082,
+              -3.23221492767334
+            ]
+          },
+          "preview_40": {
+            "chosen": 2.630471706390381,
+            "vs_end": 5.970711946487427,
+            "vs_best_other": -0.3856637477874756,
+            "best_focus_margin": -0.3856637477874756,
+            "rank": 2,
+            "aux": [
+              0.20207123458385468,
+              0.14935283362865448,
+              0.07162138819694519,
+              -5.120101451873779,
+              0.16851410269737244,
+              -3.2141666412353516
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -1.6124167442321777,
+          "target_hp_6": -1.538133144378662,
+          "target_hp_7": -1.467672348022461,
+          "target_block_0": -0.8501896858215332,
+          "target_block_6": -0.933362603187561,
+          "energy_0": -0.8513507843017578,
+          "energy_1": -0.8509933948516846,
+          "energy_2": -0.8506050109863281
+        },
+        "action": "PlayCard { hand_idx: 2, target: Some(1) }"
+      },
+      "BodySlam-16": {
+        "block": 6,
+        "energy": 2,
+        "enemy_hp": [
+          0,
+          19,
+          0
+        ],
+        "instance": 0,
+        "preview": [
+          0.375,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.375
+          ]
+        ],
+        "src": 2,
+        "tgt": 19,
+        "ix": 1,
+        "delta": {
+          "source_entity": 2.1246187790268176,
+          "target_entity": 0.0,
+          "q0": 0.8778390215144072,
+          "read1": 1.053655147274452,
+          "q1": 0.6730652364216091,
+          "read2": 0.7463366282653,
+          "q2": 0.5205027425017952,
+          "logit": 0.31403255462646484,
+          "vs_end": 0.3577439785003662,
+          "vs_best_other": 0.3171306848526001
+        },
+        "native_logit_max_error": 4.76837158203125e-07,
+        "numeric_rows": 23,
+        "known": 147,
+        "applicable": 231,
+        "native_aux_max_error": 2.9802322387695312e-08,
+        "response": {
+          "observed": {
+            "chosen": 2.6875391006469727,
+            "vs_end": 5.991588830947876,
+            "vs_best_other": 4.192772269248962,
+            "best_focus_margin": 4.192772269248962,
+            "rank": 1,
+            "aux": [
+              0.17422951757907867,
+              0.1549416184425354,
+              0.07824549078941345,
+              -4.915740966796875,
+              0.12269237637519836,
+              -3.120549201965332
+            ]
+          },
+          "preview_0": {
+            "chosen": 2.6508612632751465,
+            "vs_end": 5.948768138885498,
+            "vs_best_other": 4.156238555908203,
+            "best_focus_margin": 4.156238555908203,
+            "rank": 1,
+            "aux": [
+              0.17294536530971527,
+              0.15834550559520721,
+              0.07809056341648102,
+              -4.929312229156494,
+              0.12237194180488586,
+              -3.1287591457366943
+            ]
+          },
+          "preview_10": {
+            "chosen": 2.7148642539978027,
+            "vs_end": 6.023128509521484,
+            "vs_best_other": 4.219954967498779,
+            "best_focus_margin": 4.219954967498779,
+            "rank": 1,
+            "aux": [
+              0.17543397843837738,
+              0.15230917930603027,
+              0.07906137406826019,
+              -4.905959606170654,
+              0.12276604771614075,
+              -3.1145808696746826
+            ]
+          },
+          "preview_20": {
+            "chosen": 2.7915751934051514,
+            "vs_end": 6.110694408416748,
+            "vs_best_other": 4.296564340591431,
+            "best_focus_margin": 4.296564340591431,
+            "rank": 1,
+            "aux": [
+              0.1795945167541504,
+              0.14452262222766876,
+              0.08364257216453552,
+              -4.879732131958008,
+              0.12240737676620483,
+              -3.098714828491211
+            ]
+          },
+          "preview_40": {
+            "chosen": 2.9648938179016113,
+            "vs_end": 6.306512117385864,
+            "vs_best_other": 4.473369240760803,
+            "best_focus_margin": 4.473369240760803,
+            "rank": 1,
+            "aux": [
+              0.19033969938755035,
+              0.1265328824520111,
+              0.10042257606983185,
+              -4.827113151550293,
+              0.11979007720947266,
+              -3.0706043243408203
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": 6.884354472160339,
+          "target_hp_6": 6.6354135274887085,
+          "target_hp_7": 6.400125980377197,
+          "target_block_0": 4.192772269248962,
+          "target_block_6": 3.9863789081573486,
+          "energy_0": 4.190941333770752,
+          "energy_1": 4.192001819610596,
+          "energy_2": 4.192772269248962
+        },
+        "action": "PlayCard { hand_idx: 1, target: Some(1) }"
+      },
+      "BodySlam-19": {
+        "block": 0,
+        "energy": 3,
+        "enemy_hp": [
+          0,
+          13,
+          0
+        ],
+        "instance": 0,
+        "preview": [
+          0.0,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            0.0
+          ]
+        ],
+        "src": 1,
+        "tgt": 16,
+        "ix": 0,
+        "delta": {
+          "source_entity": 1.9796409642733874,
+          "target_entity": 0.0,
+          "q0": 0.8056751138788579,
+          "read1": 0.8207170972697939,
+          "q1": 0.6209642676967467,
+          "read2": 0.6233612094045223,
+          "q2": 0.4710160994378774,
+          "logit": 0.5239503383636475,
+          "vs_end": 0.5757200717926025,
+          "vs_best_other": 0.5163013935089111
+        },
+        "native_logit_max_error": 1.9073486328125e-06,
+        "numeric_rows": 20,
+        "known": 124,
+        "applicable": 194,
+        "native_aux_max_error": 9.5367431640625e-07,
+        "response": {
+          "observed": {
+            "chosen": 3.6792614459991455,
+            "vs_end": 7.678651571273804,
+            "vs_best_other": -3.3140580654144287,
+            "best_focus_margin": -3.3140580654144287,
+            "rank": 4,
+            "aux": [
+              0.2149726003408432,
+              0.1619051843881607,
+              0.06679312884807587,
+              -4.660942077636719,
+              0.13252732157707214,
+              -3.0515992641448975
+            ]
+          },
+          "preview_0": {
+            "chosen": 3.6792614459991455,
+            "vs_end": 7.678651571273804,
+            "vs_best_other": -3.3140580654144287,
+            "best_focus_margin": -3.3140580654144287,
+            "rank": 4,
+            "aux": [
+              0.2149726003408432,
+              0.1619051843881607,
+              0.06679312884807587,
+              -4.660942077636719,
+              0.13252732157707214,
+              -3.0515992641448975
+            ]
+          },
+          "preview_10": {
+            "chosen": 3.8191425800323486,
+            "vs_end": 7.832670450210571,
+            "vs_best_other": -3.17514967918396,
+            "best_focus_margin": -3.17514967918396,
+            "rank": 4,
+            "aux": [
+              0.22127656638622284,
+              0.15285401046276093,
+              0.06778641045093536,
+              -4.619017601013184,
+              0.13050967454910278,
+              -3.0278162956237793
+            ]
+          },
+          "preview_20": {
+            "chosen": 3.9610178470611572,
+            "vs_end": 7.987991571426392,
+            "vs_best_other": -3.035245656967163,
+            "best_focus_margin": -3.035245656967163,
+            "rank": 4,
+            "aux": [
+              0.22852468490600586,
+              0.14359638094902039,
+              0.07198075950145721,
+              -4.577622890472412,
+              0.1282167136669159,
+              -3.004009962081909
+            ]
+          },
+          "preview_40": {
+            "chosen": 4.203211784362793,
+            "vs_end": 8.254371643066406,
+            "vs_best_other": -2.7977566719055176,
+            "best_focus_margin": -2.7977566719055176,
+            "rank": 4,
+            "aux": [
+              0.24116814136505127,
+              0.12824273109436035,
+              0.08350001275539398,
+              -4.508659362792969,
+              0.12369972467422485,
+              -2.965852737426758
+            ]
+          }
+        },
+        "threshold_margins": {
+          "target_hp_5": -3.9584226608276367,
+          "target_hp_6": -3.865568161010742,
+          "target_hp_7": -3.7752227783203125,
+          "target_block_0": -3.3140580654144287,
+          "target_block_6": -3.37899112701416,
+          "energy_0": -3.323287010192871,
+          "energy_1": -3.320101737976074,
+          "energy_2": -3.3170313835144043
+        },
+        "action": "PlayCard { hand_idx: 0, target: Some(1) }"
+      },
+      "PerfectedStrike": {
+        "block": 0,
+        "energy": 2,
+        "enemy_hp": [
+          15,
+          35,
+          3
+        ],
+        "instance": 6,
+        "preview": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13990,
+            1.0
+          ],
+          [
+            13991,
+            1.0
+          ]
+        ],
+        "src": 1,
+        "tgt": 15,
+        "ix": 1,
+        "delta": {
+          "source_entity": 2.1752970424877875,
+          "target_entity": 0.0,
+          "q0": 0.7860533506629065,
+          "read1": 0.7207709832278286,
+          "q1": 0.5514862498719115,
+          "read2": 0.40089944570242075,
+          "q2": 0.3836136336773899,
+          "logit": -0.48271989822387695,
+          "vs_end": -0.4608285427093506,
+          "vs_best_other": -0.49979639053344727
+        },
+        "native_logit_max_error": 3.814697265625e-06,
+        "numeric_rows": 19,
+        "known": 119,
+        "applicable": 193,
+        "native_aux_max_error": 2.384185791015625e-07,
+        "response": {
+          "observed": {
+            "chosen": 5.932909965515137,
+            "vs_end": 9.763963222503662,
+            "vs_best_other": -11.874526023864746,
+            "best_focus_margin": -1.0619335174560547,
+            "rank": 8,
+            "aux": [
+              0.1801476627588272,
+              0.269975483417511,
+              -0.006064910441637039,
+              -4.161375045776367,
+              0.2699224650859833,
+              -3.2590749263763428
+            ]
+          },
+          "preview_0": {
+            "chosen": 6.074888706207275,
+            "vs_end": 9.890074253082275,
+            "vs_best_other": -11.730824947357178,
+            "best_focus_margin": -0.9113025665283203,
+            "rank": 8,
+            "aux": [
+              0.17476584017276764,
+              0.2763025164604187,
+              -0.006104655563831329,
+              -4.1382856369018555,
+              0.2505171298980713,
+              -3.275062322616577
+            ]
+          },
+          "preview_10": {
+            "chosen": 5.9980974197387695,
+            "vs_end": 9.823813915252686,
+            "vs_best_other": -11.807555198669434,
+            "best_focus_margin": -0.9980316162109375,
+            "rank": 8,
+            "aux": [
+              0.17889098823070526,
+              0.27182984352111816,
+              -0.005519799888134003,
+              -4.152725696563721,
+              0.2637186050415039,
+              -3.265976905822754
+            ]
+          },
+          "preview_20": {
+            "chosen": 5.882486820220947,
+            "vs_end": 9.71646523475647,
+            "vs_best_other": -11.92687177658081,
+            "best_focus_margin": -1.1085147857666016,
+            "rank": 8,
+            "aux": [
+              0.1804669350385666,
+              0.2689976096153259,
+              -0.006825480610132217,
+              -4.167097568511963,
+              0.2734438478946686,
+              -3.2539267539978027
+            ]
+          },
+          "preview_40": {
+            "chosen": 5.592168807983398,
+            "vs_end": 9.429245710372925,
+            "vs_best_other": -12.230621337890625,
+            "best_focus_margin": -1.3567352294921875,
+            "rank": 8,
+            "aux": [
+              0.17616115510463715,
+              0.2652972340583801,
+              -0.015748057514429092,
+              -4.194273948669434,
+              0.2874268889427185,
+              -3.2242884635925293
+            ]
+          }
+        },
+        "threshold_margins": {},
+        "action": "PlayCard { hand_idx: 0, target: Some(1) }"
+      },
+      "Stack": {
+        "block": 0,
+        "energy": 2,
+        "enemy_hp": [
+          52
+        ],
+        "instance": 0,
+        "preview": [
+          0.3125,
+          1.0,
+          1.0
+        ],
+        "packed": [
+          [
+            13992,
+            1.0
+          ],
+          [
+            13993,
+            0.3125
+          ]
+        ],
+        "src": 4,
+        "tgt": -1,
+        "ix": 3,
+        "delta": {
+          "source_entity": 1.633040949927422,
+          "target_entity": 0.0,
+          "q0": 0.8143018770756184,
+          "read1": 2.519072444137403,
+          "q1": 0.775416188470933,
+          "read2": 1.8515582641246286,
+          "q2": 0.8645486372491074,
+          "logit": 2.2646560668945312,
+          "vs_end": 2.260226011276245,
+          "vs_best_other": 2.275101661682129
+        },
+        "native_logit_max_error": 1.9073486328125e-06,
+        "numeric_rows": 24,
+        "known": 179,
+        "applicable": 290,
+        "native_aux_max_error": 1.1920928955078125e-06,
+        "response": {
+          "observed": {
+            "chosen": 17.27889060974121,
+            "vs_end": 19.807121515274048,
+            "vs_best_other": 9.940309524536133,
+            "best_focus_margin": 9.940309524536133,
+            "rank": 1,
+            "aux": [
+              0.17063385248184204,
+              0.09640468657016754,
+              0.0371776781976223,
+              -1.9038751125335693,
+              0.3624144196510315,
+              -2.6223974227905273
+            ]
+          },
+          "preview_0": {
+            "chosen": 16.986417770385742,
+            "vs_end": 19.519237756729126,
+            "vs_best_other": 9.646544933319092,
+            "best_focus_margin": 9.646544933319092,
+            "rank": 1,
+            "aux": [
+              0.16557185351848602,
+              0.09414102137088776,
+              0.04162582382559776,
+              -1.993499994277954,
+              0.36133435368537903,
+              -2.6454405784606934
+            ]
+          },
+          "preview_10": {
+            "chosen": 17.561365127563477,
+            "vs_end": 20.086124897003174,
+            "vs_best_other": 10.22408676147461,
+            "best_focus_margin": 10.22408676147461,
+            "rank": 1,
+            "aux": [
+              0.17582225799560547,
+              0.09889073669910431,
+              0.03227904066443443,
+              -1.817649483680725,
+              0.3641364574432373,
+              -2.5998342037200928
+            ]
+          },
+          "preview_20": {
+            "chosen": 18.11425018310547,
+            "vs_end": 20.63557195663452,
+            "vs_best_other": 10.779374599456787,
+            "best_focus_margin": 10.779374599456787,
+            "rank": 1,
+            "aux": [
+              0.18679656088352203,
+              0.10462670028209686,
+              0.020802747458219528,
+              -1.6509968042373657,
+              0.36984366178512573,
+              -2.5551159381866455
+            ]
+          },
+          "preview_40": {
+            "chosen": 19.251073837280273,
+            "vs_end": 21.77946376800537,
+            "vs_best_other": 11.92164659500122,
+            "best_focus_margin": 11.92164659500122,
+            "rank": 1,
+            "aux": [
+              0.212005153298378,
+              0.12030152976512909,
+              -0.008852683007717133,
+              -1.314404845237732,
+              0.38983434438705444,
+              -2.4598443508148193
+            ]
+          }
+        },
+        "threshold_margins": {},
+        "action": "PlayCard { hand_idx: 3, target: None }"
+      },
+      "Rampage": {
+        "block": 0,
+        "energy": 3,
+        "enemy_hp": [
+          68
+        ],
+        "instance": 10,
+        "preview": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "packed": [],
+        "src": 4,
+        "tgt": 19,
+        "ix": 3,
+        "delta": {},
+        "native_logit_max_error": 2.86102294921875e-06,
+        "numeric_rows": 22,
+        "known": 167,
+        "applicable": 272,
+        "native_aux_max_error": 1.1920928955078125e-07,
+        "response": {
+          "observed": {
+            "chosen": 20.088043212890625,
+            "vs_end": 22.26339554786682,
+            "vs_best_other": 0.476531982421875,
+            "best_focus_margin": 0.476531982421875,
+            "rank": 1,
+            "aux": [
+              0.24837209284305573,
+              0.055747099220752716,
+              0.09691490232944489,
+              -0.9889941811561584,
+              0.37056219577789307,
+              -2.0670177936553955
+            ]
+          }
+        },
+        "threshold_margins": {},
+        "action": "PlayCard { hand_idx: 3, target: Some(0) }"
+      }
+    }
+  }
+}
