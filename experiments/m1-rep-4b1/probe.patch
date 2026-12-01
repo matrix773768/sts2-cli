@@ -1,0 +1,85 @@
+--- a/src/capacity/model.rs
++++ b/src/capacity/model.rs
+@@ -462,16 +462,30 @@
+             add(&mut avg, &v, 1.);
+             raw.push(v)
+         }
++        let trace = std::env::var_os("REP_TRACE");
++        let mut layers = serde_json::json!({});
++        if trace.is_some() {
++
++            layers["identity"] = serde_json::json!(input.id.iter().flat_map(|&j|self.identity[j as usize]).collect::<Vec<_>>());
++            layers["category"] = serde_json::json!(cats[..n].iter().flat_map(|c|self.cat.run(c)).collect::<Vec<_>>());
++            layers["numerical"] = serde_json::json!(input.num.iter().flat_map(|v|self.num.run(v)).collect::<Vec<_>>());
++            layers["mechanism"] = serde_json::json!(p.static_rows.iter().flat_map(|&j|self.static_proj[j as usize]).collect::<Vec<_>>());
++            layers["bags"] = serde_json::json!(cats.as_flattened());
++            layers["independent"] = serde_json::json!(x.as_flattened());
++            layers["raw"] = serde_json::json!(raw.as_flattened());
++        }
+         let mut msg = vec![[0.; H]; n];
+         let mut deg = vec![0usize; n];
+         for &[s, d] in &p.links {
+             add(&mut msg[d as usize], &x[s as usize], 1.);
+             deg[d as usize] += 1
+         }
++        let mut residual_input=vec![];
+         for i in 0..n {
+             let z = std::array::from_fn(|j| {
+                 x[i][j] + self.parent[j] * msg[i][j] / deg[i].max(1) as f32
+             });
++            if trace.is_some(){residual_input.extend_from_slice(&z);}
+             let correction = if let Some(slots) = reuse.as_mut() {
+                 let slot = &mut slots[i];
+                 if slot.residual_input != Some(z) {
+@@ -513,6 +527,20 @@
+             .run(&self.vc0.run(&pooled).map(f32::tanh))
+             .map(f32::tanh);
+         tick(&mut ns[3]);
++        let mut mixes = vec![];
++        let mut actors = vec![];
++        let (mut actions,mut sources,mut targets)=(vec![],vec![],vec![]);
++        if trace.is_some() {
++            layers["residual_input"] = serde_json::json!(residual_input);
++            layers["global_action"] = serde_json::json!(ac.as_slice());
++            layers["value_first"] = serde_json::json!(self.vc0.run(&pooled).as_slice());
++            layers["hidden"] = serde_json::json!(x.as_flattened());
++            layers["context"] = serde_json::json!(pooled.as_slice());
++            let a0 = self.ac0.run(&pooled);
++            layers["actor_first"] = serde_json::json!(a0.as_slice());
++            layers["actor_ctx"] = serde_json::json!(self.ac1.run(&a0.map(f32::tanh)).map(f32::tanh).as_slice());
++            layers["value_ctx"] = serde_json::json!(vc.as_slice());
++        }
+         let role = |i: usize| concat(&[&x[i], &raw[i]]);
+         // Distinct menu roles are much fewer than all map, deck and combat rows.
+         let mut sr = Roles::new(n);
+@@ -529,6 +557,13 @@
+             }
+             add(&mut z, &ac, 1.);
+             let a = self.actor.run(&z.map(f32::tanh)).map(f32::tanh);
++            if trace.is_some() {
++                actions.extend_from_slice(&self.action.run(&cats[n+i]));
++                sources.extend_from_slice(&usize::try_from(s).map(|j|self.src.run(&role(j))).unwrap_or([0.;96]));
++                targets.extend_from_slice(&usize::try_from(d).map(|j|self.tgt.run(&role(j))).unwrap_or([0.;96]));
++                mixes.extend_from_slice(&z);
++                actors.extend_from_slice(&a);
++            }
+             add(&mut menu, &a, 1.);
+             logits.push(self.logit.run(&a)[0]);
+         }
+@@ -548,6 +583,16 @@
+         let values = self
+             .value
+             .run(&self.critic.run(&concat(&[&vc, &menu, &avg])).map(f32::tanh));
++        if let Some(path) = trace {
++            layers["action"] = serde_json::json!(actions);
++            layers["source"] = serde_json::json!(sources);
++            layers["target"] = serde_json::json!(targets);
++            layers["critic"] = serde_json::json!(self.critic.run(&concat(&[&vc,&menu,&avg])).map(f32::tanh).as_slice());
++            layers["mix"] = serde_json::json!(mixes);
++            layers["actor"] = serde_json::json!(actors);
++            layers["critic_input"] = serde_json::json!(concat::<{2*H+RAW}>(&[&vc,&menu,&avg]).as_slice());
++            std::fs::write(path, layers.to_string()).unwrap();
++        }
+         tick(&mut ns[5]);
+         (
+             Prediction {

@@ -17,6 +17,25 @@ H=64
 ROLE=H+WIDTH+MECH
 CONTEXT=7*(H+1)
 
+class OrderedLinear(torch.autograd.Function):
+    """Rust Linear::run starts with bias, then adds individually rounded products."""
+    @staticmethod
+    def forward(ctx,x,weight,bias):
+        ctx.save_for_backward(x,weight)
+        parts=[]
+        # Bound temporary storage independently of the PPO microbatch.
+        for rows in x.split(128):
+            terms=rows[:,:,None]*weight.T
+            terms=torch.cat((bias.expand(len(rows),1,-1),terms),dim=1)
+            lengths=torch.full((len(rows),1),terms.shape[1],device=x.device,dtype=torch.long)
+            parts.append(torch.segment_reduce(terms,"sum",axis=1,lengths=lengths,unsafe=True)[:,0])
+        return torch.cat(parts)
+
+    @staticmethod
+    def backward(ctx,grad):
+        x,weight=ctx.saved_tensors
+        return grad @ weight, grad.T @ x, grad.sum(0)
+
 def batch(records, mode, forms):
     """Bind fresh local offsets once. Cached observation views contain no model weights."""
     enhanced = mode != "A2"
@@ -104,7 +123,7 @@ class Policy(nn.Module):
                 x=x+.5*base.aggregate(msg[k],recv,n)/d["receiver_norm"]
         return x
 
-    def forward(self,d,direct_actor=False):
+    def forward(self,d,direct_actor=False,ordered_pool=False):
         n=len(d["identity"]);b=d["size"];num=d["num"]
         sparse=F.embedding_bag(d["ids"],self.emb.weight,d["offsets"],per_sample_weights=d["weights"],mode="sum",include_last_offset=True)
         if "bag_inverse" in d:
@@ -117,10 +136,23 @@ class Policy(nn.Module):
         x=independent+.5*self.residual(independent+self.parent*msg).tanh()
         x=self.interact(x,d,raw)
         gi=d["groups"]
-        pool=base.aggregate(x,gi,b*7)/d["group_norm"]
-        count=torch.bincount(gi,minlength=b*7).float().log1p()[:,None]
+        counts=torch.bincount(gi,minlength=b*7)
+        if ordered_pool:
+            # Match Rust's entity traversal within each of the seven public groups.
+            order=gi.argsort(stable=True)
+            pooled=torch.segment_reduce(x[order],"sum",lengths=counts,unsafe=True)
+        else:
+            pooled=base.aggregate(x,gi,b*7)
+        pool=pooled/d["group_norm"]
+        count=counts.float().log1p()[:,None]
         context=torch.cat((pool,count),1).reshape(b,CONTEXT)
-        context_a=self.actor_ctx(context);context_v=self.value_ctx(context)
+        if ordered_pool:
+            first=self.actor_ctx[0]
+            z=OrderedLinear.apply(context,first.weight,first.bias)
+            context_a=self.actor_ctx[2](z.tanh()).tanh()
+        else:
+            context_a=self.actor_ctx(context)
+        context_v=self.value_ctx(context)
         role=F.pad(torch.cat((x,raw),1),(0,0,1,0))
         si=(d["src"]+1).clamp_min(0);ti=(d["tgt"]+1).clamp_min(0);owner=d["action_owner"]
         if direct_actor:

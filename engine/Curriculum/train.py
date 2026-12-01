@@ -19,6 +19,12 @@ import online_pool
 
 PRESETS = {"A":("B2",768,384,384,4), "B":("B2",4096,768,768,4), "C":("C+2",4096,768,768,8)}
 
+# Digests of the two changed modules at research/m1-rep@ccca99dd.
+def before_ordered_pool(seal):
+    return dict(seal,source=dict(seal["source"], **{
+        "capacity.py":"c5c854593cb34751fb9749671f053749331e6f42e555b700cd9ecd31afe7da81",
+        "curriculum_ppo.py":"a7d11dc89572163baa756d2558ac46f9235204c02c83f143713470fde2f096c8"}))
+
 def alias(src, dest):
     tmp = dest.with_suffix(".copying")
     shutil.copyfile(src,tmp)
@@ -109,6 +115,8 @@ def train(args):
         raise ValueError("online curriculum requires the frozen B configuration and a checkpoint")
     if args.migrate_4a and not (online and args.fork):
         raise ValueError("explicit migration requires --online-pool --fork")
+    if args.migrate_replay and (not args.fork or args.migrate_4a):
+        raise ValueError("replay migration requires a separate fork")
     if not (2<=micro<=mb<=count and count>=10 and 1<=nworker<=32):
         raise ValueError("invalid training dimensions")
     out=args.out.resolve()
@@ -150,8 +158,11 @@ def train(args):
             raise ValueError("only the frozen REP-4A B/best may be migrated")
         cp=torch.load(source,map_location="cpu",weights_only=False)
         variable={"rollout","minibatch","microbatch","eval_every"} if args.fork else set()
-        expected=legacy_seal if args.migrate_4a else seal
-        if online:
+        expected=before_ordered_pool(legacy_seal) if args.migrate_4a else seal
+        if args.migrate_replay:
+            expected=before_ordered_pool(seal)
+            variable=set()
+        if online and not args.migrate_replay:
             variable={"eval_every"} if args.fork and not args.migrate_4a else set()
         if (set(cp["seal"])!=set(expected) or any(cp["seal"][k]!=v for k,v in expected.items() if k not in variable)
                 or cp["bank"]!=(BANK.read_bytes() if args.migrate_4a else fixed_bytes)):
@@ -181,7 +192,17 @@ def train(args):
         # The fork gets its own best and elapsed-time origin. Preserve safety history,
         # RNGs and Adam. Re-observing an already evaluated boundary is not a new strike.
         previous=state["evals"][-1] if state["evals"] else None
-        state.update(parent=parent,elapsed=0.,evals=[],best=None,best_update=None)
+        if args.migrate_replay:
+            state.update(parent=parent,elapsed=0.)
+            if state["best_update"] is not None:
+                best=next(e for e in state["evals"] if e["update"]==state["best_update"])
+                best_file=source if best["update"]==state["update"] else source.parent/"best.pt"
+                best_cp=torch.load(best_file,map_location="cpu",weights_only=False)
+                if best_cp["weights"]!=best["weights"] or best_cp["state"]["update"]!=best["update"]:
+                    raise ValueError("historical best checkpoint mismatch")
+                alias(best_file,out/"best.pt")
+        else:
+            state.update(parent=parent,elapsed=0.,evals=[],best=None,best_update=None)
         save(out/"parent.json",parent)
         if state["first_win"]:
             proof=source.parent/"first-natural-A"
@@ -244,6 +265,8 @@ def train(args):
             sync_aliases()
         if not state["evals"]:
             evaluate(repeated=bool(args.fork and previous and previous["update"]==state["update"]))
+            checkpoint()
+        elif args.migrate_replay:
             checkpoint()
         while state["total"]<args.target and not state["stop"] and wall()<args.wall_seconds and not (out/"STOP_AFTER_UPDATE").exists():
             tick=perf_counter()
@@ -356,6 +379,7 @@ if __name__=="__main__":
     p.add_argument("--start",type=Path)
     p.add_argument("--online-pool",action="store_true",help="REP-4A.1 B curriculum")
     p.add_argument("--migrate-4a",action="store_true",help="allow-list migration from frozen REP-4A B/best")
+    p.add_argument("--migrate-replay",action="store_true",help="fork the frozen pre-ordered-pooling contract, retaining evaluation and safety history")
     p.add_argument("--fork",action="store_true",help="start a separate timed run, retaining Adam, RNG and safety state; records changes in scale and evaluation cadence")
     p.add_argument("--wall-seconds",type=float,required=True,help="cumulative elapsed budget including restored training time")
     p.add_argument("--target",type=int,default=196608)

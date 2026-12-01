@@ -22,6 +22,17 @@ from paths import prior
 COMBAT = prior.COMBAT
 
 def update(net, opt, data, mb, micro):
+    for row in data:
+        r = row[1]
+        roles = r.act[:,:2]
+        missing = np.iinfo(np.int32).min
+        # A masked physical action leaves a gap in the increasing native indices.
+        physical = r.act[:,2]
+        if (not 0 <= row[4] < r.m or physical[0] < 0 or (np.diff(physical) <= 0).any()
+                or ((roles != missing) & ((roles < 0) | (roles >= r.n))).any()):
+            raise ValueError("invalid native menu or entity binding")
+        if row[9] not in ("A","B","C") or not np.isfinite([row[5],row[6],row[8]]).all():
+            raise ValueError("invalid task or nonfinite behavior data")
     corpus = Rollout([d[1] for d in data], net.mode, "cuda", True, False)
     act, old, value, adv = [torch.tensor([d[k] for d in data],device="cuda") for k in (4,5,6,8)]
     head = torch.tensor([int(d[9]=="C") for d in data],device="cuda")
@@ -36,7 +47,9 @@ def update(net, opt, data, mb, micro):
         sub = ids.cuda()
         menu = d["menu_norm"].flatten().long()
         chosen = act[sub]+menu.cumsum(0)-menu
-        _, lp, v, _ = net(d,direct_actor=True)
+        logits, lp, v, _ = net(d,direct_actor=True,ordered_pool=True)
+        if not net.training and not (logits.isfinite().all() & lp.isfinite().all() & v.isfinite().all()).item():
+            raise ValueError("nonfinite replay menu or value")
         entropy = lp.new_zeros(len(ids)).index_add_(0,d["action_owner"],-lp.exp()*lp)
         return sub, lp[chosen], v.gather(1, head[sub,None]).flatten(), entropy
     errors = []
