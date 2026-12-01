@@ -1,0 +1,87 @@
+{
+  "run": "rep7b1-night-01",
+  "start": "2026-12-02T00:12:42.9610558+08:00",
+  "paused_update": 169,
+  "observed_update": 258,
+  "elapsed": 1159.5324620000029,
+  "remaining": 27640.467537999997,
+  "horizon": 28800,
+  "first_two": [
+    {
+      "update": 170,
+      "weights": "7273c49994a62c24d6aa5c69bcf258f22bc114ac9e74f0fec05d7a618e281475",
+      "parity": 9.775161743164062e-06,
+      "effective": 4096,
+      "adam_steps": 12,
+      "epochs": 2,
+      "kl": 0.004253904208222747
+    },
+    {
+      "update": 171,
+      "weights": "bfd1f9f9bc95d413af02c33b432945daeb02250550e7f683a7fb9c38a6452bf4",
+      "parity": 1.2636184692382812e-05,
+      "effective": 4096,
+      "adam_steps": 12,
+      "epochs": 2,
+      "kl": 0.002447649579120489
+    }
+  ],
+  "generations_checked": 89,
+  "max_parity": 1.6450881958007812e-05,
+  "last_weights": "306e0f4f192622dfc845acd0978a91975044f837962d3d0f3c2e0747037cf000",
+  "max_root_exposure": 64,
+  "pace_completed": 222,
+  "process_check": {
+    "time": "2026-12-02T00:13:59.4549228+08:00",
+    "trainer": 16560,
+    "python": 14884,
+    "monitor": 4852,
+    "workers": [
+      23900,
+      34744,
+      25244,
+      25656,
+      17360,
+      37324,
+      32760,
+      39844
+    ],
+    "training_groups": 1,
+    "source": "Win32_Process",
+    "command": "\"C:\\Users\\31830\\AppData\\Local\\Programs\\Python\\Python310\\python.exe\" engine/TacticalNight/night.py rep7b1-night-01 --resume --seconds 28800"
+  },
+  "hardware_interval_s": 120,
+  "sample": {
+    "time": "2026-12-02T00:16:55.6918651+08:00",
+    "update": 236,
+    "ac": "Online",
+    "gpu": {
+      "pstate": "P4",
+      "utilization.gpu": "21",
+      "clocks.gr": "375",
+      "clocks.mem": "5471",
+      "temperature.gpu": "55",
+      "power.draw": "6.36",
+      "enforced.power.limit": "38.48",
+      "memory.used": "831",
+      "clocks_event_reasons.active": "0x0000000000000001",
+      "clocks_event_reasons.sw_power_cap": "Not Active",
+      "clocks_event_reasons.hw_power_brake_slowdown": "Not Active",
+      "clocks_event_reasons.hw_thermal_slowdown": "Not Active",
+      "clocks_event_reasons.sw_thermal_slowdown": "Not Active",
+      "clocks_event_reasons_counters.sw_power_cap": "9454855144",
+      "clocks_event_reasons_counters.hw_thermal_slowdown": "0",
+      "clocks_event_reasons_counters.sw_thermal_slowdown": "9454855144"
+    },
+    "cpu": {
+      "ProcessorFrequency": 2463,
+      "PercentProcessorTime": 52,
+      "PercentProcessorPerformance": 110,
+      "PercentPerformanceLimit": 100,
+      "PerformanceLimitFlags": 0
+    }
+  },
+  "sample_log": "experiment-logs/rep7b1-night-01/hardware-compact.jsonl",
+  "stdout": "experiment-logs/rep7b1-night-01/train.rep8a-resume.stdout.log",
+  "resume_command": "engine/TacticalNight/night.py rep7b1-night-01 --resume --seconds 28800"
+}

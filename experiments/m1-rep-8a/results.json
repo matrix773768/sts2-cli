@@ -1,0 +1,613 @@
+{
+  "natural": {
+    "roots": 424,
+    "worlds": 166,
+    "act": {
+      "2": 134,
+      "1": 290
+    },
+    "room": {
+      "Normal": 201,
+      "Elite": 65,
+      "Weak": 107,
+      "Boss": 51
+    },
+    "encounters": 62,
+    "A": {
+      "wins": 321,
+      "rate": 0.7570754716981132,
+      "settled_hp": 33.841981132075475,
+      "victory_net_loss": 15.781931464174455,
+      "potions_per_win": 0.4797507788161994,
+      "potions_per_root": 0.4882075471698113,
+      "reward": 0.2779247445880242,
+      "steps": 7451,
+      "steps_per_fight": 17.57311320754717,
+      "wall": 2.358237200009171,
+      "call_time_ms": {
+        "n": 7451,
+        "mean": 0.3238502617098376,
+        "p50": 0.2791,
+        "p95": 0.63825
+      },
+      "fight_time_ms": {
+        "n": 424,
+        "mean": 5.9102832547169815,
+        "p50": 4.9422999999999995,
+        "p95": 13.101859999999997
+      },
+      "calls": {
+        "total": 7451,
+        "per_decision": 1.0,
+        "per_fight": 17.57311320754717
+      },
+      "transfers": {
+        "total": 7451,
+        "per_decision": 1.0,
+        "per_fight": 17.57311320754717
+      }
+    },
+    "D": {
+      "wins": 319,
+      "rate": 0.7523584905660378,
+      "settled_hp": 33.716981132075475,
+      "victory_net_loss": 15.670846394984325,
+      "potions_per_win": 0.4827586206896552,
+      "potions_per_root": 0.4882075471698113,
+      "reward": 0.2672416092652195,
+      "steps": 7604,
+      "steps_per_fight": 17.933962264150942,
+      "wall": 2.855082099995343,
+      "call_time_ms": {
+        "n": 7604,
+        "mean": 0.6326806680694371,
+        "p50": 0.4102,
+        "p95": 1.7859649999999985
+      },
+      "fight_time_ms": {
+        "n": 424,
+        "mean": 11.58601745283019,
+        "p50": 8.3894,
+        "p95": 30.80680499999999
+      },
+      "calls": {
+        "total": 12788,
+        "per_decision": 1.6817464492372436,
+        "per_fight": 30.160377358490567
+      },
+      "transfers": {
+        "total": 13769,
+        "per_decision": 1.8107574960547081,
+        "per_fight": 32.47405660377358
+      }
+    },
+    "paired": {
+      "pass": {
+        "mean": -0.0047169811320754715,
+        "ci95": [
+          -0.011876484560570071,
+          0.0
+        ],
+        "paired_signs": {
+          "0": 422,
+          "-1": 2
+        }
+      },
+      "hp": {
+        "mean": -0.125,
+        "ci95": [
+          -0.4522551531780766,
+          0.17632504806933672
+        ],
+        "paired_signs": {
+          "0": 367,
+          "-1": 29,
+          "1": 28
+        }
+      },
+      "reward": {
+        "mean": -0.01068313532280472,
+        "ci95": [
+          -0.026527844498509087,
+          0.0008730951557577302
+        ],
+        "paired_signs": {
+          "0": 364,
+          "-1": 29,
+          "1": 31
+        }
+      }
+    },
+    "search": {
+      "covered": 757,
+      "comparable": 698,
+      "changed": 363,
+      "old_offered": 189,
+      "old_match": 189,
+      "old_legal": 189,
+      "old_only": 0,
+      "retained_first": 119,
+      "old_hand_shift": 102,
+      "terminal_nodes": 452,
+      "unknown": 17415,
+      "chance": 163,
+      "unsettled": 0,
+      "unbound_routes": 5229,
+      "exact_edges": 75,
+      "sample_edges": 9,
+      "outcomes": 823,
+      "fight_coverage": {
+        "covered": 106,
+        "changed": 89,
+        "old_only": 0
+      },
+      "depth": {
+        "0": 6847,
+        "1": 568,
+        "2": 155,
+        "3": 34
+      },
+      "modes": {
+        "det": 4814,
+        "exact": 75,
+        "sample": 9
+      },
+      "changed_predicted_gain": {
+        "n": 363,
+        "mean": 0.0486265525026837,
+        "p50": 0.019387423992156982,
+        "p95": 0.2144205927848814
+      },
+      "selected_method": {
+        "actor": 6847,
+        "det": 736,
+        "exact": 19,
+        "sample": 2
+      }
+    }
+  },
+  "history": {
+    "raiders-turn3": {
+      "entry": 62,
+      "block": 0,
+      "enemy_hp": [
+        18,
+        25,
+        0
+      ],
+      "A": {
+        "win": 1,
+        "hp": 50,
+        "potions": 0
+      },
+      "D": {
+        "win": 1,
+        "hp": 50,
+        "potions": 0
+      },
+      "actor": 2,
+      "picked": 2,
+      "first_score": null,
+      "slam_ranks": [],
+      "covered": false,
+      "depth": 0,
+      "changed": 2,
+      "steps": 11,
+      "old_only": 0
+    },
+    "five-card": {
+      "entry": 68,
+      "block": 2,
+      "enemy_hp": [
+        34,
+        25,
+        21
+      ],
+      "A": {
+        "win": 1,
+        "hp": 36,
+        "potions": 0
+      },
+      "D": {
+        "win": 1,
+        "hp": 50,
+        "potions": 0
+      },
+      "actor": 2,
+      "picked": 0,
+      "first_score": -0.1077953577041626,
+      "slam_ranks": [],
+      "covered": true,
+      "depth": 1,
+      "changed": 21,
+      "steps": 38,
+      "old_only": 1
+    },
+    "spiny-toad": {
+      "entry": 43,
+      "block": 0,
+      "enemy_hp": [
+        121
+      ],
+      "A": {
+        "win": 0,
+        "hp": 0,
+        "potions": 0
+      },
+      "D": {
+        "win": 0,
+        "hp": 0,
+        "potions": 0
+      },
+      "actor": 1,
+      "picked": 1,
+      "first_score": null,
+      "slam_ranks": [],
+      "covered": false,
+      "depth": 0,
+      "changed": 0,
+      "steps": 16,
+      "old_only": 0
+    },
+    "slam-high": {
+      "entry": 65,
+      "block": 40,
+      "enemy_hp": [
+        25,
+        25,
+        21
+      ],
+      "A": {
+        "win": 1,
+        "hp": 40,
+        "potions": 0
+      },
+      "D": {
+        "win": 1,
+        "hp": 40,
+        "potions": 0
+      },
+      "actor": 12,
+      "picked": 12,
+      "first_score": 0.7290276885032654,
+      "slam_ranks": [
+        1,
+        3,
+        5
+      ],
+      "covered": true,
+      "depth": 1,
+      "changed": 5,
+      "steps": 19,
+      "old_only": 0
+    },
+    "slam-zero": {
+      "entry": 40,
+      "block": 0,
+      "enemy_hp": [
+        0,
+        25,
+        3
+      ],
+      "A": {
+        "win": 1,
+        "hp": 40,
+        "potions": 0
+      },
+      "D": {
+        "win": 1,
+        "hp": 43,
+        "potions": 0
+      },
+      "actor": 3,
+      "picked": 3,
+      "first_score": 0.6773298978805542,
+      "slam_ranks": [
+        4,
+        8
+      ],
+      "covered": true,
+      "depth": 1,
+      "changed": 2,
+      "steps": 9,
+      "old_only": 0
+    }
+  },
+  "diagnostics": {
+    "original": {
+      "binary": {
+        "path": "engine-builds/rep7b-v1/target/release/rep4a1.exe",
+        "size": 13820258,
+        "sha256": "da2947dc87b07c5e6ea4c2abae1a9107e353eb0d87fcf60ca64340818b7f9bab"
+      },
+      "roots": 424,
+      "steps": 7451
+    },
+    "invariance": {
+      "roots": 424,
+      "steps": 7604
+    },
+    "known": [
+      {
+        "root": "raiders-turn3",
+        "prescribed": [
+          [
+            "PommelStrike",
+            0
+          ],
+          [
+            "StrikeIronclad",
+            0
+          ],
+          [
+            "StrikeIronclad",
+            0
+          ]
+        ],
+        "physical": [
+          0,
+          1,
+          1
+        ],
+        "ranks": [
+          2,
+          4,
+          2
+        ],
+        "entry": 62,
+        "settled_hp": 59,
+        "reward": 0.9624999761581421
+      },
+      {
+        "root": "five-card",
+        "prescribed": [
+          [
+            "Bloodletting",
+            null
+          ],
+          [
+            "Impervious",
+            null
+          ],
+          [
+            "Headbutt",
+            0
+          ],
+          [
+            "choice:BodySlam",
+            null
+          ],
+          [
+            "ShrugItOff",
+            null
+          ],
+          [
+            "BodySlam",
+            0
+          ]
+        ],
+        "physical": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          12
+        ],
+        "ranks": [
+          3,
+          2,
+          9,
+          2,
+          1,
+          1
+        ],
+        "entry": 68,
+        "settled_hp": 40,
+        "reward": 0.6499999761581421
+      }
+    ],
+    "forced": 4037,
+    "ranking": {
+      "states": 199,
+      "pairs": {
+        "real_tie": 240,
+        "pred_tie": 88,
+        "agree": 94,
+        "reverse": 77
+      },
+      "distinct_extremes": 181,
+      "predicted_spread": 0.06472358764123522,
+      "real_spread": 0.00793744154397954,
+      "high_bias": 0.03740303707437703,
+      "low_bias": -0.019383109022878646,
+      "realized_extremes": {
+        "0": 101,
+        "1": 46,
+        "-1": 34
+      }
+    },
+    "changed": {
+      "states": 89,
+      "first_delta": -0.024288691831438728,
+      "first_signs": {
+        "0": 52,
+        "-1": 15,
+        "1": 22
+      },
+      "sequence_delta": -0.02178538716241215,
+      "sequence_signs": {
+        "0": 50,
+        "1": 25,
+        "-1": 14
+      }
+    },
+    "calibration": {
+      "det/1": {
+        "n": 507,
+        "pred": 0.5245824481987007,
+        "real": 0.528340039991533,
+        "mae": 0.28261453883549753,
+        "max_abs": 2.5957430005073547
+      },
+      "det/2": {
+        "n": 415,
+        "pred": 0.5759676646037274,
+        "real": 0.6065620139420751,
+        "mae": 0.23174216761646502,
+        "max_abs": 2.0429309606552124
+      },
+      "det/3": {
+        "n": 92,
+        "pred": 0.7125204717335494,
+        "real": 0.7781123745700588,
+        "mae": 0.10083479725796243,
+        "max_abs": 0.4427550137042999
+      },
+      "exact/1": {
+        "n": 8,
+        "pred": 0.3612777590751648,
+        "real": 0.509817935526371,
+        "mae": 0.271882526576519,
+        "max_abs": 1.207131028175354
+      },
+      "exact/2": {
+        "n": 10,
+        "pred": 0.10885843634605408,
+        "real": 0.29498744010925293,
+        "mae": 0.3695394337177277,
+        "max_abs": 1.1618042588233948
+      },
+      "exact/3": {
+        "n": 4,
+        "pred": 0.24777912721037865,
+        "real": 0.6963235139846802,
+        "mae": 0.44854438677430153,
+        "max_abs": 0.7084638774394989
+      },
+      "sample/1": {
+        "n": 1,
+        "pred": -1.464566946029663,
+        "real": -1.4375,
+        "mae": 0.027066946029663086,
+        "max_abs": 0.027066946029663086
+      },
+      "sample/2": {
+        "n": 1,
+        "pred": -1.4551409482955933,
+        "real": -1.4375,
+        "mae": 0.01764094829559326,
+        "max_abs": 0.01764094829559326
+      },
+      "terminal/1": {
+        "n": 32,
+        "pred": 0.8882812578231096,
+        "real": 0.8882812578231096,
+        "mae": 0.0,
+        "max_abs": 0.0
+      },
+      "terminal/2": {
+        "n": 51,
+        "pred": 0.9127450982729594,
+        "real": 0.9127450982729594,
+        "mae": 0.0,
+        "max_abs": 0.0
+      },
+      "terminal/3": {
+        "n": 6,
+        "pred": 0.8646318117777506,
+        "real": 0.8646318117777506,
+        "mae": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    "changed_selected": {
+      "1": {
+        "n": 63,
+        "pred": 0.5165901339598118,
+        "real": 0.4408049573974004,
+        "mae": 0.31864961987686535,
+        "max_abs": 2.5957430005073547
+      },
+      "2": {
+        "n": 23,
+        "pred": 0.5449855664502019,
+        "real": 0.5492780053097269,
+        "mae": 0.2621001782624618,
+        "max_abs": 1.5126691162586212
+      },
+      "3": {
+        "n": 3,
+        "pred": 0.932765265305837,
+        "real": 1.0041666825612385,
+        "mae": 0.08809771140416463,
+        "max_abs": 0.12907415628433228
+      }
+    },
+    "prune": {
+      "states": 424,
+      "outside_minus_top": {
+        "0": 239,
+        "1": 60,
+        "-1": 125
+      },
+      "mean_difference": -0.04470494403591696
+    },
+    "wider": {
+      "5/3/natural": {
+        "n": 32,
+        "new_sequence": 8,
+        "new_first": 7,
+        "selected_depth": 1.625,
+        "nodes": 18.875,
+        "ref_nodes": 6.09375,
+        "reward_delta": -0.01289062388241291,
+        "signs": {
+          "0": 26,
+          "-1": 6
+        }
+      },
+      "5/3/historical": {
+        "n": 5,
+        "new_sequence": 2,
+        "new_first": 2,
+        "selected_depth": 1.4,
+        "nodes": 22.4,
+        "ref_nodes": 5.0,
+        "reward_delta": -0.47000000476837156,
+        "signs": {
+          "0": 3,
+          "-1": 1,
+          "1": 1
+        }
+      },
+      "5/4/natural": {
+        "n": 32,
+        "new_sequence": 8,
+        "new_first": 7,
+        "selected_depth": 1.625,
+        "nodes": 18.875,
+        "ref_nodes": 6.09375,
+        "reward_delta": -0.01289062388241291,
+        "signs": {
+          "0": 26,
+          "-1": 6
+        }
+      },
+      "5/4/historical": {
+        "n": 5,
+        "new_sequence": 2,
+        "new_first": 2,
+        "selected_depth": 1.4,
+        "nodes": 32.8,
+        "ref_nodes": 5.0,
+        "reward_delta": -0.47000000476837156,
+        "signs": {
+          "0": 3,
+          "-1": 1,
+          "1": 1
+        }
+      }
+    }
+  }
+}
