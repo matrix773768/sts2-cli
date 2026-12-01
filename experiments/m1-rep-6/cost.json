@@ -1,0 +1,189 @@
+{
+  "origin": {
+    "checkpoint": "ccb7d89b83c0fd49242a6e32749f86d16961049d80d3bf93cdbf632b2069c73a",
+    "ppo_history": 13451264
+  },
+  "formal": {
+    "seconds": 0,
+    "updates": 0
+  },
+  "accepted": {
+    "R0": {
+      "effective": 8192,
+      "executed": 10127,
+      "replayed_prefix": 37030,
+      "complete_updates": 2,
+      "complete_update_s": 15.184792699990794,
+      "checkpoint": "d409a8c7be6cef60578ce4c4884eadb44d2febb62c1db7b8b302df4629cb5f04"
+    },
+    "R3": {
+      "effective": 8192,
+      "executed": 10268,
+      "replayed_prefix": 36610,
+      "complete_updates": 2,
+      "complete_update_s": 16.290219600021373,
+      "checkpoint": "62e256bc3755e9ef2459f5070ad857f06465be2f10d6bf8dedc6f8da0b04260f"
+    },
+    "R1": {
+      "effective": 8192,
+      "executed": 10042,
+      "replayed_prefix": 37030,
+      "complete_updates": 2,
+      "complete_update_s": 18.604162200004794,
+      "checkpoint": "6573778995330a3db08fef4daf7e8760537dcdbd3a2b70a108589492edbb1609"
+    },
+    "R2": {
+      "effective": 8192,
+      "executed": 10268,
+      "replayed_prefix": 36610,
+      "complete_updates": 2,
+      "complete_update_s": 16.47584320002352,
+      "checkpoint": "1a0d963e3b04c70a13476daff09c103950ce6473b6ac63df933329caea53b586"
+    }
+  },
+  "superseded": {
+    "R0": {
+      "effective": 8192,
+      "executed": 10127,
+      "replayed_prefix": 37030,
+      "complete_updates": 2,
+      "complete_update_s": 15.27463220001664,
+      "checkpoint": "d04c24c7029da1be4f382e3a8b3f64c3ba41345a387eea42fe1b32259a185920"
+    },
+    "R3": {
+      "effective": 8192,
+      "executed": 10268,
+      "replayed_prefix": 36610,
+      "complete_updates": 2,
+      "complete_update_s": 15.938459899974987,
+      "checkpoint": "971302f16359e3f0c454a353265710ac4499ca87b0a2e6dc9fd628f8bfe1b65e"
+    },
+    "R1": {
+      "effective": 4096,
+      "executed": 5217,
+      "replayed_prefix": 17335,
+      "complete_updates": 1,
+      "complete_update_s": 8.519163399992976,
+      "checkpoint": "b613fb9a942fbffbbdfea234956b6191e142bcbaefdd7e8b85a6e551ba940387"
+    },
+    "R2": {
+      "effective": 4096,
+      "executed": 5217,
+      "replayed_prefix": 17335,
+      "complete_updates": 1,
+      "complete_update_s": 8.075536499993177,
+      "checkpoint": "8e28cf7c32817d50f99924834798e2094f7b441c764419441b86b7c6693091ee"
+    }
+  },
+  "negative_control": {
+    "first_max_delta": 1.4901161193847656e-08,
+    "reason": "parallel floating point accumulation in CUDA index_add changed low bits; ordered segment reduction passed from common start"
+  },
+  "restore": {
+    "R0": {
+      "checkpoint": "d409a8c7be6cef60578ce4c4884eadb44d2febb62c1db7b8b302df4629cb5f04",
+      "command": {
+        "reason": "trainer exit",
+        "exit_code": 0,
+        "budget_s": 90.0,
+        "elapsed_s": 17.25,
+        "pid": 18300,
+        "last_timing": null
+      },
+      "updates_executed": 0
+    },
+    "R3": {
+      "checkpoint": "62e256bc3755e9ef2459f5070ad857f06465be2f10d6bf8dedc6f8da0b04260f",
+      "command": {
+        "reason": "trainer exit",
+        "exit_code": 0,
+        "budget_s": 90.0,
+        "elapsed_s": 12.890999999974156,
+        "pid": 37268,
+        "last_timing": null
+      },
+      "updates_executed": 0
+    },
+    "R1": {
+      "checkpoint": "6573778995330a3db08fef4daf7e8760537dcdbd3a2b70a108589492edbb1609",
+      "command": {
+        "reason": "trainer exit",
+        "exit_code": 0,
+        "budget_s": 90.0,
+        "elapsed_s": 17.312999999994645,
+        "pid": 15632,
+        "last_timing": null
+      },
+      "updates_executed": 0
+    },
+    "R2": {
+      "checkpoint": "1a0d963e3b04c70a13476daff09c103950ce6473b6ac63df933329caea53b586",
+      "command": {
+        "reason": "trainer exit",
+        "exit_code": 0,
+        "budget_s": 90.0,
+        "elapsed_s": 19.26500000001397,
+        "pid": 6408,
+        "last_timing": null
+      },
+      "updates_executed": 0
+    }
+  },
+  "survey": {
+    "first_stage_seconds": 294.4880153000122,
+    "heavy_measurements_seconds": 870.9210662841797,
+    "discarded_ppo": {
+      "R0": {
+        "main_sweep": 69632,
+        "overlap": 4096,
+        "pipeline_and_joint": 73728,
+        "two_fixed_rollouts": 8192,
+        "isolated_ppo_input_decisions": 180224,
+        "collected_effective_including_repeated_frozen_runs": 155648,
+        "main_sweep_executed": 77633,
+        "main_sweep_prefix": 359642
+      },
+      "R3": {
+        "main_sweep": 69632,
+        "overlap": 4096,
+        "pipeline_and_joint": 73728,
+        "two_fixed_rollouts": 8192,
+        "isolated_ppo_input_decisions": 180224,
+        "collected_effective_including_repeated_frozen_runs": 155648,
+        "main_sweep_executed": 77653,
+        "main_sweep_prefix": 355803
+      }
+    },
+    "component_timing_only": {
+      "R0": {
+        "n": 384,
+        "epochs": 2
+      },
+      "R1": {
+        "n": 384,
+        "epochs": 2
+      },
+      "R2": {
+        "n": 384,
+        "epochs": 2
+      },
+      "R3": {
+        "n": 384,
+        "epochs": 2
+      }
+    },
+    "timing_scope": "Also ran no-Adam forward/backward probes and repeated frozen inference. PPO counts here include repeated replay of the same frozen sample."
+  },
+  "diagnose": {
+    "historical_roots": 654,
+    "models": 4,
+    "manual_natural_roots": 2,
+    "manual_fixture": 1,
+    "manual_single_states_per_model": 37,
+    "frozen_new_runs_per_model": [
+      256,
+      128
+    ],
+    "calibration_worlds_per_model": 64
+  }
+}

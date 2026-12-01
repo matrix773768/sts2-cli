@@ -2,6 +2,8 @@
 
 ## research/m1-rep 工作树
 
+REP-5.1 和 REP-6A 已完成，四臂的迁移点、一次更新中断点及两次更新工程终点均可恢复。用户已暂停 REP-6B，待研究决策。性能测试使用独立副本，交付的实验臂权重取自验收阶段。[工程报告与恢复命令](m1-rep-6-results.md) · [性能调查](m1-rep-6-performance.md)
+
 REP-5 从 `7b26ccb` 及 REP-4B.1 ready-best 迁移，使用 v0.113.0 Rust 模拟器。训练、检查点身份、独立配对评测、未覆盖的动作预览和分叉命令集中在 [REP-5 报告](m1-rep-5-results.md)。既有 ready-best 保留在相邻 `rep4b1-work`；REP-5 工作产物位于相邻 `rep5-work`。继续运行前以归档 SHA-256 和恢复合同核对部署。C+2 等资源比较尚待独立运行。
 
 ## 当前基线
