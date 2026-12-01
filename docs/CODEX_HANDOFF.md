@@ -1,5 +1,9 @@
 # Codex 交接
 
+## REP-7B.1 夜训入口
+
+推荐从 REP-7B 更新 36 继续，沿用原辅助前向和 readout 学习率 0.0006。两次反序吞吐复测合并收益仅 1.53%。新入口按实测最快速度摊分五个稀缺层，单根上限 64，保存机制、战力两个 Best。已从更新 37 恢复重做 38，八小时任务尚未启动。[夜训命令与验收](m1-rep-7b1-results.md) · [推荐索引](../experiments/m1-rep-7b1/recommended.json)
+
 ## REP-7B 有限训练验收
 
 沿用 `research/m1-rep-7a1`。从 035bd9d 和 R3 Latest 完成 600 步辅助预热、36 代 100% C 类 PPO。机制学习候选为 rep7b-accept-v1/selected.pt。独立确认中单步伤害 MAE 5.30→3.80，160 场胜率 77.5%→72.5%。最终 Boss4 有 50,972 次可用曝光，八小时预测需求 55,520 次，夜训入口按代分配稀缺额度。等待夜间正式授权。[报告与启动命令](m1-rep-7b-results.md) · [恢复索引](../experiments/m1-rep-7b/recommended.json)

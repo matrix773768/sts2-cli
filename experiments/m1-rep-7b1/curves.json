@@ -1,0 +1,1094 @@
+[
+  {
+    "label": "migrated",
+    "update": 0,
+    "fights": 160,
+    "wins": 126,
+    "mean_hp": 35.05,
+    "score": 0.4728392447914965,
+    "tasks": {
+      "observed": {
+        "damage": {
+          "n": 1235,
+          "mae": 5.055172443389893,
+          "bias": -3.1385891437530518
+        },
+        "total": {
+          "n": 2248,
+          "mae": 18.69796371459961,
+          "bias": -18.62013053894043
+        },
+        "block": {
+          "n": 2369,
+          "mae": 4.587864875793457,
+          "bias": 3.9257607460021973
+        },
+        "energy": {
+          "n": 2369,
+          "mae": 1.199785828590393,
+          "bias": -0.3659786581993103
+        },
+        "hp": {
+          "n": 2529,
+          "mae": 12.490564346313477,
+          "bias": 12.329333305358887
+        },
+        "kill": {
+          "n": 220,
+          "tp": 0,
+          "fp": 2,
+          "fn": 13,
+          "tn": 205,
+          "recall": 0.0,
+          "precision": 0.0,
+          "fpr": 0.00966183574879227
+        },
+        "threat": {
+          "n": 2369,
+          "mae": 18.23136329650879,
+          "bias": -17.38362693786621
+        }
+      },
+      "search": {
+        "potential_damage": {
+          "n": 9,
+          "mae": 16.222761154174805,
+          "bias": -16.222761154174805,
+          "multistep_witness_exact": {
+            "n": 8,
+            "mae": 14.526954650878906,
+            "bias": -14.526954650878906
+          },
+          "lower": {
+            "n": 201,
+            "mean_violation": 10.227524757385254,
+            "multistep_n": 176,
+            "multistep_violation": 11.320892333984375
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_total": {
+          "n": 22,
+          "mae": 14.22936725616455,
+          "bias": 3.7282915115356445,
+          "multistep_witness_exact": {
+            "n": 11,
+            "mae": 9.930659294128418,
+            "bias": -5.35029411315918
+          },
+          "lower": {
+            "n": 329,
+            "mean_violation": 4.985752105712891,
+            "multistep_n": 296,
+            "multistep_violation": 5.457850456237793
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_block": {
+          "n": 22,
+          "mae": 16.86496353149414,
+          "bias": -16.86496353149414,
+          "multistep_witness_exact": {
+            "n": 10,
+            "mae": 23.30109977722168,
+            "bias": -23.30109977722168
+          },
+          "lower": {
+            "n": 329,
+            "mean_violation": 19.914247512817383,
+            "multistep_n": 277,
+            "multistep_violation": 20.169954299926758
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_kill": {
+          "n": 18,
+          "tp": 10,
+          "fp": 3,
+          "fn": 0,
+          "tn": 5,
+          "recall": 1.0,
+          "precision": 0.7692307692307693,
+          "fpr": 0.375,
+          "multistep_witness_exact": {
+            "n": 9,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "fpr": 0.0
+          },
+          "lower": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_threat": {
+          "n": 22,
+          "mae": 5.2009735107421875,
+          "bias": 4.399107456207275,
+          "multistep_witness_exact": {
+            "n": 0
+          },
+          "lower": {
+            "n": 329,
+            "mean_violation": 0.9212097525596619,
+            "multistep_n": 15,
+            "multistep_violation": 3.5812649726867676
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "min_loss": {
+          "n": 22,
+          "mae": 23.769556045532227,
+          "bias": -23.769556045532227,
+          "multistep_witness_exact": {
+            "n": 11,
+            "mae": 23.50299072265625,
+            "bias": -23.50299072265625
+          },
+          "lower": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          },
+          "upper": {
+            "n": 38,
+            "mean_violation": 0.0,
+            "multistep_n": 38,
+            "multistep_violation": 0.0
+          }
+        },
+        "safe_damage": {
+          "n": 1,
+          "mae": 55.59447479248047,
+          "bias": -55.59447479248047,
+          "multistep_witness_exact": {
+            "n": 0
+          },
+          "lower": {
+            "n": 7,
+            "mean_violation": 14.09223747253418,
+            "multistep_n": 7,
+            "multistep_violation": 14.09223747253418
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        }
+      },
+      "practice": {
+        "damage": {
+          "n": 251,
+          "mae": 13.254283905029297,
+          "bias": -11.79921817779541
+        },
+        "total": {
+          "n": 484,
+          "mae": 17.304336547851562,
+          "bias": -17.299663543701172
+        },
+        "block": {
+          "n": 493,
+          "mae": 8.62441349029541,
+          "bias": -1.957553505897522
+        },
+        "energy": {
+          "n": 493,
+          "mae": 1.1057347059249878,
+          "bias": -0.4276399314403534
+        },
+        "hp": {
+          "n": 494,
+          "mae": 8.229205131530762,
+          "bias": 8.229205131530762
+        },
+        "kill": {
+          "n": 55,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "tn": 50,
+          "recall": 0.0,
+          "precision": 0.0,
+          "fpr": 0.0
+        },
+        "threat": {
+          "n": 493,
+          "mae": 17.49354362487793,
+          "bias": -17.49354362487793
+        }
+      }
+    },
+    "readout": {
+      "observed": {
+        "centered": 0.0,
+        "flips": 0,
+        "states": 2556
+      },
+      "search": {
+        "centered": 0.0,
+        "flips": 0,
+        "states": 256
+      },
+      "practice": {
+        "centered": 0.0,
+        "flips": 0,
+        "states": 494
+      }
+    }
+  },
+  {
+    "label": "warm",
+    "update": 0,
+    "fights": 160,
+    "wins": 114,
+    "mean_hp": 31.09375,
+    "score": 0.13744035989682718,
+    "tasks": {
+      "observed": {
+        "damage": {
+          "n": 1235,
+          "mae": 3.967787265777588,
+          "bias": 0.03492957353591919
+        },
+        "total": {
+          "n": 2248,
+          "mae": 3.898059129714966,
+          "bias": -0.773960530757904
+        },
+        "block": {
+          "n": 2369,
+          "mae": 1.8572800159454346,
+          "bias": -0.1464778333902359
+        },
+        "energy": {
+          "n": 2369,
+          "mae": 0.6603894829750061,
+          "bias": 0.16950161755084991
+        },
+        "hp": {
+          "n": 2529,
+          "mae": 2.4363653659820557,
+          "bias": -0.3779444992542267
+        },
+        "kill": {
+          "n": 220,
+          "tp": 13,
+          "fp": 38,
+          "fn": 0,
+          "tn": 169,
+          "recall": 1.0,
+          "precision": 0.2549019607843137,
+          "fpr": 0.18357487922705315
+        },
+        "threat": {
+          "n": 2369,
+          "mae": 4.214632034301758,
+          "bias": 0.1328214555978775
+        }
+      },
+      "search": {
+        "potential_damage": {
+          "n": 9,
+          "mae": 6.783284664154053,
+          "bias": 2.5810546875,
+          "multistep_witness_exact": {
+            "n": 8,
+            "mae": 5.2674407958984375,
+            "bias": 5.2674407958984375
+          },
+          "lower": {
+            "n": 201,
+            "mean_violation": 0.3771741986274719,
+            "multistep_n": 176,
+            "multistep_violation": 0.4307500720024109
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_total": {
+          "n": 22,
+          "mae": 5.375643730163574,
+          "bias": 2.896178960800171,
+          "multistep_witness_exact": {
+            "n": 11,
+            "mae": 6.503871440887451,
+            "bias": 5.551681995391846
+          },
+          "lower": {
+            "n": 329,
+            "mean_violation": 1.2750270366668701,
+            "multistep_n": 296,
+            "multistep_violation": 1.4171751737594604
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_block": {
+          "n": 22,
+          "mae": 2.8664419651031494,
+          "bias": 0.28616568446159363,
+          "multistep_witness_exact": {
+            "n": 10,
+            "mae": 4.3071208000183105,
+            "bias": -1.0162618160247803
+          },
+          "lower": {
+            "n": 329,
+            "mean_violation": 0.931244432926178,
+            "multistep_n": 277,
+            "multistep_violation": 1.1060627698898315
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_kill": {
+          "n": 18,
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "recall": 1.0,
+          "precision": 1.0,
+          "fpr": 0.0,
+          "multistep_witness_exact": {
+            "n": 9,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "fpr": 0.0
+          },
+          "lower": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_threat": {
+          "n": 22,
+          "mae": 4.175456523895264,
+          "bias": 3.1210172176361084,
+          "multistep_witness_exact": {
+            "n": 0
+          },
+          "lower": {
+            "n": 329,
+            "mean_violation": 0.14409703016281128,
+            "multistep_n": 15,
+            "multistep_violation": 0.032662440091371536
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "min_loss": {
+          "n": 22,
+          "mae": 3.2724175453186035,
+          "bias": -2.2581894397735596,
+          "multistep_witness_exact": {
+            "n": 11,
+            "mae": 4.351245403289795,
+            "bias": -3.218303918838501
+          },
+          "lower": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          },
+          "upper": {
+            "n": 38,
+            "mean_violation": 1.199686050415039,
+            "multistep_n": 38,
+            "multistep_violation": 1.199686050415039
+          }
+        },
+        "safe_damage": {
+          "n": 1,
+          "mae": 23.64390754699707,
+          "bias": -23.64390754699707,
+          "multistep_witness_exact": {
+            "n": 0
+          },
+          "lower": {
+            "n": 7,
+            "mean_violation": 0.0,
+            "multistep_n": 7,
+            "multistep_violation": 0.0
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        }
+      },
+      "practice": {
+        "damage": {
+          "n": 251,
+          "mae": 5.673354625701904,
+          "bias": -2.8834755420684814
+        },
+        "total": {
+          "n": 484,
+          "mae": 4.048099040985107,
+          "bias": -1.5555686950683594
+        },
+        "block": {
+          "n": 493,
+          "mae": 1.3347135782241821,
+          "bias": -0.07241740822792053
+        },
+        "energy": {
+          "n": 493,
+          "mae": 0.44620203971862793,
+          "bias": -0.07837815582752228
+        },
+        "hp": {
+          "n": 494,
+          "mae": 1.1673645973205566,
+          "bias": -0.2565661072731018
+        },
+        "kill": {
+          "n": 55,
+          "tp": 4,
+          "fp": 2,
+          "fn": 1,
+          "tn": 48,
+          "recall": 0.8,
+          "precision": 0.6666666666666666,
+          "fpr": 0.04
+        },
+        "threat": {
+          "n": 493,
+          "mae": 1.8394628763198853,
+          "bias": 0.20130817592144012
+        }
+      }
+    },
+    "readout": {
+      "observed": {
+        "centered": 0.0,
+        "flips": 0,
+        "states": 2556
+      },
+      "search": {
+        "centered": 0.0,
+        "flips": 0,
+        "states": 256
+      },
+      "practice": {
+        "centered": 0.0,
+        "flips": 0,
+        "states": 494
+      }
+    }
+  },
+  {
+    "label": "night",
+    "update": 36,
+    "fights": 160,
+    "wins": 123,
+    "mean_hp": 33.54375,
+    "score": 0.12376091683394888,
+    "tasks": {
+      "observed": {
+        "damage": {
+          "n": 1235,
+          "mae": 3.544543504714966,
+          "bias": 0.6130574345588684
+        },
+        "total": {
+          "n": 2248,
+          "mae": 3.994027614593506,
+          "bias": -0.040753938257694244
+        },
+        "block": {
+          "n": 2369,
+          "mae": 2.3277666568756104,
+          "bias": -0.0823785588145256
+        },
+        "energy": {
+          "n": 2369,
+          "mae": 0.6271141767501831,
+          "bias": -0.0014277430018410087
+        },
+        "hp": {
+          "n": 2529,
+          "mae": 2.930238962173462,
+          "bias": 1.3531452417373657
+        },
+        "kill": {
+          "n": 220,
+          "tp": 12,
+          "fp": 7,
+          "fn": 1,
+          "tn": 200,
+          "recall": 0.9230769230769231,
+          "precision": 0.631578947368421,
+          "fpr": 0.033816425120772944
+        },
+        "threat": {
+          "n": 2369,
+          "mae": 4.186356067657471,
+          "bias": -0.9582829475402832
+        }
+      },
+      "search": {
+        "potential_damage": {
+          "n": 9,
+          "mae": 6.708549499511719,
+          "bias": 2.3695614337921143,
+          "multistep_witness_exact": {
+            "n": 8,
+            "mae": 5.106437683105469,
+            "bias": 5.106437683105469
+          },
+          "lower": {
+            "n": 201,
+            "mean_violation": 0.32997995615005493,
+            "multistep_n": 176,
+            "multistep_violation": 0.3768521547317505
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_total": {
+          "n": 22,
+          "mae": 6.583657741546631,
+          "bias": 4.506418228149414,
+          "multistep_witness_exact": {
+            "n": 11,
+            "mae": 8.613296508789062,
+            "bias": 8.371016502380371
+          },
+          "lower": {
+            "n": 329,
+            "mean_violation": 0.6920384168624878,
+            "multistep_n": 296,
+            "multistep_violation": 0.769191324710846
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_block": {
+          "n": 22,
+          "mae": 3.0252745151519775,
+          "bias": 1.421378254890442,
+          "multistep_witness_exact": {
+            "n": 10,
+            "mae": 4.225624084472656,
+            "bias": 1.457131266593933
+          },
+          "lower": {
+            "n": 329,
+            "mean_violation": 0.9760910868644714,
+            "multistep_n": 277,
+            "multistep_violation": 1.1593284606933594
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_kill": {
+          "n": 18,
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "recall": 1.0,
+          "precision": 1.0,
+          "fpr": 0.0,
+          "multistep_witness_exact": {
+            "n": 9,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "fpr": 0.0
+          },
+          "lower": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_threat": {
+          "n": 22,
+          "mae": 4.000699996948242,
+          "bias": 2.8678057193756104,
+          "multistep_witness_exact": {
+            "n": 0
+          },
+          "lower": {
+            "n": 329,
+            "mean_violation": 0.1420743614435196,
+            "multistep_n": 15,
+            "multistep_violation": 0.8446936011314392
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "min_loss": {
+          "n": 22,
+          "mae": 3.519225835800171,
+          "bias": -3.1876869201660156,
+          "multistep_witness_exact": {
+            "n": 11,
+            "mae": 4.743166446685791,
+            "bias": -4.561842918395996
+          },
+          "lower": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          },
+          "upper": {
+            "n": 38,
+            "mean_violation": 0.9086154103279114,
+            "multistep_n": 38,
+            "multistep_violation": 0.9086154103279114
+          }
+        },
+        "safe_damage": {
+          "n": 1,
+          "mae": 21.267982482910156,
+          "bias": -21.267982482910156,
+          "multistep_witness_exact": {
+            "n": 0
+          },
+          "lower": {
+            "n": 7,
+            "mean_violation": 0.0,
+            "multistep_n": 7,
+            "multistep_violation": 0.0
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        }
+      },
+      "practice": {
+        "damage": {
+          "n": 251,
+          "mae": 6.51730489730835,
+          "bias": -4.421584606170654
+        },
+        "total": {
+          "n": 484,
+          "mae": 4.423583030700684,
+          "bias": -2.342916250228882
+        },
+        "block": {
+          "n": 493,
+          "mae": 1.8881176710128784,
+          "bias": -0.7356828451156616
+        },
+        "energy": {
+          "n": 493,
+          "mae": 0.5859911441802979,
+          "bias": -0.35339558124542236
+        },
+        "hp": {
+          "n": 494,
+          "mae": 2.8186240196228027,
+          "bias": 2.4962499141693115
+        },
+        "kill": {
+          "n": 55,
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "tn": 50,
+          "recall": 0.8,
+          "precision": 1.0,
+          "fpr": 0.0
+        },
+        "threat": {
+          "n": 493,
+          "mae": 2.7636351585388184,
+          "bias": -1.6250654458999634
+        }
+      }
+    },
+    "readout": {
+      "observed": {
+        "centered": 0.004328409941802427,
+        "flips": 0,
+        "states": 2556
+      },
+      "search": {
+        "centered": 0.004652640901987141,
+        "flips": 0,
+        "states": 256
+      },
+      "practice": {
+        "centered": 0.004925122672894926,
+        "flips": 2,
+        "states": 494
+      }
+    }
+  },
+  {
+    "label": "night",
+    "update": 38,
+    "fights": 160,
+    "wins": 122,
+    "mean_hp": 33.63125,
+    "score": 0.1257600704392234,
+    "tasks": {
+      "observed": {
+        "damage": {
+          "n": 1235,
+          "mae": 3.4114325046539307,
+          "bias": -0.02490338869392872
+        },
+        "total": {
+          "n": 2248,
+          "mae": 3.977623701095581,
+          "bias": 0.3684310019016266
+        },
+        "block": {
+          "n": 2369,
+          "mae": 2.2311742305755615,
+          "bias": -0.5232189297676086
+        },
+        "energy": {
+          "n": 2369,
+          "mae": 0.6237544417381287,
+          "bias": -0.039217304438352585
+        },
+        "hp": {
+          "n": 2529,
+          "mae": 2.614400625228882,
+          "bias": 0.5048100352287292
+        },
+        "kill": {
+          "n": 220,
+          "tp": 11,
+          "fp": 4,
+          "fn": 2,
+          "tn": 203,
+          "recall": 0.8461538461538461,
+          "precision": 0.7333333333333333,
+          "fpr": 0.01932367149758454
+        },
+        "threat": {
+          "n": 2369,
+          "mae": 4.002338886260986,
+          "bias": 0.820180356502533
+        }
+      },
+      "search": {
+        "potential_damage": {
+          "n": 9,
+          "mae": 6.720992565155029,
+          "bias": 2.534897804260254,
+          "multistep_witness_exact": {
+            "n": 8,
+            "mae": 5.2064385414123535,
+            "bias": 5.2064385414123535
+          },
+          "lower": {
+            "n": 201,
+            "mean_violation": 0.29454508423805237,
+            "multistep_n": 176,
+            "multistep_violation": 0.3363838493824005
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_total": {
+          "n": 22,
+          "mae": 6.228862285614014,
+          "bias": 4.057301998138428,
+          "multistep_witness_exact": {
+            "n": 11,
+            "mae": 7.3618879318237305,
+            "bias": 7.0096940994262695
+          },
+          "lower": {
+            "n": 329,
+            "mean_violation": 0.7830997705459595,
+            "multistep_n": 296,
+            "multistep_violation": 0.870404839515686
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_block": {
+          "n": 22,
+          "mae": 3.5928993225097656,
+          "bias": 2.8655214309692383,
+          "multistep_witness_exact": {
+            "n": 10,
+            "mae": 4.614831447601318,
+            "bias": 3.306549072265625
+          },
+          "lower": {
+            "n": 329,
+            "mean_violation": 0.5956050157546997,
+            "multistep_n": 277,
+            "multistep_violation": 0.7074152231216431
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_kill": {
+          "n": 18,
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "recall": 1.0,
+          "precision": 1.0,
+          "fpr": 0.0,
+          "multistep_witness_exact": {
+            "n": 9,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "fpr": 0.0
+          },
+          "lower": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "potential_threat": {
+          "n": 22,
+          "mae": 4.425017833709717,
+          "bias": 3.6251885890960693,
+          "multistep_witness_exact": {
+            "n": 0
+          },
+          "lower": {
+            "n": 329,
+            "mean_violation": 0.039176326245069504,
+            "multistep_n": 15,
+            "multistep_violation": 0.35965797305107117
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        },
+        "min_loss": {
+          "n": 22,
+          "mae": 3.448399543762207,
+          "bias": -2.645806312561035,
+          "multistep_witness_exact": {
+            "n": 11,
+            "mae": 4.795671463012695,
+            "bias": -3.8672869205474854
+          },
+          "lower": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          },
+          "upper": {
+            "n": 38,
+            "mean_violation": 1.2699570655822754,
+            "multistep_n": 38,
+            "multistep_violation": 1.2699570655822754
+          }
+        },
+        "safe_damage": {
+          "n": 1,
+          "mae": 21.117177963256836,
+          "bias": -21.117177963256836,
+          "multistep_witness_exact": {
+            "n": 0
+          },
+          "lower": {
+            "n": 7,
+            "mean_violation": 0.0,
+            "multistep_n": 7,
+            "multistep_violation": 0.0
+          },
+          "upper": {
+            "n": 0,
+            "mean_violation": null,
+            "multistep_n": 0,
+            "multistep_violation": null
+          }
+        }
+      },
+      "practice": {
+        "damage": {
+          "n": 251,
+          "mae": 6.675067901611328,
+          "bias": -5.069676399230957
+        },
+        "total": {
+          "n": 484,
+          "mae": 4.33699369430542,
+          "bias": -1.5209232568740845
+        },
+        "block": {
+          "n": 493,
+          "mae": 1.9058091640472412,
+          "bias": -0.8289300203323364
+        },
+        "energy": {
+          "n": 493,
+          "mae": 0.6206095814704895,
+          "bias": -0.43473613262176514
+        },
+        "hp": {
+          "n": 494,
+          "mae": 2.3328945636749268,
+          "bias": 1.6387858390808105
+        },
+        "kill": {
+          "n": 55,
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "tn": 50,
+          "recall": 0.6,
+          "precision": 1.0,
+          "fpr": 0.0
+        },
+        "threat": {
+          "n": 493,
+          "mae": 2.516359329223633,
+          "bias": 0.5404951572418213
+        }
+      }
+    },
+    "readout": {
+      "observed": {
+        "centered": 0.006304248085815777,
+        "flips": 0,
+        "states": 2556
+      },
+      "search": {
+        "centered": 0.006979745243032114,
+        "flips": 0,
+        "states": 256
+      },
+      "practice": {
+        "centered": 0.007050085495226905,
+        "flips": 1,
+        "states": 494
+      }
+    }
+  }
+]

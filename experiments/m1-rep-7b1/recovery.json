@@ -1,0 +1,86 @@
+{
+  "runs": [
+    "rep7b1-ready-01",
+    "rep7b1-restore-01"
+  ],
+  "generations": [
+    {
+      "step": 37,
+      "same_trajectory": true,
+      "adam_steps": [
+        12,
+        12
+      ],
+      "epochs": [
+        2,
+        2
+      ],
+      "parity": [
+        1.0728836059570312e-05,
+        1.0728836059570312e-05
+      ],
+      "kl": [
+        0.0038189618919790957,
+        0.0038189618919790957
+      ]
+    },
+    {
+      "step": 38,
+      "same_trajectory": true,
+      "adam_steps": [
+        12,
+        12
+      ],
+      "epochs": [
+        2,
+        2
+      ],
+      "parity": [
+        1.049041748046875e-05,
+        1.049041748046875e-05
+      ],
+      "kl": [
+        0.001902418738644193,
+        0.001902419336978019
+      ]
+    }
+  ],
+  "identical_ledger": {
+    "rep7b_pacing": true,
+    "success": true,
+    "exposures": true,
+    "rep7b_course": true
+  },
+  "identical_rng": {
+    "aux_rng": true,
+    "rng": true,
+    "cuda_rng": true,
+    "cpu_rng": true
+  },
+  "max_abs": {
+    "model": 8.58306884765625e-05,
+    "ema": 1.9073486328125e-06,
+    "optimizer": 7.2177499532699585e-09,
+    "sd": 0.0
+  },
+  "restored_from": {
+    "path": "checkpoints/rep7b1-ready-01/milestone-37.pt",
+    "size": 15887049,
+    "sha256": "0971e62e3d97b216864d805e3909a18f3062a3cf746a464ee1e9864d40d5aa1c"
+  },
+  "next": {
+    "path": "checkpoints/rep7b1-restore-01/latest.pt",
+    "size": 15898057,
+    "sha256": "3611186375d91c234022221a827c41e87af25b7679d956e47030d6366151c9ee",
+    "id": "rep7b1-restore-01/latest.pt",
+    "parent": "rep7b-accept-v1/selected.pt",
+    "parent_sha256": "42a6f47ac686077e8c9cf22b03e8f513b13da4b29a63b066b8d7cce77aa3aded",
+    "frozen_commit": "e8dfb8dc97b0c947f1a7ffb2c745221ad159949c",
+    "version": "REP-7B.1",
+    "model": "R3 final Query + direct_num 72x64 + tactical 14",
+    "parent_rep6b_decisions": 1232896,
+    "rep7b_decisions": 155648,
+    "cumulative_rep6b_7b_decisions": 1388544,
+    "auxiliary_updates": 600
+  }
+}

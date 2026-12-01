@@ -1,0 +1,41 @@
+{
+  "file": {
+    "path": "checkpoints/rep7b-accept-v1/selected.pt",
+    "size": 15883529,
+    "sha256": "42a6f47ac686077e8c9cf22b03e8f513b13da4b29a63b066b8d7cce77aa3aded"
+  },
+  "selection": "ppo_best",
+  "parent": "rep7b-warm-v2/best.pt",
+  "parent_sha256": "94e19b34a145bc4d0501a8f2df9c09c0c3a67d02b848d41110ba987425965570",
+  "freeze": "e8dfb8dc97b0c947f1a7ffb2c745221ad159949c",
+  "contract": {
+    "version": "REP-7B/v1",
+    "outside": "dac56d11321f0f8f9050a375df1bc4462756fda3b3dd6b60897b27d1683760c2",
+    "native": "da2947dc87b07c5e6ea4c2abae1a9107e353eb0d87fcf60ca64340818b7f9bab",
+    "parent": "469d0740be905c10fec4e52c5078efb37dce3a7cd2d69d61521275288b032b10",
+    "inputs": {
+      "packed.json": "d833878c1d29847741128cbfc6750c022fe68002199eeca81cdcbbea14c0ad8c",
+      "practice.json": "781daf6cc22ee74d8495ee9043f5ed34713fa35f839db3a80c0630e567095c91",
+      "library.json": "5f859f500fe056a78915abf8a46cfef14892b6adf67cf22c82b21080142c847a",
+      "witness.json": "351872897c94e11dcd6c2cb98a30f122a78afbf1f9098317853ecf9d3334aa7f"
+    }
+  },
+  "model": "R3 direct 72x64, 14 tactical outputs",
+  "warm": 600,
+  "ppo": 36,
+  "effective_decisions": 1380352,
+  "implementation": "experiments/m1-rep-7b1/implementation.json",
+  "source_commit_lookup": "git log -1 --format=%H --diff-filter=A -- experiments/m1-rep-7b1/implementation.json",
+  "rep6b_r3_archive": "experiments/m1-rep-6b/R3/latest.pt.gz",
+  "rep6b_r3_archive_sha256": "80a06c02a493194821e8602f650084164b728067d886bd4fd55c6e8c0161d398",
+  "verify_command": "& ../rep3e-build/venv/Scripts/python.exe engine/TacticalNight/night.py --verify",
+  "start_command": "& ../rep3e-build/venv/Scripts/python.exe engine/TacticalNight/night.py rep7b1-night-01 --seconds 28800",
+  "resume_command": "& ../rep3e-build/venv/Scripts/python.exe engine/TacticalNight/night.py rep7b1-night-01 --resume --seconds 28800",
+  "search_forward": "original",
+  "readout_lr": 0.0006,
+  "implementation_sha256": "18b2d11a8fcedafb3c39aec7f97ed2b7f2324383f77f08b38712f7801fa2c267",
+  "pacing": {
+    "episodes_per_s": 36.20004146885453,
+    "seconds_per_update": 5.027618550011539
+  }
+}

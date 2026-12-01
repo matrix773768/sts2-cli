@@ -1,0 +1,59 @@
+{
+  "historical_development": {
+    "mechanism": {
+      "file": {
+        "path": "checkpoints/rep7b-accept-v1/selected.pt",
+        "size": 15883529,
+        "sha256": "42a6f47ac686077e8c9cf22b03e8f513b13da4b29a63b066b8d7cce77aa3aded"
+      },
+      "selection": "ppo_best",
+      "wins": 123,
+      "mean_hp": 33.54375,
+      "score": 0.12376091683394888
+    },
+    "combat": {
+      "file": {
+        "path": "checkpoints/rep7b-warm-v2/start.pt",
+        "size": 15788909,
+        "sha256": "0765a2be1059c633242fc03b06a4fbd55ee60e316b3289b07eae953fd53161d6"
+      },
+      "selection": "migrated",
+      "wins": 126,
+      "mean_hp": 35.05,
+      "score": 0.4728392447914965
+    }
+  },
+  "readiness_run": {
+    "mechanism": {
+      "path": "checkpoints/rep7b1-ready-01/mechanism-best.pt",
+      "size": 15889097,
+      "sha256": "ad52fc38bfbc3d26441d65174363908c51650512028566a58902cd69fac842b7",
+      "update": 36,
+      "rank": [
+        -0.12376091683394888
+      ]
+    },
+    "combat": {
+      "path": "checkpoints/rep7b1-ready-01/combat-best.pt",
+      "size": 15889097,
+      "sha256": "ad52fc38bfbc3d26441d65174363908c51650512028566a58902cd69fac842b7",
+      "update": 36,
+      "rank": [
+        123,
+        33.54375
+      ]
+    }
+  },
+  "curve_points": [
+    {
+      "path": "checkpoints/rep7b1-ready-01/dev-000036.json",
+      "size": 5680,
+      "sha256": "7501db9ca76e47d6dc1f3ba3ecd76b9f94d9877b23251233557931f932ce9fab"
+    },
+    {
+      "path": "checkpoints/rep7b1-ready-01/dev-000038.json",
+      "size": 5679,
+      "sha256": "f5795f826535ad8566393bd34d59de5335eb7702db83d64fe646a4152dc13d4f"
+    }
+  ]
+}
