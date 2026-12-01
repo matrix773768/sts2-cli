@@ -1,0 +1,178 @@
+{
+  "safe_damage": {
+    "id": "2121000109/af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+    "world": 2121000109,
+    "prefix": [
+      0,
+      0,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "first": 0,
+    "menu": [
+      "PlayCard { hand_idx: 0, target: None }",
+      "PlayCard { hand_idx: 1, target: None }",
+      "PlayCard { hand_idx: 2, target: Some(0) }",
+      "PlayCard { hand_idx: 3, target: Some(0) }",
+      "PlayCard { hand_idx: 4, target: None }",
+      "EndTurn"
+    ],
+    "depth": 5,
+    "budget": 128,
+    "objective": "safe_damage",
+    "evidence": "lower",
+    "value": 3,
+    "root": [
+      43,
+      0,
+      0,
+      [
+        3
+      ],
+      null,
+      5
+    ],
+    "route": [
+      0,
+      1
+    ],
+    "endpoint": [
+      49,
+      5,
+      0,
+      [
+        0
+      ],
+      true,
+      5
+    ],
+    "closure": false
+  },
+  "positive": {
+    "id": "2121000109/af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+    "world": 2121000109,
+    "prefix": [
+      0,
+      0,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "first": 0,
+    "menu": [
+      "PlayCard { hand_idx: 0, target: None }",
+      "PlayCard { hand_idx: 1, target: None }",
+      "PlayCard { hand_idx: 2, target: Some(0) }",
+      "PlayCard { hand_idx: 3, target: Some(0) }",
+      "PlayCard { hand_idx: 4, target: None }",
+      "EndTurn"
+    ],
+    "depth": 5,
+    "budget": 128,
+    "objective": "kill/0",
+    "evidence": "positive",
+    "value": 1,
+    "root": [
+      43,
+      0,
+      0,
+      [
+        3
+      ],
+      null,
+      5
+    ],
+    "route": [
+      0,
+      1
+    ],
+    "endpoint": [
+      49,
+      5,
+      0,
+      [
+        0
+      ],
+      true,
+      5
+    ],
+    "closure": false
+  },
+  "finite_negative": {
+    "id": "2121000052/3263004d1b9c3aa23afe6838dc3159558f868ad2919558ce4cf9c3be88966a12",
+    "world": 2121000052,
+    "prefix": [
+      0,
+      1,
+      3,
+      5,
+      1,
+      1,
+      1,
+      12,
+      1,
+      0,
+      0,
+      5,
+      1,
+      2,
+      0,
+      2,
+      4,
+      1,
+      3,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "first": 0,
+    "menu": [
+      "PlayCard { hand_idx: 0, target: None }",
+      "PlayCard { hand_idx: 2, target: Some(0) }",
+      "PlayCard { hand_idx: 3, target: None }",
+      "PlayCard { hand_idx: 4, target: None }",
+      "EndTurn"
+    ],
+    "depth": 5,
+    "budget": 128,
+    "objective": "kill/0",
+    "evidence": "finite_negative",
+    "value": 0,
+    "root": [
+      49,
+      0,
+      6,
+      [
+        58
+      ],
+      null,
+      0
+    ],
+    "route": [
+      0
+    ],
+    "endpoint": [
+      49,
+      5,
+      6,
+      [
+        58
+      ],
+      null,
+      0
+    ],
+    "closure": true
+  }
+}

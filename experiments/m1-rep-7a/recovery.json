@@ -1,0 +1,28 @@
+{
+  "files": {
+    "R0/latest": {
+      "path": "checkpoints/rep7a-recovery-probe/r0-latest.pt.gz",
+      "size": 9068325,
+      "sha256": "ce32968261279210e31100712f5ed97356913f3715e172ef69e799c7871dc2f9",
+      "experiment": "REP-6B",
+      "checkpoint": "R0/latest",
+      "update": 346,
+      "effective_decisions": 1417216,
+      "raw_sha256": "9d5b39195a033149c319f9f3265d0dc271b42eb7f00b97907410763efb505643",
+      "model": "R0 local actor + REP-6B tactical heads",
+      "contract": "experiments/m1-rep-6b/contract.json",
+      "source_commit": "84700999c20bf8b19386b1b867f700a02ab84bf5",
+      "parent": "R0/start (REP-6B migration); previous rolling checkpoint not archived",
+      "restore": "python engine/TacticalBattle/restore.py R0 latest EMPTY_DIR --archive ASSET_ROOT/checkpoints/rep7a-recovery-probe/r0-latest.pt.gz",
+      "parent_sha256": "85df6aa493c358d6639af58d3a3d3f5252bd670d48774a17bd498ff36b3c1d96"
+    }
+  },
+  "verified": {
+    "arm": "R0",
+    "step": 346,
+    "rho": 1.0,
+    "weights": "4c3bf57e0780d244005436c3b8defa3077406aabc5c9463f1ad7e34b5f042abd",
+    "optimizer_states": 49,
+    "sha": "9d5b39195a033149c319f9f3265d0dc271b42eb7f00b97907410763efb505643"
+  }
+}
