@@ -1,0 +1,879 @@
+{
+  "freeze": "9788088",
+  "sets": {
+    "learning": {
+      "worlds": 2400,
+      "families": 2400,
+      "builds": 2342,
+      "roots": 2400,
+      "groups": 2400,
+      "effective_worlds": 2400,
+      "full_groups": 1155,
+      "routes": 4800,
+      "route_signatures": 4798,
+      "positions": 18746,
+      "unique_public_menus": 16171,
+      "divergent_states": 2523,
+      "paired_routes": 109,
+      "combo_routes": 1420,
+      "from_lost_fight": 1610
+    },
+    "validation": {
+      "worlds": 192,
+      "families": 192,
+      "builds": 192,
+      "roots": 192,
+      "groups": 192,
+      "effective_worlds": 192,
+      "full_groups": 192,
+      "routes": 384,
+      "route_signatures": 384,
+      "positions": 1828,
+      "unique_public_menus": 1615,
+      "divergent_states": 207,
+      "paired_routes": 13,
+      "combo_routes": 195,
+      "from_lost_fight": 133
+    }
+  },
+  "panel_audit": {
+    "historical": {
+      "worlds": 192,
+      "demands_per_arm": 768,
+      "complete_arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "historical-suffix": {
+      "worlds": 192,
+      "demands_per_arm": 768,
+      "complete_arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "natural": {
+      "worlds": 256,
+      "demands_per_arm": 1024,
+      "complete_arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "confirmation": {
+      "worlds": 1024,
+      "demands_per_arm": 9216,
+      "complete_arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  },
+  "cross_partition_intersection": {
+    "world": 0,
+    "family": 0,
+    "root": 0,
+    "signature": 0,
+    "public_key": 0,
+    "packed_input_payload": 0
+  },
+  "census": {
+    "learning-suffix": {
+      "groups": 749098,
+      "routes": 805026,
+      "multi": 50104,
+      "divergent": 28463,
+      "trade": 5081,
+      "combo_routes": 99291,
+      "paired_routes": 678
+    },
+    "learning-full": {
+      "groups": 204443,
+      "routes": 244697,
+      "multi": 35582,
+      "divergent": 12337,
+      "trade": 3937,
+      "combo_routes": 91816,
+      "paired_routes": 310
+    },
+    "validation-full": {
+      "groups": 50697,
+      "routes": 60511,
+      "multi": 8677,
+      "divergent": 3019,
+      "trade": 909,
+      "combo_routes": 22239,
+      "paired_routes": 86
+    },
+    "validation-suffix": {
+      "groups": 185027,
+      "routes": 198858,
+      "multi": 12376,
+      "divergent": 6946,
+      "trade": 1206,
+      "combo_routes": 24063,
+      "paired_routes": 160
+    }
+  },
+  "prep_census": {
+    "learning-suffix": {
+      "hand_addition": 68340,
+      "draw_to_hand": 48709,
+      "total": 99291,
+      "power_change": 50623,
+      "pile_to_hand_or_top": 10146,
+      "net_energy": 11040
+    },
+    "learning-full": {
+      "hand_addition": 55600,
+      "draw_to_hand": 44929,
+      "total": 91816,
+      "power_change": 59074,
+      "net_energy": 7906,
+      "pile_to_hand_or_top": 6910
+    },
+    "validation-full": {
+      "power_change": 14596,
+      "total": 22239,
+      "hand_addition": 13507,
+      "draw_to_hand": 10932,
+      "net_energy": 1957,
+      "pile_to_hand_or_top": 1626
+    },
+    "validation-suffix": {
+      "hand_addition": 16841,
+      "power_change": 12684,
+      "draw_to_hand": 11416,
+      "total": 24063,
+      "net_energy": 2764,
+      "pile_to_hand_or_top": 2500
+    }
+  },
+  "training": {
+    "curves": [
+      {
+        "epoch": 1,
+        "nll": [
+          0.6120484443505605,
+          0.6096921249230702
+        ],
+        "updates": 75
+      },
+      {
+        "epoch": 2,
+        "nll": [
+          0.6082685649394989,
+          0.5787842659155528
+        ],
+        "updates": 150
+      },
+      {
+        "epoch": 3,
+        "nll": [
+          0.59898423910141,
+          0.558954797188441
+        ],
+        "updates": 225
+      },
+      {
+        "epoch": 4,
+        "nll": [
+          0.6010392745335896,
+          0.5545666662851969
+        ],
+        "updates": 300
+      },
+      {
+        "epoch": 5,
+        "nll": [
+          0.6111377040545146,
+          0.5567122034231822
+        ],
+        "updates": 375
+      },
+      {
+        "epoch": 6,
+        "nll": [
+          0.6091662844022115,
+          0.5654153275489807
+        ],
+        "updates": 450
+      },
+      {
+        "epoch": 7,
+        "nll": [
+          0.6006570462385813,
+          0.546371256907781
+        ],
+        "updates": 525
+      },
+      {
+        "epoch": 8,
+        "nll": [
+          0.5999720605214437,
+          0.5434201125303905
+        ],
+        "updates": 600
+      },
+      {
+        "epoch": 9,
+        "nll": [
+          0.5969449086983999,
+          0.5428227118651072
+        ],
+        "updates": 675
+      },
+      {
+        "epoch": 10,
+        "nll": [
+          0.5974784489472708,
+          0.5489116541544596
+        ],
+        "updates": 750
+      },
+      {
+        "epoch": 11,
+        "nll": [
+          0.5967285756270091,
+          0.5385972654819489
+        ],
+        "updates": 825
+      },
+      {
+        "epoch": 12,
+        "nll": [
+          0.6041102612018585,
+          0.5457013750076294
+        ],
+        "updates": 900
+      },
+      {
+        "epoch": 13,
+        "nll": [
+          0.5967472724119822,
+          0.5405653580029806
+        ],
+        "updates": 975
+      },
+      {
+        "epoch": 14,
+        "nll": [
+          0.5827888536453247,
+          0.5268432013193767
+        ],
+        "updates": 1050
+      },
+      {
+        "epoch": 15,
+        "nll": [
+          0.5905897506078084,
+          0.5354228834311168
+        ],
+        "updates": 1125
+      },
+      {
+        "epoch": 16,
+        "nll": [
+          0.5903150228659312,
+          0.5265260211626689
+        ],
+        "updates": 1200
+      },
+      {
+        "epoch": 17,
+        "nll": [
+          0.5946980667114258,
+          0.5328450628121694
+        ],
+        "updates": 1275
+      },
+      {
+        "epoch": 18,
+        "nll": [
+          0.5871012016137441,
+          0.5277477622032165
+        ],
+        "updates": 1350
+      },
+      {
+        "epoch": 19,
+        "nll": [
+          0.5934545012315114,
+          0.5365402285257975
+        ],
+        "updates": 1425
+      },
+      {
+        "epoch": 20,
+        "nll": [
+          0.5872817707061767,
+          0.526970020532608
+        ],
+        "updates": 1500
+      },
+      {
+        "epoch": 21,
+        "nll": [
+          0.5951436285177867,
+          0.539257082939148
+        ],
+        "updates": 1575
+      },
+      {
+        "epoch": 22,
+        "nll": [
+          0.5937318336963654,
+          0.531170269648234
+        ],
+        "updates": 1650
+      },
+      {
+        "epoch": 23,
+        "nll": [
+          0.5760134478410085,
+          0.5120055055618287
+        ],
+        "updates": 1725
+      },
+      {
+        "epoch": 24,
+        "nll": [
+          0.583928363720576,
+          0.5175530366102854
+        ],
+        "updates": 1800
+      },
+      {
+        "epoch": 25,
+        "nll": [
+          0.5892410572369894,
+          0.530537341038386
+        ],
+        "updates": 1875
+      },
+      {
+        "epoch": 26,
+        "nll": [
+          0.5892841486136119,
+          0.5240481881300608
+        ],
+        "updates": 1950
+      },
+      {
+        "epoch": 27,
+        "nll": [
+          0.6033200303713481,
+          0.5383999220530192
+        ],
+        "updates": 2025
+      },
+      {
+        "epoch": 28,
+        "nll": [
+          0.5869704786936442,
+          0.5242262943585714
+        ],
+        "updates": 2100
+      },
+      {
+        "epoch": 29,
+        "nll": [
+          0.5979774665832519,
+          0.5321153593063355
+        ],
+        "updates": 2175
+      },
+      {
+        "epoch": 30,
+        "nll": [
+          0.5987216059366862,
+          0.5357834708690643
+        ],
+        "updates": 2250
+      },
+      {
+        "epoch": 31,
+        "nll": [
+          0.5972154978911082,
+          0.5332056152820587
+        ],
+        "updates": 2325
+      },
+      {
+        "epoch": 32,
+        "nll": [
+          0.5958377941449483,
+          0.5283110555013021
+        ],
+        "updates": 2400
+      },
+      {
+        "epoch": 33,
+        "nll": [
+          0.585892113049825,
+          0.5273873873551687
+        ],
+        "updates": 2475
+      },
+      {
+        "epoch": 34,
+        "nll": [
+          0.5872125351428985,
+          0.5162706398963928
+        ],
+        "updates": 2550
+      },
+      {
+        "epoch": 35,
+        "nll": [
+          0.587375210126241,
+          0.5246561185518901
+        ],
+        "updates": 2625
+      },
+      {
+        "epoch": 36,
+        "nll": [
+          0.5869720848401387,
+          0.5112346450487772
+        ],
+        "updates": 2700
+      },
+      {
+        "epoch": 37,
+        "nll": [
+          0.5863771792252859,
+          0.5251789244016012
+        ],
+        "updates": 2775
+      },
+      {
+        "epoch": 38,
+        "nll": [
+          0.5833949752648672,
+          0.5159898869196574
+        ],
+        "updates": 2850
+      },
+      {
+        "epoch": 39,
+        "nll": [
+          0.602257874806722,
+          0.5412488758563996
+        ],
+        "updates": 2925
+      },
+      {
+        "epoch": 40,
+        "nll": [
+          0.584106349547704,
+          0.5151892364025116
+        ],
+        "updates": 3000
+      },
+      {
+        "epoch": 41,
+        "nll": [
+          0.5881545941034952,
+          0.5245383807023366
+        ],
+        "updates": 3075
+      },
+      {
+        "epoch": 42,
+        "nll": [
+          0.5892251125971476,
+          0.515549635887146
+        ],
+        "updates": 3150
+      },
+      {
+        "epoch": 43,
+        "nll": [
+          0.5875019907951355,
+          0.5256768027941386
+        ],
+        "updates": 3225
+      },
+      {
+        "epoch": 44,
+        "nll": [
+          0.5909351980686188,
+          0.5121046221256256
+        ],
+        "updates": 3300
+      },
+      {
+        "epoch": 45,
+        "nll": [
+          0.5896304694811503,
+          0.5225747946898143
+        ],
+        "updates": 3375
+      },
+      {
+        "epoch": 46,
+        "nll": [
+          0.588007572889328,
+          0.5189548707008362
+        ],
+        "updates": 3450
+      },
+      {
+        "epoch": 47,
+        "nll": [
+          0.592710193792979,
+          0.5246215661366781
+        ],
+        "updates": 3525
+      },
+      {
+        "epoch": 48,
+        "nll": [
+          0.584523241519928,
+          0.5161916275819143
+        ],
+        "updates": 3600
+      }
+    ],
+    "updates_per_arm": 3600,
+    "presentations_per_arm": 434125,
+    "groups": 2400,
+    "roles": {
+      "0": 47244,
+      "1": 47244,
+      "2": 11754,
+      "3": 8958
+    },
+    "parity_max": 2.765655517578125e-05,
+    "seconds": 51.57799999997951,
+    "parameters": 2272,
+    "bypass_exact": true
+  },
+  "initial_goal_count": 2819,
+  "residual_goal_count": 3208,
+  "cache": {
+    "counts": {
+      "archive_loss_corrections": 1,
+      "old_hit_loss_corrections": 129,
+      "new_frames": 2122,
+      "verified_episodes": 5184,
+      "cache_hits": 18452,
+      "validation_groups": 192,
+      "validation_overlap": 0,
+      "learning_groups": 2400,
+      "learning_overlap": 0
+    },
+    "seconds": 195.53100000001723
+  },
+  "frozen_bypass": {
+    "roots": 16,
+    "frames_per_arm": 247,
+    "arms": [
+      "B",
+      "C"
+    ],
+    "exact": true,
+    "fields": [
+      "logits",
+      "probabilities",
+      "values",
+      "physical menu",
+      "auxiliary outputs",
+      "action hash",
+      "settlement",
+      "reward"
+    ]
+  },
+  "parity": {
+    "B": {
+      "candidates": 582,
+      "max_abs": 1.33514404296875e-05,
+      "argmax_disagreements": 0
+    },
+    "C": {
+      "candidates": 582,
+      "max_abs": 1.1444091796875e-05,
+      "argmax_disagreements": 0
+    }
+  },
+  "protected_inputs": [
+    {
+      "path": "checkpoints/rep7b1-night-01/latest.pt",
+      "size": 16974473,
+      "sha256": "e3045e17604d522f5d591a829b70ee4cdd7625e0026aa34bc36890232acc568d",
+      "id": "rep7b1-night-01/latest.pt",
+      "parent": "rep7b-accept-v1/selected.pt",
+      "parent_sha256": "42a6f47ac686077e8c9cf22b03e8f513b13da4b29a63b066b8d7cce77aa3aded",
+      "frozen_commit": "e8dfb8dc97b0c947f1a7ffb2c745221ad159949c",
+      "version": "REP-7B.1",
+      "model": "R3 final Query + direct_num 72x64 + tactical 14",
+      "parent_rep6b_decisions": 1232896,
+      "rep7b_decisions": 33640448,
+      "cumulative_rep6b_7b_decisions": 34873344,
+      "auxiliary_updates": 600
+    },
+    {
+      "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.bin",
+      "size": 2831844,
+      "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+    },
+    {
+      "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.json",
+      "size": 2575,
+      "sha256": "78ab00230cc6113f6194fd5f1b2e7fbcd5abc728f5a3cebf3a5e281860d53b64"
+    },
+    {
+      "path": "experiment-logs/rep9b1-production-v1/release-manifest.json.gz",
+      "size": 438684,
+      "sha256": "20ab8e8ea1ccc6938524d68a81dd9324ee05f3ed2adb34d27e32c5528ff8fd3c"
+    },
+    {
+      "path": "experiment-logs/rep9b1-production-v1/partition.json",
+      "size": 160090,
+      "sha256": "83e3506b586082355b637ef6dcda729189d70e696c6ace55042fc17d828d687d"
+    },
+    {
+      "path": "engine-builds/rep9b1-p1-v1/target/release/rep4a1.exe",
+      "size": 13994251,
+      "sha256": "b15ceccd2923de088c28f9f69fe4418385c7e760a7c5d5273b4782c6f57dc2ba"
+    },
+    {
+      "path": "engine-builds/rep9b-events-v1/target/release/rep4a1.exe",
+      "size": 13969330,
+      "sha256": "6a97f702ccc9075122138c4cfc035424da4d743996b3dfa231880de8cd82436a"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-005/model.pt",
+      "size": 3359742,
+      "sha256": "db741b273de413900981bb282274f38cb385b60dcf450ab21a5dd95718fff6e4"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-005/capacity.bin",
+      "size": 2831844,
+      "sha256": "5a3d2c588f574ae859e40a8eeeba34bd8c08c8174ac05b19c439916374d7b13e"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-005/capacity.json",
+      "size": 2575,
+      "sha256": "4968b7bc0f33948d64f82919cd77e2bb76a9791c3c93bc102de01b0ccb002570"
+    },
+    {
+      "path": "checkpoints/rep9c1-scale-v1/new-10/model.pt",
+      "size": 3359742,
+      "sha256": "9d3d9a52525ada9360faac4611f5b366fad89a5344a210417983d17cf6ac97f5"
+    },
+    {
+      "path": "checkpoints/rep9c1-scale-v1/new-10/capacity.bin",
+      "size": 2831844,
+      "sha256": "ba19e30682cfad3b51b96bc86cd4ac18271f80180345c6b3c3abfd34f22765f6"
+    },
+    {
+      "path": "checkpoints/rep9c1-scale-v1/new-10/capacity.json",
+      "size": 2575,
+      "sha256": "96f17673fca3f42922c40bdbb2840d4eec462a43efd8c11f44dbe6bf66238ef7"
+    }
+  ],
+  "native": {
+    "path": "engine-builds/rep9d0-hp-v2/target/release/rep4a1.exe",
+    "size": 14007642,
+    "sha256": "f2b54bf2c75615c125d239d1ae915d5f2d7636011b5e7509a5211639e68b0464"
+  },
+  "artifacts": [
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/B.json",
+      "size": 65032,
+      "sha256": "40392caf48907cc8824f6592f9fd19f87874a16245b8164356dc78b573086b16"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/B.pt",
+      "size": 12055,
+      "sha256": "f06b4fad4ea54a09850c1a69d2d30bee4e1653f9607b0b9574a30d0a58ce96bb"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/bypass.json",
+      "size": 277,
+      "sha256": "78dc0426569aa84c504e31359f919ff9597f90d0fa35656914302a4e5d7a532e"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/C.json",
+      "size": 64691,
+      "sha256": "87ede6c8143b25e55948147b2750fb4d52174c74b3849a9677faaa054e23ec6b"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/C.pt",
+      "size": 12055,
+      "sha256": "4491f2758cb1bd93e0a4a1ed8c7cfd96c0301f83948e874dd6a95de22de3c5e6"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/cache.json",
+      "size": 335,
+      "sha256": "b706f0add5f577e6dd31df4d1f074a6b256fbf5886f7526f4e25726ef4190e57"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/census.json",
+      "size": 782,
+      "sha256": "bf1bfe77ad469052039d37ab4ecf58fc053dc7a017f64c19c206f05994808c3b"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/census.sqlite",
+      "size": 444727296,
+      "sha256": "257261b29e3ab435e47c850c69632b586de7c40acd3ede3ed21db4bcef23fb94"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/certified-inputs.sqlite",
+      "size": 14073856,
+      "sha256": "8dfc8861ba5e2e2d8fc9dc58c17704b86ce1b86c8100f5b06180095e82781b8d"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/confirmation-A.json.gz",
+      "size": 1101398,
+      "sha256": "231d9cb16b8dc7f2105606f7b2802b21e7aed885b72e6a83339d15f4e6e43aa6"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/confirmation-B.json.gz",
+      "size": 1100086,
+      "sha256": "b1a68b695240d8548e0a707643d4ac7bc0dd07d425f3b06439ab859d14373435"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/confirmation-C.json.gz",
+      "size": 2005993,
+      "sha256": "84de5c17a02d073f908b783c4e7cdb17463102858d3c872b99e55d88e40e5d17"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/confirmation-design.json",
+      "size": 18075,
+      "sha256": "b60e02f578a1372ab399ad9a92bc4607f1b39c4bc68614a7ad0b9289fa185eb5"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/confirmation.json.gz",
+      "size": 162286,
+      "sha256": "8ca45a0a79f7d8667ce0e38cb4cf04783671b8d0f5305b36b833711a3db38676"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/design.json",
+      "size": 4842,
+      "sha256": "4efbf50bb7cfb933620aa9fdf467dc3368fb8eab90bf8d5b9716e23344b1f0ae"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/fit.json",
+      "size": 222085,
+      "sha256": "55ad69224b06c6c30a562caae5c391a73aaf4f5b65dd0eb61261c7f5cae4a793"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/historical-A.json.gz",
+      "size": 150848,
+      "sha256": "fbf4297a14ec31756853aec7a1dc15c387c93ae6f123627541ff2dc1335746a8"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/historical-B.json.gz",
+      "size": 150942,
+      "sha256": "dbdfa1a942a858babeb9532156d6e6b6facdf932d7ad75aef3a8aea3b3b99e8a"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/historical-C.json.gz",
+      "size": 219046,
+      "sha256": "ee7b0ae1c11eab3ba4b88d3120c8033968e81df27afe569f4085ecd82876b59c"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/historical-suffix-A.json.gz",
+      "size": 124714,
+      "sha256": "906636a67cdc12678eb6eabaf21f5c88f2f046912a6bba33187f53751349c0bc"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/historical-suffix-B.json.gz",
+      "size": 124403,
+      "sha256": "70cb0ea5d17f115dfb55fa19c8c8945149e07cf41640c7ed8a8c492720d64d27"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/historical-suffix-C.json.gz",
+      "size": 175402,
+      "sha256": "99c8cfed00c25d86f1276cbed33ae43c761518b9c9805fe5e1f12b880a54aa8f"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/historical-suffix.json.gz",
+      "size": 131946,
+      "sha256": "1c4f18a1b8ff300f4474dae89551166fedfd5f7bad22d03acd4005cf482aabe9"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/historical.json.gz",
+      "size": 316708,
+      "sha256": "c9c0212cfb8af1d520d496fe53f2de08b642f937b015085586c4810e12199570"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/input-index.json",
+      "size": 1360,
+      "sha256": "d5ad910f637ce25bac247e6cd17039b583d61e15c6c9f6ecea4e68f71319b786"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/learning-groups.json.gz",
+      "size": 684285,
+      "sha256": "66a263e550689d69c0730c028c90cf24a7c8d55c65119a3f129233e9778db20b"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/natural-A.json.gz",
+      "size": 188304,
+      "sha256": "8205233b5657ded43826767e17dd61ee0e428429962f0c046f0eeb22c21d4414"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/natural-B.json.gz",
+      "size": 187833,
+      "sha256": "8e5321b29a684bf685cc1cef9067c8268f2631de310fa1a2d21901d77f56266e"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/natural-C.json.gz",
+      "size": 274169,
+      "sha256": "92a2a6ffcad96a3844d1c9ead19346878456b26a57dfe96f84f2a624525be6a2"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/natural.json.gz",
+      "size": 40260,
+      "sha256": "b779864b63ba51851a4f344da82366f6ba817ef0468914fc1405b9cc18c94515"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/parity-rows.json.gz",
+      "size": 11946,
+      "sha256": "7934f311126855a490915fe50f36037415c812e581e92680efa34024a4df7897"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/parity.json",
+      "size": 222,
+      "sha256": "a131bc95c9166defe1086640fda00051820a7920ee1c6a9808f189a421c48be8"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/prep-census.json",
+      "size": 783,
+      "sha256": "9675f89e652ee554d5e45262a407ae64da9888641d9596a376b078556ad4eb9e"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/prep-interventions.json.gz",
+      "size": 35221,
+      "sha256": "fad8dd418e2485bf895377ad8ed4d7751d075380486302b158c5e2facc938192"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/suffix-candidates.json.gz",
+      "size": 55173,
+      "sha256": "6726685655b03350b8977d4cf2b73149028a65fedfe026c226f0553b351d1789"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/train.json.gz",
+      "size": 2442585,
+      "sha256": "01830bb43b3eae0fcb5149fa03f8ece57f0fcaf5519ddbbbd2ff2529edc01316"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/validation-certified.json.gz",
+      "size": 234889,
+      "sha256": "de04fd97f778f8835990c069e1dc2ec1d90fdd3623bb975cbdae4c539fe0954f"
+    },
+    {
+      "path": "experiment-logs/rep9d0-hp-v2/validation-groups.json.gz",
+      "size": 55941,
+      "sha256": "fe6401c095c3174789540bb4deac89a3ae8a03c3cee3b65119c71dc19d72f6cf"
+    }
+  ]
+}
