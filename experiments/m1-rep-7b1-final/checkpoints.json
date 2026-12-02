@@ -1,0 +1,115 @@
+{
+  "run": "rep7b1-night-01",
+  "outside_rep5_sha256": "dac56d11321f0f8f9050a375df1bc4462756fda3b3dd6b60897b27d1683760c2",
+  "completion": {
+    "path": "checkpoints/rep7b1-night-01/completion.json",
+    "size": 1022,
+    "sha256": "1363fe8d0ac22117b9b4f6ab22dc1fb04c158c86820a28b1ad316de830050c52"
+  },
+  "policies": {
+    "R3": {
+      "source": {
+        "repo_path": "experiments/m1-rep-6b/R3/latest.pt.gz",
+        "sha256": "80a06c02a493194821e8602f650084164b728067d886bd4fd55c6e8c0161d398",
+        "raw": "469d0740be905c10fec4e52c5078efb37dce3a7cd2d69d61521275288b032b10"
+      },
+      "weights": {
+        "path": "experiment-logs/rep7b1-night-final-01/R3/capacity.bin",
+        "size": 2809716,
+        "sha256": "235a6efccfc139af5eb767cb561177c9f8cdd7d7d054fc912eccef353b3fe187"
+      },
+      "description": {
+        "path": "experiment-logs/rep7b1-night-final-01/R3/capacity.json",
+        "size": 2426,
+        "sha256": "aa0381da2ce2b7d935df1fa1c266c3e58472652c9b4a50f57f20eaf69b198446"
+      }
+    },
+    "u36": {
+      "source": {
+        "path": "checkpoints/rep7b-accept-v1/selected.pt",
+        "size": 15883529,
+        "sha256": "42a6f47ac686077e8c9cf22b03e8f513b13da4b29a63b066b8d7cce77aa3aded"
+      },
+      "weights": {
+        "path": "experiment-logs/rep7b1-night-final-01/u36/capacity.bin",
+        "size": 2831844,
+        "sha256": "bd5f509e08a0609e48f24f481b9c98e451b6890af60ffe6deb1ea154c2557b35"
+      },
+      "description": {
+        "path": "experiment-logs/rep7b1-night-final-01/u36/capacity.json",
+        "size": 2575,
+        "sha256": "17128f379a2ba3c5e4272dae7f38d723d60f5c3d960ee45e90e4ac6ea72aba6a"
+      }
+    },
+    "combat": {
+      "source": {
+        "path": "checkpoints/rep7b1-night-01/combat-best.pt",
+        "size": 16974665,
+        "sha256": "597e67903fcc9b5b686411e03fa48811c4f23eb7952651f19a7ecb3f3a597cf7",
+        "update": 5120,
+        "rank": [
+          135,
+          38.04375
+        ]
+      },
+      "weights": {
+        "path": "experiment-logs/rep7b1-night-final-01/combat/capacity.bin",
+        "size": 2831844,
+        "sha256": "12165ca8e935a016a8483bc9c4ad3ad1278e2672339c102465928fd4be1159da"
+      },
+      "description": {
+        "path": "experiment-logs/rep7b1-night-final-01/combat/capacity.json",
+        "size": 2575,
+        "sha256": "dbeb3d1b76f20aff38fe1cc8265c7d2fbd88cb2a88f563d9cb4825004dfe9323"
+      }
+    },
+    "mechanism": {
+      "source": {
+        "path": "checkpoints/rep7b1-night-01/mechanism-best.pt",
+        "size": 16974729,
+        "sha256": "6561efd546dd3cfd854be2d46e6df13ad41e6c750347cddff31c7070dd82a9e2",
+        "update": 5056,
+        "rank": [
+          -0.08015777422155007
+        ]
+      },
+      "weights": {
+        "path": "experiment-logs/rep7b1-night-final-01/mechanism/capacity.bin",
+        "size": 2831844,
+        "sha256": "995ef9fa171a61295e8149188508ff1e2f8242eeb60e980ace51f6e7d73ba2c2"
+      },
+      "description": {
+        "path": "experiment-logs/rep7b1-night-final-01/mechanism/capacity.json",
+        "size": 2575,
+        "sha256": "4d1f4702ce7afa6376eb5b79bb2065e86411d265878e528262e2d38cce5ff666"
+      }
+    },
+    "latest": {
+      "source": {
+        "path": "checkpoints/rep7b1-night-01/latest.pt",
+        "size": 16974473,
+        "sha256": "e3045e17604d522f5d591a829b70ee4cdd7625e0026aa34bc36890232acc568d",
+        "id": "rep7b1-night-01/latest.pt",
+        "parent": "rep7b-accept-v1/selected.pt",
+        "parent_sha256": "42a6f47ac686077e8c9cf22b03e8f513b13da4b29a63b066b8d7cce77aa3aded",
+        "frozen_commit": "e8dfb8dc97b0c947f1a7ffb2c745221ad159949c",
+        "version": "REP-7B.1",
+        "model": "R3 final Query + direct_num 72x64 + tactical 14",
+        "parent_rep6b_decisions": 1232896,
+        "rep7b_decisions": 33640448,
+        "cumulative_rep6b_7b_decisions": 34873344,
+        "auxiliary_updates": 600
+      },
+      "weights": {
+        "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.bin",
+        "size": 2831844,
+        "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+      },
+      "description": {
+        "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.json",
+        "size": 2575,
+        "sha256": "78ab00230cc6113f6194fd5f1b2e7fbcd5abc728f5a3cebf3a5e281860d53b64"
+      }
+    }
+  }
+}

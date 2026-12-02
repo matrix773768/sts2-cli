@@ -1,8 +1,12 @@
 # Codex 交接
 
+## REP-7B.1 正式夜训已完成
+
+累计八小时从更新 36 推进到 8213。开发机制 Best 为 5056，战力 Best 为 5120。独立自然战斗面板上 Latest 胜 1,112/1,258，512 个新 A10 开局平均到达 18.94 层，完整通关 0 次。[正式报告](m1-rep-7b1-night-final.md) · [检查点索引](../experiments/m1-rep-7b1-final/checkpoints.json)
+
 ## REP-7B.1 夜训入口
 
-推荐从 REP-7B 更新 36 继续，沿用原辅助前向和 readout 学习率 0.0006。两次反序吞吐复测合并收益仅 1.53%。新入口按实测最快速度摊分五个稀缺层，单根上限 64，保存机制、战力两个 Best。已从更新 37 恢复重做 38，八小时任务尚未启动。[夜训命令与验收](m1-rep-7b1-results.md) · [推荐索引](../experiments/m1-rep-7b1/recommended.json)
+推荐从 REP-7B 更新 36 继续，沿用原辅助前向和 readout 学习率 0.0006。两次反序吞吐复测合并收益仅 1.53%。新入口按实测最快速度摊分五个稀缺层，单根上限 64，保存机制、战力两个 Best。已从更新 37 恢复重做 38，此入口随后用于上述八小时正式训练。[夜训命令与验收](m1-rep-7b1-results.md) · [推荐索引](../experiments/m1-rep-7b1/recommended.json)
 
 ## REP-7B 有限训练验收
 
