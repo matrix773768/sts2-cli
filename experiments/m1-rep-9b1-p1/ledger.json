@@ -1,0 +1,863 @@
+{
+  "freeze": "a3fd9c945f77886a2059dfc3d41d815bb4ff503e",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "workers": 8,
+  "weights": {
+    "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.bin",
+    "size": 2831844,
+    "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+  },
+  "panel": {
+    "path": "experiment-logs/rep9b1-p0-v1/panel.json.gz",
+    "size": 37128,
+    "sha256": "f6ebb6d8154dcbe4095d225ac6564e4816e74955abe17026326c9413d49e8ec4"
+  },
+  "native": {
+    "path": "engine-builds/rep9b1-p1-v1/target/release/rep4a1.exe",
+    "size": 13994251,
+    "sha256": "b15ceccd2923de088c28f9f69fe4418385c7e760a7c5d5273b4782c6f57dc2ba"
+  },
+  "frozen_event_exe": {
+    "path": "engine-builds/rep9b-events-v1/target/release/rep4a1.exe",
+    "size": 13969330,
+    "sha256": "6a97f702ccc9075122138c4cfc035424da4d743996b3dfa231880de8cd82436a"
+  },
+  "native_source": {
+    "path": "engine-builds/rep9b1-p1-v1/engine/src/bin/collect.rs",
+    "size": 36614,
+    "sha256": "f50a3a17dd8121ff6c382e676dfa8b73f808655256c1eb563430f04097a6c49a"
+  },
+  "repetitions": {
+    "D": {
+      "trials": [
+        {
+          "wall": 38.444304000528064,
+          "capture": 25.60820540052373,
+          "publish": 0.4769499000394717,
+          "index_s": 12.836098600004334,
+          "index_phases": {
+            "extract": 11.996227500028908,
+            "episode_read": 0.7335535995080136,
+            "comparison": 0.5441091999527998,
+            "integrity": 0.2535502000246197
+          },
+          "raw_bytes": 302767821,
+          "prefix": 174180,
+          "executed_combat": 14224,
+          "qa_excluded": 4.251761099498253
+        },
+        {
+          "wall": 39.075472000520676,
+          "capture": 26.539265600556973,
+          "publish": 0.42533480003476143,
+          "index_s": 12.536206399963703,
+          "index_phases": {
+            "extract": 11.647431100020185,
+            "episode_read": 0.7143652997910976,
+            "comparison": 0.5924980000127107,
+            "integrity": 0.23512460000347346
+          },
+          "raw_bytes": 302767818,
+          "prefix": 174180,
+          "executed_combat": 14224,
+          "qa_excluded": 4.629098899487872
+        },
+        {
+          "wall": 37.9279120003921,
+          "capture": 24.871861400373746,
+          "publish": 0.4622706000809558,
+          "index_s": 13.056050600018352,
+          "index_phases": {
+            "extract": 12.13711810001405,
+            "episode_read": 0.7527877006796189,
+            "comparison": 0.5674163000076078,
+            "integrity": 0.27402209996944293
+          },
+          "raw_bytes": 302767819,
+          "prefix": 174180,
+          "executed_combat": 14224,
+          "qa_excluded": 4.450470199692063
+        }
+      ],
+      "median_s": 38.444304000528064,
+      "per_second": {
+        "battles": 7.49135684693483,
+        "roots": 3.745678423467415,
+        "decisions": 184.99489547014068,
+        "states": 152.14217429764523,
+        "routes": 460.48434118502536,
+        "full_turns": 35.011688597132924,
+        "witnesses": 398.65463554209447,
+        "improved_groups": 5.748575913793742
+      }
+    },
+    "F": {
+      "trials": [
+        {
+          "wall": 30.648158900265116,
+          "capture": 12.823501700244378,
+          "publish": 0.25242099998285994,
+          "index_s": 17.824657200020738,
+          "index_phases": {
+            "extract": 17.05498809996061,
+            "episode_read": 5.932465900725219,
+            "comparison": 0.45334740000544116,
+            "integrity": 0.24876839999342337
+          },
+          "raw_bytes": 152601772,
+          "prefix": 87090,
+          "executed_combat": 7112,
+          "qa_excluded": 2.0554946997435763
+        },
+        {
+          "wall": 30.749049900041427,
+          "capture": 13.410081900015939,
+          "publish": 0.2512896000407636,
+          "index_s": 17.33896800002549,
+          "index_phases": {
+            "extract": 16.588244100043084,
+            "episode_read": 5.8149957997957245,
+            "comparison": 0.47769099997822195,
+            "integrity": 0.21502440003678203
+          },
+          "raw_bytes": 152601764,
+          "prefix": 87090,
+          "executed_combat": 7112,
+          "qa_excluded": 2.3956563000683673
+        },
+        {
+          "wall": 30.673043799761217,
+          "capture": 12.682025699759834,
+          "publish": 0.20724060002248734,
+          "index_s": 17.991018100001384,
+          "index_phases": {
+            "extract": 17.240043599973433,
+            "episode_read": 6.10584390029544,
+            "comparison": 0.4920333999907598,
+            "integrity": 0.20967529999325052
+          },
+          "raw_bytes": 152601771,
+          "prefix": 87090,
+          "executed_combat": 7112,
+          "qa_excluded": 2.197115000220947
+        }
+      ],
+      "median_s": 30.673043799761217,
+      "per_second": {
+        "battles": 9.389351832185692,
+        "roots": 4.694675916092846,
+        "decisions": 231.86482718925225,
+        "states": 190.6886071751879,
+        "routes": 577.1517204346643,
+        "full_turns": 43.88217904903453,
+        "witnesses": 499.6569659030484,
+        "improved_groups": 7.205023454559161
+      }
+    },
+    "P1": {
+      "trials": [
+        {
+          "publish_s": 0.18812639999669045,
+          "prefix": 43545,
+          "hits": 144,
+          "decisions": 7112,
+          "raw_bytes": 15989151,
+          "collect_pack_s": 3.403979000169784,
+          "archive_s": 0.5809601000510156,
+          "shards": 18,
+          "index_s": 6.2952876999625005,
+          "battles": 288,
+          "roots": 144,
+          "wall": 10.556133800011594
+        },
+        {
+          "publish_s": 0.2117520000319928,
+          "prefix": 43545,
+          "hits": 144,
+          "decisions": 7112,
+          "raw_bytes": 15989149,
+          "collect_pack_s": 3.354340699966997,
+          "archive_s": 0.5564178000786342,
+          "shards": 18,
+          "index_s": 6.512509599968325,
+          "battles": 288,
+          "roots": 144,
+          "wall": 10.714460399991367
+        },
+        {
+          "publish_s": 0.23382770002353936,
+          "prefix": 43545,
+          "hits": 144,
+          "decisions": 7112,
+          "raw_bytes": 15989153,
+          "collect_pack_s": 3.4423641000757925,
+          "archive_s": 0.5796802999684587,
+          "shards": 18,
+          "index_s": 6.517142100026831,
+          "battles": 288,
+          "roots": 144,
+          "wall": 10.89057580003282
+        }
+      ],
+      "median_s": 10.714460399991367,
+      "per_second": {
+        "battles": 26.879561755646794,
+        "roots": 13.439780877823397,
+        "decisions": 663.7758444658333,
+        "states": 545.8977663499239,
+        "routes": 1652.253061667414,
+        "full_turns": 125.62461848298814,
+        "witnesses": 1430.4033453716763,
+        "improved_groups": 20.626330374992854
+      }
+    }
+  },
+  "logical_checks": [
+    {
+      "records": {
+        "episodes": 288,
+        "events": 7475,
+        "C": 1206
+      },
+      "tables": {
+        "episode": 288,
+        "route": 17703,
+        "occurrence": 20249,
+        "comparison": 17703,
+        "edge": 1494,
+        "public_state": 5849,
+        "verification": 0
+      },
+      "counts": {
+        "states": 5849,
+        "routes": 17703,
+        "full_turns": 1346,
+        "witnesses": 15326,
+        "improved_groups": 221
+      },
+      "independent": {
+        "audited_decisions": 169,
+        "audited_episodes": 8,
+        "restored_C": 7
+      }
+    },
+    {
+      "records": {
+        "episodes": 288,
+        "events": 7475,
+        "C": 1206
+      },
+      "tables": {
+        "episode": 288,
+        "route": 17703,
+        "occurrence": 20249,
+        "comparison": 17703,
+        "edge": 1494,
+        "public_state": 5849,
+        "verification": 0
+      },
+      "counts": {
+        "states": 5849,
+        "routes": 17703,
+        "full_turns": 1346,
+        "witnesses": 15326,
+        "improved_groups": 221
+      },
+      "independent": {
+        "audited_decisions": 169,
+        "audited_episodes": 8,
+        "restored_C": 7
+      }
+    },
+    {
+      "records": {
+        "episodes": 288,
+        "events": 7475,
+        "C": 1206
+      },
+      "tables": {
+        "episode": 288,
+        "route": 17703,
+        "occurrence": 20249,
+        "comparison": 17703,
+        "edge": 1494,
+        "public_state": 5849,
+        "verification": 0
+      },
+      "counts": {
+        "states": 5849,
+        "routes": 17703,
+        "full_turns": 1346,
+        "witnesses": 15326,
+        "improved_groups": 221
+      },
+      "independent": {
+        "audited_decisions": 169,
+        "audited_episodes": 8,
+        "restored_C": 7
+      }
+    }
+  ],
+  "snapshot": {
+    "2": {
+      "roots": 36,
+      "battles": 72,
+      "trials": [
+        {
+          "replay": {
+            "wall": 0.9735973999486305,
+            "prefix": 21198,
+            "hits": 0,
+            "decisions": 1626
+          },
+          "resident": {
+            "wall": 0.7968908000038937,
+            "prefix": 10599,
+            "hits": 36,
+            "decisions": 1626
+          }
+        },
+        {
+          "resident": {
+            "wall": 0.8544798999209888,
+            "prefix": 10599,
+            "hits": 36,
+            "decisions": 1626
+          },
+          "replay": {
+            "wall": 0.9861010000458919,
+            "prefix": 21198,
+            "hits": 0,
+            "decisions": 1626
+          }
+        },
+        {
+          "replay": {
+            "wall": 1.0094644000055268,
+            "prefix": 21198,
+            "hits": 0,
+            "decisions": 1626
+          },
+          "resident": {
+            "wall": 0.8258897999767214,
+            "prefix": 10599,
+            "hits": 36,
+            "decisions": 1626
+          }
+        }
+      ],
+      "unique_branches": 72
+    },
+    "4": {
+      "roots": 36,
+      "battles": 144,
+      "trials": [
+        {
+          "replay": {
+            "wall": 1.7536979000433348,
+            "prefix": 42396,
+            "hits": 0,
+            "decisions": 3265
+          },
+          "resident": {
+            "wall": 1.1730709000257775,
+            "prefix": 10599,
+            "hits": 108,
+            "decisions": 3265
+          }
+        },
+        {
+          "resident": {
+            "wall": 1.1853384000132792,
+            "prefix": 10599,
+            "hits": 108,
+            "decisions": 3265
+          },
+          "replay": {
+            "wall": 1.6836987999267876,
+            "prefix": 42396,
+            "hits": 0,
+            "decisions": 3265
+          }
+        },
+        {
+          "replay": {
+            "wall": 1.7489345999783836,
+            "prefix": 42396,
+            "hits": 0,
+            "decisions": 3265
+          },
+          "resident": {
+            "wall": 1.0989378999802284,
+            "prefix": 10599,
+            "hits": 108,
+            "decisions": 3265
+          }
+        }
+      ],
+      "unique_branches": 144
+    },
+    "8": {
+      "roots": 36,
+      "battles": 288,
+      "trials": [
+        {
+          "replay": {
+            "wall": 3.160677699954249,
+            "prefix": 84792,
+            "hits": 0,
+            "decisions": 6545
+          },
+          "resident": {
+            "wall": 2.0270092000137083,
+            "prefix": 10599,
+            "hits": 252,
+            "decisions": 6545
+          }
+        },
+        {
+          "resident": {
+            "wall": 1.9672026000916958,
+            "prefix": 10599,
+            "hits": 252,
+            "decisions": 6545
+          },
+          "replay": {
+            "wall": 3.1236320001189597,
+            "prefix": 84792,
+            "hits": 0,
+            "decisions": 6545
+          }
+        },
+        {
+          "replay": {
+            "wall": 3.299825999944005,
+            "prefix": 84792,
+            "hits": 0,
+            "decisions": 6545
+          },
+          "resident": {
+            "wall": 2.015830699936487,
+            "prefix": 10599,
+            "hits": 252,
+            "decisions": 6545
+          }
+        }
+      ],
+      "unique_branches": 288
+    },
+    "isolation": {
+      "episodes": 24,
+      "replay": {
+        "wall": 0.36789860000135377,
+        "prefix": 6930,
+        "hits": 0,
+        "decisions": 685
+      },
+      "forward": {
+        "wall": 0.2898678000201471,
+        "prefix": 3465,
+        "hits": 12,
+        "decisions": 685
+      },
+      "reverse": {
+        "wall": 0.2972981000202708,
+        "prefix": 3465,
+        "hits": 12,
+        "decisions": 685
+      }
+    }
+  },
+  "snapshot_receipt": {
+    "path": "experiment-logs/rep9b1-p1-v1/snapshots.json",
+    "size": 70634,
+    "sha256": "9155187b4a70e90cdd303c84f9c995589fddd22abdf3d5c926b7767f07eeedf6"
+  },
+  "paired_evidence": {
+    "root": "94100279/2dd40f2cc61b5b7dff85cb02576db4a3b40c608273ec336ef9371530c5d3185e",
+    "episodes": 18,
+    "denominator": 16,
+    "grades": [
+      [
+        "base",
+        "replicated",
+        true,
+        [
+          [
+            "base",
+            8,
+            6,
+            8,
+            2
+          ]
+        ]
+      ],
+      [
+        "alternative",
+        "observed",
+        false,
+        [
+          [
+            "alternative",
+            8,
+            1,
+            8,
+            2
+          ]
+        ]
+      ]
+    ],
+    "independent": {
+      "episodes": 2,
+      "decisions": 77
+    }
+  },
+  "assets": [
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/index.sqlite",
+      "size": 30011392,
+      "sha256": "29626a3bb2abce0538885af79ebfd8854953ca6a758a14020741a3fdd1cba012"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/manifest.json.gz",
+      "size": 13002,
+      "sha256": "38937a24a795b5ab6d7b9e44580dff20880a7bd8f2eb07cd1776f2bf522d75cd"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00000.json.gz",
+      "size": 122514,
+      "sha256": "1fcdc96aa606ae2999562875fede6cf51d1b6dd3dd8fcbec23c86021284dcb23"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00001.json.gz",
+      "size": 121918,
+      "sha256": "1a600c25173b094b4810e6eb7d8331f30a37b182b98cbd313bd6c5ea56a0dbb9"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00002.json.gz",
+      "size": 136438,
+      "sha256": "dabe1f977587720b3c5edc1729e08a1b7a0cda7173d88a46ccdffb3781979a8f"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00003.json.gz",
+      "size": 112398,
+      "sha256": "0dea667a8f2496131d9b6b0d0e7cc16ae5b547e4b69d7fbeed90fab49c781b06"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00004.json.gz",
+      "size": 122088,
+      "sha256": "ae1ec6a649a12f9b0cb84815f0cc1dec9623a651435f40dc1e84844a4b172208"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00005.json.gz",
+      "size": 185611,
+      "sha256": "6c722f5d4f03fec1d36ca201cc46d3920cae7a954ee12a80810ed3c0546cd25c"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00006.json.gz",
+      "size": 159330,
+      "sha256": "5d470ee77bac945cfa1349ff133b1b24c10cbacb67942422e1a1ae477d2bcc7b"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00007.json.gz",
+      "size": 104080,
+      "sha256": "07655d853ca260cfb9b45202a22004370cffe04aa10916909f72a285c725f9fb"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00008.json.gz",
+      "size": 106923,
+      "sha256": "dfacb6376e91fa1e13e76362cc6bbdd0083365814da2742b68f75bdcb098c640"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00009.json.gz",
+      "size": 169664,
+      "sha256": "518a7f8c47a9a123777bf2ea0951bca6f013ed9dae5c31a4d91ff2b515fcda39"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00010.json.gz",
+      "size": 156522,
+      "sha256": "99c336657253301244480dea528401ebf365584ce987c585e4803ecaf4074c0c"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00011.json.gz",
+      "size": 144109,
+      "sha256": "beaf684fd5663638e68596392d7ae892267958dbf023888b133b6011e56aa264"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00012.json.gz",
+      "size": 172455,
+      "sha256": "342961debbc7fae244f9035f3a1537916b7c9c85da83f9b9b675e3d483a65884"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00013.json.gz",
+      "size": 162226,
+      "sha256": "98cc423cb046e7c7c4acccac698487ce8d6fc2c4db67b5663b456609205e6a0f"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00014.json.gz",
+      "size": 153139,
+      "sha256": "27f5472f20ae14c4aff8f687318bd3e376baa33a3b15a851a130f6e7eba2dc10"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00015.json.gz",
+      "size": 160252,
+      "sha256": "fe2006a0338f0a5bb442c1fd871bc7ea0e35b5f4dbb9105005bc7b7587759132"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00016.json.gz",
+      "size": 148609,
+      "sha256": "cc81b767b242a69afca89e668cb64a61728f621871d1d30543053fe9a208370f"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/quiet-p1-3/shard-00017.json.gz",
+      "size": 145667,
+      "sha256": "eb2363760f14be0c23105ce860bd9c0d4584b982b7d404ef3cb451c2e8ae3dc7"
+    }
+  ],
+  "same_round_crosschecks": [
+    {
+      "trial": 1,
+      "mode": "D",
+      "tables": {
+        "episode": 288,
+        "route": 17703,
+        "occurrence": 20249,
+        "comparison": 17703,
+        "edge": 1494,
+        "public_state": 5849,
+        "verification": 0
+      },
+      "episodes": 288
+    },
+    {
+      "trial": 1,
+      "mode": "F",
+      "tables": {
+        "episode": 288,
+        "route": 17703,
+        "occurrence": 20249,
+        "comparison": 17703,
+        "edge": 1494,
+        "public_state": 5849,
+        "verification": 0
+      },
+      "episodes": 288
+    },
+    {
+      "trial": 2,
+      "mode": "D",
+      "tables": {
+        "episode": 288,
+        "route": 17703,
+        "occurrence": 20249,
+        "comparison": 17703,
+        "edge": 1494,
+        "public_state": 5849,
+        "verification": 0
+      },
+      "episodes": 288
+    },
+    {
+      "trial": 2,
+      "mode": "F",
+      "tables": {
+        "episode": 288,
+        "route": 17703,
+        "occurrence": 20249,
+        "comparison": 17703,
+        "edge": 1494,
+        "public_state": 5849,
+        "verification": 0
+      },
+      "episodes": 288
+    },
+    {
+      "trial": 3,
+      "mode": "D",
+      "tables": {
+        "episode": 288,
+        "route": 17703,
+        "occurrence": 20249,
+        "comparison": 17703,
+        "edge": 1494,
+        "public_state": 5849,
+        "verification": 0
+      },
+      "episodes": 288
+    },
+    {
+      "trial": 3,
+      "mode": "F",
+      "tables": {
+        "episode": 288,
+        "route": 17703,
+        "occurrence": 20249,
+        "comparison": 17703,
+        "edge": 1494,
+        "public_state": 5849,
+        "verification": 0
+      },
+      "episodes": 288
+    }
+  ],
+  "production_cli": {
+    "independent": {
+      "episodes": 4,
+      "decisions": 110
+    },
+    "read_score_resume": {
+      "show": 5,
+      "score": 5,
+      "resume": 14
+    },
+    "duplicate_rejected": true
+  },
+  "final_build_run": {
+    "publish_s": 0.23105829994892702,
+    "prefix": 43545,
+    "hits": 144,
+    "decisions": 7112,
+    "raw_bytes": 15989153,
+    "collect_pack_s": 3.349394099903293,
+    "archive_s": 0.6181794999865815,
+    "shards": 18,
+    "index_s": 6.719485000008717,
+    "battles": 288,
+    "roots": 144,
+    "wall": 11.009745599993039
+  },
+  "final_build_qa": {
+    "records": {
+      "episodes": 288,
+      "events": 7475,
+      "C": 1206
+    },
+    "tables": {
+      "episode": 288,
+      "route": 17703,
+      "occurrence": 20249,
+      "comparison": 17703,
+      "edge": 1494,
+      "public_state": 5849,
+      "verification": 0
+    },
+    "counts": {
+      "states": 5849,
+      "routes": 17703,
+      "full_turns": 1346,
+      "witnesses": 15326,
+      "improved_groups": 221
+    },
+    "independent": {
+      "audited_decisions": 169,
+      "audited_episodes": 8,
+      "restored_C": 7
+    }
+  },
+  "final_collection": [
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/index.sqlite",
+      "size": 30011392,
+      "sha256": "29626a3bb2abce0538885af79ebfd8854953ca6a758a14020741a3fdd1cba012"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/manifest.json.gz",
+      "size": 13002,
+      "sha256": "38937a24a795b5ab6d7b9e44580dff20880a7bd8f2eb07cd1776f2bf522d75cd"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00000.json.gz",
+      "size": 122514,
+      "sha256": "1fcdc96aa606ae2999562875fede6cf51d1b6dd3dd8fcbec23c86021284dcb23"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00001.json.gz",
+      "size": 121918,
+      "sha256": "1a600c25173b094b4810e6eb7d8331f30a37b182b98cbd313bd6c5ea56a0dbb9"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00002.json.gz",
+      "size": 136438,
+      "sha256": "dabe1f977587720b3c5edc1729e08a1b7a0cda7173d88a46ccdffb3781979a8f"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00003.json.gz",
+      "size": 112398,
+      "sha256": "0dea667a8f2496131d9b6b0d0e7cc16ae5b547e4b69d7fbeed90fab49c781b06"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00004.json.gz",
+      "size": 122088,
+      "sha256": "ae1ec6a649a12f9b0cb84815f0cc1dec9623a651435f40dc1e84844a4b172208"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00005.json.gz",
+      "size": 185611,
+      "sha256": "6c722f5d4f03fec1d36ca201cc46d3920cae7a954ee12a80810ed3c0546cd25c"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00006.json.gz",
+      "size": 159330,
+      "sha256": "5d470ee77bac945cfa1349ff133b1b24c10cbacb67942422e1a1ae477d2bcc7b"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00007.json.gz",
+      "size": 104080,
+      "sha256": "07655d853ca260cfb9b45202a22004370cffe04aa10916909f72a285c725f9fb"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00008.json.gz",
+      "size": 106923,
+      "sha256": "dfacb6376e91fa1e13e76362cc6bbdd0083365814da2742b68f75bdcb098c640"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00009.json.gz",
+      "size": 169664,
+      "sha256": "518a7f8c47a9a123777bf2ea0951bca6f013ed9dae5c31a4d91ff2b515fcda39"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00010.json.gz",
+      "size": 156522,
+      "sha256": "99c336657253301244480dea528401ebf365584ce987c585e4803ecaf4074c0c"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00011.json.gz",
+      "size": 144109,
+      "sha256": "beaf684fd5663638e68596392d7ae892267958dbf023888b133b6011e56aa264"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00012.json.gz",
+      "size": 172455,
+      "sha256": "342961debbc7fae244f9035f3a1537916b7c9c85da83f9b9b675e3d483a65884"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00013.json.gz",
+      "size": 162226,
+      "sha256": "98cc423cb046e7c7c4acccac698487ce8d6fc2c4db67b5663b456609205e6a0f"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00014.json.gz",
+      "size": 153139,
+      "sha256": "27f5472f20ae14c4aff8f687318bd3e376baa33a3b15a851a130f6e7eba2dc10"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00015.json.gz",
+      "size": 160252,
+      "sha256": "fe2006a0338f0a5bb442c1fd871bc7ea0e35b5f4dbb9105005bc7b7587759132"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00016.json.gz",
+      "size": 148609,
+      "sha256": "cc81b767b242a69afca89e668cb64a61728f621871d1d30543053fe9a208370f"
+    },
+    {
+      "path": "experiment-logs/rep9b1-p1-v1/release-check/shard-00017.json.gz",
+      "size": 145667,
+      "sha256": "eb2363760f14be0c23105ce860bd9c0d4584b982b7d404ef3cb451c2e8ae3dc7"
+    }
+  ],
+  "archive_bytes": 2596945,
+  "legacy_gzip_bytes": 2391305,
+  "legacy_files": 576
+}

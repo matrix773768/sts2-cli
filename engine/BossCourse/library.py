@@ -33,15 +33,16 @@ create table verification(root text,arm text,template integer,ep text,route inte
 """
 def flags(mask):return "".join(ch for i,ch in enumerate(FLAGS) if mask&(1<<i))
 
-def extract(db,ep,arm):
+def extract(db,ep,arm,events=None,projection=None):
+    if projection is None:projection=project
     eid=ep["id"];steps=ep["steps"];win=int(ep["status"]=="BattleVictory")
     db.execute("insert into episode values (?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (eid,ep["root"],ep["world"],ep["build"],ep["policy"]["pct"],ep["stage"],ep["enc"],
          ep["model"],ep["source"],arm,ep["policy"]["rng"],win,ep["reward"]))
     ep["first"]=next((e["max_hp"] for e in steps[0]["board"]["enemies"] if kind(e)=="TestSubject"),0)
-    events=read(WORK/"events"/(eid+".json.gz"))
+    if events is None:events=read(WORK/"events"/(eid+".json.gz"))
     assert events["episode"]==eid and len(events["steps"])==len(steps)
-    nodes=[project(s["board"],s["enemy_ids"],ep["enc"],ep["first"],ep["cards"]) for s in steps]
+    nodes=[projection(s["board"],s["enemy_ids"],ep["enc"],ep["first"],ep["cards"]) for s in steps]
     for k,s in enumerate(steps):
         public_digest=digest([expanded(s["board"],ep["cards"]),s["full_menu"]])
         db.execute("insert or ignore into public_state values (?,?,?,?)",(s["key"],public_digest,eid,k))
@@ -50,7 +51,7 @@ def extract(db,ep,arm):
     taps={};edge={}
     for bi,(k,c) in enumerate(ep["boundaries"]):
         typ="terminal" if c["draw"]<0 else "C"
-        v=project(c["board"],c["ids"],ep["enc"],ep["first"],ep["cards"])
+        v=projection(c["board"],c["ids"],ep["enc"],ep["first"],ep["cards"])
         key=digest([expanded(c["board"],ep["cards"]),ep["entry"]["card_names"],c["draw"],c["side_fired"]])
         taps[bi]=(v,typ,key)
         edge.setdefault(k,[]).append(bi)
@@ -174,11 +175,13 @@ def mechanism_index():
 def decision_state(step):
     return {k:step[k] for k in ("key","board","full_menu","menu","physical","enemy_ids")}
 
-def get_route(db,rid,eid=None):
+def get_route(db,rid,eid=None,archive=None):
     cond=" and o.ep=?" if eid else ""
     row=db.execute("select o.ep,o.begin,o.end,o.boundary,r.sig,r.z,r.flags from occurrence o join route r on r.id=o.route where o.route=?"+cond+" order by o.ep limit 1",((rid,eid) if eid else (rid,))).fetchone()
     if not row:raise KeyError(rid)
-    eid,i,j,bi,sig,z,mask=row;ep=episode(eid)
+    eid,i,j,bi,sig,z,mask=row
+    record=archive.get(eid) if archive is not None else None
+    ep=record["episode"] if record else episode(eid)
     actions=[]
     for s in ep["steps"][i:j]:
         slot=s["chosen_slot"];v=s["logits"][slot]
@@ -188,10 +191,10 @@ def get_route(db,rid,eid=None):
     end=dict(end,board=expanded(end["board"],ep["cards"]))
     if bi<0:end=decision_state(end)
     meta={k:ep[k] for k in ("root","world","build","stage","enc","model","weights","source","policy","native","entry","interventions")}
-    root=course_index()[ep["root"]]
-    meta["replay_root"]={k:root[k] for k in ("seed","prefix","boss","enc","act","floor","room","assist","history","stock","origin","ancestor")}
-    meta["artificial"]=ep["policy"]["pct"]>0 or root["origin"]=="assisted-descendant"
-    ledger=read(WORK/"events"/(eid+".json.gz"));end_events=ledger["steps"][i:j]
+    root=record["root"] if record else course_index()[ep["root"]]
+    meta["replay_root"]={k:root.get(k) for k in ("seed","prefix","boss","enc","act","floor","room","assist","history","stock","origin","ancestor")}
+    meta["artificial"]=ep["policy"]["pct"]>0 or root.get("origin")=="assisted-descendant"
+    ledger=record["events"] if record else read(WORK/"events"/(eid+".json.gz"));end_events=ledger["steps"][i:j]
     if bi>=0:
         ordinal=sum(1 for k,c in ep["boundaries"][:bi] if k==j-1)
         end_events[-1]=end_events[-1][:ordinal+1]
@@ -204,7 +207,7 @@ def get_route(db,rid,eid=None):
     labels=db.execute("select pareto,extrema,greedy,better_local,better_final from comparison where root=? and h=? and route=?",(ep["root"],ep["policy"]["pct"],rid)).fetchone()
     # A decision at j follows a pre-draw tap inside action j-1; never label a C with
     # mechanism information first seen after that draw.
-    marks=mechanism_index()[eid]["first_observed"]
+    marks=record["landmarks"]["first_observed"] if record else mechanism_index()[eid]["first_observed"]
     upto=j-1 if bi>=0 else j
     local=json.loads(z)
     local["mechanism_already_seen"]=[name for pos,name in marks if pos<=i]

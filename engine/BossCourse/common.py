@@ -38,8 +38,8 @@ def write(path,value):
 def digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 
 @contextmanager
-def pool(model,label,exe=EXE,n=8):
-    parent=WORK/"workers"/label/model
+def pool(model,label,exe=EXE,n=8,work=None):
+    parent=(WORK if work is None else work)/"workers"/label/model
     parent.mkdir(parents=True,exist_ok=True)
     outside=assets.resolve("experiment-logs/rep7b-outside-v1/rep5")
     assert assets.sha(outside/"capacity.bin")==json.loads((REPO/"experiments/m1-rep-7b1/recommended.json").read_bytes())["contract"]["outside"]

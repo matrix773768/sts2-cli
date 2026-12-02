@@ -40,25 +40,30 @@ def compact(board,cards,ids):
         board[zone]=[intern(c) for c in board[zone]]
     board["bag"]=[[intern(c),n] for c,n in board["bag"]]
 
-def store_episode(model,label,root,j,r):
+def make_episode(model,label,root,j,r,native,packed=False):
     policy={k:j[k] for k in ("sample","rng","temperature","prune","pct","reward_version")}
     if "script" in j:policy["script"]=j["script"]
     if "restore_c" in j:policy["restore_step"]=j["restore_c"]["step"]
     eid=digest([root["id"],model,label,policy])
-    cards=[];ids={}
+    cards=r.pop('cards') if packed else [];ids={}
     steps=r.pop("detail");boundaries=r.pop("boundaries")
     assert len(steps)==r["steps"]
     for step in steps:
-        compact(step["board"],cards,ids)
+        if not packed:compact(step["board"],cards,ids)
         i=step["chosen_slot"]
         assert step["action"]==step["menu"][i]==step["full_menu"][step["native"]] and step["physical"][i][2]==step["native"]
-    for _,c in boundaries:compact(c["board"],cards,ids)
+    if not packed:
+        for _,c in boundaries:compact(c["board"],cards,ids)
     ep=dict(id=eid,root=root["id"],world=j["seed"],build=r["resources"]["build"],stage=root["boss"],enc=root["enc"],
             model=model,weights=INDEX["models"][model]["weights"]["sha256"],source=label,policy=policy,
             entry=r["resources"],status=r["status"],reward=r["reward"],settled=r["settled"],hash=r["actions_hash"],
-            native=assets_id(),cards=cards,steps=steps,boundaries=boundaries,script_hits=r["script_hits"],
+            native=native,cards=cards,steps=steps,boundaries=boundaries,script_hits=r["script_hits"],
             interventions=r["interventions"])
-    write(WORK/"episodes"/(eid+".json.gz"),ep)
+    return ep
+
+def store_episode(model,label,root,j,r):
+    ep=make_episode(model,label,root,j,r,assets_id())
+    write(WORK/"episodes"/(ep["id"]+".json.gz"),ep)
     return {k:ep[k] for k in ("id","root","world","build","stage","enc","model","source","policy","status","reward","hash","script_hits")}
 
 from functools import lru_cache

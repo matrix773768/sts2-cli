@@ -12,14 +12,14 @@ def dif(a,b):
 def roster(board,ids):
     return {uid:(kind(e),e["hp"],e["max_hp"]) for uid,e in zip(ids,board["enemies"],strict=True)}
 
-def project(board,ids,enc,first,cards):
+def project(board,ids,enc,first,cards,progress_fn=None):
     enemies=roster(board,ids)
     def name(idx):
         card=cards[idx]
         return card["kind"]+"+"+str(card["level"])
     inventory=Counter(name(i) for zone in ZONES for i in board[zone])
     for i,n in board["bag"]:inventory[name(i)]+=n
-    return dict(board=board,enemy=enemies,progress=progress(enc,enemies.values(),first),
+    return dict(board=board,enemy=enemies,progress=(progress_fn or progress)(enc,enemies.values(),first),
                 powers=dict(board["powers"]),zones={k:len(board[k]) for k in ZONES},
                 inventory=inventory,exhaust=Counter(name(i) for i in board["exhaust"]),
                 belt=Counter(board["potions"]),bags=sum(n for c,n in board["bag"]))
