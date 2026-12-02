@@ -1,0 +1,150 @@
+{
+  "baseline": "d90ab67baa20a07f2f07492f17d6233aeb07af15",
+  "schema": "rep9b/v0.1",
+  "default_reward": "rep7b-v1",
+  "opt_in_reward": "rep9b-linear-v1",
+  "training_updates": 0,
+  "rep9a_manifest": "experiments/m1-rep-9a/assets.json",
+  "models": {
+    "R3": {
+      "weights": {
+        "path": "experiment-logs/rep7b1-night-final-01/R3/capacity.bin",
+        "size": 2809716,
+        "sha256": "235a6efccfc139af5eb767cb561177c9f8cdd7d7d054fc912eccef353b3fe187"
+      },
+      "meta": {
+        "path": "experiment-logs/rep7b1-night-final-01/R3/capacity.json",
+        "size": 2426,
+        "sha256": "aa0381da2ce2b7d935df1fa1c266c3e58472652c9b4a50f57f20eaf69b198446"
+      }
+    },
+    "combat": {
+      "weights": {
+        "path": "experiment-logs/rep7b1-night-final-01/combat/capacity.bin",
+        "size": 2831844,
+        "sha256": "12165ca8e935a016a8483bc9c4ad3ad1278e2672339c102465928fd4be1159da"
+      },
+      "meta": {
+        "path": "experiment-logs/rep7b1-night-final-01/combat/capacity.json",
+        "size": 2575,
+        "sha256": "dbeb3d1b76f20aff38fe1cc8265c7d2fbd88cb2a88f563d9cb4825004dfe9323"
+      }
+    },
+    "latest": {
+      "weights": {
+        "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.bin",
+        "size": 2831844,
+        "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+      },
+      "meta": {
+        "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.json",
+        "size": 2575,
+        "sha256": "78ab00230cc6113f6194fd5f1b2e7fbcd5abc728f5a3cebf3a5e281860d53b64"
+      }
+    }
+  },
+  "outside": {
+    "path": "experiment-logs/rep7b-outside-v1/rep5/capacity.bin",
+    "size": 2699468,
+    "sha256": "dac56d11321f0f8f9050a375df1bc4462756fda3b3dd6b60897b27d1683760c2"
+  },
+  "native": [
+    {
+      "path": "engine-builds/rep9b-v1/target/release/rep4a1.exe",
+      "size": 13954381,
+      "sha256": "ba025a882ae9d722dc12bd960768fed5c9a91ea09c093012a70ebf90d0d9de58"
+    },
+    {
+      "path": "engine-builds/rep9b-events-v1/target/release/rep4a1.exe",
+      "size": 13969330,
+      "sha256": "6a97f702ccc9075122138c4cfc035424da4d743996b3dfa231880de8cd82436a"
+    }
+  ],
+  "bundle": {
+    "path": "experiment-logs/rep9b-v1/bundle-manifest.json.gz",
+    "size": 506157,
+    "sha256": "0ecb54ced62c04a5a14be074b97362876b013272071022ea901de6cd3e156e08"
+  },
+  "categories": {
+    "episodes": {
+      "files": 2534,
+      "bytes": 28289664
+    },
+    "events": {
+      "files": 2534,
+      "bytes": 2085750
+    },
+    "donors": {
+      "files": 512,
+      "bytes": 1876501
+    },
+    "data": {
+      "files": 37,
+      "bytes": 323675163
+    },
+    "engine": {
+      "files": 63,
+      "bytes": 439118
+    },
+    "core": {
+      "files": 962,
+      "bytes": 17752037
+    },
+    "events-engine": {
+      "files": 63,
+      "bytes": 439991
+    }
+  },
+  "data": {
+    "witness-v01": {
+      "path": "experiment-logs/rep9b-v1/witness-v01.sqlite",
+      "size": 314286080,
+      "sha256": "63288af80b0e7e3b78a4f74a71a7358ec7f81fe509e278bef1322ae4974bbf5e"
+    },
+    "exposure": {
+      "path": "experiment-logs/rep9b-v1/exposure.sqlite",
+      "size": 352256,
+      "sha256": "5d5aa31d4e6559902737f5ca11210953b787fd5a5625aeddbb8aab84b162fde4"
+    },
+    "entrances": {
+      "path": "experiment-logs/rep9b-v1/entrances.json.gz",
+      "size": 494069,
+      "sha256": "7f48c71f989cc4db280bb2674a3c82af4d9641da1424d6319ab117b54d5d3f31"
+    },
+    "course-roots": {
+      "path": "experiment-logs/rep9b-v1/course-roots.json.gz",
+      "size": 1946084,
+      "sha256": "9c2aed257d003b14402030eab71bb928c61ae84c821b70e2fda68b40bf211aab"
+    },
+    "acceptance": {
+      "path": "experiment-logs/rep9b-v1/acceptance.json.gz",
+      "size": 566,
+      "sha256": "e6d8314074d0d0fec85cdefbbda1029ed0fc61515b383d1fdde1631bc77ee6b8"
+    },
+    "course-metrics": {
+      "path": "experiment-logs/rep9b-v1/course-metrics.json.gz",
+      "size": 3576,
+      "sha256": "bd497812a28fa5faad6496531471f1ae5ba5d5ad03b8b539f0caaa53566c2aad"
+    },
+    "reward-metrics": {
+      "path": "experiment-logs/rep9b-v1/reward-metrics.json.gz",
+      "size": 5857,
+      "sha256": "865a501c614d258c788a19a179f85c754f1e02572d7428b45c026bc8bacec1f9"
+    },
+    "tactic-metrics": {
+      "path": "experiment-logs/rep9b-v1/tactic-metrics.json.gz",
+      "size": 2252,
+      "sha256": "1614a85864119d2007ccafad933b7714eab0ed622c0ef9dc9cac7b7e38a66164"
+    },
+    "verification": {
+      "path": "experiment-logs/rep9b-v1/verification.json.gz",
+      "size": 54814,
+      "sha256": "6200cebc18f66eeb18ebe59706e7c7cb38b4b7888e063d1b9dd3e0a35527b23d"
+    },
+    "landmarks": {
+      "path": "experiment-logs/rep9b-v1/landmarks.json.gz",
+      "size": 322704,
+      "sha256": "a9b0b1af436e0cdb7994849d98af240925fa75969d1a6eb63b2b96bf47038f33"
+    }
+  }
+}
