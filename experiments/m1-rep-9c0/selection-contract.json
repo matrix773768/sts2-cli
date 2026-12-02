@@ -1,0 +1,277 @@
+{
+  "input_release": {
+    "path": "experiment-logs/rep9b1-production-v1/release-manifest.json.gz",
+    "size": 438684,
+    "sha256": "20ab8e8ea1ccc6938524d68a81dd9324ee05f3ed2adb34d27e32c5528ff8fd3c"
+  },
+  "sql": "engine/WitnessLearning/select_routes.py::QUERY and choose",
+  "partition": "frozen REP-9B.1 learning / validation, inherited worlds and ancestry",
+  "selection": "same root, HP condition, public key, boundary kind, different actual signature and original greedy reference",
+  "improvement": "weak six-component dominance with one strict gain OR observed win against observed greedy defeat",
+  "vector": [
+    "boss progress change (ordinary unknown mapped to neutral in comparator)",
+    "player HP delta",
+    "block delta",
+    "energy delta",
+    "negative potions spent/discarded",
+    "observed HP damage"
+  ],
+  "route": "2 to 16 consecutive native actions ending at C or terminal; full turn, E preparation flag, or terminal win improvement",
+  "exclusion": "cross-partition exact route signatures and historical clinical probe worlds",
+  "strata_order": [
+    "verified",
+    "terminal",
+    "setup",
+    "local"
+  ],
+  "evidence": "verified sampling stratum means at least two exact repeats. Official replicated also requires a freely chosen suffix. Eight fixed-world Actor RNG trials per tested template.",
+  "weights": "one route per world/group, round-robin strata, fixed hash order, 24 whole routes per update; inside route inverse sqrt selected public state frequency normalized to one",
+  "teacher": "legal chosen slot only; retain all observed positives; no advantage, outcome regression or auxiliary loss",
+  "input": "public packed R3 state and legal physical candidate graph only; replay archive once; no future trajectories, world IDs, scores or returns enter actor features",
+  "model_selection": "lowest disjoint validation route NLL over stages 0,1,5,10,20,50, ties earlier; no natural test data",
+  "optimizer": {
+    "type": "Adam",
+    "learning_rate": 0.00012,
+    "gradient_norm": 1.0,
+    "temperature": 1.5,
+    "seed": 903001
+  },
+  "small_fit": {
+    "routes": 24,
+    "steps": 120,
+    "updates": 200,
+    "learning_rate": 0.0008,
+    "reset": "all tensors and optimizer"
+  },
+  "selected": {
+    "sets": {
+      "learning": {
+        "routes": 2400,
+        "steps": 12598,
+        "categories": {
+          "verified": 152,
+          "terminal": 495,
+          "setup": 877,
+          "local": 876
+        }
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "categories": {
+          "verified": 43,
+          "terminal": 134,
+          "setup": 212,
+          "local": 211
+        }
+      }
+    },
+    "shared_library_signatures": 15,
+    "excluded_occurrence_rows": {},
+    "seconds": 28.012090300035197
+  },
+  "verified": {
+    "sets": {
+      "learning": {
+        "public_keys_in_entire_opposite_partition": 0,
+        "routes_touching_opposite_partition": 0,
+        "counts": {
+          "native_source": {
+            "sample": 2148,
+            "retest-alternative": 187,
+            "retest-base": 65
+          },
+          "room": {
+            "Elite": 852,
+            "Boss": 967,
+            "Normal": 270,
+            "Weak": 311
+          },
+          "act": {
+            "2": 965,
+            "1": 1347,
+            "3": 88
+          },
+          "origin": {
+            "direct": 1939,
+            "legal-continuation": 141,
+            "assisted-descendant": 320
+          },
+          "hp_condition": {
+            "0": 2162,
+            "100": 113,
+            "75": 125
+          },
+          "length": {
+            "4": 723,
+            "10": 50,
+            "5": 490,
+            "8": 138,
+            "7": 192,
+            "6": 315,
+            "3": 293,
+            "9": 85,
+            "13": 7,
+            "2": 58,
+            "12": 10,
+            "11": 34,
+            "14": 2,
+            "15": 3
+          },
+          "observations": {
+            "full": 2305,
+            "combo": 1233,
+            "terminal": 585,
+            "local": 1987,
+            "win": 1624,
+            "baseline_win": 1070
+          },
+          "evidence": {
+            "observed": 2265,
+            "with_paired_trials": 154,
+            "stable_subset": 83,
+            "replicated": 135
+          },
+          "trial_outcomes": {
+            "attempts": 1232,
+            "exact": 942,
+            "effect": 1136,
+            "win": 685
+          },
+          "horizon": {
+            "C": 2224,
+            "terminal": 176
+          },
+          "model": {
+            "latest": 2400
+          },
+          "boss": {
+            "0": 1433,
+            "2": 426,
+            "1": 508,
+            "3": 32,
+            "4": 1
+          },
+          "policy_temperature": {
+            "1.5": 2400
+          }
+        },
+        "unique": {
+          "world": 2400,
+          "family": 2400,
+          "root": 2400,
+          "group": 2400,
+          "sig": 2400,
+          "states": 12598,
+          "build": 2395,
+          "packed_input_bytes": 12598
+        }
+      },
+      "validation": {
+        "public_keys_in_entire_opposite_partition": 0,
+        "routes_touching_opposite_partition": 0,
+        "counts": {
+          "native_source": {
+            "sample": 535,
+            "retest-alternative": 53,
+            "retest-base": 12
+          },
+          "room": {
+            "Normal": 65,
+            "Elite": 212,
+            "Weak": 80,
+            "Boss": 243
+          },
+          "act": {
+            "1": 340,
+            "2": 247,
+            "3": 13
+          },
+          "origin": {
+            "direct": 481,
+            "assisted-descendant": 88,
+            "legal-continuation": 31
+          },
+          "hp_condition": {
+            "0": 550,
+            "100": 31,
+            "75": 19
+          },
+          "length": {
+            "4": 190,
+            "6": 85,
+            "7": 46,
+            "5": 112,
+            "3": 64,
+            "8": 29,
+            "2": 22,
+            "12": 6,
+            "10": 18,
+            "13": 5,
+            "11": 7,
+            "14": 3,
+            "9": 11,
+            "15": 2
+          },
+          "observations": {
+            "full": 569,
+            "combo": 313,
+            "terminal": 155,
+            "local": 494,
+            "win": 424,
+            "baseline_win": 276
+          },
+          "evidence": {
+            "observed": 561,
+            "replicated": 39,
+            "with_paired_trials": 43,
+            "stable_subset": 18
+          },
+          "trial_outcomes": {
+            "attempts": 344,
+            "exact": 232,
+            "effect": 317,
+            "win": 159
+          },
+          "horizon": {
+            "C": 554,
+            "terminal": 46
+          },
+          "model": {
+            "latest": 600
+          },
+          "boss": {
+            "0": 357,
+            "1": 134,
+            "2": 105,
+            "3": 4
+          },
+          "policy_temperature": {
+            "1.5": 600
+          }
+        },
+        "unique": {
+          "world": 600,
+          "family": 600,
+          "root": 600,
+          "group": 600,
+          "sig": 600,
+          "states": 3185,
+          "build": 600,
+          "packed_input_bytes": 3185
+        }
+      }
+    },
+    "overlap": {
+      "world": 0,
+      "family": 0,
+      "root": 0,
+      "group": 0,
+      "sig": 0,
+      "states": 0,
+      "build": 1,
+      "packed_input_bytes": 0
+    },
+    "library_shared_public_projections": 9
+  }
+}

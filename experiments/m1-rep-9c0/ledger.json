@@ -1,0 +1,3378 @@
+{
+  "freeze": "0dfc11f53ce8c3138b0193c38b3ffba557298536",
+  "run": "rep9c0-v1",
+  "python": "3.10.11",
+  "seed": 903001,
+  "input_manifest": {
+    "path": "experiment-logs/rep9b1-production-v1/release-manifest.json.gz",
+    "size": 438684,
+    "sha256": "20ab8e8ea1ccc6938524d68a81dd9324ee05f3ed2adb34d27e32c5528ff8fd3c"
+  },
+  "input_catalog": {
+    "path": "experiment-logs/rep9b1-production-v1/catalog.sqlite",
+    "size": 715247616,
+    "sha256": "3b241d05d304f6e16ac04073b194f7089e6ed5f43312fb83254147e0e272e3e5"
+  },
+  "input_partition": {
+    "path": "experiment-logs/rep9b1-production-v1/world-partitions.json.gz",
+    "size": 365979,
+    "sha256": "1feb2ec781e0ccf5514b21b27732db6fd1c740a98500dccb2824c4add007943d"
+  },
+  "packed_native": {
+    "path": "engine-builds/rep9b1-p1-v1/target/release/rep4a1.exe",
+    "size": 13994251,
+    "sha256": "b15ceccd2923de088c28f9f69fe4418385c7e760a7c5d5273b4782c6f57dc2ba"
+  },
+  "independent_native": {
+    "path": "engine-builds/rep9b-events-v1/target/release/rep4a1.exe",
+    "size": 13969330,
+    "sha256": "6a97f702ccc9075122138c4cfc035424da4d743996b3dfa231880de8cd82436a"
+  },
+  "outside": {
+    "path": "experiment-logs/rep7b-outside-v1/rep5/capacity.bin",
+    "size": 2699468,
+    "sha256": "dac56d11321f0f8f9050a375df1bc4462756fda3b3dd6b60897b27d1683760c2"
+  },
+  "stages": {
+    "selection": {
+      "sets": {
+        "learning": {
+          "routes": 2400,
+          "steps": 12598,
+          "categories": {
+            "verified": 152,
+            "terminal": 495,
+            "setup": 877,
+            "local": 876
+          }
+        },
+        "validation": {
+          "routes": 600,
+          "steps": 3185,
+          "categories": {
+            "verified": 43,
+            "terminal": 134,
+            "setup": 212,
+            "local": 211
+          }
+        }
+      },
+      "shared_library_signatures": 15,
+      "excluded_occurrence_rows": {},
+      "seconds": 28.012090300035197
+    },
+    "cache": {
+      "learning": {
+        "counts": {
+          "states": 12598,
+          "actions": 69807,
+          "replayed_steps": 61541
+        },
+        "seconds": 234.34320829994977,
+        "replay_logit_error": 0.0,
+        "packed": {
+          "path": "tactical-labels/rep9c0-v1/learning.bin",
+          "size": 58826749,
+          "sha256": "cbcd6f432b6f51527b5fe17ea73106604c44fe76a44ba77b2c55b2c4450a77b8"
+        }
+      },
+      "validation": {
+        "counts": {
+          "states": 3185,
+          "actions": 17801,
+          "replayed_steps": 15766
+        },
+        "seconds": 51.34324939997168,
+        "replay_logit_error": 0.0,
+        "packed": {
+          "path": "tactical-labels/rep9c0-v1/validation.bin",
+          "size": 14942661,
+          "sha256": "f09158d5eb528a264743b86953e1cb8bbc0c87b48f391a6eba4c9bc8b4603c22"
+        }
+      }
+    },
+    "input_check": {
+      "prepare_seconds": 9.997385499998927,
+      "train_states": 12598,
+      "val_states": 3185,
+      "public_state_overlap": 0,
+      "multi_positive": {
+        "learning": 0,
+        "validation": 0
+      },
+      "init": {
+        "learning": {
+          "subsets": {
+            "all": {
+              "routes": 2400,
+              "steps": 12598,
+              "route_nll": 0.5954596486129674,
+              "top1": 0.7222575011906652,
+              "top3": 0.9738053659311001,
+              "top5": 0.9953960946181933,
+              "rank": 1.400619145896174,
+              "prob": 0.7153443914933773,
+              "positive_top1": 0.7222575011906652,
+              "positive_mass": 0.7153443914933773,
+              "route_exact": 0.0,
+              "route_positive_steps": 0.0,
+              "nontrivial": 10316,
+              "nontrivial_top1": 0.6608181465684374,
+              "paired": 2498,
+              "favorable_minus_greedy": -1.1843486541600299,
+              "outrank": 0.0,
+              "prep": 2319,
+              "prep_rank": 1.3061664510564899,
+              "prep_prob": 0.7446649561022146,
+              "prep_logit": 25.19046400556178
+            },
+            "disjoint": {
+              "routes": 2400,
+              "steps": 12598,
+              "route_nll": 0.5954596486129674,
+              "top1": 0.7222575011906652,
+              "top3": 0.9738053659311001,
+              "top5": 0.9953960946181933,
+              "rank": 1.400619145896174,
+              "prob": 0.7153443914933773,
+              "positive_top1": 0.7222575011906652,
+              "positive_mass": 0.7153443914933773,
+              "route_exact": 0.0,
+              "route_positive_steps": 0.0,
+              "nontrivial": 10316,
+              "nontrivial_top1": 0.6608181465684374,
+              "paired": 2498,
+              "favorable_minus_greedy": -1.1843486541600299,
+              "outrank": 0.0,
+              "prep": 2319,
+              "prep_rank": 1.3061664510564899,
+              "prep_prob": 0.7446649561022146,
+              "prep_logit": 25.19046400556178
+            }
+          },
+          "parity": {
+            "logits": 2.47955322265625e-05,
+            "prob": 5.662441253662109e-06
+          },
+          "critic_mae": 0.0,
+          "auxiliary_mae": 0.0
+        },
+        "validation": {
+          "subsets": {
+            "all": {
+              "routes": 600,
+              "steps": 3185,
+              "route_nll": 0.5896249992723082,
+              "top1": 0.7309262166405024,
+              "top3": 0.9739403453689168,
+              "top5": 0.9971742543171115,
+              "rank": 1.385243328100471,
+              "prob": 0.7203790430893021,
+              "positive_top1": 0.7309262166405024,
+              "positive_mass": 0.7203790430893021,
+              "route_exact": 0.0,
+              "route_positive_steps": 0.0,
+              "nontrivial": 2613,
+              "nontrivial_top1": 0.6720244929200153,
+              "paired": 619,
+              "favorable_minus_greedy": -1.168639608943212,
+              "outrank": 0.0,
+              "prep": 572,
+              "prep_rank": 1.2797202797202798,
+              "prep_prob": 0.7547028907517727,
+              "prep_logit": 26.091978020705543
+            },
+            "disjoint": {
+              "routes": 600,
+              "steps": 3185,
+              "route_nll": 0.5896249992723082,
+              "top1": 0.7309262166405024,
+              "top3": 0.9739403453689168,
+              "top5": 0.9971742543171115,
+              "rank": 1.385243328100471,
+              "prob": 0.7203790430893021,
+              "positive_top1": 0.7309262166405024,
+              "positive_mass": 0.7203790430893021,
+              "route_exact": 0.0,
+              "route_positive_steps": 0.0,
+              "nontrivial": 2613,
+              "nontrivial_top1": 0.6720244929200153,
+              "paired": 619,
+              "favorable_minus_greedy": -1.168639608943212,
+              "outrank": 0.0,
+              "prep": 572,
+              "prep_rank": 1.2797202797202798,
+              "prep_prob": 0.7547028907517727,
+              "prep_logit": 26.091978020705543
+            }
+          },
+          "parity": {
+            "logits": 2.6702880859375e-05,
+            "prob": 3.874301910400391e-06
+          },
+          "critic_mae": 0.0,
+          "auxiliary_mae": 0.0
+        }
+      }
+    },
+    "training": {
+      "epochs": 50,
+      "updates": 5000,
+      "seconds": 128.81473009998444,
+      "training": 101.74349320027977,
+      "frozen_exact": true,
+      "peak_cuda_bytes": 404344320
+    },
+    "numeric_audit": {
+      "historical": {
+        "A": {
+          "states": 14,
+          "entities": 325,
+          "slots": 129,
+          "known": 2096,
+          "applicable": 3313,
+          "total_numeric_slots": 7800,
+          "max_numeric_error": 0.0,
+          "max_direct_error": 0.0
+        },
+        "B": {
+          "states": 14,
+          "entities": 325,
+          "slots": 129,
+          "known": 2096,
+          "applicable": 3313,
+          "total_numeric_slots": 7800,
+          "max_numeric_error": 0.0,
+          "max_direct_error": 0.0
+        }
+      },
+      "body_slam": {
+        "5": {
+          "A": {
+            "action": "PlayCard { hand_idx: 6, target: Some(1) }",
+            "block": 40,
+            "observed_damage": 25,
+            "rank": 3,
+            "logit": 32.13935089111328,
+            "probability": 0.002402704441919923,
+            "predicted_damage": 22.619401931762695,
+            "potential_damage": 8.99278450012207
+          },
+          "B": {
+            "action": "PlayCard { hand_idx: 6, target: Some(1) }",
+            "block": 40,
+            "observed_damage": 25,
+            "rank": 4,
+            "logit": 30.13975715637207,
+            "probability": 0.0026011867448687553,
+            "predicted_damage": 25.746257781982422,
+            "potential_damage": 12.055910110473633
+          }
+        },
+        "12": {
+          "A": {
+            "action": "PlayCard { hand_idx: 4, target: Some(1) }",
+            "block": 0,
+            "observed_damage": 0,
+            "rank": 9,
+            "logit": 15.554758071899414,
+            "probability": 1.0877625467031748e-09,
+            "predicted_damage": 2.761733293533325,
+            "potential_damage": 16.647775650024414
+          },
+          "B": {
+            "action": "PlayCard { hand_idx: 4, target: Some(1) }",
+            "block": 0,
+            "observed_damage": 0,
+            "rank": 9,
+            "logit": 18.50834846496582,
+            "probability": 5.039646922000429e-08,
+            "predicted_damage": 5.861457347869873,
+            "potential_damage": 22.720373153686523
+          }
+        },
+        "13": {
+          "A": {
+            "action": "PlayCard { hand_idx: 3, target: Some(1) }",
+            "block": 6,
+            "observed_damage": 6,
+            "rank": 9,
+            "logit": 18.76844024658203,
+            "probability": 1.0693027796548904e-08,
+            "predicted_damage": 5.69930362701416,
+            "potential_damage": 13.604803085327148
+          },
+          "B": {
+            "action": "PlayCard { hand_idx: 3, target: Some(1) }",
+            "block": 6,
+            "observed_damage": 6,
+            "rank": 9,
+            "logit": 20.57162094116211,
+            "probability": 1.8075969876463205e-07,
+            "predicted_damage": 8.819355010986328,
+            "potential_damage": 19.717966079711914
+          }
+        }
+      },
+      "best_deployment": {
+        "validation_routes": 40,
+        "states": 189,
+        "candidates": 1014,
+        "max_native_cuda_logit_error": 2.09808349609375e-05,
+        "top1_disagreements": 0
+      }
+    }
+  },
+  "primary_donors": {
+    "seconds": 69.46899999998277,
+    "statuses": {
+      "Death": 4011,
+      "Unresolved(\"CrystalSphereDigMenu\")": 85
+    },
+    "panel": 343,
+    "strata": {
+      "(1, 'Normal', 0)": 4096,
+      "(1, 'Elite', 0)": 2874,
+      "(1, 'Boss', 1)": 3244,
+      "(2, 'Normal', 0)": 1647,
+      "(2, 'Elite', 0)": 884,
+      "(2, 'Boss', 2)": 504,
+      "(3, 'Normal', 0)": 79,
+      "(3, 'Elite', 0)": 39,
+      "(3, 'Boss', 3)": 23,
+      "(3, 'Boss', 4)": 1
+    }
+  },
+  "replication_donors": {
+    "seconds": 207.20300000003772,
+    "statuses": {
+      "Death": 12026,
+      "Unresolved(\"CrystalSphereDigMenu\")": 262
+    },
+    "panel": 3596,
+    "strata": {
+      "(1, 'Normal', 0)": 12288,
+      "(1, 'Elite', 0)": 8652,
+      "(1, 'Boss', 1)": 9552,
+      "(2, 'Normal', 0)": 4885,
+      "(2, 'Elite', 0)": 2555,
+      "(2, 'Boss', 2)": 1531,
+      "(3, 'Normal', 0)": 283,
+      "(3, 'Elite', 0)": 152,
+      "(3, 'Boss', 3)": 85,
+      "(3, 'Boss', 4)": 4
+    }
+  },
+  "tests": {
+    "bootstrap": {
+      "draws": 4096,
+      "seed": 903001,
+      "unit": "paired world",
+      "quantiles": [
+        0.025,
+        0.975
+      ]
+    },
+    "panels": {
+      "primary": {
+        "natural": {
+          "all": {
+            "n": 343,
+            "worlds": 279,
+            "A": {
+              "win": 0.6268221574344023,
+              "hp": 28.78717201166181,
+              "loss": 35.67638483965015,
+              "potions": 0.6034985422740525
+            },
+            "B": {
+              "win": 0.6326530612244898,
+              "hp": 29.11661807580175,
+              "loss": 35.3469387755102,
+              "potions": 0.6034985422740525
+            },
+            "wins": [
+              215,
+              217
+            ],
+            "pairs": {
+              "loss_loss": 120,
+              "loss_win": 8,
+              "win_loss": 6,
+              "win_win": 209
+            },
+            "paired_world_bootstrap": {
+              "win": {
+                "delta": 0.0058309037900874635,
+                "low": -0.01488095238095238,
+                "high": 0.027077906219472484
+              },
+              "hp": {
+                "delta": 0.3294460641399417,
+                "low": -0.27350483962130845,
+                "high": 0.965779804028307
+              },
+              "loss": {
+                "delta": -0.3294460641399417,
+                "low": -0.965779804028307,
+                "high": 0.27350483962130845
+              },
+              "potions": {
+                "delta": 0.0,
+                "low": 0.0,
+                "high": 0.0
+              }
+            },
+            "victor_net_hp_loss": [
+              23.01860465116279,
+              23.05069124423963
+            ]
+          },
+          "Act1": {
+            "n": 120,
+            "worlds": 116,
+            "A": {
+              "win": 0.7833333333333333,
+              "hp": 34.266666666666666,
+              "loss": 29.875,
+              "potions": 0.5
+            },
+            "B": {
+              "win": 0.7916666666666666,
+              "hp": 34.416666666666664,
+              "loss": 29.725,
+              "potions": 0.5
+            },
+            "wins": [
+              94,
+              95
+            ],
+            "pairs": {
+              "loss_loss": 22,
+              "loss_win": 4,
+              "win_loss": 3,
+              "win_win": 91
+            }
+          },
+          "Boss": {
+            "n": 104,
+            "worlds": 101,
+            "A": {
+              "win": 0.28846153846153844,
+              "hp": 7.701923076923077,
+              "loss": 61.25,
+              "potions": 0.7596153846153846
+            },
+            "B": {
+              "win": 0.2980769230769231,
+              "hp": 8.740384615384615,
+              "loss": 60.21153846153846,
+              "potions": 0.7596153846153846
+            },
+            "wins": [
+              30,
+              31
+            ],
+            "pairs": {
+              "loss_loss": 70,
+              "loss_win": 4,
+              "win_loss": 3,
+              "win_win": 27
+            }
+          },
+          "Act1/Boss": {
+            "n": 40,
+            "worlds": 40,
+            "A": {
+              "win": 0.575,
+              "hp": 14.95,
+              "loss": 57.625,
+              "potions": 0.675
+            },
+            "B": {
+              "win": 0.55,
+              "hp": 15.7,
+              "loss": 56.875,
+              "potions": 0.675
+            },
+            "wins": [
+              23,
+              22
+            ],
+            "pairs": {
+              "loss_loss": 16,
+              "loss_win": 1,
+              "win_loss": 2,
+              "win_win": 21
+            }
+          },
+          "Boss1": {
+            "n": 40,
+            "worlds": 40,
+            "A": {
+              "win": 0.575,
+              "hp": 14.95,
+              "loss": 57.625,
+              "potions": 0.675
+            },
+            "B": {
+              "win": 0.55,
+              "hp": 15.7,
+              "loss": 56.875,
+              "potions": 0.675
+            },
+            "wins": [
+              23,
+              22
+            ],
+            "pairs": {
+              "loss_loss": 16,
+              "loss_win": 1,
+              "win_loss": 2,
+              "win_win": 21
+            }
+          },
+          "Elite": {
+            "n": 119,
+            "worlds": 115,
+            "A": {
+              "win": 0.680672268907563,
+              "hp": 26.26050420168067,
+              "loss": 35.20168067226891,
+              "potions": 0.6302521008403361
+            },
+            "B": {
+              "win": 0.6890756302521008,
+              "hp": 26.605042016806724,
+              "loss": 34.857142857142854,
+              "potions": 0.6302521008403361
+            },
+            "wins": [
+              81,
+              82
+            ],
+            "pairs": {
+              "loss_loss": 35,
+              "loss_win": 3,
+              "win_loss": 2,
+              "win_win": 79
+            }
+          },
+          "Act1/Elite": {
+            "n": 40,
+            "worlds": 40,
+            "A": {
+              "win": 0.775,
+              "hp": 29.85,
+              "loss": 28.45,
+              "potions": 0.5
+            },
+            "B": {
+              "win": 0.825,
+              "hp": 31.325,
+              "loss": 26.975,
+              "potions": 0.5
+            },
+            "wins": [
+              31,
+              33
+            ],
+            "pairs": {
+              "loss_loss": 6,
+              "loss_win": 3,
+              "win_loss": 1,
+              "win_win": 30
+            }
+          },
+          "Normal": {
+            "n": 120,
+            "worlds": 119,
+            "A": {
+              "win": 0.8666666666666667,
+              "hp": 49.56666666666667,
+              "loss": 13.983333333333333,
+              "potions": 0.44166666666666665
+            },
+            "B": {
+              "win": 0.8666666666666667,
+              "hp": 49.266666666666666,
+              "loss": 14.283333333333333,
+              "potions": 0.44166666666666665
+            },
+            "wins": [
+              104,
+              104
+            ],
+            "pairs": {
+              "loss_loss": 15,
+              "loss_win": 1,
+              "win_loss": 1,
+              "win_win": 103
+            }
+          },
+          "Act1/Normal": {
+            "n": 40,
+            "worlds": 40,
+            "A": {
+              "win": 1.0,
+              "hp": 58.0,
+              "loss": 3.55,
+              "potions": 0.325
+            },
+            "B": {
+              "win": 1.0,
+              "hp": 56.225,
+              "loss": 5.325,
+              "potions": 0.325
+            },
+            "wins": [
+              40,
+              40
+            ],
+            "pairs": {
+              "loss_loss": 0,
+              "loss_win": 0,
+              "win_loss": 0,
+              "win_win": 40
+            }
+          },
+          "Act2": {
+            "n": 120,
+            "worlds": 116,
+            "A": {
+              "win": 0.55,
+              "hp": 22.325,
+              "loss": 35.016666666666666,
+              "potions": 0.5916666666666667
+            },
+            "B": {
+              "win": 0.5416666666666666,
+              "hp": 22.991666666666667,
+              "loss": 34.35,
+              "potions": 0.5916666666666667
+            },
+            "wins": [
+              66,
+              65
+            ],
+            "pairs": {
+              "loss_loss": 52,
+              "loss_win": 2,
+              "win_loss": 3,
+              "win_win": 63
+            }
+          },
+          "Act2/Boss": {
+            "n": 40,
+            "worlds": 40,
+            "A": {
+              "win": 0.15,
+              "hp": 3.975,
+              "loss": 53.825,
+              "potions": 0.725
+            },
+            "B": {
+              "win": 0.15,
+              "hp": 4.375,
+              "loss": 53.425,
+              "potions": 0.725
+            },
+            "wins": [
+              6,
+              6
+            ],
+            "pairs": {
+              "loss_loss": 33,
+              "loss_win": 1,
+              "win_loss": 1,
+              "win_win": 5
+            }
+          },
+          "Boss2": {
+            "n": 40,
+            "worlds": 40,
+            "A": {
+              "win": 0.15,
+              "hp": 3.975,
+              "loss": 53.825,
+              "potions": 0.725
+            },
+            "B": {
+              "win": 0.15,
+              "hp": 4.375,
+              "loss": 53.425,
+              "potions": 0.725
+            },
+            "wins": [
+              6,
+              6
+            ],
+            "pairs": {
+              "loss_loss": 33,
+              "loss_win": 1,
+              "win_loss": 1,
+              "win_win": 5
+            }
+          },
+          "Act2/Elite": {
+            "n": 40,
+            "worlds": 40,
+            "A": {
+              "win": 0.7,
+              "hp": 22.05,
+              "loss": 34.35,
+              "potions": 0.525
+            },
+            "B": {
+              "win": 0.675,
+              "hp": 21.95,
+              "loss": 34.45,
+              "potions": 0.525
+            },
+            "wins": [
+              28,
+              27
+            ],
+            "pairs": {
+              "loss_loss": 12,
+              "loss_win": 0,
+              "win_loss": 1,
+              "win_win": 27
+            }
+          },
+          "Act2/Normal": {
+            "n": 40,
+            "worlds": 40,
+            "A": {
+              "win": 0.8,
+              "hp": 40.95,
+              "loss": 16.875,
+              "potions": 0.525
+            },
+            "B": {
+              "win": 0.8,
+              "hp": 42.65,
+              "loss": 15.175,
+              "potions": 0.525
+            },
+            "wins": [
+              32,
+              32
+            ],
+            "pairs": {
+              "loss_loss": 7,
+              "loss_win": 1,
+              "win_loss": 1,
+              "win_win": 31
+            }
+          },
+          "Act3": {
+            "n": 103,
+            "worlds": 63,
+            "A": {
+              "win": 0.5339805825242718,
+              "hp": 29.932038834951456,
+              "loss": 43.20388349514563,
+              "potions": 0.7378640776699029
+            },
+            "B": {
+              "win": 0.5533980582524272,
+              "hp": 30.07766990291262,
+              "loss": 43.05825242718446,
+              "potions": 0.7378640776699029
+            },
+            "wins": [
+              55,
+              57
+            ],
+            "pairs": {
+              "loss_loss": 46,
+              "loss_win": 2,
+              "win_loss": 0,
+              "win_win": 55
+            }
+          },
+          "Act3/Boss": {
+            "n": 24,
+            "worlds": 23,
+            "A": {
+              "win": 0.041666666666666664,
+              "hp": 1.8333333333333333,
+              "loss": 79.66666666666667,
+              "potions": 0.9583333333333334
+            },
+            "B": {
+              "win": 0.125,
+              "hp": 4.416666666666667,
+              "loss": 77.08333333333333,
+              "potions": 0.9583333333333334
+            },
+            "wins": [
+              1,
+              3
+            ],
+            "pairs": {
+              "loss_loss": 21,
+              "loss_win": 2,
+              "win_loss": 0,
+              "win_win": 1
+            }
+          },
+          "Boss3": {
+            "n": 23,
+            "worlds": 23,
+            "A": {
+              "win": 0.043478260869565216,
+              "hp": 1.9130434782608696,
+              "loss": 81.17391304347827,
+              "potions": 1.0
+            },
+            "B": {
+              "win": 0.13043478260869565,
+              "hp": 4.608695652173913,
+              "loss": 78.47826086956522,
+              "potions": 1.0
+            },
+            "wins": [
+              1,
+              3
+            ],
+            "pairs": {
+              "loss_loss": 20,
+              "loss_win": 2,
+              "win_loss": 0,
+              "win_win": 1
+            }
+          },
+          "Boss4": {
+            "n": 1,
+            "worlds": 1,
+            "A": {
+              "win": 0.0,
+              "hp": 0.0,
+              "loss": 45.0,
+              "potions": 0.0
+            },
+            "B": {
+              "win": 0.0,
+              "hp": 0.0,
+              "loss": 45.0,
+              "potions": 0.0
+            },
+            "wins": [
+              0,
+              0
+            ],
+            "pairs": {
+              "loss_loss": 1,
+              "loss_win": 0,
+              "win_loss": 0,
+              "win_win": 0
+            }
+          },
+          "Act3/Elite": {
+            "n": 39,
+            "worlds": 39,
+            "A": {
+              "win": 0.5641025641025641,
+              "hp": 26.897435897435898,
+              "loss": 43.0,
+              "potions": 0.8717948717948718
+            },
+            "B": {
+              "win": 0.5641025641025641,
+              "hp": 26.53846153846154,
+              "loss": 43.35897435897436,
+              "potions": 0.8717948717948718
+            },
+            "wins": [
+              22,
+              22
+            ],
+            "pairs": {
+              "loss_loss": 17,
+              "loss_win": 0,
+              "win_loss": 0,
+              "win_win": 22
+            }
+          },
+          "Act3/Normal": {
+            "n": 40,
+            "worlds": 40,
+            "A": {
+              "win": 0.8,
+              "hp": 49.75,
+              "loss": 21.525,
+              "potions": 0.475
+            },
+            "B": {
+              "win": 0.8,
+              "hp": 48.925,
+              "loss": 22.35,
+              "potions": 0.475
+            },
+            "wins": [
+              32,
+              32
+            ],
+            "pairs": {
+              "loss_loss": 8,
+              "loss_win": 0,
+              "win_loss": 0,
+              "win_win": 32
+            }
+          }
+        },
+        "complete": {
+          "A": {
+            "n": 256,
+            "mean": {
+              "floor": 18.60546875,
+              "act2": 0.3984375,
+              "act3": 0.015625
+            },
+            "statuses": {
+              "Death": 250,
+              "Unresolved(\"CrystalSphereDigMenu\")": 6
+            },
+            "boss": {
+              "1": {
+                "reached": 199,
+                "passed": 102
+              },
+              "2": {
+                "reached": 28,
+                "passed": 4
+              },
+              "3": {
+                "reached": 0,
+                "passed": 0
+              },
+              "4": {
+                "reached": 0,
+                "passed": 0
+              }
+            }
+          },
+          "B": {
+            "n": 256,
+            "mean": {
+              "floor": 19.05859375,
+              "act2": 0.43359375,
+              "act3": 0.015625
+            },
+            "statuses": {
+              "Death": 251,
+              "Unresolved(\"CrystalSphereDigMenu\")": 5
+            },
+            "boss": {
+              "1": {
+                "reached": 200,
+                "passed": 111
+              },
+              "2": {
+                "reached": 33,
+                "passed": 4
+              },
+              "3": {
+                "reached": 2,
+                "passed": 0
+              },
+              "4": {
+                "reached": 0,
+                "passed": 0
+              }
+            }
+          },
+          "paired_world_bootstrap": {
+            "floor": {
+              "delta": 0.453125,
+              "low": -0.3056640625,
+              "high": 1.2109375
+            },
+            "act2": {
+              "delta": 0.03515625,
+              "low": -0.01171875,
+              "high": 0.08203125
+            },
+            "act3": {
+              "delta": 0.0,
+              "low": -0.01953125,
+              "high": 0.01953125
+            }
+          }
+        }
+      },
+      "replication": {
+        "natural": {
+          "all": {
+            "n": 3596,
+            "worlds": 2735,
+            "A": {
+              "win": 0.674916573971079,
+              "hp": 30.78337041156841,
+              "loss": 33.769187986651836,
+              "potions": 0.5736929922135706
+            },
+            "B": {
+              "win": 0.6782536151279199,
+              "hp": 30.937708565072302,
+              "loss": 33.61484983314794,
+              "potions": 0.5736929922135706
+            },
+            "wins": [
+              2427,
+              2439
+            ],
+            "pairs": {
+              "loss_loss": 1121,
+              "loss_win": 48,
+              "win_loss": 36,
+              "win_win": 2391
+            },
+            "paired_world_bootstrap": {
+              "win": {
+                "delta": 0.0033370411568409346,
+                "low": -0.0013905305881929887,
+                "high": 0.008313128412699388
+              },
+              "hp": {
+                "delta": 0.1543381535038932,
+                "low": -0.03219900812493405,
+                "high": 0.34271932891333834
+              },
+              "loss": {
+                "delta": -0.1543381535038932,
+                "low": -0.34271932891333834,
+                "high": 0.03219900812493405
+              },
+              "potions": {
+                "delta": 0.0,
+                "low": -0.0016368849199735228,
+                "high": 0.0014048890137679123
+              }
+            },
+            "victor_net_hp_loss": [
+              22.89081170168933,
+              22.895038950389505
+            ]
+          },
+          "Act1": {
+            "n": 1536,
+            "worlds": 1474,
+            "A": {
+              "win": 0.8001302083333334,
+              "hp": 36.229817708333336,
+              "loss": 29.892578125,
+              "potions": 0.5045572916666666
+            },
+            "B": {
+              "win": 0.8033854166666666,
+              "hp": 36.34375,
+              "loss": 29.778645833333332,
+              "potions": 0.5045572916666666
+            },
+            "wins": [
+              1229,
+              1234
+            ],
+            "pairs": {
+              "loss_loss": 289,
+              "loss_win": 18,
+              "win_loss": 13,
+              "win_win": 1216
+            }
+          },
+          "Boss": {
+            "n": 1113,
+            "worlds": 1035,
+            "A": {
+              "win": 0.3477088948787062,
+              "hp": 10.66576819407008,
+              "loss": 58.77897574123989,
+              "potions": 0.6819407008086253
+            },
+            "B": {
+              "win": 0.353099730458221,
+              "hp": 10.833782569631627,
+              "loss": 58.61096136567835,
+              "potions": 0.6819407008086253
+            },
+            "wins": [
+              387,
+              393
+            ],
+            "pairs": {
+              "loss_loss": 705,
+              "loss_win": 21,
+              "win_loss": 15,
+              "win_win": 372
+            }
+          },
+          "Act1/Boss": {
+            "n": 512,
+            "worlds": 512,
+            "A": {
+              "win": 0.53515625,
+              "hp": 16.94140625,
+              "loss": 55.318359375,
+              "potions": 0.634765625
+            },
+            "B": {
+              "win": 0.548828125,
+              "hp": 17.404296875,
+              "loss": 54.85546875,
+              "potions": 0.634765625
+            },
+            "wins": [
+              274,
+              281
+            ],
+            "pairs": {
+              "loss_loss": 225,
+              "loss_win": 13,
+              "win_loss": 6,
+              "win_win": 268
+            }
+          },
+          "Boss1": {
+            "n": 512,
+            "worlds": 512,
+            "A": {
+              "win": 0.53515625,
+              "hp": 16.94140625,
+              "loss": 55.318359375,
+              "potions": 0.634765625
+            },
+            "B": {
+              "win": 0.548828125,
+              "hp": 17.404296875,
+              "loss": 54.85546875,
+              "potions": 0.634765625
+            },
+            "wins": [
+              274,
+              281
+            ],
+            "pairs": {
+              "loss_loss": 225,
+              "loss_win": 13,
+              "win_loss": 6,
+              "win_win": 268
+            }
+          },
+          "Elite": {
+            "n": 1176,
+            "worlds": 1108,
+            "A": {
+              "win": 0.6955782312925171,
+              "hp": 27.6156462585034,
+              "loss": 33.49574829931973,
+              "potions": 0.48299319727891155
+            },
+            "B": {
+              "win": 0.6989795918367347,
+              "hp": 27.60034013605442,
+              "loss": 33.511054421768705,
+              "potions": 0.48299319727891155
+            },
+            "wins": [
+              818,
+              822
+            ],
+            "pairs": {
+              "loss_loss": 339,
+              "loss_win": 19,
+              "win_loss": 15,
+              "win_win": 803
+            }
+          },
+          "Act1/Elite": {
+            "n": 512,
+            "worlds": 512,
+            "A": {
+              "win": 0.884765625,
+              "hp": 36.12109375,
+              "loss": 28.169921875,
+              "potions": 0.43359375
+            },
+            "B": {
+              "win": 0.880859375,
+              "hp": 35.67578125,
+              "loss": 28.615234375,
+              "potions": 0.43359375
+            },
+            "wins": [
+              453,
+              451
+            ],
+            "pairs": {
+              "loss_loss": 55,
+              "loss_win": 4,
+              "win_loss": 6,
+              "win_win": 447
+            }
+          },
+          "Normal": {
+            "n": 1307,
+            "worlds": 1225,
+            "A": {
+              "win": 0.9349655700076511,
+              "hp": 50.765110941086455,
+              "loss": 12.717674062739096,
+              "potions": 0.5631216526396328
+            },
+            "B": {
+              "win": 0.936495791889824,
+              "hp": 51.06044376434583,
+              "loss": 12.422341239479724,
+              "potions": 0.5631216526396328
+            },
+            "wins": [
+              1222,
+              1224
+            ],
+            "pairs": {
+              "loss_loss": 77,
+              "loss_win": 8,
+              "win_loss": 6,
+              "win_win": 1216
+            }
+          },
+          "Act1/Normal": {
+            "n": 512,
+            "worlds": 512,
+            "A": {
+              "win": 0.98046875,
+              "hp": 55.626953125,
+              "loss": 6.189453125,
+              "potions": 0.4453125
+            },
+            "B": {
+              "win": 0.98046875,
+              "hp": 55.951171875,
+              "loss": 5.865234375,
+              "potions": 0.4453125
+            },
+            "wins": [
+              502,
+              502
+            ],
+            "pairs": {
+              "loss_loss": 9,
+              "loss_win": 1,
+              "win_loss": 1,
+              "win_win": 501
+            }
+          },
+          "Act2": {
+            "n": 1536,
+            "worlds": 1359,
+            "A": {
+              "win": 0.5651041666666666,
+              "hp": 24.772135416666668,
+              "loss": 37.439453125,
+              "potions": 0.6106770833333334
+            },
+            "B": {
+              "win": 0.5670572916666666,
+              "hp": 24.787760416666668,
+              "loss": 37.423828125,
+              "potions": 0.6106770833333334
+            },
+            "wins": [
+              868,
+              871
+            ],
+            "pairs": {
+              "loss_loss": 645,
+              "loss_win": 23,
+              "win_loss": 20,
+              "win_win": 848
+            }
+          },
+          "Act2/Boss": {
+            "n": 512,
+            "worlds": 512,
+            "A": {
+              "win": 0.212890625,
+              "hp": 6.060546875,
+              "loss": 60.041015625,
+              "potions": 0.708984375
+            },
+            "B": {
+              "win": 0.2109375,
+              "hp": 5.9375,
+              "loss": 60.1640625,
+              "potions": 0.708984375
+            },
+            "wins": [
+              109,
+              108
+            ],
+            "pairs": {
+              "loss_loss": 396,
+              "loss_win": 7,
+              "win_loss": 8,
+              "win_win": 101
+            }
+          },
+          "Boss2": {
+            "n": 512,
+            "worlds": 512,
+            "A": {
+              "win": 0.212890625,
+              "hp": 6.060546875,
+              "loss": 60.041015625,
+              "potions": 0.708984375
+            },
+            "B": {
+              "win": 0.2109375,
+              "hp": 5.9375,
+              "loss": 60.1640625,
+              "potions": 0.708984375
+            },
+            "wins": [
+              109,
+              108
+            ],
+            "pairs": {
+              "loss_loss": 396,
+              "loss_win": 7,
+              "win_loss": 8,
+              "win_win": 101
+            }
+          },
+          "Act2/Elite": {
+            "n": 512,
+            "worlds": 512,
+            "A": {
+              "win": 0.580078125,
+              "hp": 22.09375,
+              "loss": 35.666015625,
+              "potions": 0.505859375
+            },
+            "B": {
+              "win": 0.587890625,
+              "hp": 22.421875,
+              "loss": 35.337890625,
+              "potions": 0.505859375
+            },
+            "wins": [
+              297,
+              301
+            ],
+            "pairs": {
+              "loss_loss": 204,
+              "loss_win": 11,
+              "win_loss": 7,
+              "win_win": 290
+            }
+          },
+          "Act2/Normal": {
+            "n": 512,
+            "worlds": 512,
+            "A": {
+              "win": 0.90234375,
+              "hp": 46.162109375,
+              "loss": 16.611328125,
+              "potions": 0.6171875
+            },
+            "B": {
+              "win": 0.90234375,
+              "hp": 46.00390625,
+              "loss": 16.76953125,
+              "potions": 0.6171875
+            },
+            "wins": [
+              462,
+              462
+            ],
+            "pairs": {
+              "loss_loss": 45,
+              "loss_win": 5,
+              "win_loss": 5,
+              "win_win": 457
+            }
+          },
+          "Act3": {
+            "n": 524,
+            "worlds": 283,
+            "A": {
+              "win": 0.6297709923664122,
+              "hp": 32.43893129770992,
+              "loss": 34.37404580152672,
+              "potions": 0.6679389312977099
+            },
+            "B": {
+              "win": 0.6374045801526718,
+              "hp": 33.11832061068702,
+              "loss": 33.69465648854962,
+              "potions": 0.6679389312977099
+            },
+            "wins": [
+              330,
+              334
+            ],
+            "pairs": {
+              "loss_loss": 187,
+              "loss_win": 7,
+              "win_loss": 3,
+              "win_win": 327
+            }
+          },
+          "Act3/Boss": {
+            "n": 89,
+            "worlds": 85,
+            "A": {
+              "win": 0.0449438202247191,
+              "hp": 1.0561797752808988,
+              "loss": 71.42696629213484,
+              "potions": 0.797752808988764
+            },
+            "B": {
+              "win": 0.0449438202247191,
+              "hp": 1.202247191011236,
+              "loss": 71.28089887640449,
+              "potions": 0.797752808988764
+            },
+            "wins": [
+              4,
+              4
+            ],
+            "pairs": {
+              "loss_loss": 84,
+              "loss_win": 1,
+              "win_loss": 1,
+              "win_win": 3
+            }
+          },
+          "Boss3": {
+            "n": 85,
+            "worlds": 85,
+            "A": {
+              "win": 0.047058823529411764,
+              "hp": 1.1058823529411765,
+              "loss": 73.65882352941176,
+              "potions": 0.8352941176470589
+            },
+            "B": {
+              "win": 0.047058823529411764,
+              "hp": 1.2588235294117647,
+              "loss": 73.50588235294117,
+              "potions": 0.8352941176470589
+            },
+            "wins": [
+              4,
+              4
+            ],
+            "pairs": {
+              "loss_loss": 80,
+              "loss_win": 1,
+              "win_loss": 1,
+              "win_win": 3
+            }
+          },
+          "Boss4": {
+            "n": 4,
+            "worlds": 4,
+            "A": {
+              "win": 0.0,
+              "hp": 0.0,
+              "loss": 24.0,
+              "potions": 0.0
+            },
+            "B": {
+              "win": 0.0,
+              "hp": 0.0,
+              "loss": 24.0,
+              "potions": 0.0
+            },
+            "wins": [
+              0,
+              0
+            ],
+            "pairs": {
+              "loss_loss": 4,
+              "loss_win": 0,
+              "win_loss": 0,
+              "win_win": 0
+            }
+          },
+          "Act3/Elite": {
+            "n": 152,
+            "worlds": 152,
+            "A": {
+              "win": 0.4473684210526316,
+              "hp": 17.56578947368421,
+              "loss": 44.125,
+              "potions": 0.5723684210526315
+            },
+            "B": {
+              "win": 0.4605263157894737,
+              "hp": 17.842105263157894,
+              "loss": 43.848684210526315,
+              "potions": 0.5723684210526315
+            },
+            "wins": [
+              68,
+              70
+            ],
+            "pairs": {
+              "loss_loss": 80,
+              "loss_win": 4,
+              "win_loss": 2,
+              "win_win": 66
+            }
+          },
+          "Act3/Normal": {
+            "n": 283,
+            "worlds": 283,
+            "A": {
+              "win": 0.911660777385159,
+              "hp": 50.29681978798587,
+              "loss": 17.48409893992933,
+              "potions": 0.6784452296819788
+            },
+            "B": {
+              "win": 0.9187279151943463,
+              "hp": 51.360424028268554,
+              "loss": 16.420494699646643,
+              "potions": 0.6784452296819788
+            },
+            "wins": [
+              258,
+              260
+            ],
+            "pairs": {
+              "loss_loss": 23,
+              "loss_win": 2,
+              "win_loss": 0,
+              "win_win": 258
+            }
+          }
+        },
+        "complete": {
+          "A": {
+            "n": 1024,
+            "mean": {
+              "floor": 19.0,
+              "act2": 0.412109375,
+              "act3": 0.0224609375
+            },
+            "statuses": {
+              "Death": 1001,
+              "Unresolved(\"CrystalSphereDigMenu\")": 23
+            },
+            "boss": {
+              "1": {
+                "reached": 800,
+                "passed": 422
+              },
+              "2": {
+                "reached": 129,
+                "passed": 23
+              },
+              "3": {
+                "reached": 6,
+                "passed": 0
+              },
+              "4": {
+                "reached": 0,
+                "passed": 0
+              }
+            }
+          },
+          "B": {
+            "n": 1024,
+            "mean": {
+              "floor": 19.3310546875,
+              "act2": 0.419921875,
+              "act3": 0.0302734375
+            },
+            "statuses": {
+              "Death": 997,
+              "Unresolved(\"CrystalSphereDigMenu\")": 27
+            },
+            "boss": {
+              "1": {
+                "reached": 820,
+                "passed": 430
+              },
+              "2": {
+                "reached": 149,
+                "passed": 31
+              },
+              "3": {
+                "reached": 6,
+                "passed": 0
+              },
+              "4": {
+                "reached": 0,
+                "passed": 0
+              }
+            }
+          },
+          "paired_world_bootstrap": {
+            "floor": {
+              "delta": 0.3310546875,
+              "low": -0.0341796875,
+              "high": 0.6822509765625
+            },
+            "act2": {
+              "delta": 0.0078125,
+              "low": -0.017578125,
+              "high": 0.03125
+            },
+            "act3": {
+              "delta": 0.0078125,
+              "low": -0.001953125,
+              "high": 0.017578125
+            }
+          }
+        }
+      }
+    },
+    "autonomy": {
+      "0": {
+        "all": {
+          "n": 600,
+          "means": {
+            "exact_sequence": 0.0,
+            "exact_signature": 0.0,
+            "known_good": 0.0,
+            "met_effect": 0.16166666666666665,
+            "met_vector": 0.12833333333333333,
+            "alternative_effect": 0.16166666666666665,
+            "matched_boundary": 0.995,
+            "early_win": 0.0,
+            "damage": 29.56833333333333,
+            "hp": 46.95666666666666,
+            "win": 0.46,
+            "reward": -0.45058315912882485,
+            "terminal_hp": 18.951666666666668,
+            "executed_length": 5.2
+          }
+        },
+        "setup_combo": {
+          "n": 313,
+          "means": {
+            "exact_sequence": 0.0,
+            "exact_signature": 0.0,
+            "known_good": 0.0,
+            "met_effect": 0.15335463258785942,
+            "met_vector": 0.13738019169329074,
+            "alternative_effect": 0.15335463258785942,
+            "matched_boundary": 0.9936102236421726,
+            "early_win": 0.0,
+            "damage": 35.533546325878596,
+            "hp": 50.61980830670927,
+            "win": 0.45686900958466453,
+            "reward": -0.45133782613772555,
+            "terminal_hp": 20.03514376996805,
+            "executed_length": 6.214057507987221
+          }
+        },
+        "whole_turn": {
+          "n": 569,
+          "means": {
+            "exact_sequence": 0.0,
+            "exact_signature": 0.0,
+            "known_good": 0.0,
+            "met_effect": 0.15114235500878734,
+            "met_vector": 0.11423550087873462,
+            "alternative_effect": 0.15114235500878734,
+            "matched_boundary": 0.9964850615114236,
+            "early_win": 0.0,
+            "damage": 29.815465729349736,
+            "hp": 46.74340949033392,
+            "win": 0.47627416520210897,
+            "reward": -0.41215117074064717,
+            "terminal_hp": 19.483304042179263,
+            "executed_length": 5.249560632688928
+          }
+        },
+        "class_local": {
+          "n": 211,
+          "means": {
+            "exact_sequence": 0.0,
+            "exact_signature": 0.0,
+            "known_good": 0.0,
+            "met_effect": 0.07582938388625593,
+            "met_vector": 0.0,
+            "alternative_effect": 0.07582938388625593,
+            "matched_boundary": 1.0,
+            "early_win": 0.0,
+            "damage": 22.526066350710902,
+            "hp": 41.3696682464455,
+            "win": 0.6161137440758294,
+            "reward": -0.08131590979924135,
+            "terminal_hp": 23.71090047393365,
+            "executed_length": 4.004739336492891
+          }
+        },
+        "class_setup": {
+          "n": 212,
+          "means": {
+            "exact_sequence": 0.0,
+            "exact_signature": 0.0,
+            "known_good": 0.0,
+            "met_effect": 0.02358490566037736,
+            "met_vector": 0.0,
+            "alternative_effect": 0.02358490566037736,
+            "matched_boundary": 1.0,
+            "early_win": 0.0,
+            "damage": 36.929245283018865,
+            "hp": 51.132075471698116,
+            "win": 0.6415094339622641,
+            "reward": -0.006799045598731851,
+            "terminal_hp": 27.745283018867923,
+            "executed_length": 6.287735849056604
+          }
+        },
+        "class_terminal": {
+          "n": 134,
+          "means": {
+            "exact_sequence": 0.0,
+            "exact_signature": 0.0,
+            "known_good": 0.0,
+            "met_effect": 0.4701492537313433,
+            "met_vector": 0.4701492537313433,
+            "alternative_effect": 0.4701492537313433,
+            "matched_boundary": 0.9925373134328358,
+            "early_win": 0.0,
+            "damage": 30.78358208955224,
+            "hp": 49.291044776119406,
+            "win": 0.0,
+            "reward": -1.5574323072362302,
+            "terminal_hp": 0.0,
+            "executed_length": 5.6716417910447765
+          }
+        },
+        "class_verified": {
+          "n": 43,
+          "means": {
+            "exact_sequence": 0.0,
+            "exact_signature": 0.0,
+            "known_good": 0.0,
+            "met_effect": 0.3023255813953488,
+            "met_vector": 0.32558139534883723,
+            "alternative_effect": 0.3023255813953488,
+            "matched_boundary": 0.9534883720930233,
+            "early_win": 0.0,
+            "damage": 24.046511627906977,
+            "hp": 46.51162790697674,
+            "win": 0.23255813953488372,
+            "reward": -1.0012770156527675,
+            "terminal_hp": 11.30232558139535,
+            "executed_length": 4.232558139534884
+          }
+        }
+      },
+      "1": {
+        "all": {
+          "n": 600,
+          "means": {
+            "exact_sequence": 0.12833333333333333,
+            "exact_signature": 0.12833333333333333,
+            "known_good": 0.13666666666666666,
+            "met_effect": 0.37333333333333335,
+            "met_vector": 0.3433333333333333,
+            "alternative_effect": 0.245,
+            "matched_boundary": 0.9933333333333333,
+            "early_win": 0.0,
+            "damage": 32.153333333333336,
+            "hp": 47.055,
+            "win": 0.535,
+            "reward": -0.27762553294499714,
+            "terminal_hp": 20.548333333333332,
+            "executed_length": 5.2316666666666665
+          }
+        },
+        "setup_combo": {
+          "n": 313,
+          "means": {
+            "exact_sequence": 0.11501597444089456,
+            "exact_signature": 0.11501597444089456,
+            "known_good": 0.12140575079872204,
+            "met_effect": 0.3514376996805112,
+            "met_vector": 0.33865814696485624,
+            "alternative_effect": 0.2364217252396166,
+            "matched_boundary": 0.9936102236421726,
+            "early_win": 0.0,
+            "damage": 37.96485623003195,
+            "hp": 50.70287539936102,
+            "win": 0.5271565495207667,
+            "reward": -0.2860313050282268,
+            "terminal_hp": 21.73482428115016,
+            "executed_length": 6.252396166134186
+          }
+        },
+        "whole_turn": {
+          "n": 569,
+          "means": {
+            "exact_sequence": 0.1282952548330404,
+            "exact_signature": 0.1282952548330404,
+            "known_good": 0.13532513181019332,
+            "met_effect": 0.37082601054481545,
+            "met_vector": 0.3374340949033392,
+            "alternative_effect": 0.24253075571177504,
+            "matched_boundary": 0.9947275922671354,
+            "early_win": 0.0,
+            "damage": 32.41300527240773,
+            "hp": 46.847100175746924,
+            "win": 0.539543057996485,
+            "reward": -0.2652862473196221,
+            "terminal_hp": 20.90158172231986,
+            "executed_length": 5.27768014059754
+          }
+        },
+        "class_local": {
+          "n": 211,
+          "means": {
+            "exact_sequence": 0.13744075829383887,
+            "exact_signature": 0.13744075829383887,
+            "known_good": 0.13744075829383887,
+            "met_effect": 0.3175355450236967,
+            "met_vector": 0.25118483412322273,
+            "alternative_effect": 0.18009478672985782,
+            "matched_boundary": 0.995260663507109,
+            "early_win": 0.0,
+            "damage": 24.971563981042653,
+            "hp": 41.426540284360186,
+            "win": 0.6066350710900474,
+            "reward": -0.09940919972144031,
+            "terminal_hp": 23.77251184834123,
+            "executed_length": 4.014218009478673
+          }
+        },
+        "class_setup": {
+          "n": 212,
+          "means": {
+            "exact_sequence": 0.11320754716981132,
+            "exact_signature": 0.11320754716981132,
+            "known_good": 0.11320754716981132,
+            "met_effect": 0.25943396226415094,
+            "met_vector": 0.24056603773584906,
+            "alternative_effect": 0.14622641509433962,
+            "matched_boundary": 1.0,
+            "early_win": 0.0,
+            "damage": 39.839622641509436,
+            "hp": 51.29245283018868,
+            "win": 0.6415094339622641,
+            "reward": 0.004369680330438434,
+            "terminal_hp": 28.5,
+            "executed_length": 6.330188679245283
+          }
+        },
+        "class_terminal": {
+          "n": 134,
+          "means": {
+            "exact_sequence": 0.13432835820895522,
+            "exact_signature": 0.13432835820895522,
+            "known_good": 0.1417910447761194,
+            "met_effect": 0.6194029850746269,
+            "met_vector": 0.6119402985074627,
+            "alternative_effect": 0.48507462686567165,
+            "matched_boundary": 0.9925373134328358,
+            "early_win": 0.0,
+            "damage": 32.85820895522388,
+            "hp": 49.38805970149254,
+            "win": 0.291044776119403,
+            "reward": -0.905347417539625,
+            "terminal_hp": 4.977611940298507,
+            "executed_length": 5.723880597014926
+          }
+        },
+        "class_verified": {
+          "n": 43,
+          "means": {
+            "exact_sequence": 0.13953488372093023,
+            "exact_signature": 0.13953488372093023,
+            "known_good": 0.23255813953488372,
+            "met_effect": 0.4418604651162791,
+            "met_vector": 0.46511627906976744,
+            "alternative_effect": 0.3023255813953488,
+            "matched_boundary": 0.9534883720930233,
+            "early_win": 0.0,
+            "damage": 27.302325581395348,
+            "hp": 46.51162790697674,
+            "win": 0.4186046511627907,
+            "reward": -0.5862743466399437,
+            "terminal_hp": 14.046511627906977,
+            "executed_length": 4.255813953488372
+          }
+        }
+      },
+      "5": {
+        "all": {
+          "n": 600,
+          "means": {
+            "exact_sequence": 0.17,
+            "exact_signature": 0.17,
+            "known_good": 0.185,
+            "met_effect": 0.42,
+            "met_vector": 0.4,
+            "alternative_effect": 0.25,
+            "matched_boundary": 0.9916666666666667,
+            "early_win": 0.0016666666666666668,
+            "damage": 32.2,
+            "hp": 47.19166666666667,
+            "win": 0.5466666666666666,
+            "reward": -0.2483470837275187,
+            "terminal_hp": 20.981666666666666,
+            "executed_length": 5.241666666666666
+          },
+          "paired_world_bootstrap": {
+            "exact_sequence": {
+              "delta": 0.17,
+              "low": 0.14,
+              "high": 0.20166666666666666
+            },
+            "met_effect": {
+              "delta": 0.25833333333333336,
+              "low": 0.22333333333333333,
+              "high": 0.295
+            },
+            "met_vector": {
+              "delta": 0.27166666666666667,
+              "low": 0.235,
+              "high": 0.31
+            },
+            "win": {
+              "delta": 0.08666666666666667,
+              "low": 0.06166666666666667,
+              "high": 0.11166666666666666
+            },
+            "terminal_hp": {
+              "delta": 2.03,
+              "low": 1.4166666666666667,
+              "high": 2.65375
+            }
+          },
+          "pairs": {
+            "met_effect": {
+              "loss_loss": 344,
+              "loss_win": 159,
+              "win_loss": 4,
+              "win_win": 93
+            },
+            "met_vector": {
+              "loss_loss": 357,
+              "loss_win": 166,
+              "win_loss": 3,
+              "win_win": 74
+            },
+            "win": {
+              "loss_loss": 265,
+              "loss_win": 59,
+              "win_loss": 7,
+              "win_win": 269
+            }
+          }
+        },
+        "setup_combo": {
+          "n": 313,
+          "means": {
+            "exact_sequence": 0.1501597444089457,
+            "exact_signature": 0.1501597444089457,
+            "known_good": 0.16932907348242812,
+            "met_effect": 0.3929712460063898,
+            "met_vector": 0.38977635782747605,
+            "alternative_effect": 0.24281150159744408,
+            "matched_boundary": 0.9904153354632588,
+            "early_win": 0.003194888178913738,
+            "damage": 37.93929712460064,
+            "hp": 50.93929712460064,
+            "win": 0.549520766773163,
+            "reward": -0.228372240790163,
+            "terminal_hp": 22.747603833865814,
+            "executed_length": 6.274760383386582
+          }
+        },
+        "whole_turn": {
+          "n": 569,
+          "means": {
+            "exact_sequence": 0.17223198594024605,
+            "exact_signature": 0.17223198594024605,
+            "known_good": 0.18453427065026362,
+            "met_effect": 0.4200351493848858,
+            "met_vector": 0.39718804920913886,
+            "alternative_effect": 0.2478031634446397,
+            "matched_boundary": 0.9929701230228472,
+            "early_win": 0.0017574692442882249,
+            "damage": 32.576449912126535,
+            "hp": 47.0,
+            "win": 0.5518453427065027,
+            "reward": -0.2334303775235932,
+            "terminal_hp": 21.421792618629173,
+            "executed_length": 5.289982425307557
+          }
+        },
+        "class_local": {
+          "n": 211,
+          "means": {
+            "exact_sequence": 0.17535545023696683,
+            "exact_signature": 0.17535545023696683,
+            "known_good": 0.17535545023696683,
+            "met_effect": 0.3791469194312796,
+            "met_vector": 0.32701421800947866,
+            "alternative_effect": 0.2037914691943128,
+            "matched_boundary": 0.995260663507109,
+            "early_win": 0.0,
+            "damage": 25.578199052132703,
+            "hp": 41.51184834123223,
+            "win": 0.6113744075829384,
+            "reward": -0.0875067869068887,
+            "terminal_hp": 23.848341232227487,
+            "executed_length": 4.028436018957346
+          }
+        },
+        "class_setup": {
+          "n": 212,
+          "means": {
+            "exact_sequence": 0.14150943396226415,
+            "exact_signature": 0.14150943396226415,
+            "known_good": 0.14150943396226415,
+            "met_effect": 0.29245283018867924,
+            "met_vector": 0.2830188679245283,
+            "alternative_effect": 0.1509433962264151,
+            "matched_boundary": 0.9905660377358491,
+            "early_win": 0.0047169811320754715,
+            "damage": 39.509433962264154,
+            "hp": 51.43867924528302,
+            "win": 0.6367924528301887,
+            "reward": 0.0016997383450562099,
+            "terminal_hp": 29.07075471698113,
+            "executed_length": 6.339622641509434
+          }
+        },
+        "class_terminal": {
+          "n": 134,
+          "means": {
+            "exact_sequence": 0.20149253731343283,
+            "exact_signature": 0.20149253731343283,
+            "known_good": 0.21641791044776118,
+            "met_effect": 0.6567164179104478,
+            "met_vector": 0.6567164179104478,
+            "alternative_effect": 0.4552238805970149,
+            "matched_boundary": 0.9925373134328358,
+            "early_win": 0.0,
+            "damage": 32.80597014925373,
+            "hp": 49.42537313432836,
+            "win": 0.35074626865671643,
+            "reward": -0.7697642908167484,
+            "terminal_hp": 6.186567164179104,
+            "executed_length": 5.7388059701492535
+          }
+        },
+        "class_verified": {
+          "n": 43,
+          "means": {
+            "exact_sequence": 0.18604651162790697,
+            "exact_signature": 0.18604651162790697,
+            "known_good": 0.3488372093023256,
+            "met_effect": 0.5116279069767442,
+            "met_vector": 0.5348837209302325,
+            "alternative_effect": 0.32558139534883723,
+            "matched_boundary": 0.9767441860465116,
+            "early_win": 0.0,
+            "damage": 26.767441860465116,
+            "hp": 47.16279069767442,
+            "win": 0.3953488372093023,
+            "reward": -0.6454941339271013,
+            "terminal_hp": 13.13953488372093,
+            "executed_length": 4.232558139534884
+          }
+        }
+      },
+      "10": {
+        "all": {
+          "n": 600,
+          "means": {
+            "exact_sequence": 0.15333333333333332,
+            "exact_signature": 0.15333333333333332,
+            "known_good": 0.16833333333333333,
+            "met_effect": 0.4,
+            "met_vector": 0.38,
+            "alternative_effect": 0.24666666666666667,
+            "matched_boundary": 0.9916666666666667,
+            "early_win": 0.0016666666666666668,
+            "damage": 32.236666666666665,
+            "hp": 47.245,
+            "win": 0.5666666666666667,
+            "reward": -0.20331904341777166,
+            "terminal_hp": 21.288333333333334,
+            "executed_length": 5.266666666666667
+          }
+        },
+        "setup_combo": {
+          "n": 313,
+          "means": {
+            "exact_sequence": 0.1501597444089457,
+            "exact_signature": 0.1501597444089457,
+            "known_good": 0.16932907348242812,
+            "met_effect": 0.3929712460063898,
+            "met_vector": 0.3865814696485623,
+            "alternative_effect": 0.24281150159744408,
+            "matched_boundary": 0.9936102236421726,
+            "early_win": 0.003194888178913738,
+            "damage": 38.18849840255591,
+            "hp": 50.977635782747605,
+            "win": 0.5686900958466453,
+            "reward": -0.18624033048130073,
+            "terminal_hp": 22.929712460063897,
+            "executed_length": 6.297124600638978
+          }
+        },
+        "whole_turn": {
+          "n": 569,
+          "means": {
+            "exact_sequence": 0.15289982425307558,
+            "exact_signature": 0.15289982425307558,
+            "known_good": 0.1634446397188049,
+            "met_effect": 0.39718804920913886,
+            "met_vector": 0.37434094903339193,
+            "alternative_effect": 0.24428822495606328,
+            "matched_boundary": 0.9929701230228472,
+            "early_win": 0.0017574692442882249,
+            "damage": 32.59578207381371,
+            "hp": 47.056239015817226,
+            "win": 0.5746924428822495,
+            "reward": -0.18182280560159936,
+            "terminal_hp": 21.796133567662565,
+            "executed_length": 5.31634446397188
+          }
+        },
+        "class_local": {
+          "n": 211,
+          "means": {
+            "exact_sequence": 0.15639810426540285,
+            "exact_signature": 0.15639810426540285,
+            "known_good": 0.15639810426540285,
+            "met_effect": 0.3412322274881517,
+            "met_vector": 0.2938388625592417,
+            "alternative_effect": 0.1848341232227488,
+            "matched_boundary": 0.990521327014218,
+            "early_win": 0.0,
+            "damage": 25.38862559241706,
+            "hp": 41.61611374407583,
+            "win": 0.6208530805687204,
+            "reward": -0.06373360993172886,
+            "terminal_hp": 24.13270142180095,
+            "executed_length": 4.042654028436019
+          }
+        },
+        "class_setup": {
+          "n": 212,
+          "means": {
+            "exact_sequence": 0.14150943396226415,
+            "exact_signature": 0.14150943396226415,
+            "known_good": 0.14622641509433962,
+            "met_effect": 0.28773584905660377,
+            "met_vector": 0.2783018867924528,
+            "alternative_effect": 0.14622641509433962,
+            "matched_boundary": 0.9952830188679245,
+            "early_win": 0.0047169811320754715,
+            "damage": 39.4811320754717,
+            "hp": 51.56603773584906,
+            "win": 0.6367924528301887,
+            "reward": 0.000467055248764326,
+            "terminal_hp": 28.90566037735849,
+            "executed_length": 6.339622641509434
+          }
+        },
+        "class_terminal": {
+          "n": 134,
+          "means": {
+            "exact_sequence": 0.15671641791044777,
+            "exact_signature": 0.15671641791044777,
+            "known_good": 0.16417910447761194,
+            "met_effect": 0.6343283582089553,
+            "met_vector": 0.6268656716417911,
+            "alternative_effect": 0.47761194029850745,
+            "matched_boundary": 0.9925373134328358,
+            "early_win": 0.0,
+            "damage": 32.992537313432834,
+            "hp": 49.343283582089555,
+            "win": 0.417910447761194,
+            "reward": -0.6218455402708766,
+            "terminal_hp": 7.126865671641791,
+            "executed_length": 5.798507462686567
+          }
+        },
+        "class_verified": {
+          "n": 43,
+          "means": {
+            "exact_sequence": 0.18604651162790697,
+            "exact_signature": 0.18604651162790697,
+            "known_good": 0.3488372093023256,
+            "met_effect": 0.5116279069767442,
+            "met_vector": 0.5348837209302325,
+            "alternative_effect": 0.32558139534883723,
+            "matched_boundary": 0.9767441860465116,
+            "early_win": 0.0,
+            "damage": 27.767441860465116,
+            "hp": 47.02325581395349,
+            "win": 0.4186046511627907,
+            "reward": -0.5887290156164835,
+            "terminal_hp": 13.906976744186046,
+            "executed_length": 4.325581395348837
+          }
+        }
+      },
+      "20": {
+        "all": {
+          "n": 600,
+          "means": {
+            "exact_sequence": 0.16666666666666666,
+            "exact_signature": 0.16666666666666666,
+            "known_good": 0.18166666666666667,
+            "met_effect": 0.44166666666666665,
+            "met_vector": 0.4216666666666667,
+            "alternative_effect": 0.275,
+            "matched_boundary": 0.9933333333333333,
+            "early_win": 0.0016666666666666668,
+            "damage": 32.36833333333333,
+            "hp": 47.365,
+            "win": 0.5716666666666667,
+            "reward": -0.19025801171859105,
+            "terminal_hp": 21.56,
+            "executed_length": 5.261666666666667
+          }
+        },
+        "setup_combo": {
+          "n": 313,
+          "means": {
+            "exact_sequence": 0.1597444089456869,
+            "exact_signature": 0.1597444089456869,
+            "known_good": 0.1757188498402556,
+            "met_effect": 0.4472843450479233,
+            "met_vector": 0.44089456869009586,
+            "alternative_effect": 0.28753993610223644,
+            "matched_boundary": 0.9936102236421726,
+            "early_win": 0.003194888178913738,
+            "damage": 38.30670926517572,
+            "hp": 51.12779552715655,
+            "win": 0.5750798722044729,
+            "reward": -0.17046688006708796,
+            "terminal_hp": 23.159744408945688,
+            "executed_length": 6.281150159744409
+          }
+        },
+        "whole_turn": {
+          "n": 569,
+          "means": {
+            "exact_sequence": 0.16695957820738136,
+            "exact_signature": 0.16695957820738136,
+            "known_good": 0.17750439367311072,
+            "met_effect": 0.44112478031634444,
+            "met_vector": 0.4182776801405975,
+            "alternative_effect": 0.2741652021089631,
+            "matched_boundary": 0.9947275922671354,
+            "early_win": 0.0017574692442882249,
+            "damage": 32.68541300527241,
+            "hp": 47.19332161687171,
+            "win": 0.5817223198594025,
+            "reward": -0.16504086216220956,
+            "terminal_hp": 22.043936731107205,
+            "executed_length": 5.309314586994728
+          }
+        },
+        "class_local": {
+          "n": 211,
+          "means": {
+            "exact_sequence": 0.15639810426540285,
+            "exact_signature": 0.15639810426540285,
+            "known_good": 0.15639810426540285,
+            "met_effect": 0.3744075829383886,
+            "met_vector": 0.3222748815165877,
+            "alternative_effect": 0.21800947867298578,
+            "matched_boundary": 0.995260663507109,
+            "early_win": 0.0,
+            "damage": 25.582938388625593,
+            "hp": 41.69668246445497,
+            "win": 0.6208530805687204,
+            "reward": -0.0620671228209943,
+            "terminal_hp": 24.379146919431278,
+            "executed_length": 4.052132701421801
+          }
+        },
+        "class_setup": {
+          "n": 212,
+          "means": {
+            "exact_sequence": 0.1650943396226415,
+            "exact_signature": 0.1650943396226415,
+            "known_good": 0.16981132075471697,
+            "met_effect": 0.3443396226415094,
+            "met_vector": 0.33490566037735847,
+            "alternative_effect": 0.1792452830188679,
+            "matched_boundary": 0.9952830188679245,
+            "early_win": 0.0047169811320754715,
+            "damage": 39.79716981132076,
+            "hp": 51.64622641509434,
+            "win": 0.6273584905660378,
+            "reward": -0.02038855457080985,
+            "terminal_hp": 28.764150943396228,
+            "executed_length": 6.330188679245283
+          }
+        },
+        "class_terminal": {
+          "n": 134,
+          "means": {
+            "exact_sequence": 0.1791044776119403,
+            "exact_signature": 0.1791044776119403,
+            "known_good": 0.1865671641791045,
+            "met_effect": 0.6791044776119403,
+            "met_vector": 0.6791044776119403,
+            "alternative_effect": 0.5,
+            "matched_boundary": 0.9925373134328358,
+            "early_win": 0.0,
+            "damage": 32.992537313432834,
+            "hp": 49.62686567164179,
+            "win": 0.4701492537313433,
+            "reward": -0.5016501203401765,
+            "terminal_hp": 8.305970149253731,
+            "executed_length": 5.791044776119403
+          }
+        },
+        "class_verified": {
+          "n": 43,
+          "means": {
+            "exact_sequence": 0.18604651162790697,
+            "exact_signature": 0.18604651162790697,
+            "known_good": 0.3488372093023256,
+            "met_effect": 0.5116279069767442,
+            "met_vector": 0.5348837209302325,
+            "alternative_effect": 0.32558139534883723,
+            "matched_boundary": 0.9767441860465116,
+            "early_win": 0.0,
+            "damage": 27.093023255813954,
+            "hp": 47.02325581395349,
+            "win": 0.37209302325581395,
+            "reward": -0.6863989400309186,
+            "terminal_hp": 13.511627906976743,
+            "executed_length": 4.27906976744186
+          }
+        }
+      },
+      "50": {
+        "all": {
+          "n": 600,
+          "means": {
+            "exact_sequence": 0.15666666666666668,
+            "exact_signature": 0.15666666666666668,
+            "known_good": 0.17333333333333334,
+            "met_effect": 0.44,
+            "met_vector": 0.425,
+            "alternative_effect": 0.2833333333333333,
+            "matched_boundary": 0.995,
+            "early_win": 0.0016666666666666668,
+            "damage": 32.56333333333333,
+            "hp": 47.431666666666665,
+            "win": 0.5816666666666667,
+            "reward": -0.16829718818267186,
+            "terminal_hp": 21.743333333333332,
+            "executed_length": 5.276666666666666
+          }
+        },
+        "setup_combo": {
+          "n": 313,
+          "means": {
+            "exact_sequence": 0.14376996805111822,
+            "exact_signature": 0.14376996805111822,
+            "known_good": 0.1597444089456869,
+            "met_effect": 0.43130990415335463,
+            "met_vector": 0.43450479233226835,
+            "alternative_effect": 0.28753993610223644,
+            "matched_boundary": 0.9936102236421726,
+            "early_win": 0.003194888178913738,
+            "damage": 38.680511182108624,
+            "hp": 51.242811501597444,
+            "win": 0.597444089456869,
+            "reward": -0.12094011798072547,
+            "terminal_hp": 23.635782747603834,
+            "executed_length": 6.2907348242811505
+          }
+        },
+        "whole_turn": {
+          "n": 569,
+          "means": {
+            "exact_sequence": 0.15641476274165203,
+            "exact_signature": 0.15641476274165203,
+            "known_good": 0.16520210896309315,
+            "met_effect": 0.4358523725834798,
+            "met_vector": 0.4182776801405975,
+            "alternative_effect": 0.27943760984182775,
+            "matched_boundary": 0.9947275922671354,
+            "early_win": 0.0017574692442882249,
+            "damage": 32.80667838312829,
+            "hp": 47.200351493848856,
+            "win": 0.5887521968365553,
+            "reward": -0.15014601109945502,
+            "terminal_hp": 22.147627416520212,
+            "executed_length": 5.330404217926186
+          }
+        },
+        "class_local": {
+          "n": 211,
+          "means": {
+            "exact_sequence": 0.16113744075829384,
+            "exact_signature": 0.16113744075829384,
+            "known_good": 0.16113744075829384,
+            "met_effect": 0.36492890995260663,
+            "met_vector": 0.3175355450236967,
+            "alternative_effect": 0.2037914691943128,
+            "matched_boundary": 0.995260663507109,
+            "early_win": 0.0,
+            "damage": 25.18957345971564,
+            "hp": 41.611374407582936,
+            "win": 0.6113744075829384,
+            "reward": -0.08797967320934856,
+            "terminal_hp": 23.85781990521327,
+            "executed_length": 4.052132701421801
+          }
+        },
+        "class_setup": {
+          "n": 212,
+          "means": {
+            "exact_sequence": 0.1320754716981132,
+            "exact_signature": 0.1320754716981132,
+            "known_good": 0.13679245283018868,
+            "met_effect": 0.330188679245283,
+            "met_vector": 0.33490566037735847,
+            "alternative_effect": 0.19811320754716982,
+            "matched_boundary": 0.9952830188679245,
+            "early_win": 0.0047169811320754715,
+            "damage": 40.179245283018865,
+            "hp": 51.863207547169814,
+            "win": 0.6462264150943396,
+            "reward": 0.021807885394906096,
+            "terminal_hp": 29.099056603773583,
+            "executed_length": 6.3584905660377355
+          }
+        },
+        "class_terminal": {
+          "n": 134,
+          "means": {
+            "exact_sequence": 0.1865671641791045,
+            "exact_signature": 0.1865671641791045,
+            "known_good": 0.20149253731343283,
+            "met_effect": 0.7014925373134329,
+            "met_vector": 0.6940298507462687,
+            "alternative_effect": 0.5149253731343284,
+            "matched_boundary": 0.9925373134328358,
+            "early_win": 0.0,
+            "damage": 33.708955223880594,
+            "hp": 49.44776119402985,
+            "win": 0.47761194029850745,
+            "reward": -0.4809630068380441,
+            "terminal_hp": 8.902985074626866,
+            "executed_length": 5.82089552238806
+          }
+        },
+        "class_verified": {
+          "n": 43,
+          "means": {
+            "exact_sequence": 0.16279069767441862,
+            "exact_signature": 0.16279069767441862,
+            "known_good": 0.32558139534883723,
+            "met_effect": 0.5348837209302325,
+            "met_vector": 0.5581395348837209,
+            "alternative_effect": 0.37209302325581395,
+            "matched_boundary": 1.0,
+            "early_win": 0.0,
+            "damage": 27.627906976744185,
+            "hp": 47.86046511627907,
+            "win": 0.4418604651162791,
+            "reward": -0.5253216430198314,
+            "terminal_hp": 15.116279069767442,
+            "executed_length": 4.255813953488372
+          }
+        }
+      }
+    }
+  },
+  "historical_probes": {
+    "A": {
+      "raiders-turn3": {
+        "status": "BattleVictory",
+        "hp": 58,
+        "first_action": "PommelStrike@0",
+        "first_turn": [
+          "PommelStrike@0",
+          "StrikeIronclad@0",
+          "StrikeIronclad@0",
+          "EndTurn"
+        ],
+        "block": 0,
+        "slam": [],
+        "initial_enemies": [
+          18,
+          25,
+          0
+        ],
+        "next_enemies": [
+          0,
+          25,
+          0
+        ],
+        "forced_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "8000001000800143"
+      },
+      "five-card": {
+        "status": "BattleVictory",
+        "hp": 36,
+        "first_action": "Headbutt@2",
+        "first_turn": [
+          "Headbutt@2",
+          "StrikeIronclad@2",
+          "StrikeIronclad@2",
+          "Bloodletting",
+          "ShrugItOff",
+          "DefendIronclad",
+          "EndTurn"
+        ],
+        "block": 2,
+        "slam": [],
+        "initial_enemies": [
+          34,
+          25,
+          21
+        ],
+        "next_enemies": [
+          34,
+          25,
+          0
+        ],
+        "forced_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "00c94c105850f5a8"
+      },
+      "spiny-toad": {
+        "status": "Death",
+        "hp": 0,
+        "first_action": "JuggernautCard",
+        "first_turn": [
+          "JuggernautCard",
+          "SetupStrikeCard@0",
+          "TwinStrike@0",
+          "StrikeIronclad@0",
+          "DefendIronclad",
+          "EndTurn"
+        ],
+        "block": 0,
+        "slam": [],
+        "initial_enemies": [
+          121
+        ],
+        "next_enemies": [
+          83
+        ],
+        "forced_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "0302020008504002"
+      },
+      "slam-high": {
+        "status": "BattleVictory",
+        "hp": 29,
+        "first_action": "BodySlam@0",
+        "first_turn": [
+          "BodySlam@0",
+          "EndTurn"
+        ],
+        "block": 40,
+        "slam": [
+          [
+            "BodySlam@0",
+            1,
+            38.08332061767578
+          ],
+          [
+            "BodySlam@1",
+            3,
+            32.13935089111328
+          ],
+          [
+            "BodySlam@2",
+            2,
+            35.62900161743164
+          ]
+        ],
+        "initial_enemies": [
+          25,
+          25,
+          21
+        ],
+        "next_enemies": [
+          0,
+          25,
+          21
+        ],
+        "forced_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "41830181086008e0"
+      },
+      "slam-zero": {
+        "status": "BattleVictory",
+        "hp": 23,
+        "first_action": "ShrugItOff",
+        "first_turn": [
+          "ShrugItOff",
+          "StrikeIronclad@2",
+          "DefendIronclad",
+          "Bloodletting",
+          "EndTurn"
+        ],
+        "block": 0,
+        "slam": [
+          [
+            "BodySlam@1",
+            9,
+            15.554762840270996
+          ],
+          [
+            "BodySlam@2",
+            5,
+            28.94594955444336
+          ]
+        ],
+        "initial_enemies": [
+          0,
+          25,
+          3
+        ],
+        "next_enemies": [
+          0,
+          25,
+          0
+        ],
+        "forced_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "c1c20200086810b0"
+      },
+      "raiders-turn3-forced": {
+        "status": "BattleVictory",
+        "hp": 58,
+        "first_action": "PommelStrike@0",
+        "first_turn": [
+          "PommelStrike@0",
+          "StrikeIronclad@0",
+          "StrikeIronclad@0",
+          "EndTurn"
+        ],
+        "block": 0,
+        "slam": [],
+        "initial_enemies": [
+          18,
+          25,
+          0
+        ],
+        "next_enemies": [
+          0,
+          25,
+          0
+        ],
+        "forced_ranks": [
+          1,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "8000001000800043"
+      },
+      "five-card-forced": {
+        "status": "BattleVictory",
+        "hp": 29,
+        "first_action": "Bloodletting",
+        "first_turn": [
+          "Bloodletting",
+          "Impervious",
+          "Headbutt@0",
+          "CombatResolveChoice { option: Some(0) }",
+          "ShrugItOff",
+          "BodySlam@0",
+          "EndTurn"
+        ],
+        "block": 2,
+        "slam": [],
+        "initial_enemies": [
+          34,
+          25,
+          21
+        ],
+        "next_enemies": [
+          0,
+          25,
+          21
+        ],
+        "forced_ranks": [
+          5,
+          17,
+          2,
+          2,
+          5,
+          1
+        ],
+        "hash": "41830181096008e0"
+      }
+    },
+    "B": {
+      "raiders-turn3": {
+        "status": "BattleVictory",
+        "hp": 58,
+        "first_action": "PommelStrike@0",
+        "first_turn": [
+          "PommelStrike@0",
+          "StrikeIronclad@0",
+          "StrikeIronclad@0",
+          "EndTurn"
+        ],
+        "block": 0,
+        "slam": [],
+        "initial_enemies": [
+          18,
+          25,
+          0
+        ],
+        "next_enemies": [
+          0,
+          25,
+          0
+        ],
+        "forced_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "8000001000800143"
+      },
+      "five-card": {
+        "status": "BattleVictory",
+        "hp": 32,
+        "first_action": "Headbutt@2",
+        "first_turn": [
+          "Headbutt@2",
+          "StrikeIronclad@2",
+          "StrikeIronclad@2",
+          "Bloodletting",
+          "ShrugItOff",
+          "StrikeIronclad@0",
+          "EndTurn"
+        ],
+        "block": 2,
+        "slam": [],
+        "initial_enemies": [
+          34,
+          25,
+          21
+        ],
+        "next_enemies": [
+          28,
+          25,
+          0
+        ],
+        "forced_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "c38258182860548e"
+      },
+      "spiny-toad": {
+        "status": "Death",
+        "hp": 0,
+        "first_action": "JuggernautCard",
+        "first_turn": [
+          "JuggernautCard",
+          "SetupStrikeCard@0",
+          "TwinStrike@0",
+          "StrikeIronclad@0",
+          "DefendIronclad",
+          "EndTurn"
+        ],
+        "block": 0,
+        "slam": [],
+        "initial_enemies": [
+          121
+        ],
+        "next_enemies": [
+          83
+        ],
+        "forced_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "0302020008504002"
+      },
+      "slam-high": {
+        "status": "BattleVictory",
+        "hp": 39,
+        "first_action": "BodySlam@0",
+        "first_turn": [
+          "BodySlam@0",
+          "EndTurn"
+        ],
+        "block": 40,
+        "slam": [
+          [
+            "BodySlam@0",
+            1,
+            36.017189025878906
+          ],
+          [
+            "BodySlam@1",
+            4,
+            30.139766693115234
+          ],
+          [
+            "BodySlam@2",
+            2,
+            33.30490493774414
+          ]
+        ],
+        "initial_enemies": [
+          25,
+          25,
+          21
+        ],
+        "next_enemies": [
+          0,
+          25,
+          21
+        ],
+        "forced_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "80c48400245061c2"
+      },
+      "slam-zero": {
+        "status": "BattleVictory",
+        "hp": 23,
+        "first_action": "ShrugItOff",
+        "first_turn": [
+          "ShrugItOff",
+          "StrikeIronclad@2",
+          "DefendIronclad",
+          "Bloodletting",
+          "EndTurn"
+        ],
+        "block": 0,
+        "slam": [
+          [
+            "BodySlam@1",
+            9,
+            18.508344650268555
+          ],
+          [
+            "BodySlam@2",
+            5,
+            28.819847106933594
+          ]
+        ],
+        "initial_enemies": [
+          0,
+          25,
+          3
+        ],
+        "next_enemies": [
+          0,
+          25,
+          0
+        ],
+        "forced_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "c1c20200086810b0"
+      },
+      "raiders-turn3-forced": {
+        "status": "BattleVictory",
+        "hp": 58,
+        "first_action": "PommelStrike@0",
+        "first_turn": [
+          "PommelStrike@0",
+          "StrikeIronclad@0",
+          "StrikeIronclad@0",
+          "EndTurn"
+        ],
+        "block": 0,
+        "slam": [],
+        "initial_enemies": [
+          18,
+          25,
+          0
+        ],
+        "next_enemies": [
+          0,
+          25,
+          0
+        ],
+        "forced_ranks": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "8000001000800043"
+      },
+      "five-card-forced": {
+        "status": "BattleVictory",
+        "hp": 39,
+        "first_action": "Bloodletting",
+        "first_turn": [
+          "Bloodletting",
+          "Impervious",
+          "Headbutt@0",
+          "CombatResolveChoice { option: Some(0) }",
+          "ShrugItOff",
+          "BodySlam@0",
+          "EndTurn"
+        ],
+        "block": 2,
+        "slam": [],
+        "initial_enemies": [
+          34,
+          25,
+          21
+        ],
+        "next_enemies": [
+          0,
+          25,
+          21
+        ],
+        "forced_ranks": [
+          5,
+          17,
+          2,
+          2,
+          7,
+          1
+        ],
+        "hash": "80c48480245061c2"
+      }
+    }
+  },
+  "sizes": {
+    "files": 72,
+    "total_bytes": 116726769
+  },
+  "artifacts": [
+    {
+      "path": "tactical-labels/rep9c0-v1/learning-labels.json.gz",
+      "size": 1739949,
+      "sha256": "9dd72d6cd497621737104062f0a668a122118b002e7309a1e52ef7a5f918d5a8"
+    },
+    {
+      "path": "tactical-labels/rep9c0-v1/learning-routes.json.gz",
+      "size": 731664,
+      "sha256": "34ee952d04d5a245aa8fb3d14019aa10ea80c3b9dc3271bc291f9c5eea64c4a2"
+    },
+    {
+      "path": "tactical-labels/rep9c0-v1/learning.bin",
+      "size": 58826749,
+      "sha256": "cbcd6f432b6f51527b5fe17ea73106604c44fe76a44ba77b2c55b2c4450a77b8"
+    },
+    {
+      "path": "tactical-labels/rep9c0-v1/validation-labels.json.gz",
+      "size": 443263,
+      "sha256": "bd94ef6cc71b6d3bd27d4f711f0fe6b3954f49f77dae408d9bae6f108f6928ae"
+    },
+    {
+      "path": "tactical-labels/rep9c0-v1/validation-routes.json.gz",
+      "size": 183621,
+      "sha256": "4897cddbebaa1f5300c0b85fd39e08be85d7ca62cd7fe3211074c2cb82c65976"
+    },
+    {
+      "path": "tactical-labels/rep9c0-v1/validation.bin",
+      "size": 14942661,
+      "sha256": "f09158d5eb528a264743b86953e1cb8bbc0c87b48f391a6eba4c9bc8b4603c22"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/best.json",
+      "size": 655,
+      "sha256": "761bd43e87bf32060fb18b20510bf9e0827e49f6c2e625354b0ac11ac19c8164"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-000/capacity.bin",
+      "size": 2831844,
+      "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-000/capacity.json",
+      "size": 2575,
+      "sha256": "78ab00230cc6113f6194fd5f1b2e7fbcd5abc728f5a3cebf3a5e281860d53b64"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-000/model.pt",
+      "size": 3359742,
+      "sha256": "7485a9869b2080807d82234bd4e9e0d9c6e27a1acadf94d225079756fc5c24dc"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-001/capacity.bin",
+      "size": 2831844,
+      "sha256": "90430293d1bd27db48855a536c6e3fef9ff1390e02468565635e8acb8ec35d0f"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-001/capacity.json",
+      "size": 2575,
+      "sha256": "c083b97dec7fdd8515cb06a79d813fafb7309f552ef55c6ee136af2a10bf0111"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-001/model.pt",
+      "size": 3359742,
+      "sha256": "733024d2644aa7a4712486983fc0edfa0cae336621e7edf5a9acd1c9b951950d"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-005/capacity.bin",
+      "size": 2831844,
+      "sha256": "5a3d2c588f574ae859e40a8eeeba34bd8c08c8174ac05b19c439916374d7b13e"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-005/capacity.json",
+      "size": 2575,
+      "sha256": "4968b7bc0f33948d64f82919cd77e2bb76a9791c3c93bc102de01b0ccb002570"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-005/model.pt",
+      "size": 3359742,
+      "sha256": "db741b273de413900981bb282274f38cb385b60dcf450ab21a5dd95718fff6e4"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-010/capacity.bin",
+      "size": 2831844,
+      "sha256": "e8c17a36acb5e4fcd0ad8ee6f53594c03da761c545c027b4454a5cec8b8cbe15"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-010/capacity.json",
+      "size": 2575,
+      "sha256": "4e608baacd88bf82f69519d123cf408842d0172ce773fe134787359b60696180"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-010/model.pt",
+      "size": 3359742,
+      "sha256": "797918e4e395b8cbad7f6157a376ee79b2b42790cc049b9ccfb964dacdb7f8ea"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-020/capacity.bin",
+      "size": 2831844,
+      "sha256": "2a9387dfe705a7bd94eed3a5767b4bc9067461c9d0cfe0f82b4bf0aa2a6d3d97"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-020/capacity.json",
+      "size": 2575,
+      "sha256": "611f1009ca0a59f17fd6541d7e38284267a1ae39b65318e37ca2eb65a03c4776"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-020/model.pt",
+      "size": 3359742,
+      "sha256": "f7f9ad0799a300a07316cef271d2c9a45f826c3e3f80291a2a61e69af805aa7a"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-050/capacity.bin",
+      "size": 2831844,
+      "sha256": "5d058076f2f5ef024ef894447cabeef19b08cad475c9d2d3ce9532934054583c"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-050/capacity.json",
+      "size": 2575,
+      "sha256": "1635c3952ccdba95f16398c25facc3b23f34970a29ae848adcdf592678cc356d"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/epoch-050/model.pt",
+      "size": 3359742,
+      "sha256": "545a17a71306327fd23c961812f7ca1411c286a502bb6a5a9e2650c7f8410d3f"
+    },
+    {
+      "path": "checkpoints/rep9c0-v1/latest.json",
+      "size": 620,
+      "sha256": "14b1d3a451a7f175047394db8508a50b95f1fa74260354bf950dc4a9153deb1b"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/A-autonomous.json.gz",
+      "size": 56218,
+      "sha256": "01685b9a24a6587c230515bd8282c9f83438dc8f0793be24fdcdf34be7c58f45"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/A-full.json.gz",
+      "size": 5765,
+      "sha256": "1b76e8b7f7535fe07d34ea8bb00a39b9af056fd0ae3263da51a77c04697cf9a6"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/A-natural.json.gz",
+      "size": 26263,
+      "sha256": "f5384b7c918d247aed6d6d9de6c07345f88117b304d2c2557396567da830f5f6"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/A-probes.json",
+      "size": 4158,
+      "sha256": "92430ed37468d8513a0b11d053b933e637ddce881f3eba3441b235a54741c382"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/autonomy-spec.json.gz",
+      "size": 548701,
+      "sha256": "9d6e0337a8f1ac693ce30d91c852df355361fb1af351fa63cfd323d45c0d4f8d"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/B-autonomous.json.gz",
+      "size": 57485,
+      "sha256": "be40c3a4d2d0fdfd76d79050d2b9b046bbdfdbed5f5267cb1faf05e0bce5e231"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/B-full.json.gz",
+      "size": 5759,
+      "sha256": "22769a33a4eab68352ec10782cb19e3f339c25bfb04f19a8a7d6ad4f812c4ac9"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/B-natural.json.gz",
+      "size": 26212,
+      "sha256": "34e47d39eed8fe295ab7c968b7c5ec4b8cb08c0cdfd26a839ce1eab782d1d9b4"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/B-probes.json",
+      "size": 4163,
+      "sha256": "2f0d4bc063ce59521e43ca7897df8708bf1614abc029f1c3584ef4c48705e717"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/best-native-scores.json.gz",
+      "size": 9583,
+      "sha256": "57d722a060d2ec0cd2029758b4490e574c2f5f52498d49007684f81680c2c533"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/console/auto.log",
+      "size": 51,
+      "sha256": "44d2ec6d3a9dad3760ccf77be882a6a4aa96fc4e1b477c161ffadad1e20d2396"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/console/cache.log",
+      "size": 252,
+      "sha256": "4983032e43a3fec4db62e3f51c6899e00322ef4387d5b643af4c172663ddd242"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/console/evalA.log",
+      "size": 29,
+      "sha256": "92b87155d1dbe347601082044b64ddbd65e52cd8255bb648f9535a4653ad4452"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/console/evalB.log",
+      "size": 29,
+      "sha256": "6875aefdd247e05b165f1b9d371cc3092bfe5a8fe67bf1b3aa460579b2044752"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/console/freecurve.log",
+      "size": 134,
+      "sha256": "ec89e2ad64541241b265a649e0bbe5ede2753d616b546812e81cb0c6a651982b"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/console/model.log",
+      "size": 1979,
+      "sha256": "4dcdf868c3a3ef6ef33bed266e20be51d8e099a281d7b8611f132b585ebdf6a3"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/console/panel.log",
+      "size": 5,
+      "sha256": "d6350c7cc079d193d62825c15944afd30e33a62daa9b0758a8cececbec8f0b31"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/console/replication.log",
+      "size": 69,
+      "sha256": "56a87bb4b96241522b7f2843acb7669ac123dbb6bab3f536fe6da857a313d6d4"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/console/select.log",
+      "size": 267,
+      "sha256": "def5bba552c695d11db6dcf61552f9d0f7b8ace099c3cda33c72c24f9f70384c"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/console/train.log",
+      "size": 121,
+      "sha256": "548e265afe0b43b5bebbfef0c4b2b6ef8827f57682c835c749a3e25a76f95036"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/curves.json",
+      "size": 29093,
+      "sha256": "da7c68aed18a88335863556a4eae97745c065757d760f682cd93e4ad57fea582"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/donors.json",
+      "size": 454,
+      "sha256": "71b3f0a6a4a084379844ef3fcc0fdda54dcee96c69d5b26a2bec0167c81aeaa6"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/epoch-001-autonomous.json.gz",
+      "size": 57606,
+      "sha256": "eca4a8a591486e32e3d43514d6bbd423925632a3ff123d25f362f1c547ee5952"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/epoch-010-autonomous.json.gz",
+      "size": 57636,
+      "sha256": "89432d18ae5811eb99027b59793f89190aeffc6a42714c83141b5217e17df0f6"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/epoch-020-autonomous.json.gz",
+      "size": 57632,
+      "sha256": "2767c64134d88657146b0bfdc3d9a1a17c63a3c52f0e169c25e92494cf32fbd6"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/epoch-050-autonomous.json.gz",
+      "size": 57569,
+      "sha256": "53bd93066fff843572076f9933476f98529ff26af10033804b031fe32554c1cf"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/eval-lock.json",
+      "size": 74205,
+      "sha256": "29dc310f4ed7d19fff38441edf5f0e1f10acf539ee90cf396a4db7522fe94d71"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/input-check.json",
+      "size": 4008,
+      "sha256": "611b4354d995ff5340817992891fc81fe2d11c0593ad5ad408c6bdac41573720"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/learning-cache.json",
+      "size": 345,
+      "sha256": "3d3f2d4499e31aa4f63a046f3382b2403fe4e93e1a67d36bc5657dd0fd9e93dc"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/natural-panel.json.gz",
+      "size": 70407,
+      "sha256": "70f129197d1dc254f4e85b916edaa93bb4b83f940a9d028bdc2019f803445805"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/numeric-audit.json",
+      "size": 2819,
+      "sha256": "dc9b2dcb3526276b142fa4c96a41626b2d63d8d2de20704bcac2b03228ba159c"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/outcomes.json",
+      "size": 61861,
+      "sha256": "07d781afed012b2b0ecd2a69f085b76d7fb576bdda169f1bec43dec2ffc790de"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/parameters.json",
+      "size": 7217,
+      "sha256": "5e912de72b9ee684711dacea389ef6c7bd95357327bd4a7d121e18f9f3365a7a"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/replication-A-full.json.gz",
+      "size": 22498,
+      "sha256": "70835f975a1fb4206b352a810b2896492d6901a27c9f11b274d74af65c642834"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/replication-A-natural.json.gz",
+      "size": 259123,
+      "sha256": "7db1da21720b11586e414dca4392166ac7d7ad8845aa2752bb9068a56bdfd24f"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/replication-B-full.json.gz",
+      "size": 22585,
+      "sha256": "0f5fafee654ee8858106653a97236df84edbcee9f269e645e6250f3c4d3d7a66"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/replication-B-natural.json.gz",
+      "size": 259280,
+      "sha256": "69c00d5ffa1809b19986db71eae67dac3289c084fd03dbf934c52c1a97069a78"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/replication-donors.json",
+      "size": 463,
+      "sha256": "1897b4b76f17011863efbbd57b7075c37674f7b5e5842b426de012831ac9cd43"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/replication-eval-lock.json",
+      "size": 226614,
+      "sha256": "d64d4e55ff878e2995cc28410a243a88ca075d2b41cee35cf6d7c904fd17cc4b"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/replication-natural-panel.json.gz",
+      "size": 659746,
+      "sha256": "06144abd9ef18636c39ae8af26d4f985fe618f524feaed8da0bee301c3c55998"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/selection-audit.json",
+      "size": 4489,
+      "sha256": "378c23923be67bd4cd51dd8bc4247e0ba86aaf133295f5b7e48b28d12793479f"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/selection.json",
+      "size": 531,
+      "sha256": "8840bc5e408c5c559ca014973e0b3dccbc8059b81e556a288dc65c220aa66455"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/small-fit.json",
+      "size": 3378,
+      "sha256": "21a79d84081708315f15864a5c1f142d643d295f2f5d068bbe60d82d0eec2228"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/train-complete.json",
+      "size": 169,
+      "sha256": "a09831db974d3838d9f1d4ef923b5f33067b3f6e699bfda5cfd94b349c0600d0"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/validation-cache.json",
+      "size": 345,
+      "sha256": "985050c4d54cdbb6d9937df8c25ccfe7a12d0da75c88eadaa0a260f03c50c65e"
+    },
+    {
+      "path": "experiment-logs/rep9c0-v1/weight-audit.json",
+      "size": 5305,
+      "sha256": "c60fb055ba8047287bd36da5e07549b7e5e426c88e4f3cd0a698cebfcc5422ac"
+    }
+  ],
+  "ppo_updates": 0,
+  "new_training_episodes": 0
+}

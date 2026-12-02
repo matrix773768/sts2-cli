@@ -1,0 +1,385 @@
+{
+  "initial": {
+    "source": {
+      "path": "checkpoints/rep7b1-night-01/latest.pt",
+      "size": 16974473,
+      "sha256": "e3045e17604d522f5d591a829b70ee4cdd7625e0026aa34bc36890232acc568d",
+      "id": "rep7b1-night-01/latest.pt",
+      "parent": "rep7b-accept-v1/selected.pt",
+      "parent_sha256": "42a6f47ac686077e8c9cf22b03e8f513b13da4b29a63b066b8d7cce77aa3aded",
+      "frozen_commit": "e8dfb8dc97b0c947f1a7ffb2c745221ad159949c",
+      "version": "REP-7B.1",
+      "model": "R3 final Query + direct_num 72x64 + tactical 14",
+      "parent_rep6b_decisions": 1232896,
+      "rep7b_decisions": 33640448,
+      "cumulative_rep6b_7b_decisions": 34873344,
+      "auxiliary_updates": 600
+    },
+    "weights": {
+      "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.bin",
+      "size": 2831844,
+      "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+    },
+    "description": {
+      "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.json",
+      "size": 2575,
+      "sha256": "78ab00230cc6113f6194fd5f1b2e7fbcd5abc728f5a3cebf3a5e281860d53b64"
+    }
+  },
+  "overworld": {
+    "path": "experiment-logs/rep7b-outside-v1/rep5/capacity.bin",
+    "size": 2699468,
+    "sha256": "dac56d11321f0f8f9050a375df1bc4462756fda3b3dd6b60897b27d1683760c2"
+  },
+  "best": {
+    "epoch": 5,
+    "route_nll": 0.5659522297204336,
+    "files": {
+      "model": {
+        "path": "checkpoints/rep9c0-v1/epoch-005/model.pt",
+        "size": 3359742,
+        "sha256": "db741b273de413900981bb282274f38cb385b60dcf450ab21a5dd95718fff6e4"
+      },
+      "weights": {
+        "path": "checkpoints/rep9c0-v1/epoch-005/capacity.bin",
+        "size": 2831844,
+        "sha256": "5a3d2c588f574ae859e40a8eeeba34bd8c08c8174ac05b19c439916374d7b13e"
+      },
+      "meta": {
+        "path": "checkpoints/rep9c0-v1/epoch-005/capacity.json",
+        "size": 2575,
+        "sha256": "4968b7bc0f33948d64f82919cd77e2bb76a9791c3c93bc102de01b0ccb002570"
+      }
+    }
+  },
+  "latest": {
+    "epoch": 50,
+    "files": {
+      "model": {
+        "path": "checkpoints/rep9c0-v1/epoch-050/model.pt",
+        "size": 3359742,
+        "sha256": "545a17a71306327fd23c961812f7ca1411c286a502bb6a5a9e2650c7f8410d3f"
+      },
+      "weights": {
+        "path": "checkpoints/rep9c0-v1/epoch-050/capacity.bin",
+        "size": 2831844,
+        "sha256": "5d058076f2f5ef024ef894447cabeef19b08cad475c9d2d3ce9532934054583c"
+      },
+      "meta": {
+        "path": "checkpoints/rep9c0-v1/epoch-050/capacity.json",
+        "size": 2575,
+        "sha256": "1635c3952ccdba95f16398c25facc3b23f34970a29ae848adcdf592678cc356d"
+      }
+    }
+  },
+  "stages": [
+    {
+      "epoch": 0,
+      "updates": 0,
+      "files": {
+        "model": {
+          "path": "checkpoints/rep9c0-v1/epoch-000/model.pt",
+          "size": 3359742,
+          "sha256": "7485a9869b2080807d82234bd4e9e0d9c6e27a1acadf94d225079756fc5c24dc"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c0-v1/epoch-000/capacity.bin",
+          "size": 2831844,
+          "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c0-v1/epoch-000/capacity.json",
+          "size": 2575,
+          "sha256": "78ab00230cc6113f6194fd5f1b2e7fbcd5abc728f5a3cebf3a5e281860d53b64"
+        }
+      }
+    },
+    {
+      "epoch": 1,
+      "updates": 100,
+      "files": {
+        "model": {
+          "path": "checkpoints/rep9c0-v1/epoch-001/model.pt",
+          "size": 3359742,
+          "sha256": "733024d2644aa7a4712486983fc0edfa0cae336621e7edf5a9acd1c9b951950d"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c0-v1/epoch-001/capacity.bin",
+          "size": 2831844,
+          "sha256": "90430293d1bd27db48855a536c6e3fef9ff1390e02468565635e8acb8ec35d0f"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c0-v1/epoch-001/capacity.json",
+          "size": 2575,
+          "sha256": "c083b97dec7fdd8515cb06a79d813fafb7309f552ef55c6ee136af2a10bf0111"
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "updates": 500,
+      "files": {
+        "model": {
+          "path": "checkpoints/rep9c0-v1/epoch-005/model.pt",
+          "size": 3359742,
+          "sha256": "db741b273de413900981bb282274f38cb385b60dcf450ab21a5dd95718fff6e4"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c0-v1/epoch-005/capacity.bin",
+          "size": 2831844,
+          "sha256": "5a3d2c588f574ae859e40a8eeeba34bd8c08c8174ac05b19c439916374d7b13e"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c0-v1/epoch-005/capacity.json",
+          "size": 2575,
+          "sha256": "4968b7bc0f33948d64f82919cd77e2bb76a9791c3c93bc102de01b0ccb002570"
+        }
+      }
+    },
+    {
+      "epoch": 10,
+      "updates": 1000,
+      "files": {
+        "model": {
+          "path": "checkpoints/rep9c0-v1/epoch-010/model.pt",
+          "size": 3359742,
+          "sha256": "797918e4e395b8cbad7f6157a376ee79b2b42790cc049b9ccfb964dacdb7f8ea"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c0-v1/epoch-010/capacity.bin",
+          "size": 2831844,
+          "sha256": "e8c17a36acb5e4fcd0ad8ee6f53594c03da761c545c027b4454a5cec8b8cbe15"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c0-v1/epoch-010/capacity.json",
+          "size": 2575,
+          "sha256": "4e608baacd88bf82f69519d123cf408842d0172ce773fe134787359b60696180"
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "updates": 2000,
+      "files": {
+        "model": {
+          "path": "checkpoints/rep9c0-v1/epoch-020/model.pt",
+          "size": 3359742,
+          "sha256": "f7f9ad0799a300a07316cef271d2c9a45f826c3e3f80291a2a61e69af805aa7a"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c0-v1/epoch-020/capacity.bin",
+          "size": 2831844,
+          "sha256": "2a9387dfe705a7bd94eed3a5767b4bc9067461c9d0cfe0f82b4bf0aa2a6d3d97"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c0-v1/epoch-020/capacity.json",
+          "size": 2575,
+          "sha256": "611f1009ca0a59f17fd6541d7e38284267a1ae39b65318e37ca2eb65a03c4776"
+        }
+      }
+    },
+    {
+      "epoch": 50,
+      "updates": 5000,
+      "files": {
+        "model": {
+          "path": "checkpoints/rep9c0-v1/epoch-050/model.pt",
+          "size": 3359742,
+          "sha256": "545a17a71306327fd23c961812f7ca1411c286a502bb6a5a9e2650c7f8410d3f"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c0-v1/epoch-050/capacity.bin",
+          "size": 2831844,
+          "sha256": "5d058076f2f5ef024ef894447cabeef19b08cad475c9d2d3ce9532934054583c"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c0-v1/epoch-050/capacity.json",
+          "size": 2575,
+          "sha256": "1635c3952ccdba95f16398c25facc3b23f34970a29ae848adcdf592678cc356d"
+        }
+      }
+    }
+  ],
+  "parameter_audit": {
+    "epochs": {
+      "0": {
+        "changed_tensors": 0,
+        "changed_elements": 0,
+        "by_tensor": {}
+      },
+      "1": {
+        "changed_tensors": 26,
+        "changed_elements": 90235,
+        "by_tensor": {
+          "emb.weight": 43515,
+          "ident.weight": 2048,
+          "ident.bias": 64,
+          "cat.weight": 2048,
+          "numerical.weight": 3897,
+          "mechanism.weight": 1024,
+          "logit.weight": 64,
+          "logit.bias": 1,
+          "memb.weight": 6288,
+          "readout.weight": 3,
+          "readout.bias": 1,
+          "memory.seed.weight": 2048,
+          "memory.seed.bias": 64,
+          "memory.source.weight": 4096,
+          "memory.target.weight": 4096,
+          "memory.kv.weight": 4096,
+          "memory.kv.bias": 64,
+          "memory.query.weight": 2048,
+          "memory.query.bias": 32,
+          "memory.update.weight": 2048,
+          "memory.update.bias": 64,
+          "memory.output.weight": 4096,
+          "memory.write.weight": 4352,
+          "memory.write.bias": 68,
+          "direct_num.weight": 4096,
+          "tactical_read.weight": 14
+        }
+      },
+      "5": {
+        "changed_tensors": 26,
+        "changed_elements": 90240,
+        "by_tensor": {
+          "emb.weight": 43517,
+          "ident.weight": 2048,
+          "ident.bias": 64,
+          "cat.weight": 2048,
+          "numerical.weight": 3900,
+          "mechanism.weight": 1024,
+          "logit.weight": 64,
+          "logit.bias": 1,
+          "memb.weight": 6288,
+          "readout.weight": 3,
+          "readout.bias": 1,
+          "memory.seed.weight": 2048,
+          "memory.seed.bias": 64,
+          "memory.source.weight": 4096,
+          "memory.target.weight": 4096,
+          "memory.kv.weight": 4096,
+          "memory.kv.bias": 64,
+          "memory.query.weight": 2048,
+          "memory.query.bias": 32,
+          "memory.update.weight": 2048,
+          "memory.update.bias": 64,
+          "memory.output.weight": 4096,
+          "memory.write.weight": 4352,
+          "memory.write.bias": 68,
+          "direct_num.weight": 4096,
+          "tactical_read.weight": 14
+        }
+      },
+      "10": {
+        "changed_tensors": 26,
+        "changed_elements": 90240,
+        "by_tensor": {
+          "emb.weight": 43517,
+          "ident.weight": 2048,
+          "ident.bias": 64,
+          "cat.weight": 2048,
+          "numerical.weight": 3900,
+          "mechanism.weight": 1024,
+          "logit.weight": 64,
+          "logit.bias": 1,
+          "memb.weight": 6288,
+          "readout.weight": 3,
+          "readout.bias": 1,
+          "memory.seed.weight": 2048,
+          "memory.seed.bias": 64,
+          "memory.source.weight": 4096,
+          "memory.target.weight": 4096,
+          "memory.kv.weight": 4096,
+          "memory.kv.bias": 64,
+          "memory.query.weight": 2048,
+          "memory.query.bias": 32,
+          "memory.update.weight": 2048,
+          "memory.update.bias": 64,
+          "memory.output.weight": 4096,
+          "memory.write.weight": 4352,
+          "memory.write.bias": 68,
+          "direct_num.weight": 4096,
+          "tactical_read.weight": 14
+        }
+      },
+      "20": {
+        "changed_tensors": 26,
+        "changed_elements": 90240,
+        "by_tensor": {
+          "emb.weight": 43517,
+          "ident.weight": 2048,
+          "ident.bias": 64,
+          "cat.weight": 2048,
+          "numerical.weight": 3900,
+          "mechanism.weight": 1024,
+          "logit.weight": 64,
+          "logit.bias": 1,
+          "memb.weight": 6288,
+          "readout.weight": 3,
+          "readout.bias": 1,
+          "memory.seed.weight": 2048,
+          "memory.seed.bias": 64,
+          "memory.source.weight": 4096,
+          "memory.target.weight": 4096,
+          "memory.kv.weight": 4096,
+          "memory.kv.bias": 64,
+          "memory.query.weight": 2048,
+          "memory.query.bias": 32,
+          "memory.update.weight": 2048,
+          "memory.update.bias": 64,
+          "memory.output.weight": 4096,
+          "memory.write.weight": 4352,
+          "memory.write.bias": 68,
+          "direct_num.weight": 4096,
+          "tactical_read.weight": 14
+        }
+      },
+      "50": {
+        "changed_tensors": 26,
+        "changed_elements": 90240,
+        "by_tensor": {
+          "emb.weight": 43517,
+          "ident.weight": 2048,
+          "ident.bias": 64,
+          "cat.weight": 2048,
+          "numerical.weight": 3900,
+          "mechanism.weight": 1024,
+          "logit.weight": 64,
+          "logit.bias": 1,
+          "memb.weight": 6288,
+          "readout.weight": 3,
+          "readout.bias": 1,
+          "memory.seed.weight": 2048,
+          "memory.seed.bias": 64,
+          "memory.source.weight": 4096,
+          "memory.target.weight": 4096,
+          "memory.kv.weight": 4096,
+          "memory.kv.bias": 64,
+          "memory.query.weight": 2048,
+          "memory.query.bias": 32,
+          "memory.update.weight": 2048,
+          "memory.update.bias": 64,
+          "memory.output.weight": 4096,
+          "memory.write.weight": 4352,
+          "memory.write.bias": 68,
+          "direct_num.weight": 4096,
+          "tactical_read.weight": 14
+        }
+      }
+    },
+    "trainable_elements": 498041,
+    "frozen_elements": 209920,
+    "trainable_tensors": 26,
+    "frozen_tensors": 40,
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "torch": "2.12.0+cu130",
+    "cuda": "13.0",
+    "numpy": "2.2.6"
+  },
+  "parameters": {
+    "path": "experiment-logs/rep9c0-v1/parameters.json",
+    "size": 7217,
+    "sha256": "5e912de72b9ee684711dacea389ef6c7bd95357327bd4a7d121e18f9f3365a7a"
+  }
+}
