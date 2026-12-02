@@ -1,0 +1,161 @@
+{
+  "freeze": "0b6da65",
+  "models": {
+    "latest": {
+      "source": {
+        "path": "checkpoints/rep7b1-night-01/latest.pt",
+        "size": 16974473,
+        "sha256": "e3045e17604d522f5d591a829b70ee4cdd7625e0026aa34bc36890232acc568d",
+        "id": "rep7b1-night-01/latest.pt",
+        "parent": "rep7b-accept-v1/selected.pt",
+        "parent_sha256": "42a6f47ac686077e8c9cf22b03e8f513b13da4b29a63b066b8d7cce77aa3aded",
+        "frozen_commit": "e8dfb8dc97b0c947f1a7ffb2c745221ad159949c",
+        "version": "REP-7B.1",
+        "model": "R3 final Query + direct_num 72x64 + tactical 14",
+        "parent_rep6b_decisions": 1232896,
+        "rep7b_decisions": 33640448,
+        "cumulative_rep6b_7b_decisions": 34873344,
+        "auxiliary_updates": 600
+      },
+      "weights": {
+        "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.bin",
+        "size": 2831844,
+        "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+      },
+      "description": {
+        "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.json",
+        "size": 2575,
+        "sha256": "78ab00230cc6113f6194fd5f1b2e7fbcd5abc728f5a3cebf3a5e281860d53b64"
+      }
+    },
+    "adapter": {
+      "path": "experiment-logs/rep9d0-hp-v2/C.json",
+      "size": 64691,
+      "sha256": "87ede6c8143b25e55948147b2750fb4d52174c74b3849a9677faaa054e23ec6b"
+    }
+  },
+  "grid": [
+    [
+      6,
+      0
+    ],
+    [
+      18,
+      0
+    ],
+    [
+      30,
+      0
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      18,
+      4
+    ],
+    [
+      30,
+      4
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      30,
+      12
+    ]
+  ],
+  "natural_seed_start": 3771000000,
+  "donors": {
+    "learning": 800,
+    "validation": 1600
+  },
+  "quotas": {
+    "historical": {
+      "learning": {
+        "B": 96,
+        "C": 288
+      },
+      "validation": {
+        "B": 32,
+        "C": 96
+      }
+    },
+    "natural": {
+      "learning": {
+        "B": 96,
+        "C": 288
+      },
+      "validation": {
+        "B": 192,
+        "C": 576
+      }
+    }
+  },
+  "A": "Latest greedy once",
+  "B": "9 independent categorical draws per root, true softmax(logit/1.5) at each decision; isolated Actor RNG",
+  "C": "frozen dynamic-demand head greedy once per assigned grid point",
+  "evaluation": "first successor pre-draw C or true terminal; all simulations retained; no continuation",
+  "endpoint": "separate live C, terminal win and death. Local frontier is maximize damage/minimize gross loss; death ineligible",
+  "coverage": "observed pooled A+B+C nondominated (A,L) cells separately by endpoint; effective novelty counts nondominated cells absent from A",
+  "random": "fixed native world replay; no posterior estimate",
+  "partition": "9B.1 frozen world/family salt; disjoint indices",
+  "public_eligibility": "B requires player play menu after setup. C uses selected pre-draw callback, including setup suspensions and multiple taps in one native step",
+  "conditional_diagnostic": {
+    "start": 3774000000,
+    "max_donors": 4096,
+    "max_roots": 16,
+    "replicates": 64,
+    "grid": [
+      [
+        6,
+        0
+      ],
+      [
+        18,
+        0
+      ],
+      [
+        30,
+        0
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        30,
+        4
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        18,
+        12
+      ],
+      [
+        30,
+        12
+      ]
+    ],
+    "prior": "PublicRoot.opening -> deterministic EndTurn, probability-one pre-draw C -> PublicRoot.sample; A0 Seapunk only",
+    "stop": "first 16 distinct eligible C; screen in donor order, no sampled outcomes used",
+    "partition": "learning"
+  },
+  "diagnostic_scope": "A0 Ironclad without Neow, learning only; fresh public Seapunk opening, deterministic EndTurn to C",
+  "dataset": "Only public state and assigned goal are inputs. Seeds, replay script, future reveal, observations and outcomes are not policy inputs.",
+  "study_start": "2026-12-02T21:03:58+08:00"
+}

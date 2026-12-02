@@ -1,0 +1,108 @@
+{
+  "partitions": {
+    "learning": {
+      "shards": 112,
+      "worlds": 784,
+      "families": 784,
+      "file": "learning-index.json",
+      "sha256_lf": "fd5dabc663f03b903aa6a4b6d04bcb24230b1f9b7ce660c8c9ac8728d85a94af"
+    },
+    "validation": {
+      "shards": 112,
+      "worlds": 896,
+      "families": 896,
+      "file": "validation-index.json",
+      "sha256_lf": "644e343957e91b0f0628abea60bb689a2690d4974a4aa62e8c7549416fdcd92d"
+    }
+  },
+  "counts": {
+    "learning/main": 14592,
+    "learning/posterior": 9216,
+    "validation/main": 17024
+  },
+  "main_distinct_public": 1664,
+  "features": {
+    "hp": {
+      "min": 1,
+      "max": 115,
+      "nonzero": 1664
+    },
+    "bag": {
+      "min": 0,
+      "max": 93,
+      "nonzero": 1636
+    },
+    "hand": {
+      "min": 0,
+      "max": 8,
+      "nonzero": 508
+    },
+    "discard": {
+      "min": 0,
+      "max": 28,
+      "nonzero": 1256
+    },
+    "exhaust": {
+      "min": 0,
+      "max": 7,
+      "nonzero": 879
+    },
+    "powers": {
+      "min": 0,
+      "max": 8,
+      "nonzero": 902
+    },
+    "relics": {
+      "min": 2,
+      "max": 21,
+      "nonzero": 1664
+    },
+    "potions": {
+      "min": 0,
+      "max": 3,
+      "nonzero": 210
+    }
+  },
+  "grid": [
+    [
+      6,
+      0
+    ],
+    [
+      18,
+      0
+    ],
+    [
+      30,
+      0
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      18,
+      4
+    ],
+    [
+      30,
+      4
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      30,
+      12
+    ]
+  ],
+  "reader": "engine/CapacitySurvey/reader.py",
+  "excluded_known_worlds": 47195,
+  "cross_partition_world_overlap": 0,
+  "cross_partition_family_overlap": 0
+}
