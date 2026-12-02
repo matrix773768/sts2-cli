@@ -1,0 +1,75 @@
+{
+  "freeze": "ea233694b9a36c551f64ccfca3802ff924e54256",
+  "alphas": [
+    0,
+    0.5,
+    1,
+    2,
+    4,
+    8
+  ],
+  "reference": [
+    0,
+    0
+  ],
+  "reference_rule": "constant reference at every decision; requested target updated by frozen native damage and cumulative player HP writes",
+  "temperature_grid": [
+    1.0,
+    1.25,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.25,
+    2.5,
+    3.0
+  ],
+  "temperature_objective": "sum squared differences in mean first multi-action entropy and mean all multi-action decision entropy (nats). B logits on B's T1.5 visits, target frozen D actual T1.5 visits. Ties choose lower T.",
+  "select": "Among 2,4,8 choose most strict assigned goals on all 128 sampled development roots, tie smaller alpha. Include alpha 0,1,8; also 0.5 if it wins strictly over the best amplified policy and original.",
+  "confirm_roots": 384,
+  "controls": "Latest greedy A, Latest sampled B T1.5, neutral residual G T1.5, dynamic s1 D T1.5, entropy-matched Latest H",
+  "primary": "Strict assigned goal per root (9 goals). Paired worlds. Secondary directional response and unique live local frontier beyond A, separate C/win; death fails. Baselines A,B,H post-hoc fixed scores only.",
+  "scope": "Full six-level sampling curve 128 historical and natural learning roots, greedy curve 64, shared-stream 32. Confirmation new natural fixed game worlds. Shared-stream confirmation 64.",
+  "shared_rng": "B/H/G and all sampled alpha policies use the same stream per world and slot. Within-root intervention holds slot-zero stream across all nine goals.",
+  "assets": {
+    "latest": {
+      "source": {
+        "path": "checkpoints/rep7b1-night-01/latest.pt",
+        "size": 16974473,
+        "sha256": "e3045e17604d522f5d591a829b70ee4cdd7625e0026aa34bc36890232acc568d",
+        "id": "rep7b1-night-01/latest.pt",
+        "parent": "rep7b-accept-v1/selected.pt",
+        "parent_sha256": "42a6f47ac686077e8c9cf22b03e8f513b13da4b29a63b066b8d7cce77aa3aded",
+        "frozen_commit": "e8dfb8dc97b0c947f1a7ffb2c745221ad159949c",
+        "version": "REP-7B.1",
+        "model": "R3 final Query + direct_num 72x64 + tactical 14",
+        "parent_rep6b_decisions": 1232896,
+        "rep7b_decisions": 33640448,
+        "cumulative_rep6b_7b_decisions": 34873344,
+        "auxiliary_updates": 600
+      },
+      "weights": {
+        "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.bin",
+        "size": 2831844,
+        "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+      },
+      "description": {
+        "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.json",
+        "size": 2575,
+        "sha256": "78ab00230cc6113f6194fd5f1b2e7fbcd5abc728f5a3cebf3a5e281860d53b64"
+      }
+    },
+    "dynamic": {
+      "path": "experiment-logs/rep9d0-hp-v2/C.json",
+      "size": 64691,
+      "sha256": "87ede6c8143b25e55948147b2750fb4d52174c74b3849a9677faaa054e23ec6b"
+    },
+    "neutral": {
+      "path": "experiment-logs/rep9d0-hp-v2/B.json",
+      "size": 65032,
+      "sha256": "40392caf48907cc8824f6592f9fd19f87874a16245b8164356dc78b573086b16"
+    }
+  }
+}

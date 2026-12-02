@@ -1,0 +1,386 @@
+{
+  "witnesses": {
+    "learning": {
+      "reference_gap_non_top": {
+        "0": 0.0004562756320112271,
+        "0.25": 0.8026773869562636,
+        "0.5": 1.8515692216560282,
+        "0.75": 3.2489379718380853,
+        "0.9": 4.745032214738588,
+        "1": 9.595039437699569
+      },
+      "reference_threshold": {
+        "0": 0.001610682469512678,
+        "0.25": 0.5281663455600293,
+        "0.5": 0.792034127889531,
+        "0.75": 1.5030735232942103,
+        "0.9": 4.398434017909799,
+        "1": 1440.913821776495
+      },
+      "all_threshold_non_top": {
+        "0": 0.001610682469512678,
+        "0.25": 0.5072169279058428,
+        "0.5": 0.7340218621517035,
+        "0.75": 1.2199917306791244,
+        "0.9": 2.860994659349632,
+        "1": 95.81576033794704
+      },
+      "non_top": 2800,
+      "never_all_initially_non_top": 879,
+      "all_reachable_at_any_test_level": 3819,
+      "ref_initial_top_lost_at_8": 1699,
+      "direct_witness_positive": 2402,
+      "direct_witness_near": 107,
+      "direct_witness_negative": 2291
+    },
+    "validation": {
+      "reference_gap_non_top": {
+        "0": 0.010113169459184945,
+        "0.25": 0.7954337491905168,
+        "0.5": 1.602057277625292,
+        "0.75": 3.0587526619491783,
+        "0.9": 4.39270881316043,
+        "1": 7.383396810281084
+      },
+      "reference_threshold": {
+        "0": 0.025949294602002165,
+        "0.25": 0.6506283404201907,
+        "0.5": 0.9806869180239168,
+        "0.75": 2.118560074568858,
+        "0.9": 5.2620729378219995,
+        "1": 107.32336829914965
+      },
+      "all_threshold_non_top": {
+        "0": 0.025949294602002165,
+        "0.25": 0.6016956138360855,
+        "0.5": 0.8716554217637794,
+        "0.75": 1.514191082928482,
+        "0.9": 3.7571730344993433,
+        "1": 17.27656343410172
+      },
+      "non_top": 217,
+      "never_all_initially_non_top": 82,
+      "all_reachable_at_any_test_level": 291,
+      "ref_initial_top_lost_at_8": 145,
+      "direct_witness_positive": 193,
+      "direct_witness_near": 7,
+      "direct_witness_negative": 184
+    }
+  },
+  "execution": {
+    "dev": {
+      "failures": {
+        "s0": {
+          "met": 399,
+          "damage": 275,
+          "loss": 295,
+          "both": 151,
+          "death": 32
+        },
+        "s0.5": {
+          "met": 407,
+          "damage": 247,
+          "loss": 309,
+          "both": 153,
+          "death": 36
+        },
+        "s1": {
+          "met": 412,
+          "damage": 223,
+          "loss": 326,
+          "both": 155,
+          "death": 36
+        },
+        "s2": {
+          "met": 412,
+          "damage": 195,
+          "loss": 360,
+          "both": 146,
+          "death": 39
+        },
+        "s4": {
+          "met": 413,
+          "damage": 173,
+          "loss": 386,
+          "both": 140,
+          "death": 40
+        },
+        "s8": {
+          "met": 402,
+          "damage": 154,
+          "loss": 412,
+          "both": 139,
+          "death": 45
+        }
+      },
+      "transitions": {
+        "s0": {
+          "met->met": 381,
+          "damage->damage": 219,
+          "loss->loss": 290,
+          "loss->damage": 9,
+          "met->damage": 28,
+          "loss->both": 12,
+          "both->both": 138,
+          "both->damage": 17,
+          "met->loss": 3,
+          "loss->met": 15,
+          "death->death": 32,
+          "damage->loss": 2,
+          "damage->both": 1,
+          "damage->met": 1,
+          "death->met": 2,
+          "death->damage": 2
+        },
+        "s0.5": {
+          "met->met": 394,
+          "damage->damage": 221,
+          "loss->loss": 305,
+          "loss->both": 6,
+          "both->both": 146,
+          "met->damage": 15,
+          "both->damage": 8,
+          "loss->damage": 3,
+          "met->loss": 3,
+          "loss->met": 12,
+          "death->death": 36,
+          "damage->both": 1,
+          "both->loss": 1,
+          "damage->met": 1
+        },
+        "s1": {
+          "met->met": 412,
+          "damage->damage": 223,
+          "loss->loss": 326,
+          "both->both": 155,
+          "death->death": 36
+        },
+        "s2": {
+          "met->met": 385,
+          "damage->damage": 189,
+          "loss->loss": 315,
+          "both->both": 136,
+          "damage->met": 18,
+          "met->loss": 23,
+          "both->death": 3,
+          "damage->loss": 8,
+          "damage->both": 8,
+          "loss->met": 9,
+          "both->damage": 2,
+          "both->loss": 14,
+          "death->death": 36,
+          "loss->both": 2,
+          "met->damage": 4
+        },
+        "s4": {
+          "met->met": 371,
+          "damage->damage": 164,
+          "loss->loss": 307,
+          "damage->met": 27,
+          "both->both": 117,
+          "met->loss": 33,
+          "both->death": 3,
+          "loss->death": 1,
+          "loss->both": 5,
+          "met->damage": 7,
+          "damage->both": 17,
+          "damage->loss": 15,
+          "both->loss": 31,
+          "loss->met": 13,
+          "both->damage": 2,
+          "death->death": 36,
+          "both->met": 2,
+          "met->both": 1
+        },
+        "s8": {
+          "met->met": 347,
+          "damage->damage": 143,
+          "loss->loss": 292,
+          "damage->met": 35,
+          "both->loss": 51,
+          "loss->both": 9,
+          "both->both": 97,
+          "met->loss": 55,
+          "loss->death": 6,
+          "both->death": 3,
+          "damage->both": 31,
+          "met->both": 2,
+          "damage->loss": 14,
+          "met->damage": 8,
+          "loss->met": 19,
+          "both->damage": 3,
+          "death->death": 36,
+          "both->met": 1
+        }
+      }
+    },
+    "confirm": {
+      "failures": {
+        "s0": {
+          "met": 985,
+          "damage": 849,
+          "both": 570,
+          "loss": 869,
+          "death": 183
+        },
+        "s1": {
+          "met": 1011,
+          "damage": 732,
+          "both": 574,
+          "loss": 954,
+          "death": 185
+        },
+        "s4": {
+          "met": 985,
+          "loss": 1149,
+          "damage": 553,
+          "both": 562,
+          "death": 207
+        },
+        "s8": {
+          "met": 947,
+          "both": 566,
+          "loss": 1210,
+          "damage": 507,
+          "death": 226
+        }
+      },
+      "transitions": {
+        "s0": {
+          "met->met": 950,
+          "damage->damage": 721,
+          "damage->met": 3,
+          "both->both": 512,
+          "loss->loss": 856,
+          "both->damage": 49,
+          "met->damage": 49,
+          "both->loss": 7,
+          "loss->damage": 28,
+          "loss->met": 25,
+          "death->death": 179,
+          "loss->both": 44,
+          "damage->both": 6,
+          "death->both": 3,
+          "damage->death": 2,
+          "met->death": 1,
+          "met->loss": 6,
+          "both->met": 6,
+          "loss->death": 1,
+          "met->both": 5,
+          "death->damage": 2,
+          "death->met": 1
+        },
+        "s1": {
+          "met->met": 1011,
+          "damage->damage": 732,
+          "both->both": 574,
+          "loss->loss": 954,
+          "death->death": 185
+        },
+        "s4": {
+          "met->met": 908,
+          "damage->loss": 41,
+          "met->loss": 83,
+          "both->damage": 16,
+          "damage->both": 98,
+          "damage->damage": 525,
+          "damage->met": 57,
+          "loss->loss": 914,
+          "both->both": 444,
+          "both->loss": 102,
+          "met->damage": 12,
+          "death->death": 176,
+          "loss->death": 6,
+          "both->death": 10,
+          "damage->death": 11,
+          "loss->met": 18,
+          "met->death": 4,
+          "loss->both": 16,
+          "death->loss": 9,
+          "both->met": 2,
+          "met->both": 4
+        },
+        "s8": {
+          "met->met": 847,
+          "damage->both": 129,
+          "met->loss": 130,
+          "met->both": 6,
+          "both->damage": 19,
+          "damage->damage": 471,
+          "damage->met": 69,
+          "loss->loss": 894,
+          "damage->loss": 46,
+          "both->both": 402,
+          "both->loss": 126,
+          "death->death": 170,
+          "loss->both": 29,
+          "met->damage": 17,
+          "loss->death": 9,
+          "both->death": 19,
+          "met->death": 11,
+          "damage->death": 17,
+          "both->met": 8,
+          "loss->met": 22,
+          "death->loss": 14,
+          "death->met": 1
+        }
+      }
+    }
+  },
+  "illustrative_failures": [
+    {
+      "world": 3793000008,
+      "goal": [
+        30,
+        4
+      ],
+      "rep": 5,
+      "s1": [
+        34,
+        4
+      ],
+      "s8": [
+        35,
+        12
+      ],
+      "first_old": "PlayCard { hand_idx: 1, target: Some(0) }",
+      "first_new": "PlayCard { hand_idx: 3, target: None }"
+    },
+    {
+      "world": 3793000009,
+      "goal": [
+        6,
+        4
+      ],
+      "rep": 3,
+      "s1": [
+        8,
+        3
+      ],
+      "s8": [
+        18,
+        8
+      ],
+      "first_old": "PlayCard { hand_idx: 0, target: Some(0) }",
+      "first_new": "PlayCard { hand_idx: 0, target: Some(0) }"
+    },
+    {
+      "world": 3793000009,
+      "goal": [
+        30,
+        12
+      ],
+      "rep": 8,
+      "s1": [
+        30,
+        8
+      ],
+      "s8": [
+        28,
+        8
+      ],
+      "first_old": "PlayCard { hand_idx: 4, target: Some(0) }",
+      "first_new": "PlayCard { hand_idx: 0, target: Some(0) }"
+    }
+  ]
+}
