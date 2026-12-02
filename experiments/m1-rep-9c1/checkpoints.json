@@ -1,0 +1,414 @@
+{
+  "initial": {
+    "source": {
+      "path": "checkpoints/rep7b1-night-01/latest.pt",
+      "size": 16974473,
+      "sha256": "e3045e17604d522f5d591a829b70ee4cdd7625e0026aa34bc36890232acc568d",
+      "id": "rep7b1-night-01/latest.pt",
+      "parent": "rep7b-accept-v1/selected.pt",
+      "parent_sha256": "42a6f47ac686077e8c9cf22b03e8f513b13da4b29a63b066b8d7cce77aa3aded",
+      "frozen_commit": "e8dfb8dc97b0c947f1a7ffb2c745221ad159949c",
+      "version": "REP-7B.1",
+      "model": "R3 final Query + direct_num 72x64 + tactical 14",
+      "parent_rep6b_decisions": 1232896,
+      "rep7b_decisions": 33640448,
+      "cumulative_rep6b_7b_decisions": 34873344,
+      "auxiliary_updates": 600
+    },
+    "weights": {
+      "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.bin",
+      "size": 2831844,
+      "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+    },
+    "description": {
+      "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.json",
+      "size": 2575,
+      "sha256": "78ab00230cc6113f6194fd5f1b2e7fbcd5abc728f5a3cebf3a5e281860d53b64"
+    }
+  },
+  "initial_export": {
+    "model": {
+      "path": "checkpoints/rep9c1-scale-v1/initial/model.pt",
+      "size": 3359742,
+      "sha256": "7485a9869b2080807d82234bd4e9e0d9c6e27a1acadf94d225079756fc5c24dc"
+    },
+    "weights": {
+      "path": "checkpoints/rep9c1-scale-v1/initial/capacity.bin",
+      "size": 2831844,
+      "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+    },
+    "meta": {
+      "path": "checkpoints/rep9c1-scale-v1/initial/capacity.json",
+      "size": 2575,
+      "sha256": "78ab00230cc6113f6194fd5f1b2e7fbcd5abc728f5a3cebf3a5e281860d53b64"
+    }
+  },
+  "old_best": {
+    "epoch": 5,
+    "route_nll": 0.5659522297204336,
+    "files": {
+      "model": {
+        "path": "checkpoints/rep9c0-v1/epoch-005/model.pt",
+        "size": 3359742,
+        "sha256": "db741b273de413900981bb282274f38cb385b60dcf450ab21a5dd95718fff6e4"
+      },
+      "weights": {
+        "path": "checkpoints/rep9c0-v1/epoch-005/capacity.bin",
+        "size": 2831844,
+        "sha256": "5a3d2c588f574ae859e40a8eeeba34bd8c08c8174ac05b19c439916374d7b13e"
+      },
+      "meta": {
+        "path": "checkpoints/rep9c0-v1/epoch-005/capacity.json",
+        "size": 2575,
+        "sha256": "4968b7bc0f33948d64f82919cd77e2bb76a9791c3c93bc102de01b0ccb002570"
+      }
+    }
+  },
+  "best": {
+    "tag": "new-10",
+    "files": {
+      "model": {
+        "path": "checkpoints/rep9c1-scale-v1/new-10/model.pt",
+        "size": 3359742,
+        "sha256": "9d3d9a52525ada9360faac4611f5b366fad89a5344a210417983d17cf6ac97f5"
+      },
+      "weights": {
+        "path": "checkpoints/rep9c1-scale-v1/new-10/capacity.bin",
+        "size": 2831844,
+        "sha256": "ba19e30682cfad3b51b96bc86cd4ac18271f80180345c6b3c3abfd34f22765f6"
+      },
+      "meta": {
+        "path": "checkpoints/rep9c1-scale-v1/new-10/capacity.json",
+        "size": 2575,
+        "sha256": "96f17673fca3f42922c40bdbb2840d4eec462a43efd8c11f44dbe6bf66238ef7"
+      }
+    }
+  },
+  "latest": {
+    "tag": "new-50",
+    "files": {
+      "model": {
+        "path": "checkpoints/rep9c1-scale-v1/new-50/model.pt",
+        "size": 3359742,
+        "sha256": "458dff5971b4b0e8f48b8fd1e5731187a5903f462c11a6b95b104afdfd8761ff"
+      },
+      "weights": {
+        "path": "checkpoints/rep9c1-scale-v1/new-50/capacity.bin",
+        "size": 2831844,
+        "sha256": "1e8f9ccb8df440538e6a87a3148a7b76b249c457cc3fea58f3e398dbba953065"
+      },
+      "meta": {
+        "path": "checkpoints/rep9c1-scale-v1/new-50/capacity.json",
+        "size": 2575,
+        "sha256": "07015d2bcf88adf4ced7d0d350d6d57a37c608ef4447d2461799e833fa624699"
+      }
+    }
+  },
+  "selection": {
+    "tag": "new-10",
+    "weights": {
+      "path": "checkpoints/rep9c1-scale-v1/new-10/capacity.bin",
+      "size": 2831844,
+      "sha256": "ba19e30682cfad3b51b96bc86cd4ac18271f80180345c6b3c3abfd34f22765f6"
+    },
+    "development": [
+      {
+        "tag": "new-1",
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/new-1/capacity.bin",
+          "size": 2831844,
+          "sha256": "cd8fef806bc798af896605c8dd56484369ef73079e793a006881b82c784de5aa"
+        },
+        "n": 2254,
+        "wins": 1500,
+        "total_hp": 68090,
+        "seconds": 12.678096399991773
+      },
+      {
+        "tag": "new-5",
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/new-5/capacity.bin",
+          "size": 2831844,
+          "sha256": "f023e146b4da5920a1b6929a94e66f8241ee15db248b27f1468db14fcec28cea"
+        },
+        "n": 2254,
+        "wins": 1499,
+        "total_hp": 68378,
+        "seconds": 12.72202450002078
+      },
+      {
+        "tag": "new-10",
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/new-10/capacity.bin",
+          "size": 2831844,
+          "sha256": "ba19e30682cfad3b51b96bc86cd4ac18271f80180345c6b3c3abfd34f22765f6"
+        },
+        "n": 2254,
+        "wins": 1509,
+        "total_hp": 68638,
+        "seconds": 12.516058800043538
+      },
+      {
+        "tag": "new-20",
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/new-20/capacity.bin",
+          "size": 2831844,
+          "sha256": "3ea41ae94b5e0a0c7800bdb697ccc12ed4940d111f1128c336a37f70e921576e"
+        },
+        "n": 2254,
+        "wins": 1497,
+        "total_hp": 68269,
+        "seconds": 12.54954199999338
+      },
+      {
+        "tag": "new-50",
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/new-50/capacity.bin",
+          "size": 2831844,
+          "sha256": "1e8f9ccb8df440538e6a87a3148a7b76b249c457cc3fea58f3e398dbba953065"
+        },
+        "n": 2254,
+        "wins": 1503,
+        "total_hp": 68097,
+        "seconds": 13.48639939998975
+      }
+    ],
+    "rule": "Maximum total wins on fixed dev roots, then total settled HP including zero for losses, then earlier epoch",
+    "roots": {
+      "path": "experiment-logs/rep9c1-scale-v1/dev-roots.json.gz",
+      "size": 412112,
+      "sha256": "6ceddf421de5b0370efa70122405bd760a8e5465cbc6859d44a156c78ddfe4aa"
+    }
+  },
+  "overworld": {
+    "path": "experiment-logs/rep7b-outside-v1/rep5/capacity.bin",
+    "size": 2699468,
+    "sha256": "dac56d11321f0f8f9050a375df1bc4462756fda3b3dd6b60897b27d1683760c2"
+  },
+  "stages": [
+    {
+      "epoch": 1,
+      "updates": 327,
+      "weights": {
+        "model": {
+          "path": "checkpoints/rep9c1-scale-v1/new-1/model.pt",
+          "size": 3359742,
+          "sha256": "ca30feca3aea78b79cfb1a1158c54b32e30f729f352462f69388d4a097068634"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/new-1/capacity.bin",
+          "size": 2831844,
+          "sha256": "cd8fef806bc798af896605c8dd56484369ef73079e793a006881b82c784de5aa"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c1-scale-v1/new-1/capacity.json",
+          "size": 2575,
+          "sha256": "59215c4050a7d250088d0a65c78e1b514e952e2542ae7137b0d4bf628bd60ef3"
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "updates": 1635,
+      "weights": {
+        "model": {
+          "path": "checkpoints/rep9c1-scale-v1/new-5/model.pt",
+          "size": 3359742,
+          "sha256": "3bf8f36f12750aa4c90a9cb88449e075a5f2cc2e8d9cea1bcabae3dc0bfbc7c4"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/new-5/capacity.bin",
+          "size": 2831844,
+          "sha256": "f023e146b4da5920a1b6929a94e66f8241ee15db248b27f1468db14fcec28cea"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c1-scale-v1/new-5/capacity.json",
+          "size": 2575,
+          "sha256": "917b616829ed77f0bcff7b27b7471a6a5dbdac3ad7e24f08434cffd88aa86095"
+        }
+      }
+    },
+    {
+      "epoch": 10,
+      "updates": 3270,
+      "weights": {
+        "model": {
+          "path": "checkpoints/rep9c1-scale-v1/new-10/model.pt",
+          "size": 3359742,
+          "sha256": "9d3d9a52525ada9360faac4611f5b366fad89a5344a210417983d17cf6ac97f5"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/new-10/capacity.bin",
+          "size": 2831844,
+          "sha256": "ba19e30682cfad3b51b96bc86cd4ac18271f80180345c6b3c3abfd34f22765f6"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c1-scale-v1/new-10/capacity.json",
+          "size": 2575,
+          "sha256": "96f17673fca3f42922c40bdbb2840d4eec462a43efd8c11f44dbe6bf66238ef7"
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "updates": 6540,
+      "weights": {
+        "model": {
+          "path": "checkpoints/rep9c1-scale-v1/new-20/model.pt",
+          "size": 3359742,
+          "sha256": "8a4dc45adcff88cdbe913450b29a82f41b2ee7434e08c3087452be2c660920b4"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/new-20/capacity.bin",
+          "size": 2831844,
+          "sha256": "3ea41ae94b5e0a0c7800bdb697ccc12ed4940d111f1128c336a37f70e921576e"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c1-scale-v1/new-20/capacity.json",
+          "size": 2574,
+          "sha256": "3b3de65c67d5ff2cbd97ffff57215d9b2c465b030c6ef3f8bc3db909d770fdbe"
+        }
+      }
+    },
+    {
+      "epoch": 50,
+      "updates": 16350,
+      "weights": {
+        "model": {
+          "path": "checkpoints/rep9c1-scale-v1/new-50/model.pt",
+          "size": 3359742,
+          "sha256": "458dff5971b4b0e8f48b8fd1e5731187a5903f462c11a6b95b104afdfd8761ff"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/new-50/capacity.bin",
+          "size": 2831844,
+          "sha256": "1e8f9ccb8df440538e6a87a3148a7b76b249c457cc3fea58f3e398dbba953065"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c1-scale-v1/new-50/capacity.json",
+          "size": 2575,
+          "sha256": "07015d2bcf88adf4ced7d0d350d6d57a37c608ef4447d2461799e833fa624699"
+        }
+      }
+    }
+  ],
+  "update_matched": {
+    "update-500": {
+      "position": {
+        "epoch_fraction": 1.5294976076555025,
+        "updates": 500,
+        "steps": 63933
+      },
+      "files": {
+        "model": {
+          "path": "checkpoints/rep9c1-scale-v1/update-500/model.pt",
+          "size": 3359742,
+          "sha256": "5b4a59537ff9280fd4712ccca6640df145dc10802a6bebc8e4902ac8ee4e2416"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/update-500/capacity.bin",
+          "size": 2831844,
+          "sha256": "5c90684a7ad18f68489c6976fb9a53892ba298eec46e0d6ce46a9337fb4cceb8"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c1-scale-v1/update-500/capacity.json",
+          "size": 2575,
+          "sha256": "8e299a21bfc108431c0687cd2785880e97332c00d513cb8e29b00e8141e841ac"
+        }
+      }
+    },
+    "update-2000": {
+      "position": {
+        "epoch_fraction": 6.116244019138756,
+        "updates": 2000,
+        "steps": 255659
+      },
+      "files": {
+        "model": {
+          "path": "checkpoints/rep9c1-scale-v1/update-2000/model.pt",
+          "size": 3359742,
+          "sha256": "b333530dd46dac804120016f999558d32eb998910ea7c88053f1675f03b15e4e"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/update-2000/capacity.bin",
+          "size": 2831844,
+          "sha256": "6175ce29ada5e75d0a52769b1cc2561673472f7da471449ee6005628c6a8b96f"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c1-scale-v1/update-2000/capacity.json",
+          "size": 2575,
+          "sha256": "45473bd8ea03013126a4b7542d091f76182972c531bd822dc9bbc8404929dda0"
+        }
+      }
+    },
+    "update-5000": {
+      "position": {
+        "epoch_fraction": 15.292057416267943,
+        "updates": 5000,
+        "steps": 639208
+      },
+      "files": {
+        "model": {
+          "path": "checkpoints/rep9c1-scale-v1/update-5000/model.pt",
+          "size": 3359742,
+          "sha256": "4ca60d48ad52562ea997e96eeb3eb743ef497fba4667f50d01142c630a4e7447"
+        },
+        "weights": {
+          "path": "checkpoints/rep9c1-scale-v1/update-5000/capacity.bin",
+          "size": 2831844,
+          "sha256": "94c13eddea9a62da89efde6e371604b9c0f8741aa93f8072b90f90b02bc7d978"
+        },
+        "meta": {
+          "path": "checkpoints/rep9c1-scale-v1/update-5000/capacity.json",
+          "size": 2574,
+          "sha256": "4bd618f5f962f5e53852cd2b16103d91e731da57f652225eba5d733301d33608"
+        }
+      }
+    }
+  },
+  "parameter_checks": {
+    "stages": {
+      "initial": {
+        "changed_tensors": 0,
+        "changed_elements": 0
+      },
+      "new-1": {
+        "changed_tensors": 26,
+        "changed_elements": 93553
+      },
+      "new-5": {
+        "changed_tensors": 26,
+        "changed_elements": 93555
+      },
+      "new-10": {
+        "changed_tensors": 26,
+        "changed_elements": 93555
+      },
+      "new-20": {
+        "changed_tensors": 26,
+        "changed_elements": 93556
+      },
+      "new-50": {
+        "changed_tensors": 26,
+        "changed_elements": 93556
+      },
+      "update-500": {
+        "changed_tensors": 26,
+        "changed_elements": 93553
+      },
+      "update-2000": {
+        "changed_tensors": 26,
+        "changed_elements": 93555
+      },
+      "update-5000": {
+        "changed_tensors": 26,
+        "changed_elements": 93556
+      }
+    },
+    "trainable": 498041,
+    "frozen": 209920,
+    "torch": "2.12.0+cu130",
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "cuda": "13.0"
+  }
+}

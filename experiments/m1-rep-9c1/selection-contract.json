@@ -1,0 +1,276 @@
+{
+  "exposure_by_equal_route_mass": {
+    "world": {
+      "raw": 3817,
+      "effective": 2376.8595759471673,
+      "maximum_share": 0.0010197578075207138
+    },
+    "family": {
+      "raw": 3909,
+      "effective": 2450.2936258311106,
+      "maximum_share": 0.0010197578075207138
+    },
+    "root": {
+      "raw": 4284,
+      "effective": 2722.825509888068,
+      "maximum_share": 0.0007648183556405354
+    },
+    "group": {
+      "raw": 7553,
+      "effective": 7301.46221378574,
+      "maximum_share": 0.00025493945188017844
+    }
+  },
+  "upstream_release": {
+    "path": "experiment-logs/rep9b1-production-v1/release-manifest.json.gz",
+    "size": 438684,
+    "sha256": "20ab8e8ea1ccc6938524d68a81dd9324ee05f3ed2adb34d27e32c5528ff8fd3c"
+  },
+  "nested_contract": "experiments/m1-rep-9c0/selection-contract.json",
+  "nested_object": {
+    "path": "tactical-labels/rep9c0-v1/learning-routes.json.gz",
+    "size": 731664,
+    "sha256": "34ee952d04d5a245aa8fb3d14019aa10ea80c3b9dc3271bc291f9c5eea64c4a2"
+  },
+  "routes": {
+    "path": "experiment-logs/rep9c1-scale-v1/routes.json.gz",
+    "size": 2339924,
+    "sha256": "7bb49cc279dc65fb586ce2d09b7c3380eb56af6cbc211ab7642395facc737f4b"
+  },
+  "eligibility_sql": "WitnessLearning/select_routes.py::QUERY; same root, HP, start, horizon, different actual signature and a real greedy comparator; original local dominance or observed win over loss",
+  "candidate_unit": "global route signature; occurrence counts deduplicate exact episode, interval and signature; group key is root, HP, public state, horizon",
+  "route_length": [
+    2,
+    16
+  ],
+  "partition": "frozen REP-9B.1 learning only, exclude protected worlds and cross-partition route signatures",
+  "breadth": "Keep exact original 2400 first. Add distinct start states round-robin by increasing per-world and per-family caps 1,2,3,4,6,8. Then allow a second distinct route from a start or group.",
+  "per_world_limit": 8,
+  "per_family_limit": 8,
+  "per_root_limit": 6,
+  "per_group_limit": 2,
+  "ranking": "paired signature repeats, actual terminal win improvement, setup combo, full turn, local dominance, stable hash",
+  "objective": "24 route minibatches. Each full pass includes every selected route once. Normalize inverse sqrt public-state multiplicity within each route; use the same nominal 1/24 coefficient in the final partial batch.",
+  "optimizer": {
+    "algorithm": "Adam",
+    "lr": 0.00012,
+    "temperature": 1.5,
+    "clip": 1.0,
+    "seed": 903001
+  },
+  "selection": {
+    "census": {
+      "signatures": 9492,
+      "groups": 7878,
+      "worlds": 3817,
+      "roots": 4284,
+      "occurrences": 13441
+    },
+    "routes": 7845,
+    "worlds": 3817,
+    "families": 3909,
+    "roots": 4284,
+    "nested": 2400,
+    "groups": 7553,
+    "group_counts": {
+      "1": 7261,
+      "2": 292
+    },
+    "limit": 16800,
+    "world_counts": {
+      "3": 355,
+      "2": 720,
+      "6": 207,
+      "1": 2133,
+      "5": 127,
+      "7": 34,
+      "4": 209,
+      "8": 32
+    },
+    "family_counts": {
+      "3": 351,
+      "2": 755,
+      "6": 209,
+      "1": 2216,
+      "5": 123,
+      "7": 27,
+      "4": 204,
+      "8": 24
+    },
+    "root_counts": {
+      "3": 343,
+      "2": 732,
+      "1": 2680,
+      "6": 220,
+      "5": 116,
+      "4": 193
+    },
+    "actual_steps": 41800,
+    "elapsed": 18.863591800036374,
+    "unique_states_at_start": 7544,
+    "categories": {
+      "verified": 172,
+      "terminal": 2059,
+      "setup": 3682,
+      "local": 1932
+    },
+    "episodes": 5062
+  },
+  "audit": {
+    "learning": {
+      "counts": {
+        "act": {
+          "2": 3416,
+          "1": 4065,
+          "3": 364
+        },
+        "room": {
+          "Elite": 2732,
+          "Boss": 3250,
+          "Weak": 982,
+          "Normal": 881
+        },
+        "hp": {
+          "0": 7002,
+          "100": 401,
+          "75": 442
+        },
+        "origin": {
+          "direct": 6141,
+          "legal-continuation": 602,
+          "assisted-descendant": 1102
+        },
+        "evidence": {
+          "observed": 7692,
+          "replicated": 153
+        },
+        "quality": {
+          "local": 6268,
+          "terminal": 2165,
+          "full": 4917,
+          "combo": 4669,
+          "win": 5517,
+          "stable_subset": 95
+        },
+        "length": {
+          "4": 2044,
+          "10": 181,
+          "9": 312,
+          "8": 484,
+          "3": 1046,
+          "5": 1490,
+          "7": 708,
+          "6": 1077,
+          "2": 290,
+          "13": 28,
+          "11": 106,
+          "12": 53,
+          "16": 5,
+          "14": 13,
+          "15": 8
+        },
+        "source": {
+          "sample": 6492,
+          "retest-alternative": 681,
+          "retest-base": 672
+        },
+        "boss": {
+          "0": 4595,
+          "2": 1469,
+          "1": 1660,
+          "3": 119,
+          "4": 2
+        },
+        "horizon": {
+          "C": 7338,
+          "terminal": 507
+        }
+      },
+      "worlds": 3817,
+      "families": 3909,
+      "builds": 4254,
+      "action_disagreement_routes": 7843,
+      "distinct_public_keys": 25813
+    },
+    "validation": {
+      "counts": {
+        "act": {
+          "1": 340,
+          "2": 247,
+          "3": 13
+        },
+        "room": {
+          "Normal": 65,
+          "Elite": 212,
+          "Weak": 80,
+          "Boss": 243
+        },
+        "hp": {
+          "0": 550,
+          "100": 31,
+          "75": 19
+        },
+        "origin": {
+          "direct": 481,
+          "assisted-descendant": 88,
+          "legal-continuation": 31
+        },
+        "evidence": {
+          "observed": 561,
+          "replicated": 39
+        },
+        "quality": {
+          "local": 494,
+          "terminal": 155,
+          "full": 569,
+          "combo": 313,
+          "win": 424,
+          "stable_subset": 18
+        },
+        "length": {
+          "4": 190,
+          "6": 85,
+          "7": 46,
+          "5": 112,
+          "3": 64,
+          "8": 29,
+          "2": 22,
+          "12": 6,
+          "10": 18,
+          "13": 5,
+          "11": 7,
+          "14": 3,
+          "9": 11,
+          "15": 2
+        },
+        "source": {
+          "sample": 535,
+          "retest-alternative": 53,
+          "retest-base": 12
+        },
+        "boss": {
+          "0": 357,
+          "1": 134,
+          "2": 105,
+          "3": 4
+        },
+        "horizon": {
+          "C": 554,
+          "terminal": 46
+        }
+      },
+      "worlds": 600,
+      "families": 600,
+      "builds": 600,
+      "action_disagreement_routes": 600,
+      "distinct_public_keys": 3185
+    }
+  },
+  "partition_overlap": {
+    "world": 0,
+    "family": 0,
+    "signature": 0,
+    "public_key": 0,
+    "packed": 0
+  }
+}

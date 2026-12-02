@@ -1,0 +1,1759 @@
+{
+  "stages": [
+    {
+      "series": "old",
+      "epoch": 0,
+      "updates": 0,
+      "gradient_seconds": 0.0,
+      "learning": {
+        "routes": 2400,
+        "steps": 12598,
+        "route_nll": 0.595459648642367,
+        "top1": 0.7222575011906652,
+        "top3": 0.9738053659311001,
+        "top5": 0.9953960946181933,
+        "rank": 1.400619145896174,
+        "prob": 0.7153443914951515,
+        "positive_top1": 0.7222575011906652,
+        "positive_mass": 0.7153443914951515,
+        "route_exact": 0.0,
+        "route_positive_steps": 0.0,
+        "nontrivial": 10316,
+        "nontrivial_top1": 0.6608181465684374,
+        "paired": 2498,
+        "favorable_minus_greedy": -1.1843486541600299,
+        "outrank": 0.0,
+        "prep": 2319,
+        "prep_rank": 1.3061664510564899,
+        "prep_prob": 0.7446649560893632,
+        "prep_logit": 25.19046400556178
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "route_nll": 0.5896249992325715,
+        "top1": 0.7309262166405024,
+        "top3": 0.9739403453689168,
+        "top5": 0.9971742543171115,
+        "rank": 1.385243328100471,
+        "prob": 0.7203790430986592,
+        "positive_top1": 0.7309262166405024,
+        "positive_mass": 0.7203790430986592,
+        "route_exact": 0.0,
+        "route_positive_steps": 0.0,
+        "nontrivial": 2613,
+        "nontrivial_top1": 0.6720244929200153,
+        "paired": 619,
+        "favorable_minus_greedy": -1.168639608943212,
+        "outrank": 0.0,
+        "prep": 572,
+        "prep_rank": 1.2797202797202798,
+        "prep_prob": 0.7547028907517727,
+        "prep_logit": 26.091978020705543
+      },
+      "critic_mae": 1.4709048499492124e-08,
+      "mechanism_output_mae": 0.0,
+      "free": {
+        "exact_sequence": 0,
+        "known_good": 0,
+        "met_effect": 97,
+        "met_vector": 77,
+        "alternative_effect": 97,
+        "win": 276,
+        "reward": -270.3498954772949,
+        "terminal_hp": 11371,
+        "damage": 17741,
+        "hp": 28174,
+        "actual_prep_steps": 586,
+        "reached_prep": 332,
+        "matched_prep": 234,
+        "wanted_prep": 572,
+        "routes": 600,
+        "any_free_prep": 340,
+        "prep_then_effect": 48,
+        "prefix_actions": 668,
+        "actions": 3185,
+        "teacher_top1": 2328,
+        "teacher_top3": 3102,
+        "teacher_top5": 3176,
+        "different": 619,
+        "better_rank": 0,
+        "worse_rank": 0,
+        "above_greedy": 0,
+        "mean_margin": -1.168639608943212,
+        "mean_rank_diff": 2.4523424878836835,
+        "prep_actions": 572,
+        "prep_hit": 448,
+        "prep_rank": 1.2797202797202798,
+        "prep_prob": 0.7547028977627429
+      },
+      "dev": {
+        "n": 2254,
+        "wins": 1502,
+        "worlds": 1757,
+        "win": 0.6663708961845608,
+        "hp": 30.027950310559007,
+        "loss": 34.559449866903286,
+        "potions": 0.5590062111801242
+      }
+    },
+    {
+      "series": "old",
+      "epoch": 1,
+      "updates": 100,
+      "gradient_seconds": 2.06140669999877,
+      "learning": {
+        "routes": 2400,
+        "steps": 12598,
+        "route_nll": 0.5427717953738376,
+        "top1": 0.757024924591205,
+        "top3": 0.9759485632640101,
+        "top5": 0.9957929830131766,
+        "rank": 1.3571995554849976,
+        "prob": 0.7165397838309037,
+        "positive_top1": 0.757024924591205,
+        "positive_mass": 0.7165397838309037,
+        "route_exact": 0.13458333333333333,
+        "route_positive_steps": 0.13458333333333333,
+        "nontrivial": 10316,
+        "nontrivial_top1": 0.7032764637456378,
+        "paired": 2498,
+        "favorable_minus_greedy": -0.7637411781770883,
+        "outrank": 0.21016813450760607,
+        "prep": 2319,
+        "prep_rank": 1.278137128072445,
+        "prep_prob": 0.7367489385883853,
+        "prep_logit": 26.037098510813333
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "route_nll": 0.5668502242740239,
+        "top1": 0.754160125588697,
+        "top3": 0.9748822605965463,
+        "top5": 0.9968602825745683,
+        "rank": 1.3616954474097331,
+        "prob": 0.7138853635638038,
+        "positive_top1": 0.754160125588697,
+        "positive_mass": 0.7138853635638038,
+        "route_exact": 0.12833333333333333,
+        "route_positive_steps": 0.12833333333333333,
+        "nontrivial": 2613,
+        "nontrivial_top1": 0.7003444316877153,
+        "paired": 619,
+        "favorable_minus_greedy": -0.8569318508678183,
+        "outrank": 0.2035541195476575,
+        "prep": 572,
+        "prep_rank": 1.277972027972028,
+        "prep_prob": 0.7348224581707712,
+        "prep_logit": 26.826065047429157
+      },
+      "critic_mae": 0.04890678711177041,
+      "mechanism_output_mae": 0.16064006652932444,
+      "free": {
+        "met_effect": 224,
+        "exact_sequence": 77,
+        "win": 321,
+        "known_good": 82,
+        "met_vector": 206,
+        "alternative_effect": 147,
+        "routes": 600
+      },
+      "dev": {
+        "n": 2254,
+        "wins": 1508,
+        "worlds": 1757,
+        "win": 0.6690328305235137,
+        "hp": 30.31854480922804,
+        "loss": 34.26885536823425,
+        "potions": 0.5603371783496007
+      }
+    },
+    {
+      "series": "old",
+      "epoch": 5,
+      "updates": 500,
+      "gradient_seconds": 10.170108800113667,
+      "learning": {
+        "routes": 2400,
+        "steps": 12598,
+        "route_nll": 0.4950624648257143,
+        "top1": 0.7801238291792348,
+        "top3": 0.9775361168439435,
+        "top5": 0.9961898714081601,
+        "rank": 1.3230671535164311,
+        "prob": 0.7279729689856764,
+        "positive_top1": 0.7801238291792348,
+        "positive_mass": 0.7279729689856764,
+        "route_exact": 0.21583333333333332,
+        "route_positive_steps": 0.21583333333333332,
+        "nontrivial": 10316,
+        "nontrivial_top1": 0.73148507173323,
+        "paired": 2498,
+        "favorable_minus_greedy": -0.4187955340210966,
+        "outrank": 0.344275420336269,
+        "prep": 2319,
+        "prep_rank": 1.2526951272100044,
+        "prep_prob": 0.7440481458825942,
+        "prep_logit": 25.1188574802161
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "route_nll": 0.5659522297204336,
+        "top1": 0.7579277864992151,
+        "top3": 0.9720565149136577,
+        "top5": 0.9965463108320252,
+        "rank": 1.3638932496075353,
+        "prob": 0.7129909855841398,
+        "positive_top1": 0.7579277864992151,
+        "positive_mass": 0.7129909855841398,
+        "route_exact": 0.17,
+        "route_positive_steps": 0.17,
+        "nontrivial": 2613,
+        "nontrivial_top1": 0.7049368541905855,
+        "paired": 619,
+        "favorable_minus_greedy": -0.7362786217536987,
+        "outrank": 0.2762520193861066,
+        "prep": 572,
+        "prep_rank": 1.2937062937062938,
+        "prep_prob": 0.7284201667342869,
+        "prep_logit": 25.852440885626354
+      },
+      "critic_mae": 0.03707749300886361,
+      "mechanism_output_mae": 0.24431199043307786,
+      "free": {
+        "exact_sequence": 102,
+        "known_good": 111,
+        "met_effect": 252,
+        "met_vector": 240,
+        "alternative_effect": 150,
+        "win": 328,
+        "reward": -149.00825023651123,
+        "terminal_hp": 12589,
+        "damage": 19320,
+        "hp": 28315,
+        "actual_prep_steps": 576,
+        "reached_prep": 368,
+        "matched_prep": 277,
+        "wanted_prep": 572,
+        "routes": 600,
+        "any_free_prep": 336,
+        "prep_then_effect": 129,
+        "prefix_actions": 1020,
+        "actions": 3185,
+        "teacher_top1": 2414,
+        "teacher_top3": 3096,
+        "teacher_top5": 3174,
+        "different": 619,
+        "better_rank": 200,
+        "worse_rank": 52,
+        "above_greedy": 171,
+        "mean_margin": -0.7362786217536987,
+        "mean_rank_diff": 2.1922455573505655,
+        "prep_actions": 572,
+        "prep_hit": 452,
+        "prep_rank": 1.2937062937062938,
+        "prep_prob": 0.7284201737501418
+      },
+      "dev": {
+        "n": 2254,
+        "wins": 1514,
+        "worlds": 1757,
+        "win": 0.6716947648624667,
+        "hp": 30.32608695652174,
+        "loss": 34.26131322094055,
+        "potions": 0.559449866903283
+      }
+    },
+    {
+      "series": "old",
+      "epoch": 10,
+      "updates": 1000,
+      "gradient_seconds": 20.105851000116672,
+      "learning": {
+        "routes": 2400,
+        "steps": 12598,
+        "route_nll": 0.46327180803603807,
+        "top1": 0.7975869185585014,
+        "top3": 0.9788061597078901,
+        "top5": 0.9962692490871566,
+        "rank": 1.2972694078425147,
+        "prob": 0.7411676958109392,
+        "positive_top1": 0.7975869185585014,
+        "positive_mass": 0.7411676958109392,
+        "route_exact": 0.25916666666666666,
+        "route_positive_steps": 0.25916666666666666,
+        "nontrivial": 10316,
+        "nontrivial_top1": 0.7528111671190384,
+        "paired": 2498,
+        "favorable_minus_greedy": -0.2634772447596272,
+        "outrank": 0.40512409927942356,
+        "prep": 2319,
+        "prep_rank": 1.228115567054765,
+        "prep_prob": 0.7623799900518696,
+        "prep_logit": 24.552058264683833
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "route_nll": 0.580462791613673,
+        "top1": 0.752276295133438,
+        "top3": 0.9714285714285714,
+        "top5": 0.9962323390894819,
+        "rank": 1.3701726844583988,
+        "prob": 0.7146311220885481,
+        "positive_top1": 0.752276295133438,
+        "positive_mass": 0.7146311220885481,
+        "route_exact": 0.15333333333333332,
+        "route_positive_steps": 0.15333333333333332,
+        "nontrivial": 2613,
+        "nontrivial_top1": 0.6980482204362801,
+        "paired": 619,
+        "favorable_minus_greedy": -0.7922983851301844,
+        "outrank": 0.27463651050080773,
+        "prep": 572,
+        "prep_rank": 1.284965034965035,
+        "prep_prob": 0.7363852908032119,
+        "prep_logit": 25.314480267204605
+      },
+      "critic_mae": 0.0451802083049876,
+      "mechanism_output_mae": 0.2467330764486044,
+      "free": {
+        "met_effect": 240,
+        "exact_sequence": 92,
+        "win": 340,
+        "known_good": 101,
+        "met_vector": 228,
+        "alternative_effect": 148,
+        "routes": 600
+      },
+      "dev": {
+        "n": 2254,
+        "wins": 1510,
+        "worlds": 1757,
+        "win": 0.6699201419698314,
+        "hp": 30.41259982253771,
+        "loss": 34.17480035492458,
+        "potions": 0.5581188997338066
+      }
+    },
+    {
+      "series": "old",
+      "epoch": 20,
+      "updates": 2000,
+      "gradient_seconds": 40.83753890020307,
+      "learning": {
+        "routes": 2400,
+        "steps": 12598,
+        "route_nll": 0.41435232503863006,
+        "top1": 0.8256866169233211,
+        "top3": 0.9807906016828067,
+        "top5": 0.9965867598031434,
+        "rank": 1.257501190665185,
+        "prob": 0.7601976718074176,
+        "positive_top1": 0.8256866169233211,
+        "positive_mass": 0.7601976718074176,
+        "route_exact": 0.35833333333333334,
+        "route_positive_steps": 0.35833333333333334,
+        "nontrivial": 10316,
+        "nontrivial_top1": 0.7871267933307483,
+        "paired": 2498,
+        "favorable_minus_greedy": 0.10999351399864933,
+        "outrank": 0.5320256204963971,
+        "prep": 2319,
+        "prep_rank": 1.1970677015955153,
+        "prep_prob": 0.7789290908385917,
+        "prep_logit": 23.966313589745013
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "route_nll": 0.6047995249438064,
+        "top1": 0.7547880690737834,
+        "top3": 0.9733124018838305,
+        "top5": 0.9962323390894819,
+        "rank": 1.3660910518053375,
+        "prob": 0.7156347973403697,
+        "positive_top1": 0.7547880690737834,
+        "positive_mass": 0.7156347973403697,
+        "route_exact": 0.16666666666666666,
+        "route_positive_steps": 0.16666666666666666,
+        "nontrivial": 2613,
+        "nontrivial_top1": 0.7011098354381936,
+        "paired": 619,
+        "favorable_minus_greedy": -0.7852868573538514,
+        "outrank": 0.3166397415185784,
+        "prep": 572,
+        "prep_rank": 1.305944055944056,
+        "prep_prob": 0.7306114596561398,
+        "prep_logit": 24.794659593305386
+      },
+      "critic_mae": 0.06797916615963731,
+      "mechanism_output_mae": 0.2728208757865981,
+      "free": {
+        "met_effect": 265,
+        "exact_sequence": 100,
+        "win": 343,
+        "known_good": 109,
+        "met_vector": 253,
+        "alternative_effect": 165,
+        "routes": 600
+      },
+      "dev": {
+        "n": 2254,
+        "wins": 1510,
+        "worlds": 1757,
+        "win": 0.6699201419698314,
+        "hp": 30.50399290150843,
+        "loss": 34.08340727595386,
+        "potions": 0.5581188997338066
+      }
+    },
+    {
+      "series": "old",
+      "epoch": 50,
+      "updates": 5000,
+      "gradient_seconds": 101.74349320027977,
+      "learning": {
+        "routes": 2400,
+        "steps": 12598,
+        "route_nll": 0.30783479647717615,
+        "top1": 0.8766470868391808,
+        "top3": 0.9865851722495634,
+        "top5": 0.9977774249880933,
+        "rank": 1.181377996507382,
+        "prob": 0.814948515939674,
+        "positive_top1": 0.8766470868391808,
+        "positive_mass": 0.814948515939674,
+        "route_exact": 0.5225,
+        "route_positive_steps": 0.5225,
+        "nontrivial": 10316,
+        "nontrivial_top1": 0.8493602171384258,
+        "paired": 2498,
+        "favorable_minus_greedy": 1.0729347293595488,
+        "outrank": 0.7057646116893515,
+        "prep": 2319,
+        "prep_rank": 1.1211729193617939,
+        "prep_prob": 0.8426822875987704,
+        "prep_logit": 24.52721855638098
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "route_nll": 0.7572222771252446,
+        "top1": 0.7428571428571429,
+        "top3": 0.9711145996860283,
+        "top5": 0.9956043956043956,
+        "rank": 1.3886970172684459,
+        "prob": 0.7186692537487285,
+        "positive_top1": 0.7428571428571429,
+        "positive_mass": 0.7186692537487285,
+        "route_exact": 0.15666666666666668,
+        "route_positive_steps": 0.15666666666666668,
+        "nontrivial": 2613,
+        "nontrivial_top1": 0.6865671641791045,
+        "paired": 619,
+        "favorable_minus_greedy": -0.9609245948722174,
+        "outrank": 0.3505654281098546,
+        "prep": 572,
+        "prep_rank": 1.3374125874125875,
+        "prep_prob": 0.7364709265363888,
+        "prep_logit": 25.367185339592137
+      },
+      "critic_mae": 0.11595746254434391,
+      "mechanism_output_mae": 0.40956647582812866,
+      "free": {
+        "met_effect": 264,
+        "exact_sequence": 94,
+        "win": 349,
+        "known_good": 104,
+        "met_vector": 255,
+        "alternative_effect": 170,
+        "routes": 600
+      },
+      "dev": {
+        "n": 2254,
+        "wins": 1490,
+        "worlds": 1757,
+        "win": 0.6610470275066548,
+        "hp": 30.281277728482696,
+        "loss": 34.30612244897959,
+        "potions": 0.5572315882874889
+      }
+    },
+    {
+      "series": "new",
+      "epoch": 0,
+      "updates": 0,
+      "gradient_seconds": 0,
+      "learning": {
+        "routes": 7845,
+        "steps": 41800,
+        "route_nll": 0.5900057478926672,
+        "top1": 0.7232535885167464,
+        "top3": 0.9741148325358852,
+        "top5": 0.9955980861244019,
+        "rank": 1.3963397129186603,
+        "prob": 0.716499819143808,
+        "positive_top1": 0.7335645933014354,
+        "positive_mass": 0.7257273412190459,
+        "route_exact": 0.0,
+        "route_positive_steps": 0.011472275334608031,
+        "nontrivial": 34329,
+        "nontrivial_top1": 0.6630254303941274,
+        "paired": 8146,
+        "favorable_minus_greedy": -1.1666321415530063,
+        "outrank": 0.0,
+        "prep": 8689,
+        "prep_rank": 1.3582690758430198,
+        "prep_prob": 0.7175176024779015,
+        "prep_logit": 24.775874716048275
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "route_nll": 0.5896249992838979,
+        "top1": 0.7309262166405024,
+        "top3": 0.9739403453689168,
+        "top5": 0.9971742543171115,
+        "rank": 1.385243328100471,
+        "prob": 0.720379043070588,
+        "positive_top1": 0.7309262166405024,
+        "positive_mass": 0.720379043070588,
+        "route_exact": 0.0,
+        "route_positive_steps": 0.0,
+        "nontrivial": 2613,
+        "nontrivial_top1": 0.6720244929200153,
+        "paired": 619,
+        "favorable_minus_greedy": -1.168639608943212,
+        "outrank": 0.0,
+        "prep": 572,
+        "prep_rank": 1.2797202797202798,
+        "prep_prob": 0.7547028907517727,
+        "prep_logit": 26.091978020705543
+      },
+      "critic_mae": 0.0,
+      "mechanism_output_mae": 0.0,
+      "free": {
+        "exact_sequence": 0,
+        "known_good": 0,
+        "met_effect": 97,
+        "met_vector": 77,
+        "alternative_effect": 97,
+        "win": 276,
+        "reward": -270.3498954772949,
+        "terminal_hp": 11371,
+        "damage": 17741,
+        "hp": 28174,
+        "actual_prep_steps": 586,
+        "reached_prep": 332,
+        "matched_prep": 234,
+        "wanted_prep": 572,
+        "routes": 600,
+        "any_free_prep": 340,
+        "prep_then_effect": 48,
+        "prefix_actions": 668,
+        "actions": 3185,
+        "teacher_top1": 2328,
+        "teacher_top3": 3102,
+        "teacher_top5": 3176,
+        "different": 619,
+        "better_rank": 0,
+        "worse_rank": 0,
+        "above_greedy": 0,
+        "mean_margin": -1.168639608943212,
+        "mean_rank_diff": 2.4523424878836835,
+        "prep_actions": 572,
+        "prep_hit": 448,
+        "prep_rank": 1.2797202797202798,
+        "prep_prob": 0.7547028977627429
+      },
+      "dev": {
+        "n": 2254,
+        "wins": 1502,
+        "worlds": 1757,
+        "win": 0.6663708961845608,
+        "hp": 30.027950310559007,
+        "loss": 34.559449866903286,
+        "potions": 0.5590062111801242
+      }
+    },
+    {
+      "series": "new",
+      "epoch": 1,
+      "updates": 327,
+      "gradient_seconds": 6.947995800001081,
+      "learning": {
+        "routes": 7845,
+        "steps": 41800,
+        "route_nll": 0.5312119452648004,
+        "top1": 0.7651435406698565,
+        "top3": 0.9764832535885167,
+        "top5": 0.9957416267942584,
+        "rank": 1.3466985645933014,
+        "prob": 0.7143400972095296,
+        "positive_top1": 0.7757655502392344,
+        "positive_mass": 0.7234547047817091,
+        "route_exact": 0.15818992989165073,
+        "route_positive_steps": 0.17833014659018484,
+        "nontrivial": 34329,
+        "nontrivial_top1": 0.7140318680998573,
+        "paired": 8146,
+        "favorable_minus_greedy": -0.6344510658774246,
+        "outrank": 0.2506751780014731,
+        "prep": 8689,
+        "prep_rank": 1.3033720796409254,
+        "prep_prob": 0.7121549480766886,
+        "prep_logit": 25.849997830200227
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "route_nll": 0.566456550479979,
+        "top1": 0.7535321821036107,
+        "top3": 0.9729984301412873,
+        "top5": 0.9965463108320252,
+        "rank": 1.365149136577708,
+        "prob": 0.7081101213446073,
+        "positive_top1": 0.7535321821036107,
+        "positive_mass": 0.7081101213446073,
+        "route_exact": 0.13333333333333333,
+        "route_positive_steps": 0.13333333333333333,
+        "nontrivial": 2613,
+        "nontrivial_top1": 0.6995790279372369,
+        "paired": 619,
+        "favorable_minus_greedy": -0.7926231697803553,
+        "outrank": 0.21163166397415187,
+        "prep": 572,
+        "prep_rank": 1.2657342657342658,
+        "prep_prob": 0.7289383827555612,
+        "prep_logit": 26.913105515124915
+      },
+      "critic_mae": 0.05197156519867375,
+      "mechanism_output_mae": 0.15980482823544098,
+      "free": {
+        "exact_sequence": 80,
+        "known_good": 85,
+        "met_effect": 224,
+        "met_vector": 207,
+        "alternative_effect": 144,
+        "win": 323,
+        "reward": -163.19009804725647,
+        "terminal_hp": 12320,
+        "damage": 19110,
+        "hp": 28280,
+        "actual_prep_steps": 581,
+        "reached_prep": 366,
+        "matched_prep": 279,
+        "wanted_prep": 572,
+        "routes": 600,
+        "any_free_prep": 340,
+        "prep_then_effect": 116,
+        "prefix_actions": 950,
+        "actions": 3185,
+        "teacher_top1": 2400,
+        "teacher_top3": 3099,
+        "teacher_top5": 3174,
+        "different": 619,
+        "better_rank": 161,
+        "worse_rank": 39,
+        "above_greedy": 131,
+        "mean_margin": -0.7926231697803553,
+        "mean_rank_diff": 2.2520193861066238,
+        "prep_actions": 572,
+        "prep_hit": 456,
+        "prep_rank": 1.2657342657342658,
+        "prep_prob": 0.728938388634942
+      },
+      "dev": {
+        "n": 2254,
+        "wins": 1500,
+        "worlds": 1757,
+        "win": 0.6654835847382431,
+        "hp": 30.20851818988465,
+        "loss": 34.37888198757764,
+        "potions": 0.5590062111801242
+      }
+    },
+    {
+      "series": "new",
+      "epoch": 5,
+      "updates": 1635,
+      "gradient_seconds": 37.473946399986744,
+      "learning": {
+        "routes": 7845,
+        "steps": 41800,
+        "route_nll": 0.48054704831000694,
+        "top1": 0.7936602870813397,
+        "top3": 0.9782535885167464,
+        "top5": 0.9961004784688995,
+        "rank": 1.305358851674641,
+        "prob": 0.7364947741635329,
+        "positive_top1": 0.8038038277511962,
+        "positive_mass": 0.7456704837788256,
+        "route_exact": 0.2548119821542384,
+        "route_positive_steps": 0.27635436583811346,
+        "nontrivial": 34329,
+        "nontrivial_top1": 0.7487546971947916,
+        "paired": 8146,
+        "favorable_minus_greedy": -0.268856872658808,
+        "outrank": 0.40289712742450284,
+        "prep": 8689,
+        "prep_rank": 1.2432961215329728,
+        "prep_prob": 0.7470796243683132,
+        "prep_logit": 24.367776857572192
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "route_nll": 0.5766160782178653,
+        "top1": 0.754160125588697,
+        "top3": 0.9692307692307692,
+        "top5": 0.9956043956043956,
+        "rank": 1.370800627943485,
+        "prob": 0.7136361930912632,
+        "positive_top1": 0.754160125588697,
+        "positive_mass": 0.7136361930912632,
+        "route_exact": 0.16166666666666665,
+        "route_positive_steps": 0.16166666666666665,
+        "nontrivial": 2613,
+        "nontrivial_top1": 0.7003444316877153,
+        "paired": 619,
+        "favorable_minus_greedy": -0.7455082166945992,
+        "outrank": 0.2730210016155089,
+        "prep": 572,
+        "prep_rank": 1.284965034965035,
+        "prep_prob": 0.7352911332163022,
+        "prep_logit": 25.486880169673398
+      },
+      "critic_mae": 0.07183638487356236,
+      "mechanism_output_mae": 0.2922700204795439,
+      "free": {
+        "exact_sequence": 97,
+        "known_good": 107,
+        "met_effect": 259,
+        "met_vector": 243,
+        "alternative_effect": 162,
+        "win": 337,
+        "reward": -127.5169757604599,
+        "terminal_hp": 12867,
+        "damage": 19580,
+        "hp": 28328,
+        "actual_prep_steps": 580,
+        "reached_prep": 356,
+        "matched_prep": 265,
+        "wanted_prep": 572,
+        "routes": 600,
+        "any_free_prep": 335,
+        "prep_then_effect": 135,
+        "prefix_actions": 986,
+        "actions": 3185,
+        "teacher_top1": 2402,
+        "teacher_top3": 3087,
+        "teacher_top5": 3171,
+        "different": 619,
+        "better_rank": 198,
+        "worse_rank": 53,
+        "above_greedy": 169,
+        "mean_margin": -0.7455082166945992,
+        "mean_rank_diff": 2.221324717285945,
+        "prep_actions": 572,
+        "prep_hit": 450,
+        "prep_rank": 1.284965034965035,
+        "prep_prob": 0.7352911430375221
+      },
+      "dev": {
+        "n": 2254,
+        "wins": 1499,
+        "worlds": 1757,
+        "win": 0.6650399290150842,
+        "hp": 30.336291038154393,
+        "loss": 34.2511091393079,
+        "potions": 0.5576752440106477
+      }
+    },
+    {
+      "series": "new",
+      "epoch": 10,
+      "updates": 3270,
+      "gradient_seconds": 74.07784270000411,
+      "learning": {
+        "routes": 7845,
+        "steps": 41800,
+        "route_nll": 0.4433042728585397,
+        "top1": 0.81311004784689,
+        "top3": 0.9804306220095694,
+        "top5": 0.9965311004784689,
+        "rank": 1.275023923444976,
+        "prob": 0.7517589607067836,
+        "positive_top1": 0.8233253588516747,
+        "positive_mass": 0.7610073125050425,
+        "route_exact": 0.3149776927979605,
+        "route_positive_steps": 0.3408540471637986,
+        "nontrivial": 34329,
+        "nontrivial_top1": 0.7724372979113868,
+        "paired": 8146,
+        "favorable_minus_greedy": -0.03496349226475757,
+        "outrank": 0.48109501595875276,
+        "prep": 8689,
+        "prep_rank": 1.209920589250777,
+        "prep_prob": 0.7685789570103518,
+        "prep_logit": 24.385452258808453
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "route_nll": 0.5902246391763335,
+        "top1": 0.7497645211930927,
+        "top3": 0.9711145996860283,
+        "top5": 0.9949764521193093,
+        "rank": 1.3789638932496076,
+        "prob": 0.7147305935867616,
+        "positive_top1": 0.7497645211930927,
+        "positive_mass": 0.7147305935867616,
+        "route_exact": 0.15166666666666667,
+        "route_positive_steps": 0.15166666666666667,
+        "nontrivial": 2613,
+        "nontrivial_top1": 0.6949866054343666,
+        "paired": 619,
+        "favorable_minus_greedy": -0.7588034910608763,
+        "outrank": 0.2778675282714055,
+        "prep": 572,
+        "prep_rank": 1.2902097902097902,
+        "prep_prob": 0.7379874732040872,
+        "prep_logit": 25.546841904729398
+      },
+      "critic_mae": 0.08069849702963837,
+      "mechanism_output_mae": 0.31059095989196284,
+      "free": {
+        "exact_sequence": 91,
+        "known_good": 101,
+        "met_effect": 265,
+        "met_vector": 255,
+        "alternative_effect": 174,
+        "win": 337,
+        "reward": -127.85258156061172,
+        "terminal_hp": 12848,
+        "damage": 19482,
+        "hp": 28361,
+        "actual_prep_steps": 587,
+        "reached_prep": 353,
+        "matched_prep": 261,
+        "wanted_prep": 572,
+        "routes": 600,
+        "any_free_prep": 338,
+        "prep_then_effect": 146,
+        "prefix_actions": 970,
+        "actions": 3185,
+        "teacher_top1": 2388,
+        "teacher_top3": 3093,
+        "teacher_top5": 3169,
+        "different": 619,
+        "better_rank": 199,
+        "worse_rank": 61,
+        "above_greedy": 172,
+        "mean_margin": -0.7588034910608763,
+        "mean_rank_diff": 2.2294022617124396,
+        "prep_actions": 572,
+        "prep_hit": 445,
+        "prep_rank": 1.2902097902097902,
+        "prep_prob": 0.7379874845883659
+      },
+      "dev": {
+        "n": 2254,
+        "wins": 1509,
+        "worlds": 1757,
+        "win": 0.6694764862466726,
+        "hp": 30.45164152617569,
+        "loss": 34.1357586512866,
+        "potions": 0.5572315882874889
+      }
+    },
+    {
+      "series": "new",
+      "epoch": 20,
+      "updates": 6540,
+      "gradient_seconds": 143.75520630000392,
+      "learning": {
+        "routes": 7845,
+        "steps": 41800,
+        "route_nll": 0.3960275604951458,
+        "top1": 0.837177033492823,
+        "top3": 0.9833253588516746,
+        "top5": 0.9971291866028709,
+        "rank": 1.2388995215311005,
+        "prob": 0.7772661968458228,
+        "positive_top1": 0.8471531100478469,
+        "positive_mass": 0.786592715287771,
+        "route_exact": 0.39018483110261315,
+        "route_positive_steps": 0.41950286806883363,
+        "nontrivial": 34329,
+        "nontrivial_top1": 0.8017419674327828,
+        "paired": 8146,
+        "favorable_minus_greedy": 0.38524909248347367,
+        "outrank": 0.5818806776331942,
+        "prep": 8689,
+        "prep_rank": 1.1793071699850386,
+        "prep_prob": 0.7990232441454195,
+        "prep_logit": 24.638732360068627
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "route_nll": 0.6531509873106874,
+        "top1": 0.7466248037676609,
+        "top3": 0.9698587127158556,
+        "top5": 0.9934065934065934,
+        "rank": 1.3886970172684459,
+        "prob": 0.7136262135281559,
+        "positive_top1": 0.7466248037676609,
+        "positive_mass": 0.7136262135281559,
+        "route_exact": 0.17333333333333334,
+        "route_positive_steps": 0.17333333333333334,
+        "nontrivial": 2613,
+        "nontrivial_top1": 0.6911595866819747,
+        "paired": 619,
+        "favorable_minus_greedy": -0.8362849055276356,
+        "outrank": 0.3150242326332795,
+        "prep": 572,
+        "prep_rank": 1.3111888111888113,
+        "prep_prob": 0.7353484671138768,
+        "prep_logit": 25.867485751117858
+      },
+      "critic_mae": 0.10864369109436706,
+      "mechanism_output_mae": 0.3419513078023556,
+      "free": {
+        "exact_sequence": 104,
+        "known_good": 118,
+        "met_effect": 276,
+        "met_vector": 268,
+        "alternative_effect": 172,
+        "win": 341,
+        "reward": -119.14496743679047,
+        "terminal_hp": 12974,
+        "damage": 19518,
+        "hp": 28473,
+        "actual_prep_steps": 588,
+        "reached_prep": 363,
+        "matched_prep": 270,
+        "wanted_prep": 572,
+        "routes": 600,
+        "any_free_prep": 335,
+        "prep_then_effect": 151,
+        "prefix_actions": 988,
+        "actions": 3185,
+        "teacher_top1": 2378,
+        "teacher_top3": 3089,
+        "teacher_top5": 3164,
+        "different": 619,
+        "better_rank": 219,
+        "worse_rank": 65,
+        "above_greedy": 195,
+        "mean_margin": -0.8362849055276356,
+        "mean_rank_diff": 2.2003231017770597,
+        "prep_actions": 572,
+        "prep_hit": 441,
+        "prep_rank": 1.3111888111888113,
+        "prep_prob": 0.7353484702684877
+      },
+      "dev": {
+        "n": 2254,
+        "wins": 1497,
+        "worlds": 1757,
+        "win": 0.6641526175687666,
+        "hp": 30.28793256433008,
+        "loss": 34.29946761313221,
+        "potions": 0.5576752440106477
+      }
+    },
+    {
+      "series": "new",
+      "epoch": 50,
+      "updates": 16350,
+      "gradient_seconds": 355.60960470011923,
+      "learning": {
+        "routes": 7845,
+        "steps": 41800,
+        "route_nll": 0.29147465972598813,
+        "top1": 0.8880143540669857,
+        "top3": 0.9886363636363636,
+        "top5": 0.998133971291866,
+        "rank": 1.1649282296650718,
+        "prob": 0.833526015994059,
+        "positive_top1": 0.8977511961722489,
+        "positive_mass": 0.8429546519655312,
+        "route_exact": 0.5713193116634799,
+        "route_positive_steps": 0.6056086679413639,
+        "nontrivial": 34329,
+        "nontrivial_top1": 0.8636429840659501,
+        "paired": 8146,
+        "favorable_minus_greedy": 1.6391448543452525,
+        "outrank": 0.7635649398477781,
+        "prep": 8689,
+        "prep_rank": 1.1061111750489123,
+        "prep_prob": 0.8631337395577146,
+        "prep_logit": 25.933797720018404
+      },
+      "validation": {
+        "routes": 600,
+        "steps": 3185,
+        "route_nll": 0.8681504022698213,
+        "top1": 0.734065934065934,
+        "top3": 0.9638932496075353,
+        "top5": 0.9937205651491365,
+        "rank": 1.4260596546310833,
+        "prob": 0.7138231272858804,
+        "positive_top1": 0.734065934065934,
+        "positive_mass": 0.7138231272858804,
+        "route_exact": 0.15333333333333332,
+        "route_positive_steps": 0.15333333333333332,
+        "nontrivial": 2613,
+        "nontrivial_top1": 0.6758515116724072,
+        "paired": 619,
+        "favorable_minus_greedy": -0.960088507809431,
+        "outrank": 0.3570274636510501,
+        "prep": 572,
+        "prep_rank": 1.3286713286713288,
+        "prep_prob": 0.7412838435451039,
+        "prep_logit": 27.26503481137586
+      },
+      "critic_mae": 0.15910092807452383,
+      "mechanism_output_mae": 0.4688158260978767,
+      "free": {
+        "exact_sequence": 92,
+        "known_good": 103,
+        "met_effect": 289,
+        "met_vector": 281,
+        "alternative_effect": 197,
+        "win": 352,
+        "reward": -93.2620502114296,
+        "terminal_hp": 13254,
+        "damage": 20015,
+        "hp": 28428,
+        "actual_prep_steps": 596,
+        "reached_prep": 353,
+        "matched_prep": 260,
+        "wanted_prep": 572,
+        "routes": 600,
+        "any_free_prep": 339,
+        "prep_then_effect": 166,
+        "prefix_actions": 925,
+        "actions": 3185,
+        "teacher_top1": 2338,
+        "teacher_top3": 3070,
+        "teacher_top5": 3165,
+        "different": 619,
+        "better_rank": 245,
+        "worse_rank": 97,
+        "above_greedy": 221,
+        "mean_margin": -0.960088507809431,
+        "mean_rank_diff": 2.2294022617124396,
+        "prep_actions": 572,
+        "prep_hit": 441,
+        "prep_rank": 1.3286713286713288,
+        "prep_prob": 0.741283851314558
+      },
+      "dev": {
+        "n": 2254,
+        "wins": 1503,
+        "worlds": 1757,
+        "win": 0.6668145519077197,
+        "hp": 30.211623779946763,
+        "loss": 34.37577639751553,
+        "potions": 0.5554569653948536
+      }
+    }
+  ],
+  "matched": {
+    "update-500": {
+      "n": 2254,
+      "wins": 1506,
+      "worlds": 1757,
+      "win": 0.6681455190771961,
+      "hp": 30.4094942324756,
+      "loss": 34.17790594498669,
+      "potions": 0.559449866903283
+    },
+    "update-2000": {
+      "n": 2254,
+      "wins": 1503,
+      "worlds": 1757,
+      "win": 0.6668145519077197,
+      "hp": 30.40505767524401,
+      "loss": 34.182342502218276,
+      "potions": 0.5581188997338066
+    },
+    "update-5000": {
+      "n": 2254,
+      "wins": 1505,
+      "worlds": 1757,
+      "win": 0.6677018633540373,
+      "hp": 30.433451641526176,
+      "loss": 34.15394853593612,
+      "potions": 0.5572315882874889
+    }
+  },
+  "paired_development": {
+    "A/old-1": {
+      "interval": {
+        "win": {
+          "delta": 0.0026619343389529724,
+          "low": -0.0035221085945723626,
+          "high": 0.008814951353467075
+        },
+        "hp": {
+          "delta": 0.2905944986690328,
+          "low": 0.07543279118333608,
+          "high": 0.5068057176509657
+        },
+        "loss": {
+          "delta": -0.2905944986690328,
+          "low": -0.5068057176509657,
+          "high": -0.07543279118333608
+        },
+        "potions": {
+          "delta": 0.0013309671694764862,
+          "low": 0.0,
+          "high": 0.0035587188612099642
+        }
+      },
+      "cells": {
+        "loss_loss": 724,
+        "loss_win": 28,
+        "win_loss": 22,
+        "win_win": 1480
+      }
+    },
+    "A/old-5": {
+      "interval": {
+        "win": {
+          "delta": 0.005323868677905945,
+          "low": -0.002216312056737589,
+          "high": 0.012959448297672642
+        },
+        "hp": {
+          "delta": 0.2981366459627329,
+          "low": 0.032926962473672286,
+          "high": 0.5611696452387303
+        },
+        "loss": {
+          "delta": -0.2981366459627329,
+          "low": -0.5611696452387303,
+          "high": -0.032926962473672286
+        },
+        "potions": {
+          "delta": 0.00044365572315882877,
+          "low": -0.0017584353113750148,
+          "high": 0.0030642956232491657
+        }
+      },
+      "cells": {
+        "loss_loss": 708,
+        "loss_win": 44,
+        "win_loss": 32,
+        "win_win": 1470
+      }
+    },
+    "A/old-10": {
+      "interval": {
+        "win": {
+          "delta": 0.00354924578527063,
+          "low": -0.004030452306314375,
+          "high": 0.011453176765544854
+        },
+        "hp": {
+          "delta": 0.3846495119787045,
+          "low": 0.11931598056173362,
+          "high": 0.6513625566929343
+        },
+        "loss": {
+          "delta": -0.3846495119787045,
+          "low": -0.6513625566929343,
+          "high": -0.11931598056173362
+        },
+        "potions": {
+          "delta": -0.0008873114463176575,
+          "low": -0.0035648653037112787,
+          "high": 0.0018163273716310887
+        }
+      },
+      "cells": {
+        "loss_loss": 711,
+        "loss_win": 41,
+        "win_loss": 33,
+        "win_win": 1469
+      }
+    },
+    "A/old-20": {
+      "interval": {
+        "win": {
+          "delta": 0.00354924578527063,
+          "low": -0.004039272402898791,
+          "high": 0.011296248862147367
+        },
+        "hp": {
+          "delta": 0.47604259094942325,
+          "low": 0.19104208475592274,
+          "high": 0.7512390040507521
+        },
+        "loss": {
+          "delta": -0.47604259094942325,
+          "low": -0.7512390040507521,
+          "high": -0.19104208475592274
+        },
+        "potions": {
+          "delta": -0.0008873114463176575,
+          "low": -0.003960614074902561,
+          "high": 0.0022301516503122213
+        }
+      },
+      "cells": {
+        "loss_loss": 710,
+        "loss_win": 42,
+        "win_loss": 34,
+        "win_win": 1468
+      }
+    },
+    "A/old-50": {
+      "interval": {
+        "win": {
+          "delta": -0.005323868677905945,
+          "low": -0.013995954921900613,
+          "high": 0.0035670500460341465
+        },
+        "hp": {
+          "delta": 0.25332741792369123,
+          "low": -0.04918939061973905,
+          "high": 0.5584194200406079
+        },
+        "loss": {
+          "delta": -0.25332741792369123,
+          "low": -0.5584194200406079,
+          "high": 0.04918939061973905
+        },
+        "potions": {
+          "delta": -0.001774622892635315,
+          "low": -0.004981884057971014,
+          "high": 0.0013490727683513016
+        }
+      },
+      "cells": {
+        "loss_loss": 707,
+        "loss_win": 45,
+        "win_loss": 57,
+        "win_win": 1445
+      }
+    },
+    "A/new-1": {
+      "interval": {
+        "win": {
+          "delta": -0.0008873114463176575,
+          "low": -0.007989347536617843,
+          "high": 0.006114205700540741
+        },
+        "hp": {
+          "delta": 0.1805678793256433,
+          "low": -0.05599212285879414,
+          "high": 0.411842278371729
+        },
+        "loss": {
+          "delta": -0.1805678793256433,
+          "low": -0.411842278371729,
+          "high": 0.05599212285879414
+        },
+        "potions": {
+          "delta": 0.0,
+          "low": -0.0017998763439096945,
+          "high": 0.0022490872682773898
+        }
+      },
+      "cells": {
+        "loss_loss": 722,
+        "loss_win": 30,
+        "win_loss": 32,
+        "win_win": 1470
+      }
+    },
+    "A/new-5": {
+      "interval": {
+        "win": {
+          "delta": -0.0013309671694764862,
+          "low": -0.00847457627118644,
+          "high": 0.005733190508221516
+        },
+        "hp": {
+          "delta": 0.308340727595386,
+          "low": 0.054306380727598275,
+          "high": 0.5739078645574709
+        },
+        "loss": {
+          "delta": -0.308340727595386,
+          "low": -0.5739078645574709,
+          "high": -0.054306380727598275
+        },
+        "potions": {
+          "delta": -0.0013309671694764862,
+          "low": -0.003485464678986882,
+          "high": 0.00044662795891022776
+        }
+      },
+      "cells": {
+        "loss_loss": 720,
+        "loss_win": 32,
+        "win_loss": 35,
+        "win_win": 1467
+      }
+    },
+    "A/new-10": {
+      "interval": {
+        "win": {
+          "delta": 0.003105590062111801,
+          "low": -0.004486316733961417,
+          "high": 0.010829121804731561
+        },
+        "hp": {
+          "delta": 0.42369121561668144,
+          "low": 0.14288816193423887,
+          "high": 0.7036177930979911
+        },
+        "loss": {
+          "delta": -0.42369121561668144,
+          "low": -0.7036177930979911,
+          "high": -0.14288816193423887
+        },
+        "potions": {
+          "delta": -0.001774622892635315,
+          "low": -0.004008908685968819,
+          "high": 0.00043367807841241475
+        }
+      },
+      "cells": {
+        "loss_loss": 708,
+        "loss_win": 44,
+        "win_loss": 37,
+        "win_win": 1465
+      }
+    },
+    "A/new-20": {
+      "interval": {
+        "win": {
+          "delta": -0.0022182786157941437,
+          "low": -0.01091815882323038,
+          "high": 0.006625078637539543
+        },
+        "hp": {
+          "delta": 0.25998225377107365,
+          "low": -0.03721150125019556,
+          "high": 0.5615068294381674
+        },
+        "loss": {
+          "delta": -0.25998225377107365,
+          "low": -0.5615068294381674,
+          "high": 0.03721150125019556
+        },
+        "potions": {
+          "delta": -0.0013309671694764862,
+          "low": -0.004005340453938585,
+          "high": 0.0013109032760080749
+        }
+      },
+      "cells": {
+        "loss_loss": 705,
+        "loss_win": 47,
+        "win_loss": 52,
+        "win_win": 1450
+      }
+    },
+    "A/new-50": {
+      "interval": {
+        "win": {
+          "delta": 0.00044365572315882877,
+          "low": -0.008832459691573258,
+          "high": 0.00932298136034145
+        },
+        "hp": {
+          "delta": 0.1836734693877551,
+          "low": -0.14512434564670226,
+          "high": 0.5103443941679235
+        },
+        "loss": {
+          "delta": -0.1836734693877551,
+          "low": -0.5103443941679235,
+          "high": 0.14512434564670226
+        },
+        "potions": {
+          "delta": -0.00354924578527063,
+          "low": -0.007082779991146525,
+          "high": -0.0004440005260767863
+        }
+      },
+      "cells": {
+        "loss_loss": 699,
+        "loss_win": 53,
+        "win_loss": 52,
+        "win_win": 1450
+      }
+    },
+    "A/update-500": {
+      "interval": {
+        "win": {
+          "delta": 0.001774622892635315,
+          "low": -0.004920874804400636,
+          "high": 0.00859146034899263
+        },
+        "hp": {
+          "delta": 0.3815439219165927,
+          "low": 0.13663589517078917,
+          "high": 0.6227053884095242
+        },
+        "loss": {
+          "delta": -0.3815439219165927,
+          "low": -0.6227053884095242,
+          "high": -0.13663589517078917
+        },
+        "potions": {
+          "delta": 0.00044365572315882877,
+          "low": -0.0017711851148697211,
+          "high": 0.003053102714266369
+        }
+      },
+      "cells": {
+        "loss_loss": 719,
+        "loss_win": 33,
+        "win_loss": 29,
+        "win_win": 1473
+      }
+    },
+    "A/update-2000": {
+      "interval": {
+        "win": {
+          "delta": 0.00044365572315882877,
+          "low": -0.006610124297214903,
+          "high": 0.007588865417569252
+        },
+        "hp": {
+          "delta": 0.37710736468500444,
+          "low": 0.11197795795621568,
+          "high": 0.6461169484113308
+        },
+        "loss": {
+          "delta": -0.37710736468500444,
+          "low": -0.6461169484113308,
+          "high": -0.11197795795621568
+        },
+        "potions": {
+          "delta": -0.0008873114463176575,
+          "low": -0.003108348134991119,
+          "high": 0.0013137736617278668
+        }
+      },
+      "cells": {
+        "loss_loss": 716,
+        "loss_win": 36,
+        "win_loss": 35,
+        "win_win": 1467
+      }
+    },
+    "A/update-5000": {
+      "interval": {
+        "win": {
+          "delta": 0.0013309671694764862,
+          "low": -0.006626174596810774,
+          "high": 0.009105419911485384
+        },
+        "hp": {
+          "delta": 0.40550133096716945,
+          "low": 0.12072533278588116,
+          "high": 0.6921838572553975
+        },
+        "loss": {
+          "delta": -0.40550133096716945,
+          "low": -0.6921838572553975,
+          "high": -0.12072533278588116
+        },
+        "potions": {
+          "delta": -0.001774622892635315,
+          "low": -0.004008908685968819,
+          "high": 0.00043596738011965943
+        }
+      },
+      "cells": {
+        "loss_loss": 708,
+        "loss_win": 44,
+        "win_loss": 41,
+        "win_win": 1461
+      }
+    },
+    "old-5/old-50": {
+      "interval": {
+        "win": {
+          "delta": -0.01064773735581189,
+          "low": -0.018884892086330936,
+          "high": -0.002246560061378802
+        },
+        "hp": {
+          "delta": -0.04480922803904171,
+          "low": -0.3202439936857281,
+          "high": 0.23411112502240825
+        },
+        "loss": {
+          "delta": 0.04480922803904171,
+          "low": -0.23411112502240825,
+          "high": 0.3202439936857281
+        },
+        "potions": {
+          "delta": -0.0022182786157941437,
+          "low": -0.004771757919657284,
+          "high": 0.0
+        }
+      },
+      "cells": {
+        "loss_loss": 707,
+        "loss_win": 33,
+        "win_loss": 57,
+        "win_win": 1457
+      }
+    },
+    "old-1/new-1": {
+      "interval": {
+        "win": {
+          "delta": -0.00354924578527063,
+          "low": -0.009222158880155094,
+          "high": 0.002242027742803803
+        },
+        "hp": {
+          "delta": -0.11002661934338953,
+          "low": -0.3139178602728179,
+          "high": 0.09842614212858863
+        },
+        "loss": {
+          "delta": 0.11002661934338953,
+          "low": -0.09842614212858863,
+          "high": 0.3139178602728179
+        },
+        "potions": {
+          "delta": -0.0013309671694764862,
+          "low": -0.003108348134991119,
+          "high": 0.0
+        }
+      },
+      "cells": {
+        "loss_loss": 729,
+        "loss_win": 17,
+        "win_loss": 25,
+        "win_win": 1483
+      }
+    },
+    "old-5/new-5": {
+      "interval": {
+        "win": {
+          "delta": -0.006654835847382431,
+          "low": -0.013044088203069702,
+          "high": -0.0004424778761061947
+        },
+        "hp": {
+          "delta": 0.01020408163265306,
+          "low": -0.20428738764582138,
+          "high": 0.23152399202221266
+        },
+        "loss": {
+          "delta": -0.01020408163265306,
+          "low": -0.23152399202221266,
+          "high": 0.20428738764582138
+        },
+        "potions": {
+          "delta": -0.001774622892635315,
+          "low": -0.004091842224662996,
+          "high": 0.0
+        }
+      },
+      "cells": {
+        "loss_loss": 723,
+        "loss_win": 17,
+        "win_loss": 32,
+        "win_win": 1482
+      }
+    },
+    "old-10/new-10": {
+      "interval": {
+        "win": {
+          "delta": -0.00044365572315882877,
+          "low": -0.006660379080262859,
+          "high": 0.006194690265486726
+        },
+        "hp": {
+          "delta": 0.03904170363797693,
+          "low": -0.1856413915397027,
+          "high": 0.26759844508653535
+        },
+        "loss": {
+          "delta": -0.03904170363797693,
+          "low": -0.26759844508653535,
+          "high": 0.1856413915397027
+        },
+        "potions": {
+          "delta": -0.0008873114463176575,
+          "low": -0.003944989493283885,
+          "high": 0.0017763964647166727
+        }
+      },
+      "cells": {
+        "loss_loss": 716,
+        "loss_win": 28,
+        "win_loss": 29,
+        "win_win": 1481
+      }
+    },
+    "old-20/new-20": {
+      "interval": {
+        "win": {
+          "delta": -0.005767524401064774,
+          "low": -0.01283115401641298,
+          "high": 0.001348087464792998
+        },
+        "hp": {
+          "delta": -0.2160603371783496,
+          "low": -0.45051326190381363,
+          "high": 0.023874481957768392
+        },
+        "loss": {
+          "delta": 0.2160603371783496,
+          "low": -0.023874481957768392,
+          "high": 0.45051326190381363
+        },
+        "potions": {
+          "delta": -0.00044365572315882877,
+          "low": -0.0031778464883433803,
+          "high": 0.0017974499530573308
+        }
+      },
+      "cells": {
+        "loss_loss": 716,
+        "loss_win": 28,
+        "win_loss": 41,
+        "win_win": 1469
+      }
+    },
+    "old-50/new-50": {
+      "interval": {
+        "win": {
+          "delta": 0.005767524401064774,
+          "low": -0.0026785714285714286,
+          "high": 0.014456250546805811
+        },
+        "hp": {
+          "delta": -0.06965394853593611,
+          "low": -0.3672595396788798,
+          "high": 0.24044700456875498
+        },
+        "loss": {
+          "delta": 0.06965394853593611,
+          "low": -0.24044700456875498,
+          "high": 0.3672595396788798
+        },
+        "potions": {
+          "delta": -0.001774622892635315,
+          "low": -0.005441900073367933,
+          "high": 0.0013590804209924943
+        }
+      },
+      "cells": {
+        "loss_loss": 709,
+        "loss_win": 55,
+        "win_loss": 42,
+        "win_win": 1448
+      }
+    },
+    "old-5/update-500": {
+      "interval": {
+        "win": {
+          "delta": -0.00354924578527063,
+          "low": -0.009713024282560706,
+          "high": 0.002251871975532489
+        },
+        "hp": {
+          "delta": 0.0834072759538598,
+          "low": -0.1294497831377484,
+          "high": 0.3018629023457571
+        },
+        "loss": {
+          "delta": -0.0834072759538598,
+          "low": -0.3018629023457571,
+          "high": 0.1294497831377484
+        },
+        "potions": {
+          "delta": 0.0,
+          "low": -0.0013266265601591747,
+          "high": 0.0013272134657309593
+        }
+      },
+      "cells": {
+        "loss_loss": 719,
+        "loss_win": 21,
+        "win_loss": 29,
+        "win_win": 1485
+      }
+    },
+    "old-20/update-2000": {
+      "interval": {
+        "win": {
+          "delta": -0.003105590062111801,
+          "low": -0.009330224985198343,
+          "high": 0.0035070605722779635
+        },
+        "hp": {
+          "delta": -0.09893522626441881,
+          "low": -0.312613591530189,
+          "high": 0.1262440261786
+        },
+        "loss": {
+          "delta": 0.09893522626441881,
+          "low": -0.1262440261786,
+          "high": 0.312613591530189
+        },
+        "potions": {
+          "delta": 0.0,
+          "low": -0.0026472554061508554,
+          "high": 0.002232392425141985
+        }
+      },
+      "cells": {
+        "loss_loss": 721,
+        "loss_win": 23,
+        "win_loss": 30,
+        "win_win": 1480
+      }
+    },
+    "old-50/update-5000": {
+      "interval": {
+        "win": {
+          "delta": 0.006654835847382431,
+          "low": -0.0013493782154949479,
+          "high": 0.01440954906301441
+        },
+        "hp": {
+          "delta": 0.15217391304347827,
+          "low": -0.12227801190366319,
+          "high": 0.4248465833701902
+        },
+        "loss": {
+          "delta": -0.15217391304347827,
+          "low": -0.4248465833701902,
+          "high": 0.12227801190366319
+        },
+        "potions": {
+          "delta": 0.0,
+          "low": -0.003116651825467498,
+          "high": 0.002697841726618705
+        }
+      },
+      "cells": {
+        "loss_loss": 713,
+        "loss_win": 51,
+        "win_loss": 36,
+        "win_win": 1454
+      }
+    }
+  }
+}

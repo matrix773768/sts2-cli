@@ -14,13 +14,13 @@ from archive import record as pack_record
 from build import EXE as PACKED_EXE
 
 @contextmanager
-def workers(folder=None,n=8,exe=EVENT_EXE):
+def workers(folder=None,n=8,exe=EVENT_EXE,*,scratch=RUN):
     outside=assets.resolve("experiment-logs/rep7b-outside-v1/rep5")
     assert assets.sha(outside/"capacity.bin")==js(REPO/"experiments/m1-rep-7b1-final/checkpoints.json")["outside_rep5_sha256"]
     os.environ["REP6B_OUTSIDE"]=str(outside)
     if folder is None:
         folder=assets.verify(PIN["weights"]).parent
-    with tempfile.TemporaryDirectory(dir=RUN,prefix="workers-") as tmp:
+    with tempfile.TemporaryDirectory(dir=scratch,prefix="workers-") as tmp:
         work=Path(tmp)
         for name in ("capacity.bin","capacity.json"):shutil.copyfile(folder/name,work/name)
         w=Workers(exe,REPO/"experiments",work,n)

@@ -27,7 +27,7 @@ def cache_spec():
         spec.append(dict(route=r,root=item["root"],job=job,moves=moves,taps=taps,target=target,good=good))
     ds.close();zipout(RUN/"autonomy-spec.json.gz",spec)
 
-def observed(row,spec,tag,native,weights):
+def observed(row,spec,tag,native,weights,inspect=None):
     r=spec["route"];job=spec["job"];begin=r["begin"]
     assert row["script_hits"]==begin and row["detail"][begin]["key"]==r["state"] and row["valid"]
     rec=unpack(pack_record(spec["root"],"latest","autonomous-"+tag,job,row,native));ep=rec["episode"]
@@ -54,13 +54,16 @@ def observed(row,spec,tag,native,weights):
                            and kills(z)>=kills(target)))
     vector=bool(early or (compatible and all(x>=y for x,y in zip(v,r["effects"]))))
     moves=script(ep,k+1)[begin:]
-    return dict(world=r["world"],id=r["signature"],category=r["category"],combo=r["combo"],
+    result=dict(world=r["world"],id=r["signature"],category=r["category"],combo=r["combo"],
           verified=r["verification"],full=r["full"],exact_sequence=moves==spec["moves"] and horizon==r["horizon"],
           exact_signature=sig==r["signature"],known_good=sig in spec["good"],met_effect=effect,met_vector=vector,
           alternative_effect=effect and sig!=r["signature"],matched_boundary=compatible,early_win=early,
           damage=z["damage"],hp=z["resolution_hp"],vector=v,kills=sorted(kills(z)),target_damage=target["damage"],
           target_hp=target["resolution_hp"],executed_length=len(moves),win=ep["status"]=="BattleVictory",
           reward=ep["reward"],terminal_hp=ep["settled"][0]["hp"] if ep["status"]=="BattleVictory" else 0)
+
+    if inspect is not None:result.update(inspect(ep,begin,k+1,spec))
+    return result
 
 def evaluate(tag):
     ts=time.perf_counter();source=js(MODELS/"best.json")["files"]["weights"] if tag=="B" else PIN["weights"]

@@ -1,0 +1,135 @@
+{
+  "format": "r3-public-witness/1",
+  "identity": {
+    "library": "20ab8e8ea1ccc6938524d68a81dd9324ee05f3ed2adb34d27e32c5528ff8fd3c",
+    "encoder": "6a97f702ccc9075122138c4cfc035424da4d743996b3dfa231880de8cd82436a",
+    "weights": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+  },
+  "segments": [
+    {
+      "path": "tactical-labels/r3-witness-inputs-v1/segment-c17eff466767bdf23c421dd164c02ce5b2751a100c7d8ef49f6b3a6133a8ad55.sqlite",
+      "size": 100364288,
+      "sha256": "c17eff466767bdf23c421dd164c02ce5b2751a100c7d8ef49f6b3a6133a8ad55"
+    }
+  ],
+  "legacy": {
+    "learning": {
+      "path": "tactical-labels/rep9c0-v1/learning.bin",
+      "size": 58826749,
+      "sha256": "cbcd6f432b6f51527b5fe17ea73106604c44fe76a44ba77b2c55b2c4450a77b8"
+    },
+    "validation": {
+      "path": "tactical-labels/rep9c0-v1/validation.bin",
+      "size": 14942661,
+      "sha256": "f09158d5eb528a264743b86953e1cb8bbc0c87b48f391a6eba4c9bc8b4603c22"
+    }
+  },
+  "pinned_snapshot": {
+    "path": "experiment-logs/rep9c1-scale-v1/input-index.json",
+    "size": 979,
+    "sha256": "e3503a360cdf2e6ffeb4ce1cb951ea974b6096ebfeeabd7f9cc080b830eb02d8"
+  },
+  "key": [
+    "immutable_episode_id",
+    "zero_based_combat_decision_ordinal"
+  ],
+  "reader": "engine/WitnessScale/store.py::Frames.read",
+  "route_metadata": {
+    "routes": {
+      "path": "experiment-logs/rep9c1-scale-v1/routes.json.gz",
+      "size": 2339924,
+      "sha256": "7bb49cc279dc65fb586ce2d09b7c3380eb56af6cbc211ab7642395facc737f4b"
+    },
+    "nested_labels": {
+      "path": "tactical-labels/rep9c0-v1/learning-labels.json.gz",
+      "size": 1739949,
+      "sha256": "9dd72d6cd497621737104062f0a668a122118b002e7309a1e52ef7a5f918d5a8"
+    },
+    "increment_labels": {
+      "path": "experiment-logs/rep9c1-scale-v1/increment-labels.json.gz",
+      "size": 2663318,
+      "sha256": "1b60032ddae9bac1fe4c2b719a8179dbd16d9ca5f1dcf9b09090efd304267b4e"
+    },
+    "validation_routes": {
+      "path": "tactical-labels/rep9c0-v1/validation-routes.json.gz",
+      "size": 183621,
+      "sha256": "4897cddbebaa1f5300c0b85fd39e08be85d7ca62cd7fe3211074c2cb82c65976"
+    },
+    "validation_labels": {
+      "path": "tactical-labels/rep9c0-v1/validation-labels.json.gz",
+      "size": 443263,
+      "sha256": "bd94ef6cc71b6d3bd27d4f711f0fe6b3954f49f77dae408d9bae6f108f6928ae"
+    }
+  },
+  "preparation": {
+    "seconds": 506.8606640000362,
+    "registration": 0.9013368000159971,
+    "counts": {
+      "reused_unique_frames": 4329,
+      "new_frames": 15310,
+      "new_bytes": 73508422,
+      "replayed_decisions": 71735,
+      "additional_presentations": 29202,
+      "routes_with_action_disagreement": 5444,
+      "episodes_replayed": 2821,
+      "new_route_episodes": 3517,
+      "stored_increment_frames": 15310
+    },
+    "error": 0.0,
+    "source": {
+      "path": "tactical-labels/r3-witness-inputs-v1/segment-c17eff466767bdf23c421dd164c02ce5b2751a100c7d8ef49f6b3a6133a8ad55.sqlite",
+      "size": 100364288,
+      "sha256": "c17eff466767bdf23c421dd164c02ce5b2751a100c7d8ef49f6b3a6133a8ad55"
+    },
+    "legacy": {
+      "learning": {
+        "path": "tactical-labels/rep9c0-v1/learning.bin",
+        "size": 58826749,
+        "sha256": "cbcd6f432b6f51527b5fe17ea73106604c44fe76a44ba77b2c55b2c4450a77b8"
+      },
+      "validation": {
+        "path": "tactical-labels/rep9c0-v1/validation.bin",
+        "size": 14942661,
+        "sha256": "f09158d5eb528a264743b86953e1cb8bbc0c87b48f391a6eba4c9bc8b4603c22"
+      }
+    },
+    "selection": {
+      "path": "experiment-logs/rep9c1-scale-v1/routes.json.gz",
+      "size": 2339924,
+      "sha256": "7bb49cc279dc65fb586ce2d09b7c3380eb56af6cbc211ab7642395facc737f4b"
+    }
+  },
+  "warm_read": {
+    "learning": {
+      "counts": {
+        "route_steps": 41800,
+        "candidates": 228482,
+        "bytes_read": 199936902
+      },
+      "unique_episode_frames": 27908,
+      "distinct_public_bytes": 25813,
+      "seconds": 1.8979517000261694
+    },
+    "validation": {
+      "counts": {
+        "route_steps": 3185,
+        "candidates": 17801,
+        "bytes_read": 14942661
+      },
+      "unique_episode_frames": 3185,
+      "distinct_public_bytes": 3185,
+      "seconds": 0.18559760000789538
+    }
+  },
+  "reuse_test": {
+    "immutable_two_segment_read": true,
+    "interrupted_publish_recovered": true,
+    "additional_routes": 20,
+    "frames": 110,
+    "native_sessions": 0,
+    "replays": 0,
+    "seconds": 3.744282800005749,
+    "index_unchanged": true,
+    "archive_labels_equal": true
+  }
+}

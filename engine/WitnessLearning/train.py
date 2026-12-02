@@ -11,10 +11,13 @@ def batch_input(records):
     return v.select(torch.arange(len(records)))
 
 class Bank:
-    def __init__(self,part,mask):
+    def __init__(self,part,mask,*,selected=None,meta=None,frames=None):
         self.part=part;self.batches=[]
-        selected=gz(CACHE/(part+"-routes.json.gz")); meta=gz(CACHE/(part+"-labels.json.gz"))
-        reader=prior.Reader(assets.verify(js(RUN/(part+"-cache.json"))["packed"]))
+        reader=None
+        if frames is None:
+            selected=gz(CACHE/(part+"-routes.json.gz"))
+            meta=gz(CACHE/(part+"-labels.json.gz"))
+            reader=prior.Reader(assets.verify(js(RUN/(part+"-cache.json"))["packed"]))
         self.states=Counter(s["key"] for route in meta for s in route["steps"])
         self.positives=defaultdict(set)
         for route in meta:
@@ -27,7 +30,8 @@ class Bank:
                 begin=len(steps);sample=selected[rt["route"]];ss=rt["steps"]
                 w=np.array([1/math.sqrt(self.states[s["key"]]) for s in ss]);weights.extend(w/w.sum()/len(rr))
                 for s in ss:
-                    frame=reader.frame(mask);rec=frame[1]
+                    frame=reader.frame(mask) if reader is not None else next(frames)
+                    rec=frame[1]
                     assert frame[4]==s["chosen"] and rec.act[:,2].tolist()==s["physical"]
                     records.append(rec);steps.append(s)
                 ranges.append((begin,len(steps),sample))
@@ -38,7 +42,8 @@ class Bank:
             self.batches.append(dict(d=d,group=dev(np.full(len(steps),2)),chosen=dev(chosen+starts),
                   w=dev(np.asarray(weights,np.float32)),ends=ends,starts=starts,steps=steps,ranges=ranges))
             self.choices+=len(steps)
-        assert reader.pos==len(reader.data)
+        if reader is not None:assert reader.pos==len(reader.data)
+        else:assert next(frames,None) is None
         self.crit_ref={}
 
 def configure(h):

@@ -13,8 +13,8 @@ def initial():
     assert h.rho==0
     return db,h
 
-def export(db,h,name,epoch):
-    path=MODELS/name;path.mkdir(exist_ok=True)
+def export(db,h,name,epoch,*,directory=MODELS):
+    path=directory/name;path.mkdir(exist_ok=True)
     publish(db,h,path)
     model={k:v.detach().cpu() for k,v in h.net.state_dict().items()}
     torch.save(dict(model=model,epoch=epoch,initial=PIN["source"]["sha256"],architecture="R3/REP7B",
