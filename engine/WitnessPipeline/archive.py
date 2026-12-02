@@ -79,7 +79,7 @@ def projection(board,ids,enc,first,cards):
     return effects.project(board,ids,enc,first,cards,progress_fn=lambda *_: 0.0)
 
 
-def index(directory, arm, design=None):
+def index(directory, arm, design=None, ordinary_labels=False):
     archive = Archive(directory)
     db = sqlite3.connect(directory/"index.sqlite")
     try:
@@ -88,7 +88,9 @@ def index(directory, arm, design=None):
         for eid in archive.index["episodes"]:
             item = archive._get(eid)
             ep = item["episode"]
+            if ordinary_labels and item["root"]["room"]!="Boss":ep["ordinary_labels"]=True
             if ep["source"].startswith("retest-"):
+                if ep["script_hits"] != len(ep["policy"]["script"]):raise ValueError("paired physical prefix diverged")
                 if not design:raise ValueError("retest tasks require their paired verification design")
                 attempts.append({k:ep[k] for k in ("id","root","source","policy","status","reward")})
             library.extract(db,ep,item.get("arm",arm),item["events"],projection)

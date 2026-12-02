@@ -68,7 +68,7 @@ def extract(db,ep,arm,events=None,projection=None):
                      settlement_enemy_loss=sum(c["incoming"] for c in settlement) if settlement else None,
                      settlement_hp_delta=end_node["board"]["hp"]-nodes[end_turn]["board"]["hp"] if settlement else None,
                      settlement_began_before_fragment=end_turn<i if settlement else None)
-        mask=int(bool(z["permanent_kills"] or z["victory"]))
+        mask=int(bool(z.get("observed_down") or z["permanent_kills"] or z["victory"]))
         large=z["damage"]>=10 or z["block"]>=8 or z["energy"]>=1 or z["strength"]>=1
         if large:mask|=2
         if typ!="decision":mask|=4
@@ -82,7 +82,7 @@ def extract(db,ep,arm,events=None,projection=None):
         encoded=js(z)
         sig=digest([moves[i:j],endkey,horizon,encoded])
         rid=route_id(sig,moves[i][0],endkey,horizon,j-i,encoded,mask,z["damage"],z["hp"],z["block"],z["energy"],
-                     round(z["progress1"]-z["progress0"],9),z["drinks"]+z["discard_potions"])
+                     (0.0 if z["progress0"] is None else round(z["progress1"]-z["progress0"],9)),z["drinks"]+z["discard_potions"])
         occ.append((eid,rid,i,j,bi))
     @lru_cache(maxsize=256)
     def route_id(*row):

@@ -11,14 +11,14 @@ from events import EVENT_EXE
 from produce import make_episode
 
 
-def check(archive,eids):
+def check(archive,eids,scratch=None):
     by_model=defaultdict(list)
     for eid in eids:
         row=archive.get(eid)
         by_model[row["episode"]["model"]].append(row)
     counts=Counter()
     for model,items in by_model.items():
-        with pool(model,"audit-original",exe=EVENT_EXE,n=min(8,len(items)),work=OUT/"scratch") as w:
+        with pool(model,"audit-original",exe=EVENT_EXE,n=min(8,len(items)),work=scratch or OUT/"scratch") as w:
             for pos in range(0,len(items),8):
                 block=items[pos:pos+8]
                 jobs=[dict(r["job"],prefix=r["root"]["prefix"],witness=True,effect_events=True)

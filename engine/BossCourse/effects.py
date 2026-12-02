@@ -72,11 +72,26 @@ def delta(a,b,step,ep,events):
         elif uid in a["enemy"] or uid in b["enemy"]:
             actual[uid]+=amount
         else:unassigned.append([uid,whose,amount])
-    return dict(hits=hits,heals=heals,drops=drops,kills=kills,unknown=unknown,parts=parts,target=target,
+    result=dict(hits=hits,heals=heals,drops=drops,kills=kills,unknown=unknown,parts=parts,target=target,
                 actual=actual,player_loss=hp_lost,incoming=incoming,blocked=blocked,unassigned=unassigned,
                 drink=int(action.startswith("DrinkPotion")),discard_potion=int(action.startswith("DiscardPotion")),
                 card=card["kind"] if card else None,prep=bool(prep),block=after["block"]-before["block"],
                 hp=after["hp"]-before["hp"],dmg=sum(hits.values()))
+
+    if ep.get("ordinary_labels"):
+        # Only post-selection native damage writes can witness a lethal hit.
+        # A removed unit alone can have escaped or transformed.
+        zero={uid for uid,species,old,new,*_ in events
+              if species!="player" and old>0>=new
+              and any(uid in n["enemy"] and n["enemy"][uid][0]==species for n in (a,b))}
+        down={u for u in zero if u not in b["enemy"] or b["enemy"][u][1]<=0}
+        live={u for u in a["enemy"].keys() & b["enemy"].keys()
+              if a["enemy"][u][0]==b["enemy"][u][0] and b["enemy"][u][1]>0
+              and (a["enemy"][u][1]<=0 or u in zero)}
+        result.update(zero=zero,observed_down=down,returned_alive=live,
+                      arrived=b["enemy"].keys()-a["enemy"].keys(),
+                      departed=a["enemy"].keys()-b["enemy"].keys(),kills=[],dmg=sum(actual.values()))
+    return result
 
 def effect(a,b,changes,boundary,win):
     before=a["board"];after=b["board"];hits=Counter();heals=Counter();targets=[]
@@ -106,4 +121,10 @@ def effect(a,b,changes,boundary,win):
            resolution_hp=after["hp"] if boundary in ("C","terminal") else None,
            resolution_loss=max(0,before["hp"]-after["hp"]) if boundary in ("C","terminal") else None,
            victory=win if boundary=="terminal" else None)
+    if "zero" in changes[0]:
+        down=ids("observed_down")
+        z.update(hp_zero_targets=ids("zero"),observed_down=down,
+                 targeted_down=sorted(set(targets)&set(down)),returned_alive=ids("returned_alive"),
+                 roster_arrivals=ids("arrived"),roster_departures=ids("departed"),
+                 permanent_kills=None,targeted_kills=None,progress0=None,progress1=None)
     return z

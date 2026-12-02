@@ -32,7 +32,13 @@ def evaluate(db,design,attempts,load_episode=episode):
                 # An earlier victory satisfies a C objective; a template victory requires an actual win.
                 boundary_ok=(boundary==typ or z["victory"]==1)
                 # Avoid counting a dead player as a successful survivor.
-                matched=boundary_ok and (z0["victory"]!=1 or z["victory"]==1) and z["resolution_hp"]>=z0["resolution_hp"] and z["progress1"]+1e-9>=z0["progress1"]
+                actual,threshold=z["progress1"],z0["progress1"]
+                if threshold is None:
+                    progress_ok=actual is None
+                else:
+                    progress_ok=actual is not None and actual+1e-9>=threshold
+                matched=(boundary_ok and progress_ok and z["resolution_hp"]>=z0["resolution_hp"]
+                         and (z0["victory"]!=1 or z["victory"]==1))
                 trial=dict(ep=row["id"],route=route,rng=row["policy"]["rng"],exact=sig==sig1,
                         effect=bool(matched),win=row["status"]=="BattleVictory",reward=row["reward"])
                 trials.append(trial)

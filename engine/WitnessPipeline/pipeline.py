@@ -45,7 +45,7 @@ def collect(workers, lanes, resident):
             yield pos,task,row,len(raw) if local==0 else 0
 
 
-def produce(tasks, destination, resident=True, n=8, arm="production", design=None):
+def produce(tasks, destination, resident=True, n=8, arm="production", design=None, ordinary_labels=False, scratch=None):
     if not tasks or destination.exists():
         raise ValueError("provide a nonempty plan and a new destination")
     start = clock()
@@ -69,7 +69,7 @@ def produce(tasks, destination, resident=True, n=8, arm="production", design=Non
         directory.mkdir()
         for model, indexed in by_model.items():
             tick = clock()
-            with common.pool(model,"collect",exe=EXE,n=n,work=OUT/"scratch") as workers:
+            with common.pool(model,"collect",exe=EXE,n=n,work=scratch or OUT/"scratch") as workers:
                 stats["publish_s"] += clock()-tick
                 for lanes in batches([task for pos,task in indexed],n):
                     name = f"shard-{int(stats['shards']):05d}.json.gz"
@@ -93,10 +93,10 @@ def produce(tasks, destination, resident=True, n=8, arm="production", design=Non
                     dump(directory/name,block)
                     stats["archive_s"] += clock()-tick
                     stats["shards"] += 1
-        dump(directory/"manifest.json.gz",dict(format=FORMAT,native=native,
+        dump(directory/"manifest.json.gz",dict(format=FORMAT,native=native,labels="rep9b1-ordinary-events-v1" if ordinary_labels else "rep9b-v01",
              episodes={eid:locations[eid] for eid in order}))
         tick = clock()
-        index(directory,arm,design)
+        index(directory,arm,design,ordinary_labels)
         stats["index_s"] = clock()-tick
         directory.rename(destination)
     stats.update(battles=len(tasks),roots=len({t["root"]["id"] for t in tasks}))
