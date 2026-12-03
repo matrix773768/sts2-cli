@@ -1,0 +1,13 @@
+{
+  "base": "3ba7cbfc61f411b2996dcc8d8b70641dd5ba0a7c",
+  "branch": "research/m1-rep-9d2a",
+  "budget": {"start_local":"2026-12-03 21:40 Asia/Shanghai","training_cutoff":"22:50","deadline":"23:10","minutes":90},
+  "data":"first 262144 settled training fights and the full 512-world REP-12A dev split in identical order; 862588/12008 C. No search labels used for fitting.",
+  "matched_training":"batch 128; initialization and sampling seeds 1201; same scalar MSE, AdamW 0.001, clip 10. Compare old frozen dev-best 20736 with new 20736. Report final dev at 21760 for both. Select new lowest dev RMSE up to the shared 21760 update horizon; earliest tie.",
+  "cost":"Measure matched FP32 native GPU optimization and the isolated readout. Equal-step and estimated equal compute are different endpoints.",
+  "worlds":{"debug":[4240000000,4240000063],"confirmation":[4250000000,4250000255],"reserve_if_invalid":[4260000000,4260000255]},
+  "arms":["A=U5313","B=old value and original search","C=old value and open search","D=cross-read value and original search","E=cross-read value and open search"],
+  "primary":"Paired mean settled HP per natural fight and win rate. All settled battles of each new world, entry matched across arms. Report rescue and extra deaths, empty-belt and zero-use sensitivity. Percentile cluster bootstrap 3000 resamples of source world.",
+  "budget_search":"Old maximum 4x8 transitions. Open uses 32 transitions per query across all paths, reference first then alternative first actions and internal alternative actions. A successful C is budget-independent. All available options retained unless exact equivalence shown. Without reference C, retain candidates and execute frozen reference action; replan after observation.",
+  "validation":"Run-time binding/executed C equality, hidden-salt and pinned-old parity on dev, and full replay of retained formal candidates. Systematic failure invalidates the panel; fresh seed interval after correction."
+}
