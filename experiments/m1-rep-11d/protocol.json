@@ -1,0 +1,39 @@
+{
+  "base": "566b049",
+  "start_epoch": 1796285168,
+  "deadline_epoch": 1796295068,
+  "budget_minutes": 165,
+  "minimum_reserve_minutes": 20,
+  "planned_reserve_minutes": 23,
+  "initial": "REP-11C B-XL/latest @32768; restore weights, AdamW and Python RNG",
+  "baseline": "REP-11C B-XL/best @32000",
+  "new_updates": 98304,
+  "target": 131072,
+  "fixed": [
+    32768,
+    49152,
+    65536,
+    98304,
+    131072
+  ],
+  "dataset": "262144 immutable natural worlds; 229345 labeled training families; historical REP-11C compressed feature cache",
+  "selection": "Every 256 updates: earliest minimum of half historical natural BCE and half menu-balanced historical CF BCE. New interval begins at update 33024. All-time Best includes inherited history. No plateau stopping.",
+  "milestone": {
+    "first": 4170000000,
+    "count": 1024,
+    "description": "Same separate REP-11C development starts for all fixed weights; never used to select."
+  },
+  "confirmation": {
+    "first": 4180000000,
+    "count": 16384,
+    "primary": "C minus A, all attempts; paired 95% normal interval using world differences",
+    "arms": {
+      "A": "historical best @32000",
+      "B": "historical latest @32768",
+      "C": "minimum development score over newly trained interval",
+      "D": "actual last completed update"
+    },
+    "merge": "Identical model tensor digests may share native runs"
+  },
+  "frozen": "U5313 combat greedy; REP-5 except supported card reward choices and skip; use unmodified public projections."
+}
