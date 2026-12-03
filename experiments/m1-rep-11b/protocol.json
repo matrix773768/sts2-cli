@@ -1,0 +1,48 @@
+{
+  "base": "5b0e670",
+  "inherited": "m1-rep-11a",
+  "natural_new": [
+    4120016384,
+    4120065535
+  ],
+  "natural_split": "world offset modulo 8 == 7 is development. All branches inherit the world split.",
+  "cf_schedule": "Natural world offset divisible by 3, first 22464 incremental worlds. First eligible menu at floor >= 1+(offset//3*7)%13. Whole menu and skip covered.",
+  "train": {
+    "common_seed": 1117,
+    "steps": 8192,
+    "batch": 96,
+    "adamw_lr": 0.001,
+    "weight_decay": 0.001,
+    "clip_norm": 2,
+    "arms": {
+      "C-small-long": "11A natural + 11A forks (50:50)",
+      "B-large": "cumulative natural only",
+      "C-large": "cumulative natural + forks (50:50)"
+    },
+    "selection": "Every 256 updates minimize equally weighted natural BCE and menu-mean CF BCE on the original 2048-world 11A development panel. Earliest minimum wins.",
+    "milestones": [
+      2048,
+      4096,
+      8192
+    ]
+  },
+  "milestone_native_dev": [
+    4150000000,
+    4150001023
+  ],
+  "confirm": [
+    4140000000,
+    4140008191
+  ],
+  "confirm_arms": [
+    "A",
+    "11A-C",
+    "C-small-long",
+    "B-large",
+    "C-large"
+  ],
+  "primary": "All-attempt Boss1 clear. Unit of pairing and CI is world. Primary data-size contrast is sealed C-large minus C-small-long; also compare C-large to 11A-C and REP-5.",
+  "interval": "two-sided 95% paired normal approximation",
+  "boss_diagnostic": "Up to 32 new development menus per factual Boss, selected by deterministic seed without outcomes. Swap only the boss identity and move-name sketch. No rollout or target under swaps.",
+  "budget_minutes": 90
+}
