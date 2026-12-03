@@ -1,0 +1,13 @@
+{
+  "base":"9dd6fa98a3dbd6ce8cfb8e1fab0224c1fe60adc0",
+  "branch":"research/m1-rep-9d2a",
+  "budget_local":"2026-12-03 20:00-21:30 Asia/Shanghai",
+  "production_training_cutoff":"21:10 Asia/Shanghai",
+  "pinned_models":"../m1-rep-11d/model-index.json: combat, frozen_best, outside",
+  "worlds":{"pilot":[4199999990,4199999991],"train":[4200000000,4200016383],"dev":[4210000000,4210000511],"confirm":[4220000000,4220000511],"historical":4015134112},
+  "nested":"ascending world then natural fight order, first 4096/16384/65536 settled battles; bounded largest available point if short",
+  "loss":"raw hp(c) - settled hp, death=0; MSE",
+  "comparison":"same initialization and AdamW lr 0.001, batch 128; same sampled C exposure checkpoints at 512,1024,2048 updates; continue on dev to budget, keep best dev RMSE",
+  "primary":"potion-free (zero drinks) confirm C errors; retain separate empty-belt stratum; mean prediction minus target bias",
+  "search":"only after public deterministic legality and equivalence tests; fixed menu budget common to both models; historical cases diagnostic only"
+}
