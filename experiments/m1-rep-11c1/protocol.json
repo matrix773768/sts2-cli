@@ -1,0 +1,17 @@
+{
+  "base": "deb3597",
+  "start_epoch": 1796282543,
+  "hard_stop_epoch": 1796284343,
+  "source": "B-XL/8192",
+  "worlds": 229345,
+  "batch": 96,
+  "precision": "original FP32 / original PyTorch backend flags",
+  "initialization": "Load identical model, AdamW moments/step and Python sampler state for each replicate. Common warm-up counts; identical ordered samples per equal budget.",
+  "equivalence": {
+    "physical_tensors": "byte-exact, all nine input tensors plus labels and final sampler state",
+    "single_step": "max abs logits, loss, each raw gradient and each updated parameter <= 1e-5; also report bitwise equality",
+    "trajectory": "32 continuous updates; max abs parameter and fixed next-batch prediction probability differences <= 1e-5; resume at 16; compare optimizer tensors and RNG plus uninterrupted final output",
+    "production_guard": "SHA-256 of official model-index entries before and after; only isolated temporary checkpoints"
+  },
+  "measurement": "Instrumented CUDA-stream event spans and separate host clocks, with no inserted per-module synchronization. Uninstrumented throughput uses 256 updates, historical development panel and an isolated checkpoint. Select a candidate using paired exclusive end-to-end measurements, then repeat under contention; report variability and negative results."
+}
