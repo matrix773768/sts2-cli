@@ -1,0 +1,4570 @@
+{
+  "encounter": "EXOSKELETONS_WEAK",
+  "room": "Weak",
+  "boss": 0,
+  "entry": {
+    "act": 2,
+    "floor": 17,
+    "hp": 99,
+    "max": 107,
+    "gold": 246,
+    "deck": [
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        1
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "AscendersBane",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Peck",
+        0
+      ],
+      [
+        "UltimateStrike",
+        0
+      ],
+      [
+        "Spite",
+        0
+      ],
+      [
+        "StampedeCard",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Mangle",
+        0
+      ],
+      [
+        "Break",
+        0
+      ]
+    ],
+    "relics": [
+      [
+        "BurningBlood",
+        null
+      ],
+      [
+        "StoneHumidifier",
+        null
+      ],
+      [
+        "StrikeDummy",
+        null
+      ],
+      [
+        "OrnamentalFan",
+        null
+      ],
+      [
+        "CaptainsWheel",
+        null
+      ],
+      [
+        "Pantograph",
+        null
+      ],
+      [
+        "ArchaicTooth",
+        null
+      ]
+    ],
+    "potions": [],
+    "slots": [],
+    "route": [
+      [
+        3,
+        1
+      ]
+    ],
+    "run_inventory": {
+      "gold": 246,
+      "potions": [],
+      "relics": [
+        [
+          "BurningBlood",
+          null
+        ],
+        [
+          "StoneHumidifier",
+          null
+        ],
+        [
+          "StrikeDummy",
+          null
+        ],
+        [
+          "OrnamentalFan",
+          null
+        ],
+        [
+          "CaptainsWheel",
+          null
+        ],
+        [
+          "Pantograph",
+          null
+        ],
+        [
+          "ArchaicTooth",
+          null
+        ]
+      ],
+      "slots": []
+    }
+  },
+  "settled": {
+    "boss": 0,
+    "enc": "EXOSKELETONS_WEAK",
+    "entry": 99,
+    "floor": 17,
+    "hp": 91,
+    "potions": 0,
+    "room": "Weak",
+    "win": true
+  },
+  "turns": [
+    {
+      "round": 1,
+      "steps": [
+        {
+          "step": 195,
+          "physical": 10,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "破击（Break） → 外骨骼虫（Exoskeleton）[0]",
+          "actual": "Exoskeleton −9 HP，能量 3→2，外骨骼虫（Exoskeleton）[0] Vulnerable 0→5",
+          "hp": 99,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  1,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 27,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 26,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 28,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "Break",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "Exoskeleton",
+              27,
+              18,
+              0,
+              "player",
+              "card:Break"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 246,
+            "hp": 99,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                1,
+                4
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 18,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  5
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 26,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 28,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 196,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 0, target: Some(2) }",
+          "readable": "挑衅（Taunt） → 外骨骼虫（Exoskeleton）[2]",
+          "actual": "格挡 0→6，能量 2→1，外骨骼虫（Exoskeleton）[2] Vulnerable 0→1",
+          "hp": 99,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  1,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 18,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    5
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 26,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 28,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 1,
+            "gold": 246,
+            "hp": 99,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                1,
+                4
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 18,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  5
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 26,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 28,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 197,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "打击（StrikeIronclad）+1 → 外骨骼虫（Exoskeleton）[0]",
+          "actual": "Exoskeleton −9 HP，能量 1→0",
+          "hp": 99,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  1,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 18,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    5
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 26,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 28,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "Exoskeleton",
+              18,
+              9,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 0,
+            "gold": 246,
+            "hp": 99,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                1,
+                4
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 9,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  5
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 26,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 28,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 198,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −7 HP，格挡 6→0，能量 0→3，外骨骼虫（Exoskeleton）[0] Vulnerable 5→4，外骨骼虫（Exoskeleton）[2] Vulnerable 1→0，外骨骼虫（Exoskeleton）[2] Strength 0→2",
+          "hp": 99,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  1,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 9,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    5
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 26,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 28,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "player",
+              99,
+              99,
+              1,
+              "enemy:Exoskeleton",
+              "intent:Exoskeleton:MultiAttack"
+            ],
+            [
+              "player",
+              99,
+              99,
+              1,
+              "enemy:Exoskeleton",
+              "intent:Exoskeleton:MultiAttack"
+            ],
+            [
+              "player",
+              99,
+              99,
+              1,
+              "enemy:Exoskeleton",
+              "intent:Exoskeleton:MultiAttack"
+            ],
+            [
+              "player",
+              99,
+              99,
+              1,
+              "enemy:Exoskeleton",
+              "intent:Exoskeleton:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              99,
+              92,
+              0,
+              "hp_write",
+              "intent:Exoskeleton:Attack"
+            ],
+            [
+              "player",
+              99,
+              92,
+              2,
+              "enemy:Exoskeleton",
+              "intent:Exoskeleton:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 246,
+            "hp": 92,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StampedeCard",
+              0,
+              2
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  4
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 26,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                3,
+                4
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 28,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": [
+        {
+          "step": 199,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 3, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 外骨骼虫（Exoskeleton）[0]",
+          "actual": "Exoskeleton −9 HP，能量 3→2",
+          "hp": 92,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    4
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 26,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  3,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 28,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StampedeCard",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "Exoskeleton",
+              9,
+              0,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 246,
+            "hp": 92,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StampedeCard",
+              0,
+              2
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  4
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 26,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                3,
+                4
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 28,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 200,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: Some(2) }",
+          "readable": "啄击（Peck） → 外骨骼虫（Exoskeleton）[2]",
+          "actual": "Exoskeleton −6 HP，能量 2→1",
+          "hp": 92,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    4
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 26,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  3,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 28,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StampedeCard",
+                0,
+                2
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "Exoskeleton",
+              28,
+              26,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "Exoskeleton",
+              26,
+              24,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "Exoskeleton",
+              24,
+              22,
+              0,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 246,
+            "hp": 92,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StampedeCard",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  4
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 26,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                3,
+                4
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 22,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 201,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 0→5，能量 1→0",
+          "hp": 92,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    4
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 26,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  3,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 22,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StampedeCard",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [],
+          "after": {
+            "block": 5,
+            "energy": 0,
+            "gold": 246,
+            "hp": 92,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StampedeCard",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  4
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 26,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                3,
+                4
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 22,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 202,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −7 HP，格挡 5→18，能量 0→3，外骨骼虫（Exoskeleton）[0] Vulnerable 4→3，外骨骼虫（Exoskeleton）[1] Strength 0→2",
+          "hp": 92,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    4
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 26,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  3,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 22,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StampedeCard",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "player",
+              92,
+              92,
+              3,
+              "enemy:Exoskeleton",
+              "intent:Exoskeleton:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              92,
+              91,
+              0,
+              "hp_write",
+              "intent:Exoskeleton:MultiAttack"
+            ],
+            [
+              "player",
+              92,
+              91,
+              2,
+              "enemy:Exoskeleton",
+              "intent:Exoskeleton:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              91,
+              88,
+              0,
+              "hp_write",
+              "intent:Exoskeleton:MultiAttack"
+            ],
+            [
+              "player",
+              91,
+              88,
+              0,
+              "enemy:Exoskeleton",
+              "intent:Exoskeleton:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              88,
+              85,
+              0,
+              "hp_write",
+              "intent:Exoskeleton:MultiAttack"
+            ],
+            [
+              "player",
+              88,
+              85,
+              0,
+              "enemy:Exoskeleton",
+              "intent:Exoskeleton:MultiAttack"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 3,
+            "gold": 246,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "Mangle",
+              0,
+              3
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  3
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                11,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 26,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                11,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 22,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "steps": [
+        {
+          "step": 203,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 0, target: Some(2) }",
+          "readable": "凌虐（Mangle） → 外骨骼虫（Exoskeleton）[2]",
+          "actual": "Exoskeleton −9 HP，能量 3→0，外骨骼虫（Exoskeleton）[2] Strength 2→-8，外骨骼虫（Exoskeleton）[2] ManglePower 0→10",
+          "hp": 85,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    3
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  11,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 26,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  11,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 22,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Mangle",
+                0,
+                3
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "Exoskeleton",
+              22,
+              13,
+              0,
+              "player",
+              "card:Mangle"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 0,
+            "gold": 246,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  3
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                11,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 26,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                1,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 13,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  -8
+                ],
+                [
+                  "ManglePower",
+                  10
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 204,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "格挡 18→0，能量 0→3，外骨骼虫（Exoskeleton）[0] Vulnerable 3→2，外骨骼虫（Exoskeleton）[2] Strength -8→2，外骨骼虫（Exoskeleton）[2] ManglePower 10→0",
+          "hp": 85,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    3
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  11,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 26,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  1,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 13,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    -8
+                  ],
+                  [
+                    "ManglePower",
+                    10
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "player",
+              85,
+              85,
+              11,
+              "enemy:Exoskeleton",
+              "intent:Exoskeleton:Attack"
+            ],
+            [
+              "player",
+              85,
+              85,
+              1,
+              "enemy:Exoskeleton",
+              "intent:Exoskeleton:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 246,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 26,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 13,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "steps": [
+        {
+          "step": 205,
+          "physical": 5,
+          "action": "PlayCard { hand_idx: 2, target: Some(2) }",
+          "readable": "打击（StrikeIronclad） → 外骨骼虫（Exoskeleton）[2]",
+          "actual": "Exoskeleton −9 HP，能量 3→2",
+          "hp": 85,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 26,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 13,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "Exoskeleton",
+              13,
+              4,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 246,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 26,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 4,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 206,
+          "physical": 5,
+          "action": "PlayCard { hand_idx: 3, target: Some(1) }",
+          "readable": "究极打击（UltimateStrike） → 外骨骼虫（Exoskeleton）[1]",
+          "actual": "Exoskeleton −9 HP，能量 2→1",
+          "hp": 85,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 26,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 4,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "Exoskeleton",
+              26,
+              17,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 246,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 17,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 4,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 207,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 1, target: Some(1) }",
+          "readable": "怨恨（Spite） → 外骨骼虫（Exoskeleton）[1]",
+          "actual": "Exoskeleton −5 HP，格挡 0→4",
+          "hp": 85,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 17,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 4,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "Exoskeleton",
+              17,
+              12,
+              0,
+              "player",
+              "card:Spite"
+            ]
+          ],
+          "after": {
+            "block": 4,
+            "energy": 1,
+            "gold": 246,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 12,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 4,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 208,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 0, target: Some(2) }",
+          "readable": "挑衅（Taunt） → 外骨骼虫（Exoskeleton）[2]",
+          "actual": "格挡 4→10，能量 1→0，外骨骼虫（Exoskeleton）[2] Vulnerable 0→1",
+          "hp": 85,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 12,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 4,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [],
+          "after": {
+            "block": 10,
+            "energy": 0,
+            "gold": 246,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 12,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 4,
+              "intent": "Buff",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 209,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "格挡 10→0，能量 0→3，外骨骼虫（Exoskeleton）[0] Vulnerable 2→1，外骨骼虫（Exoskeleton）[1] Strength 2→4，外骨骼虫（Exoskeleton）[2] Strength 2→4，外骨骼虫（Exoskeleton）[2] Vulnerable 1→0",
+          "hp": 85,
+          "board": {
+            "block": 10,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 12,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 4,
+                "intent": "Buff",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "ENRAGE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 246,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "Break",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                5,
+                4
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 12,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                5,
+                4
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 4,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "steps": [
+        {
+          "step": 210,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 1, target: Some(1) }",
+          "readable": "打击（StrikeIronclad）+1 → 外骨骼虫（Exoskeleton）[1]",
+          "actual": "Exoskeleton −9 HP，能量 3→2",
+          "hp": 85,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  5,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 12,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  5,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 4,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "Break",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [
+            [
+              "Exoskeleton",
+              12,
+              3,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 246,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Break",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                5,
+                4
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 3,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                5,
+                4
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 4,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 211,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(1) }",
+          "readable": "打击（StrikeIronclad） → 外骨骼虫（Exoskeleton）[1]",
+          "actual": "Exoskeleton −3 HP，能量 2→1",
+          "hp": 85,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  5,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 3,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  5,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 4,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Break",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [
+            [
+              "Exoskeleton",
+              3,
+              0,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 246,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "Break",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 27,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                5,
+                4
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 26,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                5,
+                4
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 4,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Exoskeleton\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "HardToKill",
+                  9
+                ],
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 212,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(2) }",
+          "readable": "破击（Break） → 外骨骼虫（Exoskeleton）[2]",
+          "actual": "Exoskeleton −4 HP，治疗 +6，转入 Rewards，HP 91",
+          "hp": 85,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 27,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  5,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 26,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  5,
+                  4
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 4,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Exoskeleton\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "HardToKill",
+                    9
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "Break",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ]
+            ],
+            "intents": [
+              [
+                "Exoskeleton",
+                0,
+                "MANDIBLE"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ],
+              [
+                "Exoskeleton",
+                0,
+                "SKITTER"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [
+            [
+              "Exoskeleton",
+              4,
+              0,
+              0,
+              "player",
+              "card:Break"
+            ],
+            [
+              "rep9d_hp",
+              85,
+              91,
+              0,
+              "heal",
+              "card:Break"
+            ]
+          ],
+          "after": {
+            "block": null,
+            "energy": null,
+            "gold": 246,
+            "hp": 91,
+            "max": 107,
+            "phase": "Rewards",
+            "powers": null,
+            "round": null
+          },
+          "hand_after": null,
+          "enemies_after": null
+        }
+      ]
+    }
+  ]
+}

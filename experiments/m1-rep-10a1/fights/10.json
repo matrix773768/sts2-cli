@@ -1,0 +1,2035 @@
+{
+  "encounter": "BYRDONIS_ELITE",
+  "room": "Elite",
+  "boss": 0,
+  "entry": {
+    "act": 1,
+    "floor": 10,
+    "hp": 50,
+    "max": 97,
+    "gold": 93,
+    "deck": [
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        1
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "Bash",
+        0
+      ],
+      [
+        "AscendersBane",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Peck",
+        0
+      ],
+      [
+        "UltimateStrike",
+        0
+      ],
+      [
+        "Spite",
+        0
+      ]
+    ],
+    "relics": [
+      [
+        "BurningBlood",
+        null
+      ],
+      [
+        "StoneHumidifier",
+        null
+      ],
+      [
+        "StrikeDummy",
+        null
+      ],
+      [
+        "OrnamentalFan",
+        null
+      ]
+    ],
+    "potions": [],
+    "slots": [],
+    "route": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        1,
+        10
+      ]
+    ],
+    "run_inventory": {
+      "gold": 93,
+      "potions": [],
+      "relics": [
+        [
+          "BurningBlood",
+          null
+        ],
+        [
+          "StoneHumidifier",
+          null
+        ],
+        [
+          "StrikeDummy",
+          null
+        ],
+        [
+          "OrnamentalFan",
+          null
+        ]
+      ],
+      "slots": []
+    }
+  },
+  "settled": {
+    "boss": 0,
+    "enc": "BYRDONIS_ELITE",
+    "entry": 50,
+    "floor": 10,
+    "hp": 17,
+    "potions": 0,
+    "room": "Elite",
+    "win": true
+  },
+  "turns": [
+    {
+      "round": 1,
+      "steps": [
+        {
+          "step": 85,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "啄击（Peck） → 多尼斯异鸟（Byrdonis）[0]",
+          "actual": "Byrdonis −6 HP，能量 3→2",
+          "hp": 50,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 90,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "SWOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "Byrdonis",
+              90,
+              88,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "Byrdonis",
+              88,
+              86,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "Byrdonis",
+              86,
+              84,
+              0,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 93,
+            "hp": 50,
+            "max": 97,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 84,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Byrdonis\")",
+              "max_hp": 90,
+              "powers": [
+                [
+                  "Territorial",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 86,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: Some(0) }",
+          "readable": "怨恨（Spite） → 多尼斯异鸟（Byrdonis）[0]",
+          "actual": "Byrdonis −5 HP",
+          "hp": 50,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 84,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "SWOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "Byrdonis",
+              84,
+              79,
+              0,
+              "player",
+              "card:Spite"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 93,
+            "hp": 50,
+            "max": 97,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 79,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Byrdonis\")",
+              "max_hp": 90,
+              "powers": [
+                [
+                  "Territorial",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 87,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 0→5，能量 2→1",
+          "hp": 50,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 79,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "SWOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 5,
+            "energy": 1,
+            "gold": 93,
+            "hp": 50,
+            "max": 97,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 79,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Byrdonis\")",
+              "max_hp": 90,
+              "powers": [
+                [
+                  "Territorial",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 88,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 5→10，能量 1→0",
+          "hp": 50,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 79,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "SWOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 10,
+            "energy": 0,
+            "gold": 93,
+            "hp": 50,
+            "max": 97,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 79,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Byrdonis\")",
+              "max_hp": 90,
+              "powers": [
+                [
+                  "Territorial",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 89,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −9 HP，格挡 10→0，能量 0→3，多尼斯异鸟（Byrdonis）[0] Strength 0→1",
+          "hp": 50,
+          "board": {
+            "block": 10,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 79,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "SWOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              50,
+              41,
+              0,
+              "hp_write",
+              "intent:Byrdonis:Attack"
+            ],
+            [
+              "player",
+              50,
+              41,
+              10,
+              "enemy:Byrdonis",
+              "intent:Byrdonis:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 93,
+            "hp": 41,
+            "max": 97,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                3
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 79,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Byrdonis\")",
+              "max_hp": 90,
+              "powers": [
+                [
+                  "Territorial",
+                  1
+                ],
+                [
+                  "Strength",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": [
+        {
+          "step": 90,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "痛击（Bash） → 多尼斯异鸟（Byrdonis）[0]",
+          "actual": "Byrdonis −8 HP，能量 3→1，多尼斯异鸟（Byrdonis）[0] Vulnerable 0→2",
+          "hp": 41,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  3
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 79,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "PECK"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "Byrdonis",
+              79,
+              71,
+              0,
+              "player",
+              "card:Bash"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 93,
+            "hp": 41,
+            "max": 97,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                3
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 71,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Byrdonis\")",
+              "max_hp": 90,
+              "powers": [
+                [
+                  "Territorial",
+                  1
+                ],
+                [
+                  "Strength",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 91,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "究极打击（UltimateStrike） → 多尼斯异鸟（Byrdonis）[0]",
+          "actual": "Byrdonis −25 HP，能量 1→0",
+          "hp": 41,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  3
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 71,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "PECK"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "Byrdonis",
+              71,
+              46,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 0,
+            "gold": 93,
+            "hp": 41,
+            "max": 97,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                3
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 46,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Byrdonis\")",
+              "max_hp": 90,
+              "powers": [
+                [
+                  "Territorial",
+                  1
+                ],
+                [
+                  "Strength",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 92,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −15 HP，能量 0→3，多尼斯异鸟（Byrdonis）[0] Strength 1→2，多尼斯异鸟（Byrdonis）[0] Vulnerable 2→1",
+          "hp": 41,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  3
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 46,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "PECK"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              41,
+              36,
+              0,
+              "hp_write",
+              "intent:Byrdonis:MultiAttack"
+            ],
+            [
+              "player",
+              41,
+              36,
+              0,
+              "enemy:Byrdonis",
+              "intent:Byrdonis:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              36,
+              31,
+              0,
+              "hp_write",
+              "intent:Byrdonis:MultiAttack"
+            ],
+            [
+              "player",
+              36,
+              31,
+              0,
+              "enemy:Byrdonis",
+              "intent:Byrdonis:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              31,
+              26,
+              0,
+              "hp_write",
+              "intent:Byrdonis:MultiAttack"
+            ],
+            [
+              "player",
+              31,
+              26,
+              0,
+              "enemy:Byrdonis",
+              "intent:Byrdonis:MultiAttack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 93,
+            "hp": 26,
+            "max": 97,
+            "phase": "Combat",
+            "powers": [],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                21,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 46,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Byrdonis\")",
+              "max_hp": 90,
+              "powers": [
+                [
+                  "Territorial",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "steps": [
+        {
+          "step": 93,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 多尼斯异鸟（Byrdonis）[0]",
+          "actual": "格挡 0→6，能量 3→2，多尼斯异鸟（Byrdonis）[0] Vulnerable 1→2",
+          "hp": 26,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  21,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 46,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "SWOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 2,
+            "gold": 93,
+            "hp": 26,
+            "max": 97,
+            "phase": "Combat",
+            "powers": [],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                21,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 46,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Byrdonis\")",
+              "max_hp": 90,
+              "powers": [
+                [
+                  "Territorial",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 94,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 3, target: Some(0) }",
+          "readable": "啄击（Peck） → 多尼斯异鸟（Byrdonis）[0]",
+          "actual": "Byrdonis −9 HP，能量 2→1",
+          "hp": 26,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  21,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 46,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "SWOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "Byrdonis",
+              46,
+              43,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "Byrdonis",
+              43,
+              40,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "Byrdonis",
+              40,
+              37,
+              0,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 1,
+            "gold": 93,
+            "hp": 26,
+            "max": 97,
+            "phase": "Combat",
+            "powers": [],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                21,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 37,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Byrdonis\")",
+              "max_hp": 90,
+              "powers": [
+                [
+                  "Territorial",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 95,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 多尼斯异鸟（Byrdonis）[0]",
+          "actual": "Byrdonis −13 HP，能量 1→0",
+          "hp": 26,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  21,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 37,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "SWOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "Byrdonis",
+              37,
+              24,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 0,
+            "gold": 93,
+            "hp": 26,
+            "max": 97,
+            "phase": "Combat",
+            "powers": [],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                21,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 24,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Byrdonis\")",
+              "max_hp": 90,
+              "powers": [
+                [
+                  "Territorial",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 96,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −15 HP，格挡 6→0，能量 0→3，多尼斯异鸟（Byrdonis）[0] Strength 2→3，多尼斯异鸟（Byrdonis）[0] Vulnerable 2→1",
+          "hp": 26,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  21,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 24,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "SWOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              26,
+              11,
+              0,
+              "hp_write",
+              "intent:Byrdonis:Attack"
+            ],
+            [
+              "player",
+              26,
+              11,
+              6,
+              "enemy:Byrdonis",
+              "intent:Byrdonis:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 93,
+            "hp": 11,
+            "max": 97,
+            "phase": "Combat",
+            "powers": [],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                3
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 24,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"Byrdonis\")",
+              "max_hp": 90,
+              "powers": [
+                [
+                  "Territorial",
+                  1
+                ],
+                [
+                  "Strength",
+                  3
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "steps": [
+        {
+          "step": 97,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "究极打击（UltimateStrike） → 多尼斯异鸟（Byrdonis）[0]",
+          "actual": "Byrdonis −24 HP，治疗 +6，转入 Rewards，HP 17",
+          "hp": 11,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  3
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 24,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"Byrdonis\")",
+                "max_hp": 90,
+                "powers": [
+                  [
+                    "Territorial",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    3
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Byrdonis",
+                0,
+                "PECK"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "Byrdonis",
+              24,
+              0,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ],
+            [
+              "rep9d_hp",
+              11,
+              17,
+              0,
+              "heal",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": null,
+            "energy": null,
+            "gold": 93,
+            "hp": 17,
+            "max": 97,
+            "phase": "Rewards",
+            "powers": null,
+            "round": null
+          },
+          "hand_after": null,
+          "enemies_after": null
+        }
+      ]
+    }
+  ]
+}

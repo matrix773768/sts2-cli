@@ -1,0 +1,1487 @@
+{
+  "encounter": "THIEVING_HOPPER_WEAK",
+  "room": "Weak",
+  "boss": 0,
+  "entry": {
+    "act": 2,
+    "floor": 21,
+    "hp": 91,
+    "max": 107,
+    "gold": 0,
+    "deck": [
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        1
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "AscendersBane",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Peck",
+        0
+      ],
+      [
+        "UltimateStrike",
+        0
+      ],
+      [
+        "StampedeCard",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Mangle",
+        0
+      ],
+      [
+        "Break",
+        0
+      ],
+      [
+        "FightMe",
+        0
+      ],
+      [
+        "Rampage",
+        0
+      ]
+    ],
+    "relics": [
+      [
+        "BurningBlood",
+        null
+      ],
+      [
+        "StoneHumidifier",
+        null
+      ],
+      [
+        "StrikeDummy",
+        null
+      ],
+      [
+        "OrnamentalFan",
+        null
+      ],
+      [
+        "CaptainsWheel",
+        null
+      ],
+      [
+        "Pantograph",
+        null
+      ],
+      [
+        "ArchaicTooth",
+        null
+      ],
+      [
+        "SparklingRouge",
+        null
+      ]
+    ],
+    "potions": [
+      "VulnerablePotion",
+      "BlockPotion"
+    ],
+    "slots": [
+      0,
+      1
+    ],
+    "route": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "run_inventory": {
+      "gold": 0,
+      "potions": [
+        "VulnerablePotion",
+        "BlockPotion"
+      ],
+      "relics": [
+        [
+          "BurningBlood",
+          null
+        ],
+        [
+          "StoneHumidifier",
+          null
+        ],
+        [
+          "StrikeDummy",
+          null
+        ],
+        [
+          "OrnamentalFan",
+          null
+        ],
+        [
+          "CaptainsWheel",
+          null
+        ],
+        [
+          "Pantograph",
+          null
+        ],
+        [
+          "ArchaicTooth",
+          null
+        ],
+        [
+          "SparklingRouge",
+          null
+        ]
+      ],
+      "slots": [
+        0,
+        1
+      ]
+    }
+  },
+  "settled": {
+    "boss": 0,
+    "enc": "THIEVING_HOPPER_WEAK",
+    "entry": 91,
+    "floor": 21,
+    "hp": 95,
+    "potions": 2,
+    "room": "Weak",
+    "win": true
+  },
+  "turns": [
+    {
+      "round": 1,
+      "steps": [
+        {
+          "step": 227,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "破击（Break） → 偷窃草蜢（ThievingHopper）[0]",
+          "actual": "ThievingHopper −20 HP，能量 3→2，偷窃草蜢（ThievingHopper）[0] Vulnerable 0→5",
+          "hp": 91,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 84,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ThievingHopper\")",
+                "max_hp": 84,
+                "powers": [
+                  [
+                    "EscapeArtist",
+                    5
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "Break",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ThievingHopper",
+                0,
+                "THIEVERY_MOVE"
+              ]
+            ],
+            "potions": [
+              "VulnerablePotion",
+              "BlockPotion"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "ThievingHopper",
+              84,
+              64,
+              0,
+              "player",
+              "card:Break"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 0,
+            "hp": 91,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 64,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ThievingHopper\")",
+              "max_hp": 84,
+              "powers": [
+                [
+                  "EscapeArtist",
+                  5
+                ],
+                [
+                  "Vulnerable",
+                  5
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 228,
+          "physical": 4,
+          "action": "DrinkPotion { potion_slot: 0, target: Some(0) }",
+          "readable": "使用 易伤药水（VulnerablePotion） → 目标 0",
+          "actual": "偷窃草蜢（ThievingHopper）[0] Vulnerable 5→8",
+          "hp": 91,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 64,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ThievingHopper\")",
+                "max_hp": 84,
+                "powers": [
+                  [
+                    "EscapeArtist",
+                    5
+                  ],
+                  [
+                    "Vulnerable",
+                    5
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ThievingHopper",
+                0,
+                "THIEVERY_MOVE"
+              ]
+            ],
+            "potions": [
+              "VulnerablePotion",
+              "BlockPotion"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 0,
+            "hp": 91,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 64,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ThievingHopper\")",
+              "max_hp": 84,
+              "powers": [
+                [
+                  "EscapeArtist",
+                  5
+                ],
+                [
+                  "Vulnerable",
+                  8
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 229,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: Some(0) }",
+          "readable": "究极打击（UltimateStrike） → 偷窃草蜢（ThievingHopper）[0]",
+          "actual": "ThievingHopper −25 HP，能量 2→1",
+          "hp": 91,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 64,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ThievingHopper\")",
+                "max_hp": 84,
+                "powers": [
+                  [
+                    "EscapeArtist",
+                    5
+                  ],
+                  [
+                    "Vulnerable",
+                    8
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ThievingHopper",
+                0,
+                "THIEVERY_MOVE"
+              ]
+            ],
+            "potions": [
+              "BlockPotion"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "ThievingHopper",
+              64,
+              39,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 0,
+            "hp": 91,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 39,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ThievingHopper\")",
+              "max_hp": 84,
+              "powers": [
+                [
+                  "EscapeArtist",
+                  5
+                ],
+                [
+                  "Vulnerable",
+                  8
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 230,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 0→5，能量 1→0",
+          "hp": 91,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 39,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ThievingHopper\")",
+                "max_hp": 84,
+                "powers": [
+                  [
+                    "EscapeArtist",
+                    5
+                  ],
+                  [
+                    "Vulnerable",
+                    8
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ThievingHopper",
+                0,
+                "THIEVERY_MOVE"
+              ]
+            ],
+            "potions": [
+              "BlockPotion"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 5,
+            "energy": 0,
+            "gold": 0,
+            "hp": 91,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 39,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ThievingHopper\")",
+              "max_hp": 84,
+              "powers": [
+                [
+                  "EscapeArtist",
+                  5
+                ],
+                [
+                  "Vulnerable",
+                  8
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 231,
+          "physical": 0,
+          "action": "DrinkPotion { potion_slot: 0, target: None }",
+          "readable": "使用 格挡药水（BlockPotion）",
+          "actual": "格挡 5→17",
+          "hp": 91,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 39,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ThievingHopper\")",
+                "max_hp": 84,
+                "powers": [
+                  [
+                    "EscapeArtist",
+                    5
+                  ],
+                  [
+                    "Vulnerable",
+                    8
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ThievingHopper",
+                0,
+                "THIEVERY_MOVE"
+              ]
+            ],
+            "potions": [
+              "BlockPotion"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 17,
+            "energy": 0,
+            "gold": 0,
+            "hp": 91,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 39,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ThievingHopper\")",
+              "max_hp": 84,
+              "powers": [
+                [
+                  "EscapeArtist",
+                  5
+                ],
+                [
+                  "Vulnerable",
+                  8
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 232,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −2 HP，格挡 17→0，能量 0→3，偷窃草蜢（ThievingHopper）[0] EscapeArtist 5→4，偷窃草蜢（ThievingHopper）[0] Vulnerable 8→7，偷窃草蜢（ThievingHopper）[0] Swipe 0→1",
+          "hp": 91,
+          "board": {
+            "block": 17,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 39,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ThievingHopper\")",
+                "max_hp": 84,
+                "powers": [
+                  [
+                    "EscapeArtist",
+                    5
+                  ],
+                  [
+                    "Vulnerable",
+                    8
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ThievingHopper",
+                0,
+                "THIEVERY_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              91,
+              89,
+              0,
+              "hp_write",
+              "intent:ThievingHopper:Attack"
+            ],
+            [
+              "player",
+              91,
+              89,
+              17,
+              "enemy:ThievingHopper",
+              "intent:ThievingHopper:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 0,
+            "hp": 89,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 39,
+              "intent": "Buff",
+              "kind": "MonsterId(\"ThievingHopper\")",
+              "max_hp": 84,
+              "powers": [
+                [
+                  "EscapeArtist",
+                  4
+                ],
+                [
+                  "Vulnerable",
+                  7
+                ],
+                [
+                  "Swipe",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": [
+        {
+          "step": 233,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "凌虐（Mangle） → 偷窃草蜢（ThievingHopper）[0]",
+          "actual": "ThievingHopper −30 HP，能量 3→0，偷窃草蜢（ThievingHopper）[0] Strength 0→-10，偷窃草蜢（ThievingHopper）[0] ManglePower 0→10",
+          "hp": 89,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 39,
+                "intent": "Buff",
+                "kind": "MonsterId(\"ThievingHopper\")",
+                "max_hp": 84,
+                "powers": [
+                  [
+                    "EscapeArtist",
+                    4
+                  ],
+                  [
+                    "Vulnerable",
+                    7
+                  ],
+                  [
+                    "Swipe",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ThievingHopper",
+                0,
+                "FLUTTER_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "ThievingHopper",
+              39,
+              9,
+              0,
+              "player",
+              "card:Mangle"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 0,
+            "gold": 0,
+            "hp": 89,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Buff",
+              "kind": "MonsterId(\"ThievingHopper\")",
+              "max_hp": 84,
+              "powers": [
+                [
+                  "EscapeArtist",
+                  4
+                ],
+                [
+                  "Vulnerable",
+                  7
+                ],
+                [
+                  "Swipe",
+                  1
+                ],
+                [
+                  "Strength",
+                  -10
+                ],
+                [
+                  "ManglePower",
+                  10
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 234,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "格挡 0→18，能量 0→3，Strength 0→1，Dexterity 0→1，偷窃草蜢（ThievingHopper）[0] EscapeArtist 4→3，偷窃草蜢（ThievingHopper）[0] Vulnerable 7→6，偷窃草蜢（ThievingHopper）[0] Strength -10→0，偷窃草蜢（ThievingHopper）[0] ManglePower 10→0，偷窃草蜢（ThievingHopper）[0] Flutter 0→5",
+          "hp": 89,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Buff",
+                "kind": "MonsterId(\"ThievingHopper\")",
+                "max_hp": 84,
+                "powers": [
+                  [
+                    "EscapeArtist",
+                    4
+                  ],
+                  [
+                    "Vulnerable",
+                    7
+                  ],
+                  [
+                    "Swipe",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    -10
+                  ],
+                  [
+                    "ManglePower",
+                    10
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ThievingHopper",
+                0,
+                "FLUTTER_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [],
+          "after": {
+            "block": 18,
+            "energy": 3,
+            "gold": 0,
+            "hp": 89,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                23,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ThievingHopper\")",
+              "max_hp": 84,
+              "powers": [
+                [
+                  "EscapeArtist",
+                  3
+                ],
+                [
+                  "Vulnerable",
+                  6
+                ],
+                [
+                  "Swipe",
+                  1
+                ],
+                [
+                  "Flutter",
+                  5
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "steps": [
+        {
+          "step": 235,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: Some(0) }",
+          "readable": "打击（StrikeIronclad）+1 → 偷窃草蜢（ThievingHopper）[0]",
+          "actual": "ThievingHopper −9 HP，治疗 +6，转入 Rewards，HP 95",
+          "hp": 89,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  23,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ThievingHopper\")",
+                "max_hp": 84,
+                "powers": [
+                  [
+                    "EscapeArtist",
+                    3
+                  ],
+                  [
+                    "Vulnerable",
+                    6
+                  ],
+                  [
+                    "Swipe",
+                    1
+                  ],
+                  [
+                    "Flutter",
+                    5
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ThievingHopper",
+                0,
+                "HAT_TRICK_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "ThievingHopper",
+              9,
+              0,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ],
+            [
+              "rep9d_hp",
+              89,
+              95,
+              0,
+              "heal",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": null,
+            "energy": null,
+            "gold": 0,
+            "hp": 95,
+            "max": 107,
+            "phase": "Rewards",
+            "powers": null,
+            "round": null
+          },
+          "hand_after": null,
+          "enemies_after": null
+        }
+      ]
+    }
+  ]
+}

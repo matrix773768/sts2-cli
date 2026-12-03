@@ -1,0 +1,5518 @@
+{
+  "encounter": "CEREMONIAL_BEAST_BOSS",
+  "room": "Boss",
+  "boss": 1,
+  "entry": {
+    "act": 1,
+    "floor": 16,
+    "hp": 107,
+    "max": 107,
+    "gold": 171,
+    "deck": [
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        1
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "Bash",
+        0
+      ],
+      [
+        "AscendersBane",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Peck",
+        0
+      ],
+      [
+        "UltimateStrike",
+        0
+      ],
+      [
+        "Spite",
+        0
+      ],
+      [
+        "StampedeCard",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ]
+    ],
+    "relics": [
+      [
+        "BurningBlood",
+        null
+      ],
+      [
+        "StoneHumidifier",
+        null
+      ],
+      [
+        "StrikeDummy",
+        null
+      ],
+      [
+        "OrnamentalFan",
+        null
+      ],
+      [
+        "CaptainsWheel",
+        null
+      ],
+      [
+        "Pantograph",
+        null
+      ]
+    ],
+    "potions": [],
+    "slots": [],
+    "route": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        3,
+        16
+      ]
+    ],
+    "run_inventory": {
+      "gold": 171,
+      "potions": [],
+      "relics": [
+        [
+          "BurningBlood",
+          null
+        ],
+        [
+          "StoneHumidifier",
+          null
+        ],
+        [
+          "StrikeDummy",
+          null
+        ],
+        [
+          "OrnamentalFan",
+          null
+        ],
+        [
+          "CaptainsWheel",
+          null
+        ],
+        [
+          "Pantograph",
+          null
+        ]
+      ],
+      "slots": []
+    }
+  },
+  "settled": {
+    "boss": 1,
+    "enc": "CEREMONIAL_BEAST_BOSS",
+    "entry": 107,
+    "floor": 16,
+    "hp": 67,
+    "potions": 0,
+    "room": "Boss",
+    "win": true
+  },
+  "turns": [
+    {
+      "round": 1,
+      "steps": [
+        {
+          "step": 153,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: None }",
+          "readable": "惊逃（StampedeCard）",
+          "actual": "能量 3→1，Stampede 0→1",
+          "hp": 107,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 262,
+                "intent": "Buff",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StampedeCard",
+                0,
+                2
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "STAMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 171,
+            "hp": 107,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 262,
+              "intent": "Buff",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 154,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "啄击（Peck） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −6 HP，能量 1→0",
+          "hp": 107,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 262,
+                "intent": "Buff",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "STAMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              262,
+              260,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "CeremonialBeast",
+              260,
+              258,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "CeremonialBeast",
+              258,
+              256,
+              0,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 0,
+            "gold": 171,
+            "hp": 107,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 256,
+              "intent": "Buff",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 155,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "CeremonialBeast −9 HP，能量 0→3，仪式兽（CeremonialBeast）[0] Plow 0→160",
+          "hp": 107,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 256,
+                "intent": "Buff",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "STAMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              256,
+              247,
+              0,
+              "player",
+              ""
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 171,
+            "hp": 107,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                20,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 247,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": [
+        {
+          "step": 156,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −9 HP，能量 3→2",
+          "hp": 107,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  20,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 247,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              247,
+              238,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 171,
+            "hp": 107,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                20,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 238,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 157,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 0→5，能量 2→1",
+          "hp": 107,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  20,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 238,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [],
+          "after": {
+            "block": 5,
+            "energy": 1,
+            "gold": 171,
+            "hp": 107,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                20,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 238,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 158,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "怨恨（Spite） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −5 HP",
+          "hp": 107,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  20,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 238,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              238,
+              233,
+              0,
+              "player",
+              "card:Spite"
+            ]
+          ],
+          "after": {
+            "block": 5,
+            "energy": 1,
+            "gold": 171,
+            "hp": 107,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                20,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 233,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 159,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −9 HP，格挡 5→9，能量 1→0",
+          "hp": 107,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  20,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 233,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              233,
+              224,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 9,
+            "energy": 0,
+            "gold": 171,
+            "hp": 107,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                20,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 224,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 160,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −11 HP，格挡 9→18，能量 0→3，仪式兽（CeremonialBeast）[0] Strength 0→2",
+          "hp": 107,
+          "board": {
+            "block": 9,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  20,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 224,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              107,
+              96,
+              0,
+              "hp_write",
+              "intent:CeremonialBeast:Attack"
+            ],
+            [
+              "player",
+              107,
+              96,
+              9,
+              "enemy:CeremonialBeast",
+              "intent:CeremonialBeast:Attack"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 3,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                22,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 224,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "steps": [
+        {
+          "step": 161,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "格挡 18→24，能量 3→2，仪式兽（CeremonialBeast）[0] Vulnerable 0→1",
+          "hp": 96,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  22,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 224,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [],
+          "after": {
+            "block": 24,
+            "energy": 2,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                22,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 224,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 162,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "究极打击（UltimateStrike） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −25 HP，能量 2→1",
+          "hp": 96,
+          "board": {
+            "block": 24,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  22,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 224,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              224,
+              199,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 24,
+            "energy": 1,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                22,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 199,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 163,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "打击（StrikeIronclad）+1 → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −18 HP，能量 1→0",
+          "hp": 96,
+          "board": {
+            "block": 24,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  22,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 199,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              199,
+              181,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 24,
+            "energy": 0,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                22,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 181,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 164,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "格挡 24→0，能量 0→3，仪式兽（CeremonialBeast）[0] Strength 2→4，仪式兽（CeremonialBeast）[0] Vulnerable 1→0",
+          "hp": 96,
+          "board": {
+            "block": 24,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  22,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 181,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "player",
+              96,
+              96,
+              22,
+              "enemy:CeremonialBeast",
+              "intent:CeremonialBeast:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                24,
+                1
+              ],
+              "block": 0,
+              "consecutive": 2,
+              "hp": 181,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ],
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "steps": [
+        {
+          "step": 165,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "格挡 0→6，能量 3→2，仪式兽（CeremonialBeast）[0] Vulnerable 0→1",
+          "hp": 96,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  24,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 2,
+                "hp": 181,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 2,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                24,
+                1
+              ],
+              "block": 0,
+              "consecutive": 2,
+              "hp": 181,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ],
+                [
+                  "Strength",
+                  4
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 166,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "格挡 6→12，能量 2→1，仪式兽（CeremonialBeast）[0] Vulnerable 1→2",
+          "hp": 96,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  24,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 2,
+                "hp": 181,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [],
+          "after": {
+            "block": 12,
+            "energy": 1,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                24,
+                1
+              ],
+              "block": 0,
+              "consecutive": 2,
+              "hp": 181,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ],
+                [
+                  "Strength",
+                  4
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 167,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "啄击（Peck） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −9 HP，能量 1→0",
+          "hp": 96,
+          "board": {
+            "block": 12,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  24,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 2,
+                "hp": 181,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              181,
+              178,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "CeremonialBeast",
+              178,
+              175,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "CeremonialBeast",
+              175,
+              172,
+              0,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 12,
+            "energy": 0,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                24,
+                1
+              ],
+              "block": 0,
+              "consecutive": 2,
+              "hp": 172,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ],
+                [
+                  "Strength",
+                  4
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 168,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "怨恨（Spite） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −7 HP",
+          "hp": 96,
+          "board": {
+            "block": 12,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  24,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 2,
+                "hp": 172,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              172,
+              165,
+              0,
+              "player",
+              "card:Spite"
+            ]
+          ],
+          "after": {
+            "block": 12,
+            "energy": 0,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                24,
+                1
+              ],
+              "block": 0,
+              "consecutive": 2,
+              "hp": 165,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Plow",
+                  160
+                ],
+                [
+                  "Strength",
+                  4
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 169,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "CeremonialBeast −18 HP，格挡 12→0，能量 0→3，仪式兽（CeremonialBeast）[0] Plow 160→0，仪式兽（CeremonialBeast）[0] Strength 4→0，仪式兽（CeremonialBeast）[0] Vulnerable 2→1",
+          "hp": 96,
+          "board": {
+            "block": 12,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  24,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 2,
+                "hp": 165,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Plow",
+                    160
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "PLOW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              165,
+              147,
+              0,
+              "player",
+              ""
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 147,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Stun",
+              "visible_intents": [
+                "Debuff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "steps": [
+        {
+          "step": 170,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "究极打击（UltimateStrike） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −25 HP，能量 3→2",
+          "hp": 96,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 147,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Stun",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "BEAST_CRY"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              147,
+              122,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 122,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Stun",
+              "visible_intents": [
+                "Debuff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 171,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −13 HP，能量 2→1",
+          "hp": 96,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 122,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Stun",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "BEAST_CRY"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              122,
+              109,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 109,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Stun",
+              "visible_intents": [
+                "Debuff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 172,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −13 HP，格挡 0→4，能量 1→0",
+          "hp": 96,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 109,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Stun",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "BEAST_CRY"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              109,
+              96,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 4,
+            "energy": 0,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 96,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Stun",
+              "visible_intents": [
+                "Debuff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 173,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "格挡 4→0，能量 0→3，Ringing 0→1，仪式兽（CeremonialBeast）[0] Vulnerable 1→0",
+          "hp": 96,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 96,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Stun",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "BEAST_CRY"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Ringing",
+                1
+              ]
+            ],
+            "round": 6
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                17,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 96,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "steps": [
+        {
+          "step": 174,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "格挡 0→6，能量 3→2，仪式兽（CeremonialBeast）[0] Vulnerable 0→1",
+          "hp": 96,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  17,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 96,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "STOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Ringing",
+                1
+              ]
+            ],
+            "round": 6,
+            "turn": 6
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 2,
+            "gold": 171,
+            "hp": 96,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Ringing",
+                1
+              ]
+            ],
+            "round": 6
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                17,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 96,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 175,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −11 HP，格挡 6→0，能量 2→3，Ringing 1→0，仪式兽（CeremonialBeast）[0] Vulnerable 1→0",
+          "hp": 96,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  17,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 96,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "STOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Ringing",
+                1
+              ]
+            ],
+            "round": 6,
+            "turn": 6
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              96,
+              85,
+              0,
+              "hp_write",
+              "intent:CeremonialBeast:Attack"
+            ],
+            [
+              "player",
+              96,
+              85,
+              6,
+              "enemy:CeremonialBeast",
+              "intent:CeremonialBeast:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 171,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 7
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 96,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "steps": [
+        {
+          "step": 176,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "格挡 0→6，能量 3→2，仪式兽（CeremonialBeast）[0] Vulnerable 0→1",
+          "hp": 85,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 96,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "CRUSH"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 7,
+            "turn": 7
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 2,
+            "gold": 171,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 7
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 96,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 177,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: Some(0) }",
+          "readable": "究极打击（UltimateStrike） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −25 HP，能量 2→1",
+          "hp": 85,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 96,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "CRUSH"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 7,
+            "turn": 7
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              96,
+              71,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 1,
+            "gold": 171,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 7
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 71,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 178,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "打击（StrikeIronclad）+1 → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −18 HP，能量 1→0",
+          "hp": 85,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 71,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "CRUSH"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 7,
+            "turn": 7
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              71,
+              53,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 0,
+            "gold": 171,
+            "hp": 85,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 7
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 53,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 179,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "CeremonialBeast −13 HP，玩家 −9 HP，格挡 6→0，能量 0→3，仪式兽（CeremonialBeast）[0] Vulnerable 1→0，仪式兽（CeremonialBeast）[0] Strength 0→4",
+          "hp": 85,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 53,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "CRUSH"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 7,
+            "turn": 7
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              53,
+              40,
+              0,
+              "player",
+              ""
+            ],
+            [
+              "rep9d_hp",
+              85,
+              76,
+              0,
+              "hp_write",
+              "intent:CeremonialBeast:Attack"
+            ],
+            [
+              "player",
+              85,
+              76,
+              10,
+              "enemy:CeremonialBeast",
+              "intent:CeremonialBeast:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 171,
+            "hp": 76,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 8
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 40,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "steps": [
+        {
+          "step": 180,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "啄击（Peck） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −6 HP，能量 3→2",
+          "hp": 76,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 40,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "BEAST_CRY"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 8,
+            "turn": 8
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              40,
+              38,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "CeremonialBeast",
+              38,
+              36,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "CeremonialBeast",
+              36,
+              34,
+              0,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 171,
+            "hp": 76,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 8
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 34,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 181,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 0→5，能量 2→1",
+          "hp": 76,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 34,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "BEAST_CRY"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 8,
+            "turn": 8
+          },
+          "writes": [],
+          "after": {
+            "block": 5,
+            "energy": 1,
+            "gold": 171,
+            "hp": 76,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 8
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 34,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 182,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −9 HP，能量 1→0",
+          "hp": 76,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 34,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "BEAST_CRY"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 8,
+            "turn": 8
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              34,
+              25,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 5,
+            "energy": 0,
+            "gold": 171,
+            "hp": 76,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 8
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Spite",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 25,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 183,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "怨恨（Spite） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −5 HP，格挡 5→9",
+          "hp": 76,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 25,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Spite",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "BEAST_CRY"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 8,
+            "turn": 8
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              25,
+              20,
+              0,
+              "player",
+              "card:Spite"
+            ]
+          ],
+          "after": {
+            "block": 9,
+            "energy": 0,
+            "gold": 171,
+            "hp": 76,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 8
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 20,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 184,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "格挡 9→0，能量 0→3，Ringing 0→1",
+          "hp": 76,
+          "board": {
+            "block": 9,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 20,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "BEAST_CRY"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 8,
+            "turn": 8
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 171,
+            "hp": 76,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Ringing",
+                1
+              ]
+            ],
+            "round": 9
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                21,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "steps": [
+        {
+          "step": 185,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "格挡 0→6，能量 3→2，仪式兽（CeremonialBeast）[0] Vulnerable 0→1",
+          "hp": 76,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  21,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "STOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Ringing",
+                1
+              ]
+            ],
+            "round": 9,
+            "turn": 9
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 2,
+            "gold": 171,
+            "hp": 76,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Ringing",
+                1
+              ]
+            ],
+            "round": 9
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                21,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Strength",
+                  4
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 186,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −15 HP，格挡 6→0，能量 2→3，Ringing 1→0，仪式兽（CeremonialBeast）[0] Vulnerable 1→0",
+          "hp": 76,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  21,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Strength",
+                    4
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "STOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Ringing",
+                1
+              ]
+            ],
+            "round": 9,
+            "turn": 9
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              76,
+              61,
+              0,
+              "hp_write",
+              "intent:CeremonialBeast:Attack"
+            ],
+            [
+              "player",
+              76,
+              61,
+              6,
+              "enemy:CeremonialBeast",
+              "intent:CeremonialBeast:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 171,
+            "hp": 61,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 10
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                23,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "steps": [
+        {
+          "step": 187,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "格挡 0→6，能量 3→2，仪式兽（CeremonialBeast）[0] Vulnerable 0→1",
+          "hp": 61,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  23,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "CRUSH"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 10,
+            "turn": 10
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 2,
+            "gold": 171,
+            "hp": 61,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 10
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                23,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Strength",
+                  4
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 188,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "痛击（Bash） → 仪式兽（CeremonialBeast）[0]",
+          "actual": "CeremonialBeast −12 HP，能量 2→0，仪式兽（CeremonialBeast）[0] Vulnerable 1→3",
+          "hp": 61,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  23,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Strength",
+                    4
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "CRUSH"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 10,
+            "turn": 10
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              20,
+              8,
+              0,
+              "player",
+              "card:Bash"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 0,
+            "gold": 171,
+            "hp": 61,
+            "max": 107,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 10
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                23,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 8,
+              "intent": "Attack",
+              "kind": "MonsterId(\"CeremonialBeast\")",
+              "max_hp": 262,
+              "powers": [
+                [
+                  "Strength",
+                  4
+                ],
+                [
+                  "Vulnerable",
+                  3
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 189,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "CeremonialBeast −8 HP，治疗 +6，转入 Rewards，HP 67",
+          "hp": 61,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  23,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 8,
+                "intent": "Attack",
+                "kind": "MonsterId(\"CeremonialBeast\")",
+                "max_hp": 262,
+                "powers": [
+                  [
+                    "Strength",
+                    4
+                  ],
+                  [
+                    "Vulnerable",
+                    3
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "CeremonialBeast",
+                0,
+                "CRUSH"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 10,
+            "turn": 10
+          },
+          "writes": [
+            [
+              "CeremonialBeast",
+              8,
+              0,
+              0,
+              "player",
+              ""
+            ],
+            [
+              "rep9d_hp",
+              61,
+              67,
+              0,
+              "heal",
+              ""
+            ]
+          ],
+          "after": {
+            "block": null,
+            "energy": null,
+            "gold": 171,
+            "hp": 67,
+            "max": 107,
+            "phase": "Rewards",
+            "powers": null,
+            "round": null
+          },
+          "hand_after": null,
+          "enemies_after": null
+        }
+      ]
+    }
+  ]
+}

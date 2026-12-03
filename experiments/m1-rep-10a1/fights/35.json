@@ -1,0 +1,5080 @@
+{
+  "encounter": "THE_LOST_AND_FORGOTTEN_NORMAL",
+  "room": "Normal",
+  "boss": 0,
+  "entry": {
+    "act": 3,
+    "floor": 35,
+    "hp": 111,
+    "max": 118,
+    "gold": 29,
+    "deck": [
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        1
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "AscendersBane",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Peck",
+        0
+      ],
+      [
+        "UltimateStrike",
+        0
+      ],
+      [
+        "StampedeCard",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Mangle",
+        0
+      ],
+      [
+        "Break",
+        0
+      ],
+      [
+        "FightMe",
+        0
+      ],
+      [
+        "InfernoCard",
+        1
+      ],
+      [
+        "SetupStrikeCard",
+        0
+      ],
+      [
+        "SetupStrikeCard",
+        0
+      ],
+      [
+        "MoltenFist",
+        0
+      ],
+      [
+        "CrimsonMantle",
+        0
+      ],
+      [
+        "HowlFromBeyond",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ]
+    ],
+    "relics": [
+      [
+        "BurningBlood",
+        null
+      ],
+      [
+        "StoneHumidifier",
+        null
+      ],
+      [
+        "StrikeDummy",
+        null
+      ],
+      [
+        "OrnamentalFan",
+        null
+      ],
+      [
+        "CaptainsWheel",
+        null
+      ],
+      [
+        "Pantograph",
+        null
+      ],
+      [
+        "ArchaicTooth",
+        null
+      ],
+      [
+        "SparklingRouge",
+        null
+      ],
+      [
+        "PetrifiedToad",
+        null
+      ],
+      [
+        "Chandelier",
+        null
+      ],
+      [
+        "LuckyFysh",
+        null
+      ],
+      [
+        "Crossbow",
+        null
+      ],
+      [
+        "FakeAnchor",
+        null
+      ],
+      [
+        "FakeSneckoEye",
+        null
+      ],
+      [
+        "FakeStrikeDummy",
+        null
+      ]
+    ],
+    "potions": [
+      "PotionShapedRock"
+    ],
+    "slots": [
+      0
+    ],
+    "route": [
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "run_inventory": {
+      "gold": 29,
+      "potions": [],
+      "relics": [
+        [
+          "BurningBlood",
+          null
+        ],
+        [
+          "StoneHumidifier",
+          null
+        ],
+        [
+          "StrikeDummy",
+          null
+        ],
+        [
+          "OrnamentalFan",
+          null
+        ],
+        [
+          "CaptainsWheel",
+          null
+        ],
+        [
+          "Pantograph",
+          null
+        ],
+        [
+          "ArchaicTooth",
+          null
+        ],
+        [
+          "SparklingRouge",
+          null
+        ],
+        [
+          "PetrifiedToad",
+          null
+        ],
+        [
+          "Chandelier",
+          null
+        ],
+        [
+          "LuckyFysh",
+          null
+        ],
+        [
+          "Crossbow",
+          null
+        ],
+        [
+          "FakeAnchor",
+          null
+        ],
+        [
+          "FakeSneckoEye",
+          null
+        ],
+        [
+          "FakeStrikeDummy",
+          null
+        ]
+      ],
+      "slots": []
+    }
+  },
+  "settled": {
+    "boss": 0,
+    "enc": "THE_LOST_AND_FORGOTTEN_NORMAL",
+    "entry": 111,
+    "floor": 35,
+    "hp": 98,
+    "potions": 1,
+    "room": "Normal",
+    "win": true
+  },
+  "turns": [
+    {
+      "round": 1,
+      "steps": [
+        {
+          "step": 425,
+          "physical": 9,
+          "action": "PlayCard { hand_idx: 5, target: None }",
+          "readable": "彼岸咆哮（HowlFromBeyond）",
+          "actual": "TheLost −18 HP，TheForgotten −18 HP",
+          "hp": 111,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 99,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 111,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "SetupStrikeCard",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                0
+              ],
+              [
+                "HowlFromBeyond",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [
+              "PotionShapedRock"
+            ],
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "TheLost",
+              99,
+              81,
+              0,
+              "player",
+              "card:HowlFromBeyond"
+            ],
+            [
+              "TheForgotten",
+              111,
+              93,
+              0,
+              "player",
+              "card:HowlFromBeyond"
+            ]
+          ],
+          "after": {
+            "block": 4,
+            "energy": 3,
+            "gold": 29,
+            "hp": 111,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "SetupStrikeCard",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              2
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 81,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 93,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 426,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "预备打击（SetupStrikeCard） → 失落之物（TheLost）[0]",
+          "actual": "TheLost −11 HP，能量 3→2，SetupStrike 0→3，Strength 0→3",
+          "hp": 111,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 81,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 93,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "SetupStrikeCard",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [
+              "PotionShapedRock"
+            ],
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "TheLost",
+              81,
+              70,
+              0,
+              "player",
+              "card:SetupStrikeCard"
+            ]
+          ],
+          "after": {
+            "block": 4,
+            "energy": 2,
+            "gold": 29,
+            "hp": 111,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              2
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 70,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 93,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 427,
+          "physical": 6,
+          "action": "PlayCard { hand_idx: 3, target: Some(1) }",
+          "readable": "究极打击（UltimateStrike） → 遗忘之物（TheForgotten）[1]",
+          "actual": "TheForgotten −21 HP，格挡 4→8",
+          "hp": 111,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 70,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 93,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [
+              "PotionShapedRock"
+            ],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "TheForgotten",
+              93,
+              72,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 8,
+            "energy": 2,
+            "gold": 29,
+            "hp": 111,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              2
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 70,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 72,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 428,
+          "physical": 5,
+          "action": "DrinkPotion { potion_slot: 0, target: Some(0) }",
+          "readable": "使用 药水形状的石头（PotionShapedRock） → 目标 0",
+          "actual": "TheLost −15 HP",
+          "hp": 111,
+          "board": {
+            "block": 8,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 70,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 72,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [
+              "PotionShapedRock"
+            ],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "TheLost",
+              70,
+              55,
+              0,
+              "player",
+              ""
+            ]
+          ],
+          "after": {
+            "block": 8,
+            "energy": 2,
+            "gold": 29,
+            "hp": 111,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              2
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 55,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 72,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 429,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 2, target: Some(1) }",
+          "readable": "打击（StrikeIronclad）+1 → 遗忘之物（TheForgotten）[1]",
+          "actual": "TheForgotten −16 HP，能量 2→1",
+          "hp": 111,
+          "board": {
+            "block": 8,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 55,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 72,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "TheForgotten",
+              72,
+              56,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 8,
+            "energy": 1,
+            "gold": 29,
+            "hp": 111,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 55,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 56,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 430,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 失落之物（TheLost）[0]",
+          "actual": "TheLost −13 HP，能量 1→0",
+          "hp": 111,
+          "board": {
+            "block": 8,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 55,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 56,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "TheLost",
+              55,
+              42,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 8,
+            "energy": 0,
+            "gold": 29,
+            "hp": 111,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 42,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 56,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 431,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "格挡 8→0，能量 0→3，SetupStrike 3→0，Strength 3→-2，Dexterity 0→-2，失落之物（TheLost）[0] Strength 0→2，遗忘之物（TheForgotten）[1] 格挡 0→8，遗忘之物（TheForgotten）[1] Dexterity 0→2",
+          "hp": 111,
+          "board": {
+            "block": 8,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 42,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 56,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 29,
+            "hp": 111,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -2
+              ],
+              [
+                "Dexterity",
+                -2
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "HowlFromBeyond",
+              0,
+              3
+            ],
+            [
+              "MoltenFist",
+              0,
+              1
+            ],
+            [
+              "StampedeCard",
+              0,
+              0
+            ],
+            [
+              "Peck",
+              0,
+              3
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "PommelStrike",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 42,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                17,
+                1
+              ],
+              "block": 8,
+              "consecutive": 1,
+              "hp": 56,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  2
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": [
+        {
+          "step": 432,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 2, target: None }",
+          "readable": "惊逃（StampedeCard）",
+          "actual": "Stampede 0→1",
+          "hp": 111,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 42,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  17,
+                  1
+                ],
+                "block": 8,
+                "consecutive": 1,
+                "hp": 56,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    2
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "HowlFromBeyond",
+                0,
+                3
+              ],
+              [
+                "MoltenFist",
+                0,
+                1
+              ],
+              [
+                "StampedeCard",
+                0,
+                0
+              ],
+              [
+                "Peck",
+                0,
+                3
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "PommelStrike",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "EYE_LASERS"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "DREAD"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -2
+              ],
+              [
+                "Dexterity",
+                -2
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 29,
+            "hp": 111,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -2
+              ],
+              [
+                "Dexterity",
+                -2
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "HowlFromBeyond",
+              0,
+              3
+            ],
+            [
+              "MoltenFist",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              3
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "PommelStrike",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 42,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                17,
+                1
+              ],
+              "block": 8,
+              "consecutive": 1,
+              "hp": 56,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  2
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 433,
+          "physical": 7,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "剑柄打击（PommelStrike） → 失落之物（TheLost）[0]",
+          "actual": "TheLost −11 HP，入手 凌虐（Mangle）",
+          "hp": 111,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 42,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  17,
+                  1
+                ],
+                "block": 8,
+                "consecutive": 1,
+                "hp": 56,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    2
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "HowlFromBeyond",
+                0,
+                3
+              ],
+              [
+                "MoltenFist",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                3
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "PommelStrike",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "EYE_LASERS"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "DREAD"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -2
+              ],
+              [
+                "Dexterity",
+                -2
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "TheLost",
+              42,
+              31,
+              0,
+              "player",
+              "card:PommelStrike"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 29,
+            "hp": 111,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -2
+              ],
+              [
+                "Dexterity",
+                -2
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "HowlFromBeyond",
+              0,
+              3
+            ],
+            [
+              "MoltenFist",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              3
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 31,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                17,
+                1
+              ],
+              "block": 8,
+              "consecutive": 1,
+              "hp": 56,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  2
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 434,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "熔融之拳（MoltenFist） → 失落之物（TheLost）[0]",
+          "actual": "TheLost −8 HP，能量 3→2",
+          "hp": 111,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 31,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  17,
+                  1
+                ],
+                "block": 8,
+                "consecutive": 1,
+                "hp": 56,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    2
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "HowlFromBeyond",
+                0,
+                3
+              ],
+              [
+                "MoltenFist",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                3
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "EYE_LASERS"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "DREAD"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -2
+              ],
+              [
+                "Dexterity",
+                -2
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "TheLost",
+              31,
+              23,
+              0,
+              "player",
+              "card:MoltenFist"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 29,
+            "hp": 111,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -2
+              ],
+              [
+                "Dexterity",
+                -2
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "HowlFromBeyond",
+              0,
+              3
+            ],
+            [
+              "Peck",
+              0,
+              3
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 23,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                17,
+                1
+              ],
+              "block": 8,
+              "consecutive": 1,
+              "hp": 56,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  2
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 435,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 失落之物（TheLost）[0]",
+          "actual": "TheLost −8 HP，格挡 0→4",
+          "hp": 111,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 23,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  17,
+                  1
+                ],
+                "block": 8,
+                "consecutive": 1,
+                "hp": 56,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    2
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "HowlFromBeyond",
+                0,
+                3
+              ],
+              [
+                "Peck",
+                0,
+                3
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "EYE_LASERS"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "DREAD"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -2
+              ],
+              [
+                "Dexterity",
+                -2
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "TheLost",
+              23,
+              15,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 4,
+            "energy": 2,
+            "gold": 29,
+            "hp": 111,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -2
+              ],
+              [
+                "Dexterity",
+                -2
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "HowlFromBeyond",
+              0,
+              3
+            ],
+            [
+              "Peck",
+              0,
+              3
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 15,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                17,
+                1
+              ],
+              "block": 8,
+              "consecutive": 1,
+              "hp": 56,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  2
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 436,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "TheForgotten −10 HP，玩家 −17 HP，格挡 4→18，能量 2→6，Strength -2→-1，Dexterity -2→-1，遗忘之物（TheForgotten）[1] 格挡 8→0",
+          "hp": 111,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 15,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  17,
+                  1
+                ],
+                "block": 8,
+                "consecutive": 1,
+                "hp": 56,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    2
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "HowlFromBeyond",
+                0,
+                3
+              ],
+              [
+                "Peck",
+                0,
+                3
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "EYE_LASERS"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "DREAD"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -2
+              ],
+              [
+                "Dexterity",
+                -2
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "TheForgotten",
+              56,
+              46,
+              8,
+              "player",
+              ""
+            ],
+            [
+              "rep9d_hp",
+              111,
+              108,
+              0,
+              "hp_write",
+              "intent:TheLost:MultiAttack"
+            ],
+            [
+              "player",
+              111,
+              108,
+              4,
+              "enemy:TheLost",
+              "intent:TheLost:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              108,
+              101,
+              0,
+              "hp_write",
+              "intent:TheLost:MultiAttack"
+            ],
+            [
+              "player",
+              108,
+              101,
+              0,
+              "enemy:TheLost",
+              "intent:TheLost:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              101,
+              94,
+              0,
+              "hp_write",
+              "intent:TheForgotten:Attack"
+            ],
+            [
+              "player",
+              101,
+              94,
+              0,
+              "enemy:TheForgotten",
+              "intent:TheForgotten:Attack"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 6,
+            "gold": 29,
+            "hp": 94,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "CrimsonMantle",
+              0,
+              1
+            ],
+            [
+              "Break",
+              0,
+              2
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              0
+            ],
+            [
+              "InfernoCard",
+              1,
+              1
+            ],
+            [
+              "PommelStrike",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 15,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 46,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "steps": [
+        {
+          "step": 437,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: None }",
+          "readable": "绯红披风（CrimsonMantle）",
+          "actual": "能量 6→5，CrimsonMantle 0→7",
+          "hp": 94,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 15,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 46,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 6,
+            "hand": [
+              [
+                "CrimsonMantle",
+                0,
+                1
+              ],
+              [
+                "Break",
+                0,
+                2
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                0
+              ],
+              [
+                "InfernoCard",
+                1,
+                1
+              ],
+              [
+                "PommelStrike",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [],
+          "after": {
+            "block": 18,
+            "energy": 5,
+            "gold": 29,
+            "hp": 94,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "Break",
+              0,
+              2
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              0
+            ],
+            [
+              "InfernoCard",
+              1,
+              1
+            ],
+            [
+              "PommelStrike",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 15,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 46,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 438,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: None }",
+          "readable": "狱火（InfernoCard）+1",
+          "actual": "能量 5→4，Inferno 0→9",
+          "hp": 94,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 15,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 46,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 5,
+            "hand": [
+              [
+                "Break",
+                0,
+                2
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                0
+              ],
+              [
+                "InfernoCard",
+                1,
+                1
+              ],
+              [
+                "PommelStrike",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [],
+          "after": {
+            "block": 18,
+            "energy": 4,
+            "gold": 29,
+            "hp": 94,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "Break",
+              0,
+              2
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              0
+            ],
+            [
+              "PommelStrike",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 15,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 46,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 439,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: Some(0) }",
+          "readable": "剑柄打击（PommelStrike） → 失落之物（TheLost）[0]",
+          "actual": "TheLost −12 HP，入手 挑衅（Taunt）",
+          "hp": 94,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 15,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 46,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 4,
+            "hand": [
+              [
+                "Break",
+                0,
+                2
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                0
+              ],
+              [
+                "PommelStrike",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "TheLost",
+              15,
+              3,
+              0,
+              "player",
+              "card:PommelStrike"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 4,
+            "gold": 29,
+            "hp": 94,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "Break",
+              0,
+              2
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              0
+            ],
+            [
+              "Taunt",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 3,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 46,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 440,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 0, target: Some(1) }",
+          "readable": "破击（Break） → 遗忘之物（TheForgotten）[1]",
+          "actual": "TheForgotten −19 HP，能量 4→2，遗忘之物（TheForgotten）[1] Vulnerable 0→5",
+          "hp": 94,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 3,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 46,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 4,
+            "hand": [
+              [
+                "Break",
+                0,
+                2
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                0
+              ],
+              [
+                "Taunt",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "TheForgotten",
+              46,
+              27,
+              0,
+              "player",
+              "card:Break"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 2,
+            "gold": 29,
+            "hp": 94,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              0
+            ],
+            [
+              "Taunt",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 3,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 27,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  5
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 441,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 失落之物（TheLost）[0]",
+          "actual": "格挡 18→23，能量 2→0，失落之物（TheLost）[0] Vulnerable 0→1",
+          "hp": 94,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 3,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 27,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    5
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                0
+              ],
+              [
+                "Taunt",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [],
+          "after": {
+            "block": 23,
+            "energy": 0,
+            "gold": 29,
+            "hp": 94,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 3,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 27,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  5
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 442,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 1, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 23→27",
+          "hp": 94,
+          "board": {
+            "block": 23,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 3,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 27,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    5
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [],
+          "after": {
+            "block": 27,
+            "energy": 0,
+            "gold": 29,
+            "hp": 94,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 3,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  1
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 27,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  5
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Debuff",
+                "Defend",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 443,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "TheLost −3 HP，TheForgotten −8 HP，玩家 −2 HP，格挡 27→7，能量 0→3，Strength -1→1，Dexterity -1→-3，失落之物（TheLost）[0] PossessStrength 1→0，失落之物（TheLost）[0] Strength 2→4，失落之物（TheLost）[0] Vulnerable 1→0，遗忘之物（TheForgotten）[1] Dexterity 2→4，遗忘之物（TheForgotten）[1] Vulnerable 5→4",
+          "hp": 94,
+          "board": {
+            "block": 27,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 3,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 27,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    5
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Debuff",
+                  "Defend",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "DEBILITATING_SMOG"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "MIASMA"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                -1
+              ],
+              [
+                "Dexterity",
+                -1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              94,
+              93,
+              0,
+              "hook",
+              ""
+            ],
+            [
+              "TheLost",
+              3,
+              0,
+              0,
+              "player",
+              ""
+            ],
+            [
+              "TheForgotten",
+              27,
+              27,
+              9,
+              "player",
+              ""
+            ],
+            [
+              "rep9d_hp",
+              93,
+              92,
+              0,
+              "hook",
+              ""
+            ],
+            [
+              "TheForgotten",
+              27,
+              19,
+              1,
+              "player",
+              ""
+            ]
+          ],
+          "after": {
+            "block": 7,
+            "energy": 3,
+            "gold": 29,
+            "hp": 92,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                -3
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              2
+            ],
+            [
+              "Taunt",
+              0,
+              2
+            ],
+            [
+              "SetupStrikeCard",
+              0,
+              1
+            ],
+            [
+              "SetupStrikeCard",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  0
+                ],
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 19,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  4
+                ],
+                [
+                  "Vulnerable",
+                  4
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "steps": [
+        {
+          "step": 444,
+          "physical": 5,
+          "action": "PlayCard { hand_idx: 5, target: Some(1) }",
+          "readable": "预备打击（SetupStrikeCard） → 遗忘之物（TheForgotten）[1]",
+          "actual": "TheForgotten −18 HP，Strength 1→4，SetupStrike 0→3",
+          "hp": 92,
+          "board": {
+            "block": 7,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    0
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 19,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    4
+                  ],
+                  [
+                    "Vulnerable",
+                    4
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                2
+              ],
+              [
+                "Taunt",
+                0,
+                2
+              ],
+              [
+                "SetupStrikeCard",
+                0,
+                1
+              ],
+              [
+                "SetupStrikeCard",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "EYE_LASERS"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "DREAD"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                -3
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "TheForgotten",
+              19,
+              1,
+              0,
+              "player",
+              "card:SetupStrikeCard"
+            ]
+          ],
+          "after": {
+            "block": 7,
+            "energy": 3,
+            "gold": 29,
+            "hp": 92,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                -3
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "SetupStrike",
+                3
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              2
+            ],
+            [
+              "Taunt",
+              0,
+              2
+            ],
+            [
+              "SetupStrikeCard",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TheLost\")",
+              "max_hp": 99,
+              "powers": [
+                [
+                  "PossessStrength",
+                  0
+                ],
+                [
+                  "Strength",
+                  4
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                19,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 1,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TheForgotten\")",
+              "max_hp": 111,
+              "powers": [
+                [
+                  "PossessSpeed",
+                  1
+                ],
+                [
+                  "Dexterity",
+                  4
+                ],
+                [
+                  "Vulnerable",
+                  4
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 445,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(1) }",
+          "readable": "打击（StrikeIronclad） → 遗忘之物（TheForgotten）[1]",
+          "actual": "TheForgotten −1 HP，治疗 +6，转入 Rewards，HP 98",
+          "hp": 92,
+          "board": {
+            "block": 7,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TheLost\")",
+                "max_hp": 99,
+                "powers": [
+                  [
+                    "PossessStrength",
+                    0
+                  ],
+                  [
+                    "Strength",
+                    4
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  19,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 1,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TheForgotten\")",
+                "max_hp": 111,
+                "powers": [
+                  [
+                    "PossessSpeed",
+                    1
+                  ],
+                  [
+                    "Dexterity",
+                    4
+                  ],
+                  [
+                    "Vulnerable",
+                    4
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                2
+              ],
+              [
+                "Taunt",
+                0,
+                2
+              ],
+              [
+                "SetupStrikeCard",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TheLost",
+                0,
+                "EYE_LASERS"
+              ],
+              [
+                "TheForgotten",
+                0,
+                "DREAD"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                -3
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "CrimsonMantle",
+                7
+              ],
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "SetupStrike",
+                3
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "TheForgotten",
+              1,
+              0,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ],
+            [
+              "rep9d_hp",
+              92,
+              98,
+              0,
+              "heal",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": null,
+            "energy": null,
+            "gold": 29,
+            "hp": 98,
+            "max": 118,
+            "phase": "Rewards",
+            "powers": null,
+            "round": null
+          },
+          "hand_after": null,
+          "enemies_after": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3032 @@
+{
+  "encounter": "TURRET_OPERATOR_WEAK",
+  "room": "Weak",
+  "boss": 0,
+  "entry": {
+    "act": 3,
+    "floor": 34,
+    "hp": 109,
+    "max": 118,
+    "gold": 1,
+    "deck": [
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        1
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "AscendersBane",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Peck",
+        0
+      ],
+      [
+        "UltimateStrike",
+        0
+      ],
+      [
+        "StampedeCard",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Mangle",
+        0
+      ],
+      [
+        "Break",
+        0
+      ],
+      [
+        "FightMe",
+        0
+      ],
+      [
+        "InfernoCard",
+        1
+      ],
+      [
+        "SetupStrikeCard",
+        0
+      ],
+      [
+        "SetupStrikeCard",
+        0
+      ],
+      [
+        "MoltenFist",
+        0
+      ],
+      [
+        "CrimsonMantle",
+        0
+      ],
+      [
+        "HowlFromBeyond",
+        0
+      ]
+    ],
+    "relics": [
+      [
+        "BurningBlood",
+        null
+      ],
+      [
+        "StoneHumidifier",
+        null
+      ],
+      [
+        "StrikeDummy",
+        null
+      ],
+      [
+        "OrnamentalFan",
+        null
+      ],
+      [
+        "CaptainsWheel",
+        null
+      ],
+      [
+        "Pantograph",
+        null
+      ],
+      [
+        "ArchaicTooth",
+        null
+      ],
+      [
+        "SparklingRouge",
+        null
+      ],
+      [
+        "PetrifiedToad",
+        null
+      ],
+      [
+        "Chandelier",
+        null
+      ],
+      [
+        "LuckyFysh",
+        null
+      ],
+      [
+        "Crossbow",
+        null
+      ],
+      [
+        "FakeAnchor",
+        null
+      ],
+      [
+        "FakeSneckoEye",
+        null
+      ],
+      [
+        "FakeStrikeDummy",
+        null
+      ]
+    ],
+    "potions": [
+      "EnergyPotion",
+      "PotionShapedRock"
+    ],
+    "slots": [
+      0,
+      1
+    ],
+    "route": [
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "run_inventory": {
+      "gold": 1,
+      "potions": [
+        "EnergyPotion"
+      ],
+      "relics": [
+        [
+          "BurningBlood",
+          null
+        ],
+        [
+          "StoneHumidifier",
+          null
+        ],
+        [
+          "StrikeDummy",
+          null
+        ],
+        [
+          "OrnamentalFan",
+          null
+        ],
+        [
+          "CaptainsWheel",
+          null
+        ],
+        [
+          "Pantograph",
+          null
+        ],
+        [
+          "ArchaicTooth",
+          null
+        ],
+        [
+          "SparklingRouge",
+          null
+        ],
+        [
+          "PetrifiedToad",
+          null
+        ],
+        [
+          "Chandelier",
+          null
+        ],
+        [
+          "LuckyFysh",
+          null
+        ],
+        [
+          "Crossbow",
+          null
+        ],
+        [
+          "FakeAnchor",
+          null
+        ],
+        [
+          "FakeSneckoEye",
+          null
+        ],
+        [
+          "FakeStrikeDummy",
+          null
+        ]
+      ],
+      "slots": [
+        0
+      ]
+    }
+  },
+  "settled": {
+    "boss": 0,
+    "enc": "TURRET_OPERATOR_WEAK",
+    "entry": 109,
+    "floor": 34,
+    "hp": 111,
+    "potions": 2,
+    "room": "Weak",
+    "win": true
+  },
+  "turns": [
+    {
+      "round": 1,
+      "steps": [
+        {
+          "step": 407,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 活体盾（LivingShield）[0]",
+          "actual": "格挡 4→10，能量 3→2，活体盾（LivingShield）[0] Vulnerable 0→1",
+          "hp": 109,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  6,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 65,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 25,
+                "consecutive": 0,
+                "hp": 51,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                3
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Uppercut",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_1"
+              ]
+            ],
+            "potions": [
+              "EnergyPotion",
+              "PotionShapedRock"
+            ],
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 10,
+            "energy": 2,
+            "gold": 1,
+            "hp": 109,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              3
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Uppercut",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                6,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 65,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 25,
+              "consecutive": 0,
+              "hp": 51,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 408,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "上勾拳（Uppercut） → 活体盾（LivingShield）[0]",
+          "actual": "LivingShield −19 HP，活体盾（LivingShield）[0] Vulnerable 1→2，活体盾（LivingShield）[0] Weak 0→1",
+          "hp": 109,
+          "board": {
+            "block": 10,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  6,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 65,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 25,
+                "consecutive": 0,
+                "hp": 51,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                3
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Uppercut",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_1"
+              ]
+            ],
+            "potions": [
+              "EnergyPotion",
+              "PotionShapedRock"
+            ],
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "LivingShield",
+              65,
+              46,
+              0,
+              "player",
+              "card:Uppercut"
+            ]
+          ],
+          "after": {
+            "block": 10,
+            "energy": 2,
+            "gold": 1,
+            "hp": 109,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              3
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 46,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ],
+                [
+                  "Weak",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 25,
+              "consecutive": 0,
+              "hp": 51,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 409,
+          "physical": 3,
+          "action": "DrinkPotion { potion_slot: 1, target: Some(0) }",
+          "readable": "使用 药水形状的石头（PotionShapedRock） → 目标 0",
+          "actual": "LivingShield −15 HP",
+          "hp": 109,
+          "board": {
+            "block": 10,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 46,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ],
+                  [
+                    "Weak",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 25,
+                "consecutive": 0,
+                "hp": 51,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                3
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_1"
+              ]
+            ],
+            "potions": [
+              "EnergyPotion",
+              "PotionShapedRock"
+            ],
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "LivingShield",
+              46,
+              31,
+              0,
+              "player",
+              ""
+            ]
+          ],
+          "after": {
+            "block": 10,
+            "energy": 2,
+            "gold": 1,
+            "hp": 109,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              3
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 31,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ],
+                [
+                  "Weak",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 25,
+              "consecutive": 0,
+              "hp": 51,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 410,
+          "physical": 2,
+          "action": "DrinkPotion { potion_slot: 0, target: None }",
+          "readable": "使用 能量药水（EnergyPotion）",
+          "actual": "能量 2→4",
+          "hp": 109,
+          "board": {
+            "block": 10,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 31,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ],
+                  [
+                    "Weak",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 25,
+                "consecutive": 0,
+                "hp": 51,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                3
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_1"
+              ]
+            ],
+            "potions": [
+              "EnergyPotion"
+            ],
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 10,
+            "energy": 4,
+            "gold": 1,
+            "hp": 109,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              3
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 31,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ],
+                [
+                  "Weak",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 25,
+              "consecutive": 0,
+              "hp": 51,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 411,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 1, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 10→15",
+          "hp": 109,
+          "board": {
+            "block": 10,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 31,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ],
+                  [
+                    "Weak",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 25,
+                "consecutive": 0,
+                "hp": 51,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 4,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                3
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_1"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 15,
+            "energy": 4,
+            "gold": 1,
+            "hp": 109,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              3
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 31,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ],
+                [
+                  "Weak",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 25,
+              "consecutive": 0,
+              "hp": 51,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 412,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 15→20，能量 4→3",
+          "hp": 109,
+          "board": {
+            "block": 15,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 31,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ],
+                  [
+                    "Weak",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 25,
+                "consecutive": 0,
+                "hp": 51,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 4,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                3
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_1"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 20,
+            "energy": 3,
+            "gold": 1,
+            "hp": 109,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              3
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 31,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ],
+                [
+                  "Weak",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 25,
+              "consecutive": 0,
+              "hp": 51,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 413,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 活体盾（LivingShield）[0]",
+          "actual": "LivingShield −15 HP，能量 3→0",
+          "hp": 109,
+          "board": {
+            "block": 20,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 31,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ],
+                  [
+                    "Weak",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 25,
+                "consecutive": 0,
+                "hp": 51,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                3
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_1"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "LivingShield",
+              31,
+              16,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 20,
+            "energy": 0,
+            "gold": 1,
+            "hp": 109,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 16,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ],
+                [
+                  "Weak",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 25,
+              "consecutive": 0,
+              "hp": 51,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 414,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −4 HP，格挡 20→0，能量 0→3，活体盾（LivingShield）[0] Vulnerable 2→1，活体盾（LivingShield）[0] Weak 1→0",
+          "hp": 109,
+          "board": {
+            "block": 20,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 16,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ],
+                  [
+                    "Weak",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 25,
+                "consecutive": 0,
+                "hp": 51,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_1"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "player",
+              109,
+              109,
+              4,
+              "enemy:LivingShield",
+              "intent:LivingShield:Attack"
+            ],
+            [
+              "player",
+              109,
+              109,
+              4,
+              "enemy:TurretOperator",
+              "intent:TurretOperator:MultiAttack"
+            ],
+            [
+              "player",
+              109,
+              109,
+              4,
+              "enemy:TurretOperator",
+              "intent:TurretOperator:MultiAttack"
+            ],
+            [
+              "player",
+              109,
+              109,
+              4,
+              "enemy:TurretOperator",
+              "intent:TurretOperator:MultiAttack"
+            ],
+            [
+              "player",
+              109,
+              109,
+              4,
+              "enemy:TurretOperator",
+              "intent:TurretOperator:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              109,
+              105,
+              0,
+              "hp_write",
+              "intent:TurretOperator:MultiAttack"
+            ],
+            [
+              "player",
+              109,
+              105,
+              0,
+              "enemy:TurretOperator",
+              "intent:TurretOperator:MultiAttack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 1,
+            "hp": 105,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "Peck",
+              0,
+              0
+            ],
+            [
+              "UltimateStrike",
+              0,
+              2
+            ],
+            [
+              "SetupStrikeCard",
+              0,
+              0
+            ],
+            [
+              "PommelStrike",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                6,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 16,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 25,
+              "consecutive": 1,
+              "hp": 51,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": [
+        {
+          "step": 415,
+          "physical": 8,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "预备打击（SetupStrikeCard） → 活体盾（LivingShield）[0]",
+          "actual": "LivingShield −16 HP，SetupStrike 0→3，Strength 0→3",
+          "hp": 105,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  6,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 16,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 25,
+                "consecutive": 1,
+                "hp": 51,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "Peck",
+                0,
+                0
+              ],
+              [
+                "UltimateStrike",
+                0,
+                2
+              ],
+              [
+                "SetupStrikeCard",
+                0,
+                0
+              ],
+              [
+                "PommelStrike",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_2"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "LivingShield",
+              16,
+              0,
+              0,
+              "player",
+              "card:SetupStrikeCard"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 1,
+            "hp": 105,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "Peck",
+              0,
+              0
+            ],
+            [
+              "UltimateStrike",
+              0,
+              2
+            ],
+            [
+              "PommelStrike",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                6,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 25,
+              "consecutive": 1,
+              "hp": 51,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 416,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(1) }",
+          "readable": "啄击（Peck） → 高塔炮手（TurretOperator）[1]",
+          "actual": "高塔炮手（TurretOperator）[1] 格挡 25→10",
+          "hp": 105,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  6,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 25,
+                "consecutive": 1,
+                "hp": 51,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "Peck",
+                0,
+                0
+              ],
+              [
+                "UltimateStrike",
+                0,
+                2
+              ],
+              [
+                "PommelStrike",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_2"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "TurretOperator",
+              51,
+              51,
+              5,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "TurretOperator",
+              51,
+              51,
+              5,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "TurretOperator",
+              51,
+              51,
+              5,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 1,
+            "hp": 105,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "UltimateStrike",
+              0,
+              2
+            ],
+            [
+              "PommelStrike",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                6,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 10,
+              "consecutive": 1,
+              "hp": 51,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 417,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(1) }",
+          "readable": "究极打击（UltimateStrike） → 高塔炮手（TurretOperator）[1]",
+          "actual": "TurretOperator −11 HP，格挡 0→4，能量 3→1，高塔炮手（TurretOperator）[1] 格挡 10→0",
+          "hp": 105,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  6,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 10,
+                "consecutive": 1,
+                "hp": 51,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "UltimateStrike",
+                0,
+                2
+              ],
+              [
+                "PommelStrike",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_2"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "TurretOperator",
+              51,
+              40,
+              10,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 4,
+            "energy": 1,
+            "gold": 1,
+            "hp": 105,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "PommelStrike",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                6,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 40,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 418,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(1) }",
+          "readable": "剑柄打击（PommelStrike） → 高塔炮手（TurretOperator）[1]",
+          "actual": "TurretOperator −16 HP，入手 彼岸咆哮（HowlFromBeyond）",
+          "hp": 105,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  6,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 40,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "PommelStrike",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_2"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "TurretOperator",
+              40,
+              24,
+              0,
+              "player",
+              "card:PommelStrike"
+            ]
+          ],
+          "after": {
+            "block": 4,
+            "energy": 1,
+            "gold": 1,
+            "hp": 105,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "HowlFromBeyond",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                6,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 24,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 419,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(1) }",
+          "readable": "打击（StrikeIronclad） → 高塔炮手（TurretOperator）[1]",
+          "actual": "TurretOperator −13 HP",
+          "hp": 105,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  6,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 24,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "HowlFromBeyond",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_2"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "TurretOperator",
+              24,
+              11,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 4,
+            "energy": 1,
+            "gold": 1,
+            "hp": 105,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              0
+            ],
+            [
+              "HowlFromBeyond",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                6,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LivingShield\")",
+              "max_hp": 65,
+              "powers": [
+                [
+                  "Rampart",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                5
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 11,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"TurretOperator\")",
+              "max_hp": 51,
+              "powers": [],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 420,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(1) }",
+          "readable": "打击（StrikeIronclad） → 高塔炮手（TurretOperator）[1]",
+          "actual": "TurretOperator −11 HP，治疗 +6，转入 Rewards，HP 111",
+          "hp": 105,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  6,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LivingShield\")",
+                "max_hp": 65,
+                "powers": [
+                  [
+                    "Rampart",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  5
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 11,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"TurretOperator\")",
+                "max_hp": 51,
+                "powers": [],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                0
+              ],
+              [
+                "HowlFromBeyond",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "LivingShield",
+                0,
+                "SHIELD_SLAM"
+              ],
+              [
+                "TurretOperator",
+                0,
+                "UNLOAD_MOVE_2"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Confused",
+                1
+              ],
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "TurretOperator",
+              11,
+              0,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ],
+            [
+              "rep9d_hp",
+              105,
+              111,
+              0,
+              "heal",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": null,
+            "energy": null,
+            "gold": 1,
+            "hp": 111,
+            "max": 118,
+            "phase": "Rewards",
+            "powers": null,
+            "round": null
+          },
+          "hand_after": null,
+          "enemies_after": null
+        }
+      ]
+    }
+  ]
+}

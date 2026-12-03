@@ -1,0 +1,4326 @@
+{
+  "encounter": "SLIMES_WEAK",
+  "room": "Weak",
+  "boss": 0,
+  "entry": {
+    "act": 1,
+    "floor": 1,
+    "hp": 64,
+    "max": 80,
+    "gold": 99,
+    "deck": [
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "Bash",
+        0
+      ],
+      [
+        "AscendersBane",
+        0
+      ]
+    ],
+    "relics": [
+      [
+        "BurningBlood",
+        null
+      ],
+      [
+        "StoneHumidifier",
+        null
+      ]
+    ],
+    "potions": [],
+    "slots": [],
+    "route": [
+      [
+        2,
+        1
+      ]
+    ],
+    "run_inventory": {
+      "gold": 99,
+      "potions": [],
+      "relics": [
+        [
+          "BurningBlood",
+          null
+        ],
+        [
+          "StoneHumidifier",
+          null
+        ]
+      ],
+      "slots": []
+    }
+  },
+  "settled": {
+    "boss": 0,
+    "enc": "SLIMES_WEAK",
+    "entry": 64,
+    "floor": 1,
+    "hp": 43,
+    "potions": 0,
+    "room": "Weak",
+    "win": true
+  },
+  "turns": [
+    {
+      "round": 1,
+      "steps": [
+        {
+          "step": 3,
+          "physical": 9,
+          "action": "PlayCard { hand_idx: 4, target: Some(1) }",
+          "readable": "痛击（Bash） → 树枝史莱姆（中）（TwigSlimeM）[1]",
+          "actual": "TwigSlimeM −8 HP，能量 3→1，树枝史莱姆（中）（TwigSlimeM）[1] Vulnerable 0→2",
+          "hp": 64,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 12,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 28,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 15,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "TwigSlimeM",
+              28,
+              20,
+              0,
+              "player",
+              "card:Bash"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 99,
+            "hp": 64,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 12,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 20,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "StatusCard"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 15,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "physical": 5,
+          "action": "PlayCard { hand_idx: 3, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 树枝史莱姆（小）（TwigSlimeS）[0]",
+          "actual": "TwigSlimeS −6 HP，能量 1→0",
+          "hp": 64,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 12,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 20,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 15,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "TwigSlimeS",
+              12,
+              6,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 0,
+            "gold": 99,
+            "hp": 64,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 6,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 20,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "StatusCard"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 15,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −9 HP，能量 0→3，树枝史莱姆（中）（TwigSlimeM）[1] Vulnerable 2→1",
+          "hp": 64,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 6,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 20,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 15,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              64,
+              59,
+              0,
+              "hp_write",
+              "intent:TwigSlimeS:Attack"
+            ],
+            [
+              "player",
+              64,
+              59,
+              0,
+              "enemy:TwigSlimeS",
+              "intent:TwigSlimeS:Attack"
+            ],
+            [
+              "rep9d_hp",
+              59,
+              55,
+              0,
+              "hp_write",
+              "intent:LeafSlimeS:Attack"
+            ],
+            [
+              "player",
+              59,
+              55,
+              0,
+              "enemy:LeafSlimeS",
+              "intent:LeafSlimeS:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 99,
+            "hp": 55,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 6,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                12,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "StatusCard",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 15,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": [
+        {
+          "step": 6,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 树枝史莱姆（小）（TwigSlimeS）[0]",
+          "actual": "TwigSlimeS −6 HP，能量 3→2",
+          "hp": 55,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 6,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  12,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "StatusCard",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 15,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "CLUMP_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "GOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "TwigSlimeS",
+              6,
+              0,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 99,
+            "hp": 55,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                12,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "StatusCard",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 15,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "physical": 5,
+          "action": "PlayCard { hand_idx: 3, target: Some(2) }",
+          "readable": "打击（StrikeIronclad） → 树叶史莱姆（小）（LeafSlimeS）[2]",
+          "actual": "LeafSlimeS −6 HP，能量 2→1",
+          "hp": 55,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  12,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "StatusCard",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 15,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "CLUMP_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "GOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "LeafSlimeS",
+              15,
+              9,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 99,
+            "hp": 55,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                12,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "StatusCard",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 0→5，能量 1→0",
+          "hp": 55,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  12,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "StatusCard",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "CLUMP_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "GOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [],
+          "after": {
+            "block": 5,
+            "energy": 0,
+            "gold": 99,
+            "hp": 55,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                12,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "StatusCard",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −7 HP，格挡 5→0，能量 0→3，树枝史莱姆（中）（TwigSlimeM）[1] Vulnerable 1→0",
+          "hp": 55,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  12,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "StatusCard",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "CLUMP_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "GOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              55,
+              48,
+              0,
+              "hp_write",
+              "intent:TwigSlimeM:Attack"
+            ],
+            [
+              "player",
+              55,
+              48,
+              5,
+              "enemy:TwigSlimeM",
+              "intent:TwigSlimeM:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 99,
+            "hp": 48,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "Slimed",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                12,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "StatusCard",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "steps": [
+        {
+          "step": 10,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 0→5，能量 3→2",
+          "hp": 48,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  12,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "StatusCard",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "Slimed",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "CLUMP_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [],
+          "after": {
+            "block": 5,
+            "energy": 2,
+            "gold": 99,
+            "hp": 48,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "Slimed",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                12,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "StatusCard",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 11,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 1, target: None }",
+          "readable": "黏液（Slimed）",
+          "actual": "能量 2→1，入手 防御（DefendIronclad）",
+          "hp": 48,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  12,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "StatusCard",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "Slimed",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "CLUMP_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [],
+          "after": {
+            "block": 5,
+            "energy": 1,
+            "gold": 99,
+            "hp": 48,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                12,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "StatusCard",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 12,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(1) }",
+          "readable": "打击（StrikeIronclad） → 树枝史莱姆（中）（TwigSlimeM）[1]",
+          "actual": "TwigSlimeM −6 HP，能量 1→0",
+          "hp": 48,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  12,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "StatusCard",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "CLUMP_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "TwigSlimeM",
+              20,
+              14,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 5,
+            "energy": 0,
+            "gold": 99,
+            "hp": 48,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                12,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 14,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "StatusCard",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 13,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −11 HP，格挡 5→0，能量 0→3",
+          "hp": 48,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  12,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 14,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "StatusCard",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "CLUMP_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              48,
+              41,
+              0,
+              "hp_write",
+              "intent:TwigSlimeM:Attack"
+            ],
+            [
+              "player",
+              48,
+              41,
+              5,
+              "enemy:TwigSlimeM",
+              "intent:TwigSlimeM:Attack"
+            ],
+            [
+              "rep9d_hp",
+              41,
+              37,
+              0,
+              "hp_write",
+              "intent:LeafSlimeS:Attack"
+            ],
+            [
+              "player",
+              41,
+              37,
+              0,
+              "enemy:LeafSlimeS",
+              "intent:LeafSlimeS:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 99,
+            "hp": 37,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 14,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "steps": [
+        {
+          "step": 14,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 2, target: Some(1) }",
+          "readable": "痛击（Bash） → 树枝史莱姆（中）（TwigSlimeM）[1]",
+          "actual": "TwigSlimeM −8 HP，能量 3→1，树枝史莱姆（中）（TwigSlimeM）[1] Vulnerable 0→2",
+          "hp": 37,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 14,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "GOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "TwigSlimeM",
+              14,
+              6,
+              0,
+              "player",
+              "card:Bash"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 99,
+            "hp": 37,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 6,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 15,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 3, target: Some(1) }",
+          "readable": "打击（StrikeIronclad） → 树枝史莱姆（中）（TwigSlimeM）[1]",
+          "actual": "TwigSlimeM −6 HP，能量 1→0",
+          "hp": 37,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 6,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "GOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "TwigSlimeM",
+              6,
+              0,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 0,
+            "gold": 99,
+            "hp": 37,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 16,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "能量 0→3，树枝史莱姆（中）（TwigSlimeM）[1] Vulnerable 2→1",
+          "hp": 37,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "GOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 99,
+            "hp": 37,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "Slimed",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "StatusCard",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "steps": [
+        {
+          "step": 17,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: None }",
+          "readable": "黏液（Slimed）",
+          "actual": "能量 3→2，入手 打击（StrikeIronclad）",
+          "hp": 37,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "StatusCard",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Slimed",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 99,
+            "hp": 37,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "StatusCard",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 18,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: Some(2) }",
+          "readable": "打击（StrikeIronclad） → 树叶史莱姆（小）（LeafSlimeS）[2]",
+          "actual": "LeafSlimeS −6 HP，能量 2→1",
+          "hp": 37,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "StatusCard",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [
+            [
+              "LeafSlimeS",
+              9,
+              3,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 99,
+            "hp": 37,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 3,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "StatusCard",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 19,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 0→5，能量 1→0",
+          "hp": 37,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 3,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "StatusCard",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [],
+          "after": {
+            "block": 5,
+            "energy": 0,
+            "gold": 99,
+            "hp": 37,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            },
+            {
+              "attack": [
+                4,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 3,
+              "intent": "Attack",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "StatusCard",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 20,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "格挡 5→0，能量 0→3，树枝史莱姆（中）（TwigSlimeM）[1] Vulnerable 1→0",
+          "hp": 37,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": [
+                  4,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 3,
+                "intent": "Attack",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "StatusCard",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [
+            [
+              "player",
+              37,
+              37,
+              4,
+              "enemy:LeafSlimeS",
+              "intent:LeafSlimeS:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 99,
+            "hp": 37,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 6
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Slimed",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 3,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "steps": [
+        {
+          "step": 21,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: None }",
+          "readable": "黏液（Slimed）",
+          "actual": "能量 3→2，入手 防御（DefendIronclad）",
+          "hp": 37,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 3,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Slimed",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "GOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 6,
+            "turn": 6
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 99,
+            "hp": 37,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 6
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 3,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 22,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 0→5，能量 2→1",
+          "hp": 37,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 3,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "GOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 6,
+            "turn": 6
+          },
+          "writes": [],
+          "after": {
+            "block": 5,
+            "energy": 1,
+            "gold": 99,
+            "hp": 37,
+            "max": 80,
+            "phase": "Combat",
+            "powers": [],
+            "round": 6
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                5,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"TwigSlimeS\")",
+              "max_hp": 12,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"TwigSlimeM\")",
+              "max_hp": 28,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 3,
+              "intent": "StatusCard",
+              "kind": "MonsterId(\"LeafSlimeS\")",
+              "max_hp": 15,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "StatusCard"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 23,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(2) }",
+          "readable": "打击（StrikeIronclad） → 树叶史莱姆（小）（LeafSlimeS）[2]",
+          "actual": "LeafSlimeS −3 HP，治疗 +6，转入 Rewards，HP 43",
+          "hp": 37,
+          "board": {
+            "block": 5,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  5,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"TwigSlimeS\")",
+                "max_hp": 12,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"TwigSlimeM\")",
+                "max_hp": 28,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 3,
+                "intent": "StatusCard",
+                "kind": "MonsterId(\"LeafSlimeS\")",
+                "max_hp": 15,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "StatusCard"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "TwigSlimeS",
+                0,
+                "BUTT"
+              ],
+              [
+                "TwigSlimeM",
+                0,
+                "STICKY_SHOT"
+              ],
+              [
+                "LeafSlimeS",
+                0,
+                "GOOP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 6,
+            "turn": 6
+          },
+          "writes": [
+            [
+              "LeafSlimeS",
+              3,
+              0,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ],
+            [
+              "rep9d_hp",
+              37,
+              43,
+              0,
+              "heal",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": null,
+            "energy": null,
+            "gold": 99,
+            "hp": 43,
+            "max": 80,
+            "phase": "Rewards",
+            "powers": null,
+            "round": null
+          },
+          "hand_after": null,
+          "enemies_after": null
+        }
+      ]
+    }
+  ]
+}

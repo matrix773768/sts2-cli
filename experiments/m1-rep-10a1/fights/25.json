@@ -1,0 +1,5041 @@
+{
+  "encounter": "DECIMILLIPEDE_ELITE",
+  "room": "Elite",
+  "boss": 0,
+  "entry": {
+    "act": 2,
+    "floor": 25,
+    "hp": 112,
+    "max": 112,
+    "gold": 59,
+    "deck": [
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        1
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "AscendersBane",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Peck",
+        0
+      ],
+      [
+        "UltimateStrike",
+        0
+      ],
+      [
+        "StampedeCard",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Mangle",
+        0
+      ],
+      [
+        "Break",
+        0
+      ],
+      [
+        "FightMe",
+        0
+      ],
+      [
+        "InfernoCard",
+        1
+      ]
+    ],
+    "relics": [
+      [
+        "BurningBlood",
+        null
+      ],
+      [
+        "StoneHumidifier",
+        null
+      ],
+      [
+        "StrikeDummy",
+        null
+      ],
+      [
+        "OrnamentalFan",
+        null
+      ],
+      [
+        "CaptainsWheel",
+        null
+      ],
+      [
+        "Pantograph",
+        null
+      ],
+      [
+        "ArchaicTooth",
+        null
+      ],
+      [
+        "SparklingRouge",
+        null
+      ],
+      [
+        "PetrifiedToad",
+        null
+      ]
+    ],
+    "potions": [
+      "PotionShapedRock"
+    ],
+    "slots": [
+      0
+    ],
+    "route": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        9
+      ]
+    ],
+    "run_inventory": {
+      "gold": 59,
+      "potions": [],
+      "relics": [
+        [
+          "BurningBlood",
+          null
+        ],
+        [
+          "StoneHumidifier",
+          null
+        ],
+        [
+          "StrikeDummy",
+          null
+        ],
+        [
+          "OrnamentalFan",
+          null
+        ],
+        [
+          "CaptainsWheel",
+          null
+        ],
+        [
+          "Pantograph",
+          null
+        ],
+        [
+          "ArchaicTooth",
+          null
+        ],
+        [
+          "SparklingRouge",
+          null
+        ],
+        [
+          "PetrifiedToad",
+          null
+        ]
+      ],
+      "slots": []
+    }
+  },
+  "settled": {
+    "boss": 0,
+    "enc": "DECIMILLIPEDE_ELITE",
+    "entry": 112,
+    "floor": 25,
+    "hp": 67,
+    "potions": 1,
+    "room": "Elite",
+    "win": true
+  },
+  "turns": [
+    {
+      "round": 1,
+      "steps": [
+        {
+          "step": 266,
+          "physical": 13,
+          "action": "PlayCard { hand_idx: 4, target: Some(1) }",
+          "readable": "与我一战！（FightMe） → DecimillipedeSegmentMiddle[1]",
+          "actual": "DecimillipedeSegmentMiddle −10 HP，能量 3→1，Strength 0→3，DecimillipedeSegmentMiddle[1] Strength 0→1",
+          "hp": 112,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 46,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 52,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  6,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 50,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "FightMe",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "CONSTRICT"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "WRITHE"
+              ]
+            ],
+            "potions": [
+              "PotionShapedRock"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "DecimillipedeSegmentMiddle",
+              52,
+              47,
+              0,
+              "player",
+              "card:FightMe"
+            ],
+            [
+              "DecimillipedeSegmentMiddle",
+              47,
+              42,
+              0,
+              "player",
+              "card:FightMe"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 59,
+            "hp": 112,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 46,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                10,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 42,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                6,
+                2
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 50,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 267,
+          "physical": 14,
+          "action": "DrinkPotion { potion_slot: 0, target: Some(2) }",
+          "readable": "使用 药水形状的石头（PotionShapedRock） → 目标 2",
+          "actual": "DecimillipedeSegmentBack −15 HP",
+          "hp": 112,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 46,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  10,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 42,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  6,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 50,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "CONSTRICT"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "WRITHE"
+              ]
+            ],
+            "potions": [
+              "PotionShapedRock"
+            ],
+            "powers": [
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "DecimillipedeSegmentBack",
+              50,
+              35,
+              0,
+              "player",
+              ""
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 59,
+            "hp": 112,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 46,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                10,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 42,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                6,
+                2
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 35,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 268,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "究极打击（UltimateStrike） → DecimillipedeSegmentFront[0]",
+          "actual": "DecimillipedeSegmentFront −20 HP，能量 1→0",
+          "hp": 112,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 46,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  10,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 42,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  6,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 35,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "CONSTRICT"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "WRITHE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "DecimillipedeSegmentFront",
+              46,
+              26,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 0,
+            "gold": 59,
+            "hp": 112,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 26,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                10,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 42,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                6,
+                2
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 35,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 269,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −29 HP，能量 0→3，Weak 0→1，DecimillipedeSegmentFront[0] Strength 0→2",
+          "hp": 112,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 26,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  10,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 42,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  6,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 35,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "CONSTRICT"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "WRITHE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              112,
+              105,
+              0,
+              "hp_write",
+              "intent:DecimillipedeSegmentFront:Attack"
+            ],
+            [
+              "player",
+              112,
+              105,
+              0,
+              "enemy:DecimillipedeSegmentFront",
+              "intent:DecimillipedeSegmentFront:Attack"
+            ],
+            [
+              "rep9d_hp",
+              105,
+              95,
+              0,
+              "hp_write",
+              "intent:DecimillipedeSegmentMiddle:Attack"
+            ],
+            [
+              "player",
+              105,
+              95,
+              0,
+              "enemy:DecimillipedeSegmentMiddle",
+              "intent:DecimillipedeSegmentMiddle:Attack"
+            ],
+            [
+              "rep9d_hp",
+              95,
+              89,
+              0,
+              "hp_write",
+              "intent:DecimillipedeSegmentBack:MultiAttack"
+            ],
+            [
+              "player",
+              95,
+              89,
+              0,
+              "enemy:DecimillipedeSegmentBack",
+              "intent:DecimillipedeSegmentBack:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              89,
+              83,
+              0,
+              "hp_write",
+              "intent:DecimillipedeSegmentBack:MultiAttack"
+            ],
+            [
+              "player",
+              89,
+              83,
+              0,
+              "enemy:DecimillipedeSegmentBack",
+              "intent:DecimillipedeSegmentBack:MultiAttack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 59,
+            "hp": 83,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                3
+              ],
+              [
+                "Weak",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "InfernoCard",
+              1,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "Break",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                8,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 26,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                8,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 42,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 35,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": [
+        {
+          "step": 270,
+          "physical": 8,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "破击（Break） → DecimillipedeSegmentFront[0]",
+          "actual": "DecimillipedeSegmentFront −17 HP，能量 3→2，DecimillipedeSegmentFront[0] Vulnerable 0→5",
+          "hp": 83,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  8,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 26,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  8,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 42,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 35,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "InfernoCard",
+                1,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "Break",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "WRITHE"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "CONSTRICT"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                3
+              ],
+              [
+                "Weak",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "DecimillipedeSegmentFront",
+              26,
+              9,
+              0,
+              "player",
+              "card:Break"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 59,
+            "hp": 83,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                3
+              ],
+              [
+                "Weak",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "InfernoCard",
+              1,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                8,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  5
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                8,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 42,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 35,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 271,
+          "physical": 7,
+          "action": "PlayCard { hand_idx: 3, target: Some(2) }",
+          "readable": "挑衅（Taunt） → DecimillipedeSegmentBack[2]",
+          "actual": "格挡 0→6，能量 2→1，DecimillipedeSegmentBack[2] Vulnerable 0→1",
+          "hp": 83,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  8,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    5
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  8,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 42,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 35,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "InfernoCard",
+                1,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "WRITHE"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "CONSTRICT"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                3
+              ],
+              [
+                "Weak",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 1,
+            "gold": 59,
+            "hp": 83,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                3
+              ],
+              [
+                "Weak",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "InfernoCard",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                8,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  5
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                8,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 42,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 35,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 272,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "打击（StrikeIronclad）+1 → DecimillipedeSegmentFront[0]",
+          "actual": "DecimillipedeSegmentFront −9 HP，能量 1→0，DecimillipedeSegmentFront[0] Strength 2→0，DecimillipedeSegmentFront[0] Vulnerable 5→0",
+          "hp": 83,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  8,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    5
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  8,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 42,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 35,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "InfernoCard",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "WRITHE"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "CONSTRICT"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                3
+              ],
+              [
+                "Weak",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "DecimillipedeSegmentFront",
+              9,
+              0,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 0,
+            "gold": 59,
+            "hp": 83,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                3
+              ],
+              [
+                "Weak",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "InfernoCard",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": null,
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": []
+            },
+            {
+              "attack": [
+                8,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 42,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 35,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 273,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −11 HP，格挡 6→18，能量 0→3，Strength 3→4，Dexterity 0→1，DecimillipedeSegmentMiddle[1] Strength 1→3，DecimillipedeSegmentBack[2] Vulnerable 1→0",
+          "hp": 83,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": null,
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": []
+              },
+              {
+                "attack": [
+                  8,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 42,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 35,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "InfernoCard",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "DEAD"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "CONSTRICT"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                3
+              ],
+              [
+                "Weak",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              83,
+              81,
+              0,
+              "hp_write",
+              "intent:DecimillipedeSegmentMiddle:Attack"
+            ],
+            [
+              "player",
+              83,
+              81,
+              6,
+              "enemy:DecimillipedeSegmentMiddle",
+              "intent:DecimillipedeSegmentMiddle:Attack"
+            ],
+            [
+              "rep9d_hp",
+              81,
+              72,
+              0,
+              "hp_write",
+              "intent:DecimillipedeSegmentBack:Attack"
+            ],
+            [
+              "player",
+              81,
+              72,
+              0,
+              "enemy:DecimillipedeSegmentBack",
+              "intent:DecimillipedeSegmentBack:Attack"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 3,
+            "gold": 59,
+            "hp": 72,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Weak",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "StampedeCard",
+              0,
+              2
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Heal",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Heal"
+              ]
+            },
+            {
+              "attack": [
+                9,
+                2
+              ],
+              "block": 0,
+              "consecutive": 2,
+              "hp": 42,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  3
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                7,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 35,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "steps": [
+        {
+          "step": 274,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: None }",
+          "readable": "惊逃（StampedeCard）",
+          "actual": "能量 3→1，Stampede 0→1",
+          "hp": 72,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Heal",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Heal"
+                ]
+              },
+              {
+                "attack": [
+                  9,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 2,
+                "hp": 42,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    3
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  7,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 35,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StampedeCard",
+                0,
+                2
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "REATTACH"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "WRITHE"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "BULK"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Weak",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [],
+          "after": {
+            "block": 18,
+            "energy": 1,
+            "gold": 59,
+            "hp": 72,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Weak",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Heal",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Heal"
+              ]
+            },
+            {
+              "attack": [
+                9,
+                2
+              ],
+              "block": 0,
+              "consecutive": 2,
+              "hp": 42,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  3
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                7,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 35,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 275,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 3, target: Some(1) }",
+          "readable": "打击（StrikeIronclad） → DecimillipedeSegmentMiddle[1]",
+          "actual": "DecimillipedeSegmentMiddle −9 HP，能量 1→0",
+          "hp": 72,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Heal",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Heal"
+                ]
+              },
+              {
+                "attack": [
+                  9,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 2,
+                "hp": 42,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    3
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  7,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 35,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "REATTACH"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "WRITHE"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "BULK"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Weak",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "DecimillipedeSegmentMiddle",
+              42,
+              33,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 0,
+            "gold": 59,
+            "hp": 72,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Weak",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Heal",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Heal"
+              ]
+            },
+            {
+              "attack": [
+                9,
+                2
+              ],
+              "block": 0,
+              "consecutive": 2,
+              "hp": 33,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  3
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                7,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 35,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 276,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "DecimillipedeSegmentBack −18 HP，格挡 18→0，能量 0→3，Weak 1→0，DecimillipedeSegmentFront[0] HP 0→25，DecimillipedeSegmentBack[2] Strength 0→2",
+          "hp": 72,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Heal",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Heal"
+                ]
+              },
+              {
+                "attack": [
+                  9,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 2,
+                "hp": 33,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    3
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  7,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 35,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "REATTACH"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "WRITHE"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "BULK"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Weak",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "DecimillipedeSegmentBack",
+              35,
+              17,
+              0,
+              "player",
+              ""
+            ],
+            [
+              "player",
+              72,
+              72,
+              9,
+              "enemy:DecimillipedeSegmentMiddle",
+              "intent:DecimillipedeSegmentMiddle:MultiAttack"
+            ],
+            [
+              "player",
+              72,
+              72,
+              9,
+              "enemy:DecimillipedeSegmentMiddle",
+              "intent:DecimillipedeSegmentMiddle:MultiAttack"
+            ],
+            [
+              "player",
+              72,
+              72,
+              0,
+              "enemy:DecimillipedeSegmentBack",
+              "intent:DecimillipedeSegmentBack:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 59,
+            "hp": 72,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 25,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Heal",
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                12,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 33,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  3
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                8,
+                2
+              ],
+              "block": 0,
+              "consecutive": 2,
+              "hp": 17,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "steps": [
+        {
+          "step": 277,
+          "physical": 10,
+          "action": "PlayCard { hand_idx: 4, target: Some(2) }",
+          "readable": "啄击（Peck） → DecimillipedeSegmentBack[2]",
+          "actual": "DecimillipedeSegmentBack −17 HP，能量 3→2，DecimillipedeSegmentBack[2] Strength 2→0",
+          "hp": 72,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 25,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Heal",
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  12,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 33,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    3
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  8,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 2,
+                "hp": 17,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "CONSTRICT"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "CONSTRICT"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "WRITHE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "DecimillipedeSegmentBack",
+              17,
+              11,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "DecimillipedeSegmentBack",
+              11,
+              5,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "DecimillipedeSegmentBack",
+              5,
+              0,
+              0,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 59,
+            "hp": 72,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 25,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Heal",
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                12,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 33,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  3
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": null,
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": []
+            }
+          ]
+        },
+        {
+          "step": 278,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 0, target: Some(1) }",
+          "readable": "打击（StrikeIronclad） → DecimillipedeSegmentMiddle[1]",
+          "actual": "DecimillipedeSegmentMiddle −13 HP，能量 2→1",
+          "hp": 72,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 25,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Heal",
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  12,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 33,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    3
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": null,
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": []
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "CONSTRICT"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "CONSTRICT"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "DEAD"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "DecimillipedeSegmentMiddle",
+              33,
+              20,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 59,
+            "hp": 72,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 25,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Heal",
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                12,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  3
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": null,
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": []
+            }
+          ]
+        },
+        {
+          "step": 279,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 0→6，能量 1→0",
+          "hp": 72,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 25,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Heal",
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  12,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    3
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": null,
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": []
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "CONSTRICT"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "CONSTRICT"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "DEAD"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 0,
+            "gold": 59,
+            "hp": 72,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                9,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 25,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Heal",
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                12,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  3
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack",
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": null,
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": []
+            }
+          ]
+        },
+        {
+          "step": 280,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "DecimillipedeSegmentMiddle −13 HP，玩家 −11 HP，格挡 6→0，能量 0→3，Weak 0→2",
+          "hp": 72,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  9,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 25,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Heal",
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  12,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    3
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack",
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": null,
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": []
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "CONSTRICT"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "CONSTRICT"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "DEAD"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "DecimillipedeSegmentMiddle",
+              20,
+              7,
+              0,
+              "player",
+              ""
+            ],
+            [
+              "player",
+              72,
+              72,
+              9,
+              "enemy:DecimillipedeSegmentFront",
+              "intent:DecimillipedeSegmentFront:Attack"
+            ],
+            [
+              "rep9d_hp",
+              72,
+              61,
+              0,
+              "hp_write",
+              "intent:DecimillipedeSegmentMiddle:Attack"
+            ],
+            [
+              "player",
+              72,
+              61,
+              1,
+              "enemy:DecimillipedeSegmentMiddle",
+              "intent:DecimillipedeSegmentMiddle:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 59,
+            "hp": 61,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Weak",
+                2
+              ]
+            ],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "Break",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "InfernoCard",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 25,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                10,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 7,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  3
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": "Heal",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Heal"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "steps": [
+        {
+          "step": 281,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "挑衅（Taunt） → DecimillipedeSegmentFront[0]",
+          "actual": "格挡 0→7，能量 3→2，DecimillipedeSegmentFront[0] Vulnerable 0→1",
+          "hp": 61,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 25,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  10,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 7,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    3
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": "Heal",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Heal"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "Break",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "InfernoCard",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "REATTACH"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Weak",
+                2
+              ]
+            ],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [],
+          "after": {
+            "block": 7,
+            "energy": 2,
+            "gold": 59,
+            "hp": 61,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Weak",
+                2
+              ]
+            ],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "Break",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "InfernoCard",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 25,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                10,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 7,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  3
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": "Heal",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Heal"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 282,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "破击（Break） → DecimillipedeSegmentFront[0]",
+          "actual": "DecimillipedeSegmentFront −25 HP，能量 2→1，DecimillipedeSegmentFront[0] Vulnerable 1→0",
+          "hp": 61,
+          "board": {
+            "block": 7,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 25,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  10,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 7,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    3
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": "Heal",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Heal"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "Break",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "InfernoCard",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "REATTACH"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Weak",
+                2
+              ]
+            ],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [
+            [
+              "DecimillipedeSegmentFront",
+              25,
+              0,
+              0,
+              "player",
+              "card:Break"
+            ]
+          ],
+          "after": {
+            "block": 7,
+            "energy": 1,
+            "gold": 59,
+            "hp": 61,
+            "max": 112,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Weak",
+                2
+              ]
+            ],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "InfernoCard",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": null,
+              "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": []
+            },
+            {
+              "attack": [
+                10,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 7,
+              "intent": "Attack",
+              "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+              "max_hp": 52,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ],
+                [
+                  "Strength",
+                  3
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 0,
+              "intent": "Heal",
+              "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+              "max_hp": 50,
+              "powers": [
+                [
+                  "Reattach",
+                  25
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Heal"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 283,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(1) }",
+          "readable": "究极打击（UltimateStrike） → DecimillipedeSegmentMiddle[1]",
+          "actual": "DecimillipedeSegmentMiddle −7 HP，治疗 +6，转入 Rewards，HP 67",
+          "hp": 61,
+          "board": {
+            "block": 7,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": null,
+                "kind": "MonsterId(\"DecimillipedeSegmentFront\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": []
+              },
+              {
+                "attack": [
+                  10,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 7,
+                "intent": "Attack",
+                "kind": "MonsterId(\"DecimillipedeSegmentMiddle\")",
+                "max_hp": 52,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ],
+                  [
+                    "Strength",
+                    3
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 0,
+                "intent": "Heal",
+                "kind": "MonsterId(\"DecimillipedeSegmentBack\")",
+                "max_hp": 50,
+                "powers": [
+                  [
+                    "Reattach",
+                    25
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Heal"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "InfernoCard",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "DecimillipedeSegmentFront",
+                0,
+                "DEAD"
+              ],
+              [
+                "DecimillipedeSegmentMiddle",
+                0,
+                "BULK"
+              ],
+              [
+                "DecimillipedeSegmentBack",
+                0,
+                "REATTACH"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                4
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ],
+              [
+                "Weak",
+                2
+              ]
+            ],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [
+            [
+              "DecimillipedeSegmentMiddle",
+              7,
+              0,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ],
+            [
+              "rep9d_hp",
+              61,
+              67,
+              0,
+              "heal",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": null,
+            "energy": null,
+            "gold": 59,
+            "hp": 67,
+            "max": 112,
+            "phase": "Rewards",
+            "powers": null,
+            "round": null
+          },
+          "hand_after": null,
+          "enemies_after": null
+        }
+      ]
+    }
+  ]
+}

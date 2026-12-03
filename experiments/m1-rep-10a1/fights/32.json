@@ -1,0 +1,4242 @@
+{
+  "encounter": "SCROLLS_OF_BITING_WEAK",
+  "room": "Weak",
+  "boss": 0,
+  "entry": {
+    "act": 3,
+    "floor": 32,
+    "hp": 110,
+    "max": 122,
+    "gold": 117,
+    "deck": [
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        1
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "AscendersBane",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Peck",
+        0
+      ],
+      [
+        "UltimateStrike",
+        0
+      ],
+      [
+        "StampedeCard",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Mangle",
+        0
+      ],
+      [
+        "Break",
+        0
+      ],
+      [
+        "FightMe",
+        0
+      ],
+      [
+        "InfernoCard",
+        1
+      ],
+      [
+        "SetupStrikeCard",
+        0
+      ],
+      [
+        "SetupStrikeCard",
+        0
+      ],
+      [
+        "MoltenFist",
+        0
+      ],
+      [
+        "CrimsonMantle",
+        0
+      ]
+    ],
+    "relics": [
+      [
+        "BurningBlood",
+        null
+      ],
+      [
+        "StoneHumidifier",
+        null
+      ],
+      [
+        "StrikeDummy",
+        null
+      ],
+      [
+        "OrnamentalFan",
+        null
+      ],
+      [
+        "CaptainsWheel",
+        null
+      ],
+      [
+        "Pantograph",
+        null
+      ],
+      [
+        "ArchaicTooth",
+        null
+      ],
+      [
+        "SparklingRouge",
+        null
+      ],
+      [
+        "PetrifiedToad",
+        null
+      ],
+      [
+        "Chandelier",
+        null
+      ],
+      [
+        "LuckyFysh",
+        null
+      ],
+      [
+        "Crossbow",
+        null
+      ]
+    ],
+    "potions": [
+      "SwiftPotion",
+      "PotionShapedRock"
+    ],
+    "slots": [
+      0,
+      1
+    ],
+    "route": [
+      [
+        6,
+        1
+      ]
+    ],
+    "run_inventory": {
+      "gold": 117,
+      "potions": [
+        "SwiftPotion"
+      ],
+      "relics": [
+        [
+          "BurningBlood",
+          null
+        ],
+        [
+          "StoneHumidifier",
+          null
+        ],
+        [
+          "StrikeDummy",
+          null
+        ],
+        [
+          "OrnamentalFan",
+          null
+        ],
+        [
+          "CaptainsWheel",
+          null
+        ],
+        [
+          "Pantograph",
+          null
+        ],
+        [
+          "ArchaicTooth",
+          null
+        ],
+        [
+          "SparklingRouge",
+          null
+        ],
+        [
+          "PetrifiedToad",
+          null
+        ],
+        [
+          "Chandelier",
+          null
+        ],
+        [
+          "LuckyFysh",
+          null
+        ],
+        [
+          "Crossbow",
+          null
+        ]
+      ],
+      "slots": [
+        0
+      ]
+    }
+  },
+  "settled": {
+    "boss": 0,
+    "enc": "SCROLLS_OF_BITING_WEAK",
+    "entry": 110,
+    "floor": 32,
+    "hp": 109,
+    "potions": 2,
+    "room": "Weak",
+    "win": true
+  },
+  "turns": [
+    {
+      "round": 1,
+      "steps": [
+        {
+          "step": 381,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 1, target: Some(1) }",
+          "readable": "挑衅（Taunt） → 咬人卷轴（ScrollOfBiting）[1]",
+          "actual": "格挡 0→6，能量 3→2，咬人卷轴（ScrollOfBiting）[1] Vulnerable 0→1",
+          "hp": 110,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 38,
+                "intent": "Buff",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 35,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  6,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 34,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "SetupStrikeCard",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "MoltenFist",
+                0,
+                1
+              ],
+              [
+                "Bludgeon",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "MORE_TEETH"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHEW"
+              ]
+            ],
+            "potions": [
+              "SwiftPotion",
+              "PotionShapedRock"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 2,
+            "gold": 117,
+            "hp": 110,
+            "max": 122,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "Peck",
+              0,
+              1
+            ],
+            [
+              "SetupStrikeCard",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "MoltenFist",
+              0,
+              1
+            ],
+            [
+              "Bludgeon",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 38,
+              "intent": "Buff",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 35,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                6,
+                2
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 34,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 382,
+          "physical": 13,
+          "action": "PlayCard { hand_idx: 4, target: Some(1) }",
+          "readable": "重锤（Bludgeon） → 咬人卷轴（ScrollOfBiting）[1]",
+          "actual": "ScrollOfBiting −35 HP",
+          "hp": 110,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 38,
+                "intent": "Buff",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 35,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  6,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 34,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "SetupStrikeCard",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "MoltenFist",
+                0,
+                1
+              ],
+              [
+                "Bludgeon",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "MORE_TEETH"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHEW"
+              ]
+            ],
+            "potions": [
+              "SwiftPotion",
+              "PotionShapedRock"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "ScrollOfBiting",
+              35,
+              0,
+              0,
+              "player",
+              "card:Bludgeon"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 2,
+            "gold": 117,
+            "hp": 110,
+            "max": 122,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "Peck",
+              0,
+              1
+            ],
+            [
+              "SetupStrikeCard",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "MoltenFist",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 38,
+              "intent": "Buff",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                6,
+                2
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 34,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 383,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 1, target: Some(2) }",
+          "readable": "预备打击（SetupStrikeCard） → 咬人卷轴（ScrollOfBiting）[2]",
+          "actual": "ScrollOfBiting −10 HP，能量 2→1，SetupStrike 0→3，Strength 0→3",
+          "hp": 110,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 38,
+                "intent": "Buff",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  6,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 34,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "SetupStrikeCard",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "MoltenFist",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "MORE_TEETH"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHEW"
+              ]
+            ],
+            "potions": [
+              "SwiftPotion",
+              "PotionShapedRock"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "ScrollOfBiting",
+              34,
+              24,
+              0,
+              "player",
+              "card:SetupStrikeCard"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 1,
+            "gold": 117,
+            "hp": 110,
+            "max": 122,
+            "phase": "Combat",
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "Peck",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "MoltenFist",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 38,
+              "intent": "Buff",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                6,
+                2
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 24,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 384,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "啄击（Peck） → 咬人卷轴（ScrollOfBiting）[0]",
+          "actual": "ScrollOfBiting −15 HP，格挡 6→10，能量 1→0",
+          "hp": 110,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 38,
+                "intent": "Buff",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  6,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 24,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "MoltenFist",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "MORE_TEETH"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHEW"
+              ]
+            ],
+            "potions": [
+              "SwiftPotion",
+              "PotionShapedRock"
+            ],
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "ScrollOfBiting",
+              38,
+              33,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "ScrollOfBiting",
+              33,
+              28,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "ScrollOfBiting",
+              28,
+              23,
+              0,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 10,
+            "energy": 0,
+            "gold": 117,
+            "hp": 110,
+            "max": 122,
+            "phase": "Combat",
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "MoltenFist",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 23,
+              "intent": "Buff",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                6,
+                2
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 24,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 385,
+          "physical": 2,
+          "action": "DrinkPotion { potion_slot: 1, target: Some(2) }",
+          "readable": "使用 药水形状的石头（PotionShapedRock） → 目标 2",
+          "actual": "ScrollOfBiting −15 HP",
+          "hp": 110,
+          "board": {
+            "block": 10,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 23,
+                "intent": "Buff",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  6,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 24,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "MoltenFist",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "MORE_TEETH"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHEW"
+              ]
+            ],
+            "potions": [
+              "SwiftPotion",
+              "PotionShapedRock"
+            ],
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "ScrollOfBiting",
+              24,
+              9,
+              0,
+              "player",
+              ""
+            ]
+          ],
+          "after": {
+            "block": 10,
+            "energy": 0,
+            "gold": 117,
+            "hp": 110,
+            "max": 122,
+            "phase": "Combat",
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "MoltenFist",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 23,
+              "intent": "Buff",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                6,
+                2
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 9,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 386,
+          "physical": 0,
+          "action": "DrinkPotion { potion_slot: 0, target: None }",
+          "readable": "使用 迅捷药水（SwiftPotion）",
+          "actual": "入手 打击（StrikeIronclad） ×2，入手 狱火（InfernoCard）+1",
+          "hp": 110,
+          "board": {
+            "block": 10,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 23,
+                "intent": "Buff",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  6,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 9,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "MoltenFist",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "MORE_TEETH"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHEW"
+              ]
+            ],
+            "potions": [
+              "SwiftPotion"
+            ],
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 10,
+            "energy": 0,
+            "gold": 117,
+            "hp": 110,
+            "max": 122,
+            "phase": "Combat",
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "MoltenFist",
+              0,
+              1
+            ],
+            [
+              "InfernoCard",
+              1,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 23,
+              "intent": "Buff",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Buff"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                6,
+                2
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 9,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 387,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −2 HP，格挡 10→0，能量 0→3，SetupStrike 3→0，Strength 3→0，咬人卷轴（ScrollOfBiting）[0] Strength 0→2，咬人卷轴（ScrollOfBiting）[1] Vulnerable 1→0",
+          "hp": 110,
+          "board": {
+            "block": 10,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 23,
+                "intent": "Buff",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Buff"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  6,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 9,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "MoltenFist",
+                0,
+                1
+              ],
+              [
+                "InfernoCard",
+                1,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "MORE_TEETH"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHEW"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "player",
+              110,
+              110,
+              6,
+              "enemy:ScrollOfBiting",
+              "intent:ScrollOfBiting:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              110,
+              108,
+              0,
+              "hp_write",
+              "intent:ScrollOfBiting:MultiAttack"
+            ],
+            [
+              "player",
+              110,
+              108,
+              4,
+              "enemy:ScrollOfBiting",
+              "intent:ScrollOfBiting:MultiAttack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 117,
+            "hp": 108,
+            "max": 120,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "SetupStrikeCard",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "FightMe",
+              0,
+              2
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "Dismantle",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                8,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 23,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": [
+        {
+          "step": 388,
+          "physical": 8,
+          "action": "PlayCard { hand_idx: 5, target: Some(2) }",
+          "readable": "拆卸（Dismantle） → 咬人卷轴（ScrollOfBiting）[2]",
+          "actual": "ScrollOfBiting −8 HP",
+          "hp": 108,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  8,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 23,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "SetupStrikeCard",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "FightMe",
+                0,
+                2
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "Dismantle",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "CHEW"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "ScrollOfBiting",
+              9,
+              1,
+              0,
+              "player",
+              "card:Dismantle"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 117,
+            "hp": 108,
+            "max": 120,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "SetupStrikeCard",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "FightMe",
+              0,
+              2
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                8,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 23,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 1,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 389,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 0, target: Some(2) }",
+          "readable": "预备打击（SetupStrikeCard） → 咬人卷轴（ScrollOfBiting）[2]",
+          "actual": "ScrollOfBiting −1 HP，能量 3→2，SetupStrike 0→3，Strength 0→3",
+          "hp": 108,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  8,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 23,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 1,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "SetupStrikeCard",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "FightMe",
+                0,
+                2
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "CHEW"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "ScrollOfBiting",
+              1,
+              0,
+              0,
+              "player",
+              "card:SetupStrikeCard"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 117,
+            "hp": 108,
+            "max": 120,
+            "phase": "Combat",
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "FightMe",
+              0,
+              2
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                8,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 23,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 390,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 咬人卷轴（ScrollOfBiting）[0]",
+          "actual": "格挡 0→6，能量 2→1，咬人卷轴（ScrollOfBiting）[0] Vulnerable 0→1",
+          "hp": 108,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  8,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 23,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "FightMe",
+                0,
+                2
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "CHEW"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 1,
+            "gold": 117,
+            "hp": 108,
+            "max": 120,
+            "phase": "Combat",
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "FightMe",
+              0,
+              2
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                8,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 23,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 391,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 1, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 6→11，能量 1→0",
+          "hp": 108,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  8,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 23,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "FightMe",
+                0,
+                2
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "CHEW"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [],
+          "after": {
+            "block": 11,
+            "energy": 0,
+            "gold": 117,
+            "hp": 108,
+            "max": 120,
+            "phase": "Combat",
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "FightMe",
+              0,
+              2
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                8,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 23,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Strength",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 392,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −5 HP，格挡 11→18，能量 0→6，SetupStrike 3→0，Strength 3→1，Dexterity 0→1，咬人卷轴（ScrollOfBiting）[0] Vulnerable 1→0",
+          "hp": 108,
+          "board": {
+            "block": 11,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  8,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 23,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "FightMe",
+                0,
+                2
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "CHEW"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "SetupStrike",
+                3
+              ],
+              [
+                "Strength",
+                3
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "player",
+              108,
+              108,
+              8,
+              "enemy:ScrollOfBiting",
+              "intent:ScrollOfBiting:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              108,
+              103,
+              0,
+              "hp_write",
+              "intent:ScrollOfBiting:MultiAttack"
+            ],
+            [
+              "player",
+              108,
+              103,
+              3,
+              "enemy:ScrollOfBiting",
+              "intent:ScrollOfBiting:MultiAttack"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 6,
+            "gold": 117,
+            "hp": 103,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "StampedeCard",
+              0,
+              2
+            ],
+            [
+              "CrimsonMantle",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "Break",
+              0,
+              1
+            ],
+            [
+              "BodySlam",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                18,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 23,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "steps": [
+        {
+          "step": 393,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: None }",
+          "readable": "惊逃（StampedeCard）",
+          "actual": "能量 6→4，Stampede 0→1",
+          "hp": 103,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  18,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 23,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 6,
+            "hand": [
+              [
+                "StampedeCard",
+                0,
+                2
+              ],
+              [
+                "CrimsonMantle",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "Break",
+                0,
+                1
+              ],
+              [
+                "BodySlam",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [],
+          "after": {
+            "block": 18,
+            "energy": 4,
+            "gold": 117,
+            "hp": 103,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "CrimsonMantle",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "Break",
+              0,
+              1
+            ],
+            [
+              "BodySlam",
+              0,
+              0
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                18,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 23,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 394,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "全身撞击（BodySlam） → 咬人卷轴（ScrollOfBiting）[0]",
+          "actual": "ScrollOfBiting −19 HP",
+          "hp": 103,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  18,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 23,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 4,
+            "hand": [
+              [
+                "CrimsonMantle",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "Break",
+                0,
+                1
+              ],
+              [
+                "BodySlam",
+                0,
+                0
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "ScrollOfBiting",
+              23,
+              4,
+              0,
+              "player",
+              "card:BodySlam"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 4,
+            "gold": 117,
+            "hp": 103,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "CrimsonMantle",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "Break",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                18,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 4,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 395,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 18→24，能量 4→3",
+          "hp": 103,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  18,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 4,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 4,
+            "hand": [
+              [
+                "CrimsonMantle",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "Break",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [],
+          "after": {
+            "block": 24,
+            "energy": 3,
+            "gold": 117,
+            "hp": 103,
+            "max": 118,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "CrimsonMantle",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "Break",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                18,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 4,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 38,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ],
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 35,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"ScrollOfBiting\")",
+              "max_hp": 34,
+              "powers": [
+                [
+                  "PaperCuts",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 396,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "破击（Break） → 咬人卷轴（ScrollOfBiting）[0]",
+          "actual": "ScrollOfBiting −4 HP，治疗 +6，转入 Rewards，HP 109",
+          "hp": 103,
+          "board": {
+            "block": 24,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  18,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 4,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 38,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ],
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 35,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"ScrollOfBiting\")",
+                "max_hp": 34,
+                "powers": [
+                  [
+                    "PaperCuts",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "CrimsonMantle",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "Break",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ],
+              [
+                "ScrollOfBiting",
+                0,
+                "CHOMP"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ],
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "ScrollOfBiting",
+              4,
+              0,
+              0,
+              "player",
+              "card:Break"
+            ],
+            [
+              "rep9d_hp",
+              103,
+              109,
+              0,
+              "heal",
+              "card:Break"
+            ]
+          ],
+          "after": {
+            "block": null,
+            "energy": null,
+            "gold": 117,
+            "hp": 109,
+            "max": 118,
+            "phase": "Rewards",
+            "powers": null,
+            "round": null
+          },
+          "hand_after": null,
+          "enemies_after": null
+        }
+      ]
+    }
+  ]
+}

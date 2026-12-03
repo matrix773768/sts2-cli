@@ -1,0 +1,972 @@
+{
+  "encounter": "NIBBITS_WEAK",
+  "room": "Weak",
+  "boss": 0,
+  "entry": {
+    "act": 1,
+    "floor": 14,
+    "hp": 56,
+    "max": 102,
+    "gold": 164,
+    "deck": [
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        1
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "Bash",
+        0
+      ],
+      [
+        "AscendersBane",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Peck",
+        0
+      ],
+      [
+        "UltimateStrike",
+        0
+      ],
+      [
+        "Spite",
+        0
+      ],
+      [
+        "StampedeCard",
+        0
+      ]
+    ],
+    "relics": [
+      [
+        "BurningBlood",
+        null
+      ],
+      [
+        "StoneHumidifier",
+        null
+      ],
+      [
+        "StrikeDummy",
+        null
+      ],
+      [
+        "OrnamentalFan",
+        null
+      ],
+      [
+        "CaptainsWheel",
+        null
+      ],
+      [
+        "Pantograph",
+        null
+      ]
+    ],
+    "potions": [],
+    "slots": [],
+    "route": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        14
+      ]
+    ],
+    "run_inventory": {
+      "gold": 164,
+      "potions": [],
+      "relics": [
+        [
+          "BurningBlood",
+          null
+        ],
+        [
+          "StoneHumidifier",
+          null
+        ],
+        [
+          "StrikeDummy",
+          null
+        ],
+        [
+          "OrnamentalFan",
+          null
+        ],
+        [
+          "CaptainsWheel",
+          null
+        ],
+        [
+          "Pantograph",
+          null
+        ]
+      ],
+      "slots": []
+    }
+  },
+  "settled": {
+    "boss": 0,
+    "enc": "NIBBITS_WEAK",
+    "entry": 56,
+    "floor": 14,
+    "hp": 55,
+    "potions": 0,
+    "room": "Weak",
+    "win": true
+  },
+  "turns": [
+    {
+      "round": 1,
+      "steps": [
+        {
+          "step": 141,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 小啃兽（Nibbit）[0]",
+          "actual": "格挡 0→6，能量 3→2，小啃兽（Nibbit）[0] Vulnerable 0→1",
+          "hp": 56,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  13,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 45,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Nibbit\")",
+                "max_hp": 45,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Nibbit",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 2,
+            "gold": 164,
+            "hp": 56,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                13,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 45,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Nibbit\")",
+              "max_hp": 45,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 142,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "究极打击（UltimateStrike） → 小啃兽（Nibbit）[0]",
+          "actual": "Nibbit −25 HP，能量 2→1",
+          "hp": 56,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  13,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 45,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Nibbit\")",
+                "max_hp": 45,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Nibbit",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "Nibbit",
+              45,
+              20,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 1,
+            "gold": 164,
+            "hp": 56,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                13,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 20,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Nibbit\")",
+              "max_hp": 45,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 143,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 小啃兽（Nibbit）[0]",
+          "actual": "Nibbit −13 HP，能量 1→0",
+          "hp": 56,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  13,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 20,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Nibbit\")",
+                "max_hp": 45,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Nibbit",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "Nibbit",
+              20,
+              7,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 0,
+            "gold": 164,
+            "hp": 56,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                13,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 7,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Nibbit\")",
+              "max_hp": 45,
+              "powers": [
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 144,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "玩家 −7 HP，格挡 6→0，能量 0→3，小啃兽（Nibbit）[0] Vulnerable 1→0",
+          "hp": 56,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  13,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 7,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Nibbit\")",
+                "max_hp": 45,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Nibbit",
+                0,
+                "BUTT"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              56,
+              49,
+              0,
+              "hp_write",
+              "intent:Nibbit:Attack"
+            ],
+            [
+              "player",
+              56,
+              49,
+              6,
+              "enemy:Nibbit",
+              "intent:Nibbit:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 164,
+            "hp": 49,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 7,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Nibbit\")",
+              "max_hp": 45,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Defend"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": [
+        {
+          "step": 145,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "啄击（Peck） → 小啃兽（Nibbit）[0]",
+          "actual": "Nibbit −6 HP，能量 3→2",
+          "hp": 49,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 7,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Nibbit\")",
+                "max_hp": 45,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Defend"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Nibbit",
+                0,
+                "SLICE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "Nibbit",
+              7,
+              5,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "Nibbit",
+              5,
+              3,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "Nibbit",
+              3,
+              1,
+              0,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 164,
+            "hp": 49,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                7,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 1,
+              "intent": "Attack",
+              "kind": "MonsterId(\"Nibbit\")",
+              "max_hp": 45,
+              "powers": [],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Defend"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 146,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 小啃兽（Nibbit）[0]",
+          "actual": "Nibbit −1 HP，治疗 +6，转入 Rewards，HP 55",
+          "hp": 49,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  7,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 1,
+                "intent": "Attack",
+                "kind": "MonsterId(\"Nibbit\")",
+                "max_hp": 45,
+                "powers": [],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Defend"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "Nibbit",
+                0,
+                "SLICE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "Nibbit",
+              1,
+              0,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ],
+            [
+              "rep9d_hp",
+              49,
+              55,
+              0,
+              "heal",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": null,
+            "energy": null,
+            "gold": 164,
+            "hp": 55,
+            "max": 102,
+            "phase": "Rewards",
+            "powers": null,
+            "round": null
+          },
+          "hand_after": null,
+          "enemies_after": null
+        }
+      ]
+    }
+  ]
+}

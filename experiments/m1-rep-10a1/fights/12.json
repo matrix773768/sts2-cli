@@ -1,0 +1,2291 @@
+{
+  "encounter": "BYGONE_EFFIGY_ELITE",
+  "room": "Elite",
+  "boss": 0,
+  "entry": {
+    "act": 1,
+    "floor": 12,
+    "hp": 51,
+    "max": 102,
+    "gold": 121,
+    "deck": [
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        1
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "Bash",
+        0
+      ],
+      [
+        "AscendersBane",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Peck",
+        0
+      ],
+      [
+        "UltimateStrike",
+        0
+      ],
+      [
+        "Spite",
+        0
+      ],
+      [
+        "StampedeCard",
+        0
+      ]
+    ],
+    "relics": [
+      [
+        "BurningBlood",
+        null
+      ],
+      [
+        "StoneHumidifier",
+        null
+      ],
+      [
+        "StrikeDummy",
+        null
+      ],
+      [
+        "OrnamentalFan",
+        null
+      ],
+      [
+        "CaptainsWheel",
+        null
+      ]
+    ],
+    "potions": [],
+    "slots": [],
+    "route": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        12
+      ]
+    ],
+    "run_inventory": {
+      "gold": 121,
+      "potions": [],
+      "relics": [
+        [
+          "BurningBlood",
+          null
+        ],
+        [
+          "StoneHumidifier",
+          null
+        ],
+        [
+          "StrikeDummy",
+          null
+        ],
+        [
+          "OrnamentalFan",
+          null
+        ],
+        [
+          "CaptainsWheel",
+          null
+        ]
+      ],
+      "slots": []
+    }
+  },
+  "settled": {
+    "boss": 0,
+    "enc": "BYGONE_EFFIGY_ELITE",
+    "entry": 51,
+    "floor": 12,
+    "hp": 50,
+    "potions": 0,
+    "room": "Elite",
+    "win": true
+  },
+  "turns": [
+    {
+      "round": 1,
+      "steps": [
+        {
+          "step": 105,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 旧日雕像（BygoneEffigy）[0]",
+          "actual": "BygoneEffigy −9 HP，能量 3→2",
+          "hp": 51,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 132,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "INITIAL_SLEEP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "BygoneEffigy",
+              132,
+              123,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 121,
+            "hp": 51,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 123,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 106,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "怨恨（Spite） → 旧日雕像（BygoneEffigy）[0]",
+          "actual": "BygoneEffigy −5 HP",
+          "hp": 51,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 123,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "INITIAL_SLEEP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "BygoneEffigy",
+              123,
+              118,
+              0,
+              "player",
+              "card:Spite"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 121,
+            "hp": 51,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 118,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 107,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "打击（StrikeIronclad） → 旧日雕像（BygoneEffigy）[0]",
+          "actual": "BygoneEffigy −10 HP，格挡 0→4，能量 2→1",
+          "hp": 51,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 118,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "INITIAL_SLEEP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "BygoneEffigy",
+              118,
+              108,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 4,
+            "energy": 1,
+            "gold": 121,
+            "hp": 51,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 108,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 108,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "啄击（Peck） → 旧日雕像（BygoneEffigy）[0]",
+          "actual": "BygoneEffigy −6 HP，能量 1→0",
+          "hp": 51,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 108,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "INITIAL_SLEEP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "BygoneEffigy",
+              108,
+              106,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "BygoneEffigy",
+              106,
+              104,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "BygoneEffigy",
+              104,
+              102,
+              0,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 4,
+            "energy": 0,
+            "gold": 121,
+            "hp": 51,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 102,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 109,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "格挡 4→0，能量 0→3",
+          "hp": 51,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 102,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "INITIAL_SLEEP"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 121,
+            "hp": 51,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 102,
+              "intent": "Buff",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ]
+              ],
+              "previous_intent": "Sleep",
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": [
+        {
+          "step": 110,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "痛击（Bash） → 旧日雕像（BygoneEffigy）[0]",
+          "actual": "BygoneEffigy −8 HP，能量 3→1，旧日雕像（BygoneEffigy）[0] Vulnerable 0→2",
+          "hp": 51,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 102,
+                "intent": "Buff",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ]
+                ],
+                "previous_intent": "Sleep",
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "WAKE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "BygoneEffigy",
+              102,
+              94,
+              0,
+              "player",
+              "card:Bash"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 121,
+            "hp": 51,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 94,
+              "intent": "Buff",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "Sleep",
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 111,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 旧日雕像（BygoneEffigy）[0]",
+          "actual": "格挡 0→6，能量 1→0，旧日雕像（BygoneEffigy）[0] Vulnerable 2→3",
+          "hp": 51,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 94,
+                "intent": "Buff",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "Sleep",
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "WAKE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 0,
+            "gold": 121,
+            "hp": 51,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 94,
+              "intent": "Buff",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  3
+                ]
+              ],
+              "previous_intent": "Sleep",
+              "visible_intents": [
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 112,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "格挡 6→18，能量 0→3，旧日雕像（BygoneEffigy）[0] Vulnerable 3→2，旧日雕像（BygoneEffigy）[0] Strength 0→10",
+          "hp": 51,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 94,
+                "intent": "Buff",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    3
+                  ]
+                ],
+                "previous_intent": "Sleep",
+                "visible_intents": [
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "WAKE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [],
+          "after": {
+            "block": 18,
+            "energy": 3,
+            "gold": 121,
+            "hp": 51,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StampedeCard",
+              0,
+              2
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                25,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 94,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ],
+                [
+                  "Strength",
+                  10
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "steps": [
+        {
+          "step": 113,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: None }",
+          "readable": "惊逃（StampedeCard）",
+          "actual": "能量 3→1，Stampede 0→1",
+          "hp": 51,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  25,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 94,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ],
+                  [
+                    "Strength",
+                    10
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StampedeCard",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "SLASHES"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [],
+          "after": {
+            "block": 18,
+            "energy": 1,
+            "gold": 121,
+            "hp": 51,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                25,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 94,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ],
+                [
+                  "Strength",
+                  10
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 114,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: Some(0) }",
+          "readable": "究极打击（UltimateStrike） → 旧日雕像（BygoneEffigy）[0]",
+          "actual": "BygoneEffigy −28 HP，能量 1→0",
+          "hp": 51,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  25,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 94,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ],
+                  [
+                    "Strength",
+                    10
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "SLASHES"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "BygoneEffigy",
+              94,
+              66,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 0,
+            "gold": 121,
+            "hp": 51,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                25,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 66,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  2
+                ],
+                [
+                  "Strength",
+                  10
+                ]
+              ],
+              "previous_intent": "Buff",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 115,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "BygoneEffigy −21 HP，玩家 −7 HP，格挡 18→0，能量 0→3，旧日雕像（BygoneEffigy）[0] Vulnerable 2→1",
+          "hp": 51,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  25,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 66,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    2
+                  ],
+                  [
+                    "Strength",
+                    10
+                  ]
+                ],
+                "previous_intent": "Buff",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "SLASHES"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "BygoneEffigy",
+              66,
+              45,
+              0,
+              "player",
+              ""
+            ],
+            [
+              "rep9d_hp",
+              51,
+              44,
+              0,
+              "hp_write",
+              "intent:BygoneEffigy:Attack"
+            ],
+            [
+              "player",
+              51,
+              44,
+              18,
+              "enemy:BygoneEffigy",
+              "intent:BygoneEffigy:Attack"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 121,
+            "hp": 44,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Peck",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                25,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 45,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ],
+                [
+                  "Strength",
+                  10
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "steps": [
+        {
+          "step": 116,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: Some(0) }",
+          "readable": "啄击（Peck） → 旧日雕像（BygoneEffigy）[0]",
+          "actual": "BygoneEffigy −9 HP，能量 3→2",
+          "hp": 44,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  25,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 45,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    10
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "SLASHES"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "BygoneEffigy",
+              45,
+              42,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "BygoneEffigy",
+              42,
+              39,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "BygoneEffigy",
+              39,
+              36,
+              0,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 121,
+            "hp": 44,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "Spite",
+              0,
+              0
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                25,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 36,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ],
+                [
+                  "Strength",
+                  10
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 117,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "怨恨（Spite） → 旧日雕像（BygoneEffigy）[0]",
+          "actual": "BygoneEffigy −8 HP",
+          "hp": 44,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  25,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 36,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    10
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "Spite",
+                0,
+                0
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "SLASHES"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "BygoneEffigy",
+              36,
+              28,
+              0,
+              "player",
+              "card:Spite"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 121,
+            "hp": 44,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Bash",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                25,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 28,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ],
+                [
+                  "Strength",
+                  10
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 118,
+          "physical": 2,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "痛击（Bash） → 旧日雕像（BygoneEffigy）[0]",
+          "actual": "BygoneEffigy −14 HP，格挡 0→4，能量 2→0，旧日雕像（BygoneEffigy）[0] Vulnerable 1→3",
+          "hp": 44,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  25,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 28,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ],
+                  [
+                    "Strength",
+                    10
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Bash",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "SLASHES"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "BygoneEffigy",
+              28,
+              14,
+              0,
+              "player",
+              "card:Bash"
+            ]
+          ],
+          "after": {
+            "block": 4,
+            "energy": 0,
+            "gold": 121,
+            "hp": 44,
+            "max": 102,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                25,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 14,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BygoneEffigy\")",
+              "max_hp": 132,
+              "powers": [
+                [
+                  "Slow",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  3
+                ],
+                [
+                  "Strength",
+                  10
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 119,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "BygoneEffigy −14 HP，治疗 +6，转入 Rewards，HP 50",
+          "hp": 44,
+          "board": {
+            "block": 4,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  25,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 14,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BygoneEffigy\")",
+                "max_hp": 132,
+                "powers": [
+                  [
+                    "Slow",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    3
+                  ],
+                  [
+                    "Strength",
+                    10
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BygoneEffigy",
+                0,
+                "SLASHES"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Stampede",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "BygoneEffigy",
+              14,
+              0,
+              0,
+              "player",
+              ""
+            ],
+            [
+              "rep9d_hp",
+              44,
+              50,
+              0,
+              "heal",
+              ""
+            ]
+          ],
+          "after": {
+            "block": null,
+            "energy": null,
+            "gold": 121,
+            "hp": 50,
+            "max": 102,
+            "phase": "Rewards",
+            "powers": null,
+            "round": null
+          },
+          "hand_after": null,
+          "enemies_after": null
+        }
+      ]
+    }
+  ]
+}

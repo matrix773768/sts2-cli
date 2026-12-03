@@ -1,0 +1,5240 @@
+{
+  "encounter": "SLUMBERING_BEETLE_NORMAL",
+  "room": "Normal",
+  "boss": 0,
+  "entry": {
+    "act": 2,
+    "floor": 27,
+    "hp": 105,
+    "max": 117,
+    "gold": 92,
+    "deck": [
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "StrikeIronclad",
+        1
+      ],
+      [
+        "StrikeIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "DefendIronclad",
+        0
+      ],
+      [
+        "AscendersBane",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Peck",
+        0
+      ],
+      [
+        "UltimateStrike",
+        0
+      ],
+      [
+        "StampedeCard",
+        0
+      ],
+      [
+        "Taunt",
+        0
+      ],
+      [
+        "Mangle",
+        0
+      ],
+      [
+        "Break",
+        0
+      ],
+      [
+        "FightMe",
+        0
+      ],
+      [
+        "InfernoCard",
+        1
+      ]
+    ],
+    "relics": [
+      [
+        "BurningBlood",
+        null
+      ],
+      [
+        "StoneHumidifier",
+        null
+      ],
+      [
+        "StrikeDummy",
+        null
+      ],
+      [
+        "OrnamentalFan",
+        null
+      ],
+      [
+        "CaptainsWheel",
+        null
+      ],
+      [
+        "Pantograph",
+        null
+      ],
+      [
+        "ArchaicTooth",
+        null
+      ],
+      [
+        "SparklingRouge",
+        null
+      ],
+      [
+        "PetrifiedToad",
+        null
+      ],
+      [
+        "Chandelier",
+        null
+      ]
+    ],
+    "potions": [
+      "ExplosiveAmpoule",
+      "PotionShapedRock"
+    ],
+    "slots": [
+      0,
+      1
+    ],
+    "route": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ]
+    ],
+    "run_inventory": {
+      "gold": 92,
+      "potions": [
+        "ExplosiveAmpoule"
+      ],
+      "relics": [
+        [
+          "BurningBlood",
+          null
+        ],
+        [
+          "StoneHumidifier",
+          null
+        ],
+        [
+          "StrikeDummy",
+          null
+        ],
+        [
+          "OrnamentalFan",
+          null
+        ],
+        [
+          "CaptainsWheel",
+          null
+        ],
+        [
+          "Pantograph",
+          null
+        ],
+        [
+          "ArchaicTooth",
+          null
+        ],
+        [
+          "SparklingRouge",
+          null
+        ],
+        [
+          "PetrifiedToad",
+          null
+        ],
+        [
+          "Chandelier",
+          null
+        ]
+      ],
+      "slots": [
+        0
+      ]
+    }
+  },
+  "settled": {
+    "boss": 0,
+    "enc": "SLUMBERING_BEETLE_NORMAL",
+    "entry": 105,
+    "floor": 27,
+    "hp": 98,
+    "potions": 2,
+    "room": "Normal",
+    "win": true
+  },
+  "turns": [
+    {
+      "round": 1,
+      "steps": [
+        {
+          "step": 292,
+          "physical": 9,
+          "action": "PlayCard { hand_idx: 4, target: Some(0) }",
+          "readable": "挑衅（Taunt） → 盛碗虫（石）（BowlbugRock）[0]",
+          "actual": "格挡 0→6，能量 3→2，盛碗虫（石）（BowlbugRock）[0] Vulnerable 0→1",
+          "hp": 105,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 46,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 43,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 18,
+                "consecutive": 0,
+                "hp": 89,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    18
+                  ],
+                  [
+                    "Slumber",
+                    3
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "SNORE_MOVE"
+              ]
+            ],
+            "potions": [
+              "ExplosiveAmpoule",
+              "PotionShapedRock"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 2,
+            "gold": 92,
+            "hp": 105,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "Peck",
+              0,
+              1
+            ],
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 46,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 43,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 18,
+              "consecutive": 0,
+              "hp": 89,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  18
+                ],
+                [
+                  "Slumber",
+                  3
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 293,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: Some(0) }",
+          "readable": "啄击（Peck） → 盛碗虫（石）（BowlbugRock）[0]",
+          "actual": "BowlbugRock −9 HP，能量 2→1",
+          "hp": 105,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 46,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 43,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 18,
+                "consecutive": 0,
+                "hp": 89,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    18
+                  ],
+                  [
+                    "Slumber",
+                    3
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "Peck",
+                0,
+                1
+              ],
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "SNORE_MOVE"
+              ]
+            ],
+            "potions": [
+              "ExplosiveAmpoule",
+              "PotionShapedRock"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "BowlbugRock",
+              46,
+              43,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "BowlbugRock",
+              43,
+              40,
+              0,
+              "player",
+              "card:Peck"
+            ],
+            [
+              "BowlbugRock",
+              40,
+              37,
+              0,
+              "player",
+              "card:Peck"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 1,
+            "gold": 92,
+            "hp": 105,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 37,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 43,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 18,
+              "consecutive": 0,
+              "hp": 89,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  18
+                ],
+                [
+                  "Slumber",
+                  3
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 294,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 2, target: Some(0) }",
+          "readable": "究极打击（UltimateStrike） → 盛碗虫（石）（BowlbugRock）[0]",
+          "actual": "BowlbugRock −25 HP，能量 1→0",
+          "hp": 105,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 37,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 43,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 18,
+                "consecutive": 0,
+                "hp": 89,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    18
+                  ],
+                  [
+                    "Slumber",
+                    3
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "SNORE_MOVE"
+              ]
+            ],
+            "potions": [
+              "ExplosiveAmpoule",
+              "PotionShapedRock"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "BowlbugRock",
+              37,
+              12,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 0,
+            "gold": 92,
+            "hp": 105,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 12,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 43,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 18,
+              "consecutive": 0,
+              "hp": 89,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  18
+                ],
+                [
+                  "Slumber",
+                  3
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 295,
+          "physical": 1,
+          "action": "DrinkPotion { potion_slot: 1, target: Some(0) }",
+          "readable": "使用 药水形状的石头（PotionShapedRock） → 目标 0",
+          "actual": "BowlbugRock −12 HP",
+          "hp": 105,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 12,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 43,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 18,
+                "consecutive": 0,
+                "hp": 89,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    18
+                  ],
+                  [
+                    "Slumber",
+                    3
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "SNORE_MOVE"
+              ]
+            ],
+            "potions": [
+              "ExplosiveAmpoule",
+              "PotionShapedRock"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "BowlbugRock",
+              12,
+              0,
+              0,
+              "player",
+              ""
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 0,
+            "gold": 92,
+            "hp": 105,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 43,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 18,
+              "consecutive": 0,
+              "hp": 89,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  18
+                ],
+                [
+                  "Slumber",
+                  3
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 296,
+          "physical": 0,
+          "action": "DrinkPotion { potion_slot: 0, target: None }",
+          "readable": "使用 爆炸安瓿（ExplosiveAmpoule）",
+          "actual": "BowlbugSilk −10 HP，熟睡甲虫（SlumberingBeetle）[2] 格挡 18→8",
+          "hp": 105,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 43,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 18,
+                "consecutive": 0,
+                "hp": 89,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    18
+                  ],
+                  [
+                    "Slumber",
+                    3
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "SNORE_MOVE"
+              ]
+            ],
+            "potions": [
+              "ExplosiveAmpoule"
+            ],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [
+            [
+              "BowlbugSilk",
+              43,
+              33,
+              0,
+              "player",
+              ""
+            ],
+            [
+              "SlumberingBeetle",
+              89,
+              89,
+              10,
+              "player",
+              ""
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 0,
+            "gold": 92,
+            "hp": 105,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [],
+            "round": 1
+          },
+          "hand_after": [
+            [
+              "AscendersBane",
+              0,
+              0
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 0,
+              "hp": 33,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [],
+              "previous_intent": null,
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 8,
+              "consecutive": 0,
+              "hp": 89,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  18
+                ],
+                [
+                  "Slumber",
+                  3
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 297,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "格挡 6→0，能量 0→3，Weak 0→1，盛碗虫（石）（BowlbugRock）[0] Vulnerable 1→0，熟睡甲虫（SlumberingBeetle）[2] 格挡 8→18，熟睡甲虫（SlumberingBeetle）[2] Slumber 3→2",
+          "hp": 105,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 0,
+                "hp": 33,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 8,
+                "consecutive": 0,
+                "hp": 89,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    18
+                  ],
+                  [
+                    "Slumber",
+                    3
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "AscendersBane",
+                0,
+                0
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "SNORE_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [],
+            "round": 1,
+            "turn": 1
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 92,
+            "hp": 105,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Weak",
+                1
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "FightMe",
+              0,
+              2
+            ],
+            [
+              "Break",
+              0,
+              1
+            ],
+            [
+              "InfernoCard",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                5,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 33,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 18,
+              "consecutive": 1,
+              "hp": 89,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  18
+                ],
+                [
+                  "Slumber",
+                  2
+                ]
+              ],
+              "previous_intent": "Sleep",
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": [
+        {
+          "step": 298,
+          "physical": 7,
+          "action": "PlayCard { hand_idx: 4, target: None }",
+          "readable": "狱火（InfernoCard）+1",
+          "actual": "能量 3→2，Inferno 0→9",
+          "hp": 105,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  5,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 33,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 18,
+                "consecutive": 1,
+                "hp": 89,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    18
+                  ],
+                  [
+                    "Slumber",
+                    2
+                  ]
+                ],
+                "previous_intent": "Sleep",
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "FightMe",
+                0,
+                2
+              ],
+              [
+                "Break",
+                0,
+                1
+              ],
+              [
+                "InfernoCard",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "THRASH"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "SNORE_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Weak",
+                1
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 92,
+            "hp": 105,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Weak",
+                1
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "FightMe",
+              0,
+              2
+            ],
+            [
+              "Break",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                5,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 33,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 18,
+              "consecutive": 1,
+              "hp": 89,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  18
+                ],
+                [
+                  "Slumber",
+                  2
+                ]
+              ],
+              "previous_intent": "Sleep",
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 299,
+          "physical": 5,
+          "action": "PlayCard { hand_idx: 3, target: Some(1) }",
+          "readable": "破击（Break） → 盛碗虫（丝）（BowlbugSilk）[1]",
+          "actual": "BowlbugSilk −15 HP，能量 2→1，盛碗虫（丝）（BowlbugSilk）[1] Vulnerable 0→5",
+          "hp": 105,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  5,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 33,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 18,
+                "consecutive": 1,
+                "hp": 89,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    18
+                  ],
+                  [
+                    "Slumber",
+                    2
+                  ]
+                ],
+                "previous_intent": "Sleep",
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "FightMe",
+                0,
+                2
+              ],
+              [
+                "Break",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "THRASH"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "SNORE_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Weak",
+                1
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "BowlbugSilk",
+              33,
+              18,
+              0,
+              "player",
+              "card:Break"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 1,
+            "gold": 92,
+            "hp": 105,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Weak",
+                1
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "Taunt",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "FightMe",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                5,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 18,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  5
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 18,
+              "consecutive": 1,
+              "hp": 89,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  18
+                ],
+                [
+                  "Slumber",
+                  2
+                ]
+              ],
+              "previous_intent": "Sleep",
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 300,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 0, target: Some(2) }",
+          "readable": "挑衅（Taunt） → 熟睡甲虫（SlumberingBeetle）[2]",
+          "actual": "格挡 0→6，能量 1→0，熟睡甲虫（SlumberingBeetle）[2] Vulnerable 0→1",
+          "hp": 105,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  5,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 18,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    5
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 18,
+                "consecutive": 1,
+                "hp": 89,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    18
+                  ],
+                  [
+                    "Slumber",
+                    2
+                  ]
+                ],
+                "previous_intent": "Sleep",
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "Taunt",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "FightMe",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "THRASH"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "SNORE_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Weak",
+                1
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 0,
+            "gold": 92,
+            "hp": 105,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Weak",
+                1
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 2
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "FightMe",
+              0,
+              2
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": [
+                5,
+                2
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 18,
+              "intent": "MultiAttack",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  5
+                ]
+              ],
+              "previous_intent": "Debuff",
+              "visible_intents": [
+                "MultiAttack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 18,
+              "consecutive": 1,
+              "hp": 89,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  18
+                ],
+                [
+                  "Slumber",
+                  2
+                ],
+                [
+                  "Vulnerable",
+                  1
+                ]
+              ],
+              "previous_intent": "Sleep",
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 301,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "BowlbugSilk −9 HP，玩家 −5 HP，格挡 6→18，能量 0→6，Weak 1→0，Strength 0→1，Dexterity 0→1，盛碗虫（丝）（BowlbugSilk）[1] Vulnerable 5→4，熟睡甲虫（SlumberingBeetle）[2] 格挡 18→8，熟睡甲虫（SlumberingBeetle）[2] Plating 18→17，熟睡甲虫（SlumberingBeetle）[2] Slumber 2→1，熟睡甲虫（SlumberingBeetle）[2] Vulnerable 1→0",
+          "hp": 105,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": [
+                  5,
+                  2
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 18,
+                "intent": "MultiAttack",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    5
+                  ]
+                ],
+                "previous_intent": "Debuff",
+                "visible_intents": [
+                  "MultiAttack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 18,
+                "consecutive": 1,
+                "hp": 89,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    18
+                  ],
+                  [
+                    "Slumber",
+                    2
+                  ],
+                  [
+                    "Vulnerable",
+                    1
+                  ]
+                ],
+                "previous_intent": "Sleep",
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "FightMe",
+                0,
+                2
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "THRASH"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "SNORE_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Weak",
+                1
+              ],
+              [
+                "Inferno",
+                9
+              ]
+            ],
+            "round": 2,
+            "turn": 2
+          },
+          "writes": [
+            [
+              "player",
+              105,
+              105,
+              5,
+              "enemy:BowlbugSilk",
+              "intent:BowlbugSilk:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              105,
+              101,
+              0,
+              "hp_write",
+              "intent:BowlbugSilk:MultiAttack"
+            ],
+            [
+              "player",
+              105,
+              101,
+              1,
+              "enemy:BowlbugSilk",
+              "intent:BowlbugSilk:MultiAttack"
+            ],
+            [
+              "rep9d_hp",
+              101,
+              100,
+              0,
+              "hook",
+              ""
+            ],
+            [
+              "BowlbugSilk",
+              18,
+              9,
+              0,
+              "player",
+              ""
+            ],
+            [
+              "SlumberingBeetle",
+              89,
+              89,
+              9,
+              "player",
+              ""
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 6,
+            "gold": 92,
+            "hp": 100,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  4
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 8,
+              "consecutive": 2,
+              "hp": 89,
+              "intent": "Sleep",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  17
+                ],
+                [
+                  "Slumber",
+                  1
+                ]
+              ],
+              "previous_intent": "Sleep",
+              "visible_intents": [
+                "Sleep"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "steps": [
+        {
+          "step": 302,
+          "physical": 6,
+          "action": "PlayCard { hand_idx: 3, target: Some(2) }",
+          "readable": "打击（StrikeIronclad） → 熟睡甲虫（SlumberingBeetle）[2]",
+          "actual": "SlumberingBeetle −2 HP，能量 6→5，熟睡甲虫（SlumberingBeetle）[2] 格挡 8→0，熟睡甲虫（SlumberingBeetle）[2] Slumber 1→0",
+          "hp": 100,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    4
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 8,
+                "consecutive": 2,
+                "hp": 89,
+                "intent": "Sleep",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    17
+                  ],
+                  [
+                    "Slumber",
+                    1
+                  ]
+                ],
+                "previous_intent": "Sleep",
+                "visible_intents": [
+                  "Sleep"
+                ]
+              }
+            ],
+            "energy": 6,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "SNORE_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "SlumberingBeetle",
+              89,
+              87,
+              8,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 5,
+            "gold": 92,
+            "hp": 100,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  4
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 87,
+              "intent": "Stun",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  17
+                ]
+              ],
+              "previous_intent": "Sleep",
+              "visible_intents": [
+                "Stun"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 303,
+          "physical": 6,
+          "action": "PlayCard { hand_idx: 3, target: Some(2) }",
+          "readable": "打击（StrikeIronclad） → 熟睡甲虫（SlumberingBeetle）[2]",
+          "actual": "SlumberingBeetle −10 HP，能量 5→4",
+          "hp": 100,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    4
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 87,
+                "intent": "Stun",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    17
+                  ]
+                ],
+                "previous_intent": "Sleep",
+                "visible_intents": [
+                  "Stun"
+                ]
+              }
+            ],
+            "energy": 5,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "WAKE_UP_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "SlumberingBeetle",
+              87,
+              77,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 18,
+            "energy": 4,
+            "gold": 92,
+            "hp": 100,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  4
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 77,
+              "intent": "Stun",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  17
+                ]
+              ],
+              "previous_intent": "Sleep",
+              "visible_intents": [
+                "Stun"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 304,
+          "physical": 4,
+          "action": "PlayCard { hand_idx: 2, target: Some(2) }",
+          "readable": "凌虐（Mangle） → 熟睡甲虫（SlumberingBeetle）[2]",
+          "actual": "SlumberingBeetle −21 HP，格挡 18→22，能量 4→1，熟睡甲虫（SlumberingBeetle）[2] Strength 0→-10，熟睡甲虫（SlumberingBeetle）[2] ManglePower 0→10",
+          "hp": 100,
+          "board": {
+            "block": 18,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    4
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 77,
+                "intent": "Stun",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    17
+                  ]
+                ],
+                "previous_intent": "Sleep",
+                "visible_intents": [
+                  "Stun"
+                ]
+              }
+            ],
+            "energy": 4,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "WAKE_UP_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "SlumberingBeetle",
+              77,
+              56,
+              0,
+              "player",
+              "card:Mangle"
+            ]
+          ],
+          "after": {
+            "block": 22,
+            "energy": 1,
+            "gold": 92,
+            "hp": 100,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 9,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  4
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 56,
+              "intent": "Stun",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  17
+                ],
+                [
+                  "Strength",
+                  -10
+                ],
+                [
+                  "ManglePower",
+                  10
+                ]
+              ],
+              "previous_intent": "Sleep",
+              "visible_intents": [
+                "Stun"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 305,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(1) }",
+          "readable": "打击（StrikeIronclad） → 盛碗虫（丝）（BowlbugSilk）[1]",
+          "actual": "BowlbugSilk −9 HP，能量 1→0",
+          "hp": 100,
+          "board": {
+            "block": 22,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 9,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    4
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 56,
+                "intent": "Stun",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    17
+                  ],
+                  [
+                    "Strength",
+                    -10
+                  ],
+                  [
+                    "ManglePower",
+                    10
+                  ]
+                ],
+                "previous_intent": "Sleep",
+                "visible_intents": [
+                  "Stun"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "WAKE_UP_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "BowlbugSilk",
+              9,
+              0,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 22,
+            "energy": 0,
+            "gold": 92,
+            "hp": 100,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  4
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 2,
+              "hp": 56,
+              "intent": "Stun",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Plating",
+                  17
+                ],
+                [
+                  "Strength",
+                  -10
+                ],
+                [
+                  "ManglePower",
+                  10
+                ]
+              ],
+              "previous_intent": "Sleep",
+              "visible_intents": [
+                "Stun"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 306,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "SlumberingBeetle −9 HP，玩家 −1 HP，格挡 22→0，能量 0→3，盛碗虫（丝）（BowlbugSilk）[1] Vulnerable 4→3，熟睡甲虫（SlumberingBeetle）[2] Plating 17→0，熟睡甲虫（SlumberingBeetle）[2] Strength -10→0，熟睡甲虫（SlumberingBeetle）[2] ManglePower 10→0",
+          "hp": 100,
+          "board": {
+            "block": 22,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    4
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 2,
+                "hp": 56,
+                "intent": "Stun",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Plating",
+                    17
+                  ],
+                  [
+                    "Strength",
+                    -10
+                  ],
+                  [
+                    "ManglePower",
+                    10
+                  ]
+                ],
+                "previous_intent": "Sleep",
+                "visible_intents": [
+                  "Stun"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "WAKE_UP_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 3,
+            "turn": 3
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              100,
+              99,
+              0,
+              "hook",
+              ""
+            ],
+            [
+              "SlumberingBeetle",
+              56,
+              47,
+              0,
+              "player",
+              ""
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 92,
+            "hp": 99,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StampedeCard",
+              0,
+              2
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  3
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                18,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 47,
+              "intent": "Attack",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [],
+              "previous_intent": "Stun",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "steps": [
+        {
+          "step": 307,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 0→6，能量 3→2",
+          "hp": 99,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    3
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  18,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 47,
+                "intent": "Attack",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [],
+                "previous_intent": "Stun",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StampedeCard",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "ROLL_OUT_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [],
+          "after": {
+            "block": 6,
+            "energy": 2,
+            "gold": 92,
+            "hp": 99,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StampedeCard",
+              0,
+              2
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "StrikeIronclad",
+              1,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  3
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                18,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 47,
+              "intent": "Attack",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [],
+              "previous_intent": "Stun",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 308,
+          "physical": 3,
+          "action": "PlayCard { hand_idx: 3, target: Some(2) }",
+          "readable": "打击（StrikeIronclad）+1 → 熟睡甲虫（SlumberingBeetle）[2]",
+          "actual": "SlumberingBeetle −13 HP，能量 2→1",
+          "hp": 99,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    3
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  18,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 47,
+                "intent": "Attack",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [],
+                "previous_intent": "Stun",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StampedeCard",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "StrikeIronclad",
+                1,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "ROLL_OUT_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "SlumberingBeetle",
+              47,
+              34,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": 6,
+            "energy": 1,
+            "gold": 92,
+            "hp": 99,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "DefendIronclad",
+              0,
+              1
+            ],
+            [
+              "StampedeCard",
+              0,
+              2
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  3
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                18,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 34,
+              "intent": "Attack",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [],
+              "previous_intent": "Stun",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 309,
+          "physical": 0,
+          "action": "PlayCard { hand_idx: 0, target: None }",
+          "readable": "防御（DefendIronclad）",
+          "actual": "格挡 6→12，能量 1→0",
+          "hp": 99,
+          "board": {
+            "block": 6,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    3
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  18,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 34,
+                "intent": "Attack",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [],
+                "previous_intent": "Stun",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 1,
+            "hand": [
+              [
+                "DefendIronclad",
+                0,
+                1
+              ],
+              [
+                "StampedeCard",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "ROLL_OUT_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [],
+          "after": {
+            "block": 12,
+            "energy": 0,
+            "gold": 92,
+            "hp": 99,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 4
+          },
+          "hand_after": [
+            [
+              "StampedeCard",
+              0,
+              2
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  3
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                18,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 34,
+              "intent": "Attack",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [],
+              "previous_intent": "Stun",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 310,
+          "physical": 0,
+          "action": "EndTurn",
+          "readable": "结束回合",
+          "actual": "SlumberingBeetle −9 HP，玩家 −7 HP，格挡 12→0，能量 0→3，盛碗虫（丝）（BowlbugSilk）[1] Vulnerable 3→2，熟睡甲虫（SlumberingBeetle）[2] Strength 0→2",
+          "hp": 99,
+          "board": {
+            "block": 12,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    3
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  18,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 34,
+                "intent": "Attack",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [],
+                "previous_intent": "Stun",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 0,
+            "hand": [
+              [
+                "StampedeCard",
+                0,
+                2
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "ROLL_OUT_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 4,
+            "turn": 4
+          },
+          "writes": [
+            [
+              "rep9d_hp",
+              99,
+              93,
+              0,
+              "hp_write",
+              "intent:SlumberingBeetle:Attack"
+            ],
+            [
+              "player",
+              99,
+              93,
+              12,
+              "enemy:SlumberingBeetle",
+              "intent:SlumberingBeetle:Attack"
+            ],
+            [
+              "rep9d_hp",
+              93,
+              92,
+              0,
+              "hook",
+              ""
+            ],
+            [
+              "SlumberingBeetle",
+              34,
+              25,
+              0,
+              "player",
+              ""
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 3,
+            "gold": 92,
+            "hp": 92,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "FightMe",
+              0,
+              2
+            ],
+            [
+              "UltimateStrike",
+              0,
+              1
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                20,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 25,
+              "intent": "Attack",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "steps": [
+        {
+          "step": 311,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 1, target: Some(2) }",
+          "readable": "究极打击（UltimateStrike） → 熟睡甲虫（SlumberingBeetle）[2]",
+          "actual": "SlumberingBeetle −18 HP，能量 3→2",
+          "hp": 92,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  20,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 25,
+                "intent": "Attack",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 3,
+            "hand": [
+              [
+                "FightMe",
+                0,
+                2
+              ],
+              [
+                "UltimateStrike",
+                0,
+                1
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "ROLL_OUT_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [
+            [
+              "SlumberingBeetle",
+              25,
+              7,
+              0,
+              "player",
+              "card:UltimateStrike"
+            ]
+          ],
+          "after": {
+            "block": 0,
+            "energy": 2,
+            "gold": 92,
+            "hp": 92,
+            "max": 117,
+            "phase": "Combat",
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 5
+          },
+          "hand_after": [
+            [
+              "FightMe",
+              0,
+              2
+            ],
+            [
+              "Mangle",
+              0,
+              3
+            ],
+            [
+              "StrikeIronclad",
+              0,
+              1
+            ],
+            [
+              "Taunt",
+              0,
+              1
+            ]
+          ],
+          "enemies_after": [
+            {
+              "attack": [
+                16,
+                1
+              ],
+              "block": 0,
+              "consecutive": 0,
+              "hp": 0,
+              "intent": "Attack",
+              "kind": "MonsterId(\"BowlbugRock\")",
+              "max_hp": 46,
+              "powers": [
+                [
+                  "Imbalanced",
+                  1
+                ]
+              ],
+              "previous_intent": null,
+              "visible_intents": [
+                "Attack"
+              ]
+            },
+            {
+              "attack": null,
+              "block": 0,
+              "consecutive": 1,
+              "hp": 0,
+              "intent": "Debuff",
+              "kind": "MonsterId(\"BowlbugSilk\")",
+              "max_hp": 43,
+              "powers": [
+                [
+                  "Vulnerable",
+                  2
+                ]
+              ],
+              "previous_intent": "MultiAttack",
+              "visible_intents": [
+                "Debuff"
+              ]
+            },
+            {
+              "attack": [
+                20,
+                1
+              ],
+              "block": 0,
+              "consecutive": 1,
+              "hp": 7,
+              "intent": "Attack",
+              "kind": "MonsterId(\"SlumberingBeetle\")",
+              "max_hp": 89,
+              "powers": [
+                [
+                  "Strength",
+                  2
+                ]
+              ],
+              "previous_intent": "Attack",
+              "visible_intents": [
+                "Attack",
+                "Buff"
+              ]
+            }
+          ]
+        },
+        {
+          "step": 312,
+          "physical": 1,
+          "action": "PlayCard { hand_idx: 2, target: Some(2) }",
+          "readable": "打击（StrikeIronclad） → 熟睡甲虫（SlumberingBeetle）[2]",
+          "actual": "SlumberingBeetle −7 HP，治疗 +6，转入 Rewards，HP 98",
+          "hp": 92,
+          "board": {
+            "block": 0,
+            "choice": null,
+            "enemies": [
+              {
+                "attack": [
+                  16,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 0,
+                "hp": 0,
+                "intent": "Attack",
+                "kind": "MonsterId(\"BowlbugRock\")",
+                "max_hp": 46,
+                "powers": [
+                  [
+                    "Imbalanced",
+                    1
+                  ]
+                ],
+                "previous_intent": null,
+                "visible_intents": [
+                  "Attack"
+                ]
+              },
+              {
+                "attack": null,
+                "block": 0,
+                "consecutive": 1,
+                "hp": 0,
+                "intent": "Debuff",
+                "kind": "MonsterId(\"BowlbugSilk\")",
+                "max_hp": 43,
+                "powers": [
+                  [
+                    "Vulnerable",
+                    2
+                  ]
+                ],
+                "previous_intent": "MultiAttack",
+                "visible_intents": [
+                  "Debuff"
+                ]
+              },
+              {
+                "attack": [
+                  20,
+                  1
+                ],
+                "block": 0,
+                "consecutive": 1,
+                "hp": 7,
+                "intent": "Attack",
+                "kind": "MonsterId(\"SlumberingBeetle\")",
+                "max_hp": 89,
+                "powers": [
+                  [
+                    "Strength",
+                    2
+                  ]
+                ],
+                "previous_intent": "Attack",
+                "visible_intents": [
+                  "Attack",
+                  "Buff"
+                ]
+              }
+            ],
+            "energy": 2,
+            "hand": [
+              [
+                "FightMe",
+                0,
+                2
+              ],
+              [
+                "Mangle",
+                0,
+                3
+              ],
+              [
+                "StrikeIronclad",
+                0,
+                1
+              ],
+              [
+                "Taunt",
+                0,
+                1
+              ]
+            ],
+            "intents": [
+              [
+                "BowlbugRock",
+                0,
+                "HEADBUTT"
+              ],
+              [
+                "BowlbugSilk",
+                0,
+                "TOXIC_SPIT"
+              ],
+              [
+                "SlumberingBeetle",
+                0,
+                "ROLL_OUT_MOVE"
+              ]
+            ],
+            "potions": [],
+            "powers": [
+              [
+                "Inferno",
+                9
+              ],
+              [
+                "Strength",
+                1
+              ],
+              [
+                "Dexterity",
+                1
+              ]
+            ],
+            "round": 5,
+            "turn": 5
+          },
+          "writes": [
+            [
+              "SlumberingBeetle",
+              7,
+              0,
+              0,
+              "player",
+              "card:StrikeIronclad"
+            ],
+            [
+              "rep9d_hp",
+              92,
+              98,
+              0,
+              "heal",
+              "card:StrikeIronclad"
+            ]
+          ],
+          "after": {
+            "block": null,
+            "energy": null,
+            "gold": 92,
+            "hp": 98,
+            "max": 117,
+            "phase": "Rewards",
+            "powers": null,
+            "round": null
+          },
+          "hand_after": null,
+          "enemies_after": null
+        }
+      ]
+    }
+  ]
+}

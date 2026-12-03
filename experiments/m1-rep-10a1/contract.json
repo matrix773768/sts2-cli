@@ -1,0 +1,98 @@
+{
+  "base": "d2a682e",
+  "capsule": "96e13e1867c4f00c3df358bfe88dac83b6821c1436987ffca99d6001a274b377",
+  "models": {
+    "latest8213": {
+      "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.bin",
+      "size": 2831844,
+      "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+    },
+    "9c1-best": {
+      "path": "checkpoints/rep9c1-scale-v1/new-10/capacity.bin",
+      "size": 2831844,
+      "sha256": "ba19e30682cfad3b51b96bc86cd4ac18271f80180345c6b3c3abfd34f22765f6"
+    },
+    "u4096": {
+      "path": "checkpoints/rep10a-v1/period-4096/capacity.bin",
+      "size": 2831844,
+      "sha256": "70bf190f977cbaa0f4d76e292d6ed9f2421501f77787b78c745c5123d53f4368"
+    },
+    "u5313": {
+      "path": "checkpoints/rep10a-v1/sealed-latest/capacity.bin",
+      "size": 2831844,
+      "sha256": "6686f5db14b795a56d5ff7189a8b64a13814b4d60740ada6b0157058e03561cd"
+    }
+  },
+  "development_models": {
+    "latest8213": {
+      "path": "experiment-logs/rep7b1-night-final-01/latest/capacity.bin",
+      "size": 2831844,
+      "sha256": "fd71c4675e2afead4e6eed43e90ded43a18106ec9a1468ffcc107b863daf0226"
+    },
+    "9c1-best": {
+      "path": "checkpoints/rep9c1-scale-v1/new-10/capacity.bin",
+      "size": 2831844,
+      "sha256": "ba19e30682cfad3b51b96bc86cd4ac18271f80180345c6b3c3abfd34f22765f6"
+    },
+    "selected-full-best": {
+      "path": "checkpoints/rep10a-v1/full-best/capacity.bin",
+      "size": 2831844,
+      "sha256": "7316c40903cd9d46f0b2b7c7f836a116ae396d7eeba472d2572440bcbfc6e17f"
+    },
+    "u5313": {
+      "path": "checkpoints/rep10a-v1/sealed-latest/capacity.bin",
+      "size": 2831844,
+      "sha256": "6686f5db14b795a56d5ff7189a8b64a13814b4d60740ada6b0157058e03561cd"
+    }
+  },
+  "stored_formal_worlds": {
+    "primary": [
+      4040100000,
+      4040101023
+    ],
+    "replication": [
+      4050000000,
+      4050012287
+    ]
+  },
+  "development_worlds": [
+    4110100000,
+    4110100127
+  ],
+  "actor_rng": [
+    4101000000,
+    4101000001,
+    4101000002,
+    4101000003,
+    4101000004,
+    4101000005,
+    4101000006,
+    4101000007,
+    4101000008,
+    4101000009,
+    4101000010,
+    4101000011,
+    4101000012,
+    4101000013,
+    4101000014,
+    4101000015,
+    4101000016,
+    4101000017,
+    4101000018,
+    4101000019,
+    4101000020,
+    4101000021,
+    4101000022,
+    4101000023,
+    4101000024,
+    4101000025,
+    4101000026,
+    4101000027,
+    4101000028,
+    4101000029,
+    4101000030,
+    4101000031
+  ],
+  "world": 4015134112,
+  "protocol": "Each donor-world model runs one greedy and 32 temperature 1.5 full starts. Outside REP-5 shares the frozen run protocol. Each real donor combat gets the same 33 restarts per model, prefix replay from initial seed, pct=0, assist=false. Independent development starts are consecutive and greedy. No training."
+}
