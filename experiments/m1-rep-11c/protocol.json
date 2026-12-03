@@ -1,0 +1,40 @@
+{
+  "base": "3ebdd9c",
+  "start_epoch": 1796276830,
+  "hard_stop_epoch": 1796282230,
+  "network": "frozen REP-11B 120457 parameters",
+  "train": "natural-only world-balanced terminal binary cross entropy; initializer 1117, batch 96, AdamW 0.001, weight decay 0.001, gradient norm 2, fixed 256-step selection evaluations",
+  "selection": "minimum arithmetic mean of historical 11A natural BCE and menu-balanced counterfactual dev BCE, earliest minimum; never inspect native confirm for selection",
+  "new_dev": "Two fixed natural draws per resolved new dev world (world gate mod 8 == 7); all historical development counterfactual groups for diagnostic ranking",
+  "milestones": {
+    "start": 4170000000,
+    "worlds": 1024,
+    "arms": [
+      "REP-5",
+      "B-long@8192 = frozen B-large",
+      "B-long@16384",
+      "B-long@32768",
+      "B-XL@8192",
+      "B-XL@16384",
+      "B-XL@32768"
+    ]
+  },
+  "confirm": {
+    "start": 4160000000,
+    "minimum": 8192,
+    "maximum": 16384,
+    "extension": "Admit second consecutive 8192 by time after measuring first panel duration, never by result; reserve time for archive. Pair outcomes across complete common worlds.",
+    "arms": [
+      "REP-5",
+      "B-large@8192",
+      "B-long development Best",
+      "B-XL development Best"
+    ],
+    "interval": "paired difference of all-attempt indicators, 1.96 sample standard errors"
+  },
+  "sealed_history": [
+    "REP-11A formal",
+    "REP-11B formal"
+  ],
+  "cutoff": "Last training block admitted by hard deadline minus 18 min."
+}
