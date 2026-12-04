@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-rep\engine\InfraFast\batch_inference.py", line 67, in <module>
+    if "worker" in sys.argv:test()
+  File "C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-rep\engine\InfraFast\batch_inference.py", line 28, in test
+    import panels as p
+  File "C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-rep\engine\BoundaryProbe\panels.py", line 1, in <module>
+    from runtime import *
+  File "C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-rep\engine\BoundaryProbe\runtime.py", line 4, in <module>
+    import wire, worlds, tape_audit, exact_score
+  File "C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-rep\engine\ComboNight\wire.py", line 3, in <module>
+    import concurrent.futures,subprocess,tempfile,shutil,orjson,numpy as np
+ModuleNotFoundError: No module named 'orjson'
+Traceback (most recent call last):
+  File "C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-rep\engine\InfraFast\batch_inference.py", line 70, in <module>
+    subprocess.run([REPO.parent/"rep3e-build/venv/Scripts/python.exe",__file__,"worker"],check=True)
+  File "C:\Users\31830\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '[WindowsPath('C:/Users/31830/Documents/ChatGPT/Slay the Spire 2 AI/rep3e-build/venv/Scripts/python.exe'), 'C:\\Users\\31830\\Documents\\ChatGPT\\Slay the Spire 2 AI\\sts2-rep\\engine\\InfraFast\\batch_inference.py', 'worker']' returned non-zero exit status 1.

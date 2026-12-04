@@ -1,0 +1,80 @@
+{
+ "start": 1796362791.0,
+ "deadline": 1796365491.0,
+ "archived_at": 1796365347.3148932,
+ "elapsed_s": 2556.314893245697,
+ "supervisors": {
+  "batch_inference-host": {
+   "start": 1796363683.6621852,
+   "end": 1796363728.5394888,
+   "exit": 0,
+   "drained": true
+  },
+  "build_meter-host": {
+   "start": 1796363726.1318512,
+   "end": 1796363876.3518744,
+   "exit": 0,
+   "drained": true
+  },
+  "engine_micro-host": {
+   "start": 1796363423.0931954,
+   "end": 1796364386.9229875,
+   "exit": 4294967295,
+   "drained": true
+  },
+  "fetch_external-host": {
+   "start": 1796363239.8357186,
+   "end": 1796363252.0341814,
+   "exit": 0,
+   "drained": true
+  },
+  "final_suite-host": {
+   "start": 1796364413.9938924,
+   "end": 1796365099.6152582,
+   "exit": 0,
+   "drained": true
+  },
+  "fixed_roots-host": {
+   "start": 1796364186.4793189,
+   "end": 1796364245.8715096,
+   "exit": 0,
+   "drained": true
+  },
+  "map_public-host": {
+   "start": 1796364104.7361174,
+   "end": 1796364124.313359,
+   "exit": 0,
+   "drained": true
+  },
+  "map_topology-host": {
+   "start": 1796365210.811588,
+   "end": 1796365224.741196,
+   "exit": 0,
+   "drained": true
+  },
+  "post_confirm-host": {
+   "start": 1796364818.0960867,
+   "end": 1796365138.2982438,
+   "exit": 0,
+   "drained": true
+  },
+  "profile_layers-host": {
+   "start": 1796363474.3361056,
+   "end": 1796363658.20247,
+   "exit": 0,
+   "drained": true
+  },
+  "scale-host": {
+   "start": 1796363165.039289,
+   "end": 1796363425.2126086,
+   "exit": 0,
+   "drained": true
+  }
+ },
+ "cpu_accounting": "Job accumulated child user+kernel, not wall multiplied by lanes. Native thread CPU sampled with Windows GetThreadTimes. See layers-* and steady-* for per-block totals. External factory stage was stopped after three complete rotated repeats.",
+ "limitations": [
+  "Initial failed affinity trial and earlier rebuild attempts reused supervisor summary names. Their complete CPU histories cannot be reconstructed.",
+  "Package CPU temperature unavailable (ACPI access denied).",
+  "No coalescing service was deployed. Cross-device numerical differences observed."
+ ]
+}

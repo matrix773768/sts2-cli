@@ -1,0 +1,40 @@
+Exception in initializer:
+Traceback (most recent call last):
+  File "C:\Users\31830\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\process.py", line 233, in _process_worker
+    initializer(*initargs)
+  File "C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-rep\engine\InfraFast\scale.py", line 12, in init
+    assert ctypes.windll.kernel32.SetProcessAffinityMask(-1, mask)
+OSError: [WinError -1073741816] Windows Error 0xc0000008
+Exception in initializer:
+Traceback (most recent call last):
+  File "C:\Users\31830\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\process.py", line 233, in _process_worker
+    initializer(*initargs)
+  File "C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-rep\engine\InfraFast\scale.py", line 12, in init
+    assert ctypes.windll.kernel32.SetProcessAffinityMask(-1, mask)
+OSError: [WinError -1073741816] Windows Error 0xc0000008
+Traceback (most recent call last):
+  File "C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-rep\engine\InfraFast\scale.py", line 59, in <module>
+    if __name__=="__main__":run()
+  File "C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-rep\engine\InfraFast\scale.py", line 50, in run
+    warm=list(pool.map(batch,[[START+i*threads+j for j in range(threads)] for i in range(processes)]))
+  File "C:\Users\31830\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\process.py", line 575, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "C:\Users\31830\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "C:\Users\31830\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "C:\Users\31830\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\_base.py", line 458, in result
+    return self.__get_result()
+  File "C:\Users\31830\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\_base.py", line 403, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+scale-0-4-85.json 7.77
+scale-0-4-3840.json 15.12
+scale-1-8-0.json 5.78
+scale-1-16-0.json 4.85
+scale-1-2-0.json 25.44
+scale-1-12-0.json 5.94
+scale-1-1-0.json 54.01
+scale-1-4-0.json 12.4
+scale-1-4-3840.json 20.92
+scale-1-4-85.json 7.76

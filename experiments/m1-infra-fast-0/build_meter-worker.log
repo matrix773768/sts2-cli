@@ -1,0 +1,488 @@
+warning: Cargo.toml: file `C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\probe\src\bin\rep4a1.rs` found to be present in multiple build targets:
+  * `bin` target `rep4a1`
+  * `bin` target `rep10a1_terminal`
+  * `bin` target `rep12c`
+warning: `spire-engine` (manifest) generated 1 warning
+   Compiling sts2-core v0.0.1 (C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\simulation\crates\sts2-core)
+error: usage of an `unsafe` block
+ --> C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\simulation\crates\sts2-core\src\fast_meter.rs:5:54
+  |
+5 | ...mut k,mut u)=(0,0,0,0);unsafe{assert_ne!(GetThreadTimes(GetCurrentThread(),&mut c,&mut e,&mut k,&mut u),0)};(k+u)*100}
+  |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `-D unsafe-code`
+
+warning: type does not implement `Debug`; consider adding `#[derive(Debug)]` or a manual implementation
+ --> C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\simulation\crates\sts2-core\src\fast_meter.rs:6:1
+  |
+6 | pub struct Meter(usize,Instant,u64);
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `-W missing-debug-implementations`
+
+warning: `sts2-core` (lib) generated 1 warning
+error: could not compile `sts2-core` (lib) due to 1 previous error; 1 warning emitted
+Traceback (most recent call last):
+  File "C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-rep\engine\InfraFast\build_meter.py", line 47, in <module>
+    if __name__=="__main__":build()
+  File "C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-rep\engine\InfraFast\build_meter.py", line 45, in build
+    subprocess.run([bins/"cargo.exe","--config",tools/"local.toml","build","--offline","--release","-j","4","--features","rep3-probe","--bin",exe,"--manifest-path",eng/"Cargo.toml"],env=env,check=True)
+  File "C:\Users\31830\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '[WindowsPath('C:/Users/31830/Documents/ChatGPT/Slay the Spire 2 AI/infra3a-tools/build-rustup/toolchains/stable-x86_64-pc-windows-gnu/bin/cargo.exe'), '--config', WindowsPath('C:/Users/31830/Documents/ChatGPT/Slay the Spire 2 AI/infra3a-tools/local.toml'), 'build', '--offline', '--release', '-j', '4', '--features', 'rep3-probe', '--bin', 'rep12c', '--manifest-path', WindowsPath('C:/Users/31830/Documents/ChatGPT/Slay the Spire 2 AI/sts2-assets/engine-builds/infra-fast-meter-v1/probe/Cargo.toml')]' returned non-zero exit status 101.
+warning: Cargo.toml: file `C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\probe\src\bin\rep4a1.rs` found to be present in multiple build targets:
+  * `bin` target `rep4a1`
+  * `bin` target `rep10a1_terminal`
+  * `bin` target `rep12c`
+warning: `spire-engine` (manifest) generated 1 warning
+   Compiling sts2-core v0.0.1 (C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\simulation\crates\sts2-core)
+warning: type does not implement `Debug`; consider adding `#[derive(Debug)]` or a manual implementation
+ --> C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\simulation\crates\sts2-core\src\fast_meter.rs:7:1
+  |
+7 | pub struct Meter(usize,Instant,u64);
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `-W missing-debug-implementations`
+
+   Compiling sts2-content v0.0.1 (C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\simulation\crates\sts2-content)
+   Compiling spire-engine v0.1.0 (C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\probe)
+warning: `sts2-core` (lib) generated 1 warning
+warning: variable `pruned` is assigned to, but never used
+   --> src\bin\collect.rs:250:13
+    |
+250 |         let mut pruned=0; let mut coverage=[0usize;11]; let mut candidates=0; let mut preview_ns=0u64; let mut menus=vec![];
+    |             ^^^^^^^^^^
+    |
+    = note: consider using `_pruned` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable `candidates` is assigned to, but never used
+   --> src\bin\collect.rs:250:61
+    |
+250 |         let mut pruned=0; let mut coverage=[0usize;11]; let mut candidates=0; let mut preview_ns=0u64; let mut menus=vec![];
+    |                                                             ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_candidates` instead
+
+warning: variable `preview_ns` is assigned to, but never used
+   --> src\bin\collect.rs:250:83
+    |
+250 |         let mut pruned=0; let mut coverage=[0usize;11]; let mut candidates=0; let mut preview_ns=0u64; let mut menus=vec![];
+    |                                                                                   ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_preview_ns` instead
+
+warning: variable `build_id` is assigned to, but never used
+   --> src\bin\collect.rs:251:122
+    |
+251 | ...c![]; let mut mech=vec![];let mut forecast=[0usize;2];let mut build_id=String::new(); let mut detailed=vec![]; let mut potions_u...
+    |                                                              ^^^^^^^^^^^^
+    |
+    = note: consider using `_build_id` instead
+
+warning: variable `reward_sum` is assigned to, but never used
+   --> src\bin\collect.rs:251:203
+    |
+251 | ...(); let mut detailed=vec![]; let mut potions_used=0; let mut reward_sum = 0.;
+    |                                                             ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_reward_sum` instead
+
+warning: value assigned to `mapped` is never read
+   --> src\bin\collect.rs:218:42
+    |
+218 |         let mut rounds=0; let mut mapped=(0,0,0);
+    |                                          ^^^^^^^ this value is reassigned later and never used
+...
+599 |                 mapped=d.environment().boss_progress(encounter.unwrap().0);
+    |                 ---------------------------------------------------------- `mapped` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `pruned` is never read
+   --> src\bin\collect.rs:315:17
+    |
+315 |                 pruned+=s.actions.len()-filtered.actions.len();
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `candidates` is never read
+   --> src\bin\collect.rs:332:13
+    |
+332 |             candidates+=p.actions.len();
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `preview_ns` is never read
+   --> src\bin\collect.rs:330:13
+    |
+330 |             preview_ns+=clock.elapsed().as_nanos() as u64;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `build_id` is never read
+   --> src\bin\collect.rs:326:17
+    |
+326 |                 build_id=format!("{:016x}",text.bytes().fold(14695981039346656037u64,|z,b|(z^b as u64).wrapping_mul(1099511628211)));
+    |                 ^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `reward_sum` is never read
+   --> src\bin\collect.rs:633:13
+    |
+633 |             reward_sum += reward;
+    |             ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: `spire-engine` (bin "rep12c") generated 11 warnings
+    Finished `release` profile [optimized] target(s) in 3m 17s
+warning: Cargo.toml: file `C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\combo\src\bin\rep4a1.rs` found to be present in multiple build targets:
+  * `bin` target `rep4a1`
+  * `bin` target `rep10a1_terminal`
+  * `bin` target `rep12b`
+warning: `spire-engine` (manifest) generated 1 warning
+warning: type does not implement `Debug`; consider adding `#[derive(Debug)]` or a manual implementation
+ --> C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\simulation\crates\sts2-core\src\fast_meter.rs:7:1
+  |
+7 | pub struct Meter(usize,Instant,u64);
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `-W missing-debug-implementations`
+
+warning: `sts2-core` (lib) generated 1 warning
+   Compiling spire-engine v0.1.0 (C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\combo)
+warning: variable `pruned` is assigned to, but never used
+   --> src\bin\collect.rs:251:13
+    |
+251 |         let mut pruned=0; let mut coverage=[0usize;11]; let mut candidates=0; let mut preview_ns=0u64; let mut menus=vec![];
+    |             ^^^^^^^^^^
+    |
+    = note: consider using `_pruned` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable `candidates` is assigned to, but never used
+   --> src\bin\collect.rs:251:61
+    |
+251 |         let mut pruned=0; let mut coverage=[0usize;11]; let mut candidates=0; let mut preview_ns=0u64; let mut menus=vec![];
+    |                                                             ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_candidates` instead
+
+warning: variable `preview_ns` is assigned to, but never used
+   --> src\bin\collect.rs:251:83
+    |
+251 |         let mut pruned=0; let mut coverage=[0usize;11]; let mut candidates=0; let mut preview_ns=0u64; let mut menus=vec![];
+    |                                                                                   ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_preview_ns` instead
+
+warning: variable `build_id` is assigned to, but never used
+   --> src\bin\collect.rs:252:122
+    |
+252 | ...c![]; let mut mech=vec![];let mut forecast=[0usize;2];let mut build_id=String::new(); let mut detailed=vec![]; let mut potions_u...
+    |                                                              ^^^^^^^^^^^^
+    |
+    = note: consider using `_build_id` instead
+
+warning: variable `reward_sum` is assigned to, but never used
+   --> src\bin\collect.rs:252:203
+    |
+252 | ...(); let mut detailed=vec![]; let mut potions_used=0; let mut reward_sum = 0.;
+    |                                                             ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_reward_sum` instead
+
+warning: value assigned to `mapped` is never read
+   --> src\bin\collect.rs:219:42
+    |
+219 |         let mut rounds=0; let mut mapped=(0,0,0);
+    |                                          ^^^^^^^ this value is reassigned later and never used
+...
+627 |                 mapped=d.environment().boss_progress(encounter.unwrap().0);
+    |                 ---------------------------------------------------------- `mapped` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `pruned` is never read
+   --> src\bin\collect.rs:316:17
+    |
+316 |                 pruned+=s.actions.len()-filtered.actions.len();
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `candidates` is never read
+   --> src\bin\collect.rs:333:13
+    |
+333 |             candidates+=p.actions.len();
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `preview_ns` is never read
+   --> src\bin\collect.rs:331:13
+    |
+331 |             preview_ns+=clock.elapsed().as_nanos() as u64;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `build_id` is never read
+   --> src\bin\collect.rs:327:17
+    |
+327 |                 build_id=format!("{:016x}",text.bytes().fold(14695981039346656037u64,|z,b|(z^b as u64).wrapping_mul(1099511628211)));
+    |                 ^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `reward_sum` is never read
+   --> src\bin\collect.rs:661:13
+    |
+661 |             reward_sum += reward;
+    |             ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: function `night_plan` is never used
+    --> src\bin\collect.rs:1097:4
+     |
+1097 | fn night_plan(root:&Driver,a:&Assets,f:&Features,r:&Rules,net:&Policy,prior:&[usize],salt:u64,contract:&Value)->NightMenu{
+     |    ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `spire-engine` (bin "rep12b") generated 12 warnings
+    Finished `release` profile [optimized] target(s) in 51.64s
+warning: Cargo.toml: file `C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\probe\src\bin\rep4a1.rs` found to be present in multiple build targets:
+  * `bin` target `rep4a1`
+  * `bin` target `rep10a1_terminal`
+  * `bin` target `rep12c`
+warning: `spire-engine` (manifest) generated 1 warning
+   Compiling sts2-core v0.0.1 (C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\simulation\crates\sts2-core)
+warning: type does not implement `Debug`; consider adding `#[derive(Debug)]` or a manual implementation
+ --> C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\simulation\crates\sts2-core\src\fast_meter.rs:7:1
+  |
+7 | pub struct Meter(usize,Instant,u64);
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `-W missing-debug-implementations`
+
+   Compiling sts2-content v0.0.1 (C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\simulation\crates\sts2-content)
+   Compiling spire-engine v0.1.0 (C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\probe)
+warning: `sts2-core` (lib) generated 1 warning
+warning: variable `pruned` is assigned to, but never used
+   --> src\bin\collect.rs:251:13
+    |
+251 |         let mut pruned=0; let mut coverage=[0usize;11]; let mut candidates=0; let mut preview_ns=0u64; let mut menus=vec![];
+    |             ^^^^^^^^^^
+    |
+    = note: consider using `_pruned` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable `candidates` is assigned to, but never used
+   --> src\bin\collect.rs:251:61
+    |
+251 |         let mut pruned=0; let mut coverage=[0usize;11]; let mut candidates=0; let mut preview_ns=0u64; let mut menus=vec![];
+    |                                                             ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_candidates` instead
+
+warning: variable `preview_ns` is assigned to, but never used
+   --> src\bin\collect.rs:251:83
+    |
+251 |         let mut pruned=0; let mut coverage=[0usize;11]; let mut candidates=0; let mut preview_ns=0u64; let mut menus=vec![];
+    |                                                                                   ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_preview_ns` instead
+
+warning: variable `build_id` is assigned to, but never used
+   --> src\bin\collect.rs:252:122
+    |
+252 | ...c![]; let mut mech=vec![];let mut forecast=[0usize;2];let mut build_id=String::new(); let mut detailed=vec![]; let mut potions_u...
+    |                                                              ^^^^^^^^^^^^
+    |
+    = note: consider using `_build_id` instead
+
+warning: variable `reward_sum` is assigned to, but never used
+   --> src\bin\collect.rs:252:203
+    |
+252 | ...(); let mut detailed=vec![]; let mut potions_used=0; let mut reward_sum = 0.;
+    |                                                             ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_reward_sum` instead
+
+warning: value assigned to `mapped` is never read
+   --> src\bin\collect.rs:219:42
+    |
+219 |         let mut rounds=0; let mut mapped=(0,0,0);
+    |                                          ^^^^^^^ this value is reassigned later and never used
+...
+600 |                 mapped=d.environment().boss_progress(encounter.unwrap().0);
+    |                 ---------------------------------------------------------- `mapped` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `pruned` is never read
+   --> src\bin\collect.rs:316:17
+    |
+316 |                 pruned+=s.actions.len()-filtered.actions.len();
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `candidates` is never read
+   --> src\bin\collect.rs:333:13
+    |
+333 |             candidates+=p.actions.len();
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `preview_ns` is never read
+   --> src\bin\collect.rs:331:13
+    |
+331 |             preview_ns+=clock.elapsed().as_nanos() as u64;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `build_id` is never read
+   --> src\bin\collect.rs:327:17
+    |
+327 |                 build_id=format!("{:016x}",text.bytes().fold(14695981039346656037u64,|z,b|(z^b as u64).wrapping_mul(1099511628211)));
+    |                 ^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `reward_sum` is never read
+   --> src\bin\collect.rs:634:13
+    |
+634 |             reward_sum += reward;
+    |             ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: `spire-engine` (bin "rep12c") generated 11 warnings
+    Finished `release` profile [optimized] target(s) in 1m 53s
+warning: Cargo.toml: file `C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\combo\src\bin\rep4a1.rs` found to be present in multiple build targets:
+  * `bin` target `rep4a1`
+  * `bin` target `rep10a1_terminal`
+  * `bin` target `rep12b`
+warning: `spire-engine` (manifest) generated 1 warning
+warning: type does not implement `Debug`; consider adding `#[derive(Debug)]` or a manual implementation
+ --> C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\simulation\crates\sts2-core\src\fast_meter.rs:7:1
+  |
+7 | pub struct Meter(usize,Instant,u64);
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `-W missing-debug-implementations`
+
+warning: `sts2-core` (lib) generated 1 warning
+   Compiling spire-engine v0.1.0 (C:\Users\31830\Documents\ChatGPT\Slay the Spire 2 AI\sts2-assets\engine-builds\infra-fast-meter-v1\combo)
+warning: variable `pruned` is assigned to, but never used
+   --> src\bin\collect.rs:252:13
+    |
+252 |         let mut pruned=0; let mut coverage=[0usize;11]; let mut candidates=0; let mut preview_ns=0u64; let mut menus=vec![];
+    |             ^^^^^^^^^^
+    |
+    = note: consider using `_pruned` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable `candidates` is assigned to, but never used
+   --> src\bin\collect.rs:252:61
+    |
+252 |         let mut pruned=0; let mut coverage=[0usize;11]; let mut candidates=0; let mut preview_ns=0u64; let mut menus=vec![];
+    |                                                             ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_candidates` instead
+
+warning: variable `preview_ns` is assigned to, but never used
+   --> src\bin\collect.rs:252:83
+    |
+252 |         let mut pruned=0; let mut coverage=[0usize;11]; let mut candidates=0; let mut preview_ns=0u64; let mut menus=vec![];
+    |                                                                                   ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_preview_ns` instead
+
+warning: variable `build_id` is assigned to, but never used
+   --> src\bin\collect.rs:253:122
+    |
+253 | ...c![]; let mut mech=vec![];let mut forecast=[0usize;2];let mut build_id=String::new(); let mut detailed=vec![]; let mut potions_u...
+    |                                                              ^^^^^^^^^^^^
+    |
+    = note: consider using `_build_id` instead
+
+warning: variable `reward_sum` is assigned to, but never used
+   --> src\bin\collect.rs:253:203
+    |
+253 | ...(); let mut detailed=vec![]; let mut potions_used=0; let mut reward_sum = 0.;
+    |                                                             ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_reward_sum` instead
+
+warning: value assigned to `mapped` is never read
+   --> src\bin\collect.rs:220:42
+    |
+220 |         let mut rounds=0; let mut mapped=(0,0,0);
+    |                                          ^^^^^^^ this value is reassigned later and never used
+...
+628 |                 mapped=d.environment().boss_progress(encounter.unwrap().0);
+    |                 ---------------------------------------------------------- `mapped` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `pruned` is never read
+   --> src\bin\collect.rs:317:17
+    |
+317 |                 pruned+=s.actions.len()-filtered.actions.len();
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `candidates` is never read
+   --> src\bin\collect.rs:334:13
+    |
+334 |             candidates+=p.actions.len();
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `preview_ns` is never read
+   --> src\bin\collect.rs:332:13
+    |
+332 |             preview_ns+=clock.elapsed().as_nanos() as u64;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `build_id` is never read
+   --> src\bin\collect.rs:328:17
+    |
+328 |                 build_id=format!("{:016x}",text.bytes().fold(14695981039346656037u64,|z,b|(z^b as u64).wrapping_mul(1099511628211)));
+    |                 ^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `reward_sum` is never read
+   --> src\bin\collect.rs:662:13
+    |
+662 |             reward_sum += reward;
+    |             ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: function `night_plan` is never used
+    --> src\bin\collect.rs:1098:4
+     |
+1098 | fn night_plan(root:&Driver,a:&Assets,f:&Features,r:&Rules,net:&Policy,prior:&[usize],salt:u64,contract:&Value)->NightMenu{
+     |    ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `spire-engine` (bin "rep12b") generated 12 warnings
+    Finished `release` profile [optimized] target(s) in 29.89s
