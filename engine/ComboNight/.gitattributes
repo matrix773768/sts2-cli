@@ -1,0 +1,8 @@
+# Production and inference seals verify these files byte for byte, including original line endings.
+actor_net.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+wire.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+exact_score.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+build_native.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.rs -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# The producer seal includes the original final empty line in organizer.py.
+organizer.py -text whitespace=blank-at-eol,space-before-tab,cr-at-eol,-blank-at-eof
