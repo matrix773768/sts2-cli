@@ -2,8 +2,9 @@
 from study import *
 from collections import Counter
 
-def verify(worlds,exe):
-    raw=simulate([dict(seed=w["world"],native_tape=w["tape"]) for w in worlds],exe)
+def verify(worlds,exe,*,simulator=None):
+    run = simulate if simulator is None else simulator
+    raw=run([dict(seed=w["world"],native_tape=w["tape"]) for w in worlds],exe)
     for w,a in zip(worlds,raw):
         fs=w["settled"];assert a["world"]==w["world"] and a["hash"]==w["hash"]
         assert a["settlements"]==[[f["actions"][-1][0],f["hp"]] for f in fs]
