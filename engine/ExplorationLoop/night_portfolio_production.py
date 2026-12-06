@@ -103,9 +103,14 @@ def sources(block):
 def public_entry(e):
     w,_,_=runtime.LIVE.play(dict(e["job"],search=False,one_step=True,audit_root_public=True),JB)
     q=w["audit_root_public"]
-    assert q["board"]["round"]==1 and q["board"]["phase"]=="PlayerPlayPhase"
-    assert q["deck"]==e["deck"] and q["board"]["hp"]==e["hp"]
-    return dict(e,public=q)
+    board=q["board"]
+    assert q["deck"]==e["deck"] and board["hp"]==e["hp"]
+    pending=board["choice"] or {}
+    revealed_choice=(board["phase"]=="PlayerTurnStart" and pending.get("kind")=="DiscardFromHandAndDraw"
+                     and bool(board["hand"]) and bool(q["menu"]))
+    normal=board["round"]==1 and (board["phase"]=="PlayerPlayPhase" or revealed_choice)
+    issue=None if normal else [board["round"],board["phase"],pending.get("kind")]
+    return dict(e,public=q,entry_gate=issue)
 
 
 def scout_worker(task):
@@ -158,15 +163,20 @@ def prepare_wave(pool,entries,branch,wave,book,stop):
         selected=list(pool.map(public_entry,entries))
         work=[]
         for root in selected:
+            if root["entry_gate"] is not None:
+                continue
             sample=keys(root["id"],"3b-entry-selection",64)
             work.extend(entrance_tasks("3b",root,sample))
         refs,m=run_jobs(pool,work,book,stop)
         artifacts["entry"]=refs
         status["entry"]=m
         if book["fatal"]:
-            return dict(number=wave,artifacts=artifacts,status=status,groups=[],fatal=book["fatal"])
+            return dict(number=wave,artifacts=artifacts,status=status,groups=[],fatal=dict(book["fatal"]))
         frames,_,_=matrices(refs)
         for root in selected:
+            if root["entry_gate"] is not None:
+                entrance.append(dict(entry=root["id"],means=None,selected=None,public_gate=root["entry_gate"]))
+                continue
             sample=keys(root["id"],"3b-entry-selection",64)
             values=[teacher_value(frames,root,dict(id="entrance"),"entry",m,sample) for m in NAMES]
             if None in values:
@@ -197,9 +207,10 @@ def prepare_wave(pool,entries,branch,wave,book,stop):
             if g is None:
                 reject[e["id"]]="no legal differentiated C pair"
                 continue
-            groups.append(dict(g,scout_asset=ref,
-                               selection_keys=keys(g["id"],"3b-C-selection",branch["selection"]),
-                               holdout_keys=keys(g["id"],"3b-C-label",32)))
+            a=keys(g["id"],"3b-C-selection",branch["selection"])
+            b=keys(g["id"],"3b-C-label",32)
+            assert set(a).isdisjoint(b)
+            groups.append(dict(g,scout_asset=ref,selection_keys=a,holdout_keys=b))
     except Exception:
         book["fatal"]["natural"]=traceback.format_exc()
     artifacts["scout"]=prospects
@@ -211,7 +222,7 @@ def prepare_wave(pool,entries,branch,wave,book,stop):
         save(case_path,case_record)
     artifacts["frozen_candidates"]=[pin(case_path)]
     if book["fatal"]:
-        return dict(number=wave,artifacts=artifacts,status=status,groups=[],fatal=book["fatal"])
+        return dict(number=wave,artifacts=artifacts,status=status,groups=[],fatal=dict(book["fatal"]))
     terminal_jobs=[]
     for r in groups:
         terminal_jobs.extend(tasks("3b",r,"terminal",r["holdout_keys"]))
@@ -283,7 +294,7 @@ def prepare_wave(pool,entries,branch,wave,book,stop):
         artifacts["labels"]=[pin(path)]
     return dict(number=wave,entrances=len(entries),requested_roots=len(groups),accepted=len(done),
                 coverage=Counter(r["room"] for r in done),phases=Counter(r["phase"] for r in done),
-                artifacts=artifacts,status=status,rejected=reject,wall=perf_counter()-t,fatal=book["fatal"])
+                artifacts=artifacts,status=status,rejected=reject,wall=perf_counter()-t,fatal=dict(book["fatal"]))
 
 
 def run():
@@ -291,19 +302,34 @@ def run():
     branch=read(OUT/"branch.json")
     if branch["path"] not in ("P","E"):
         return
-    trace=[]
-    book=dict(statuses=Counter(),truncations={},fatal={})
     output=OUT/"training-production.json"
+    prior=read(output) if output.exists() else {}
+    if prior:
+        assert prior["branch"]==branch
+        if prior["fatal"]:
+            print("native stop receipt retained; no further production",flush=True)
+            return
+    trace=prior.get("waves",[])
+    book=dict(statuses=Counter(prior.get("accepted_status",{})),
+              truncations={k:set(v) for k,v in prior.get("truncations",{}).items()},fatal={})
+    for w in trace:
+        for key,phase in w["status"].items():
+            if any(s in phase["counts"] for s in ("unverified:Truncated","unverified:Unresolved")):
+                for ref in w["artifacts"].get(key,[]):
+                    q=read(checked(ref)[0])
+                    update_job_state(dict(book,statuses=Counter()),ref,q["summary"])
     end=cutoff("production")-80.
-    attempted=0
+    attempted=sum(w.get("entrances",0) for w in trace)
     frozen_sources=0
     with ProcessPoolExecutor(WORKERS,initializer=runtime.start) as pool:
         for block in range(SOURCE_BLOCKS):
             if time()+900>=end or book["fatal"]:
                 break
             enrollment=sources(block)
+            previous_sources=frozen_sources
             frozen_sources+=len(enrollment)
-            for i in range(0,len(enrollment),WAVE):
+            offset=max(0,attempted-previous_sources)
+            for i in range(offset,len(enrollment),WAVE):
                 window=240 if not trace else max(110,min(900,max(r["wall"] for r in trace[-4:])*.65))
                 if time()+window>=end:
                     break
@@ -317,12 +343,13 @@ def run():
                     statuses.update(w.get("coverage",{}))
                 save(output,dict(branch=branch,completed=count,coverage=statuses,waves=trace,
                      accepted_status=book["statuses"],source_blocks=block+1,attempted_entries=attempted,
-                     pending_entrances=frozen_sources-attempted,wall=perf_counter()-start,fatal=book["fatal"]))
+                     pending_entrances=frozen_sources-attempted,wall=prior.get("wall",0)+perf_counter()-start,
+                     truncations={k:sorted(v) for k,v in book["truncations"].items()},fatal=dict(book["fatal"])))
                 print("3B",len(trace),"valid roots",count,dict(statuses),"wave s",round(result.get("wall",0),1),flush=True)
                 if book["fatal"]:
                     break
     if not output.exists():
-        save(output,dict(branch=branch,completed=0,coverage={},waves=[],wall=perf_counter()-start,fatal=book["fatal"]))
+        save(output,dict(branch=branch,completed=0,coverage={},waves=[],wall=perf_counter()-start,fatal=dict(book["fatal"])))
 
 
 if __name__=="__main__":

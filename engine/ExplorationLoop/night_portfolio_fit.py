@@ -12,7 +12,7 @@ import torch
 from loop1_fit import CData, model_values, setup, tensorize, write_tensor
 from night_portfolio_diagnosis import read_cases
 from night_portfolio_paths import ASSET, B, JB, NAMES, OUT, RAW, REPO, checked, cutoff, digest, read, save
-from pipeline import p
+from pipeline import Lane, p
 from scale_portfolio_stats import Design
 
 LR=.00035
@@ -37,6 +37,31 @@ def container(archive):
         rows.append(dict(id=v["id"],seed=v["seed"],room=v["room"],encounter=v["encounter"],
                          ids=ids,labels=labels.tolist()))
     return dict(rows=rows,tensors=bank.tensors())
+
+
+def label_quality(roots):
+    named={}
+    for room in ("All","Ordinary","Elite","Boss"):
+        use=[r for r in roots if room=="All" or r["room"]==room]
+        if not use:
+            continue
+        a=np.asarray([[z["values"] for z in r["labels"]] for r in use],dtype=np.float64)
+        active=np.array([[not z["endpoint"].get("terminal") for z in r["labels"]] for r in use])
+        values=a[active]
+        sel=Counter(z["teacher"] for r in use for z in r["labels"] if not z["endpoint"].get("terminal"))
+        delta_a=a[:,0]-a[:,1]
+        diagnostic=dict(roots=len(use),nonterminal_C=int(active.sum()),selected=sel)
+        for i,tag in enumerate(("portfolio-J","portfolio-B")):
+            v=values[:,2]-values[:,i]
+            other=delta_a[:,i].mean(axis=-1)
+            chosen=delta_a[:,2].mean(axis=-1)
+            contrast=(v>0)&(values[:,i]==0)
+            loss=(v<0)&(values[:,2]==0)
+            diagnostic[tag]=dict(mean_gain=float(v.mean()),rms_paired_se=float(np.sqrt(v.var(axis=1,ddof=1).mean()/32)),
+                                 CC_order_flips=int(((other>0)&(chosen<0) | (other<0)&(chosen>0)).sum()),
+                                 rescued=int(contrast.sum()),added=int(loss.sum()))
+        named[room]=diagnostic
+    return named
 
 
 def build():
@@ -69,6 +94,8 @@ def build():
         labels=[dict(endpoint=route["endpoint"],values=h[i,[NAMES.index(JB),NAMES.index(B),chosen[i]]].tolist())
                 for i,route in enumerate(r["routes"])]
         dev.append(dict(r,labels=labels))
+    if not (OUT/"training-label-diagnostics.json").exists():
+        save(OUT/"training-label-diagnostics.json",label_quality(train))
     return container(train),container(dev),files
 
 
@@ -134,6 +161,26 @@ def evaluate(model,tensor,all_):
                  changed=int(selected.sum()),held_gain=d.summary(gains) if d else float(gains.mean()),
                  rescued=int(((picked>0)&(left==0)).sum()),added=int(((picked==0)&(left>0)).sum())))
     return out
+
+
+@torch.inference_mode()
+def deployment_parity(model,tensors,rows,arm):
+    plan={r["id"]:r for r in read(OUT/"diagnosis-plan.json")["roots"]}
+    cases=rows[:12]
+    lane=Lane("O96","compact")
+    lane.sc.model.load_state_dict({k:v.detach().cpu() for k,v in model.state_dict().items()})
+    expected,_,_=payload(model,tensors,cases,arm)
+    actual=[]
+    for item in cases:
+        root=plan[item["id"]]
+        lane.clock=Counter()
+        menu=[dict(actions=r["path"],end=r["endpoint"]) for r in root["routes"]]
+        _,scores=lane.score(dict(c_menu=menu,deck=root["deck"]))
+        actual.append(scores)
+    test=expected.cpu().numpy()
+    native=np.asarray(actual)
+    return dict(candidates=int(native.size),max_abs_hp=float(np.max(np.abs(test-native))),
+                near_disagreements=int((native.argmax(axis=1)!=test.argmax(axis=1)).sum()))
 
 
 def run():
@@ -216,7 +263,9 @@ def run():
                           cuda_rng=torch.cuda.get_rng_state() if device=="cuda" else None))
                 fit_train=evaluate(model,data,train)
                 fit_dev=evaluate(model,dec,dev)
-                item=dict(arm=arm,dose=epoch,weight=ref,curve=curve.copy(),training=fit_train,development=fit_dev)
+                parity=deployment_parity(model,dec,dev["rows"],i)
+                item=dict(arm=arm,dose=epoch,weight=ref,curve=curve.copy(),training=fit_train,
+                          development=fit_dev,deployment_parity=parity)
                 points.append(item)
                 save(OUT/f"fit-{arm}-{epoch:02}.json",item)
                 print("3C",arm,"dose",epoch,"roots",len(roots),flush=True)
@@ -231,6 +280,7 @@ def runtime_pin(path):
 
 
 def launch():
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG",":4096:8")
     other=REPO.parent/"rep3e-build/venv/Scripts/python.exe"
     if not torch.cuda.is_available() and other.is_file() and sys.argv[1:]!=["--fit-inner"]:
         env=dict(os.environ,TEMP2B_COMPAT_SITE=site.getsitepackages()[-1],CUBLAS_WORKSPACE_CONFIG=":4096:8")

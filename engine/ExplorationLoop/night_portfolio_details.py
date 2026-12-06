@@ -47,3 +47,16 @@ def describe(roots,labels):
                          at={k:NAMES[select[i,:,:k,0].mean(axis=-1).argmax()] for k in DOSES},
                          teachers=values,pairs=pairs))
     return dict(C=cases,dose_contrasts=contrasts,maximum_streak=max_streak,longest_action_tape=longest)
+
+
+if __name__=="__main__":
+    from night_portfolio_diagnosis import read_cases
+    from night_portfolio_paths import OUT,read,save
+    from night_portfolio_report import diagnosis
+    result=read(OUT/"diagnosis.json")
+    roots=read(OUT/"diagnosis-plan.json")["roots"]
+    used,records,_,_,_=read_cases(result["files"],roots)
+    assert len(used)==result["roots"]
+    save(OUT/"diagnosis-details.json",describe(used,records))
+    diagnosis()
+    print("archived detailed paired teacher evidence",len(used),flush=True)

@@ -60,9 +60,15 @@ def run():
             state["stages"]["3B"]=guarded("production","night_portfolio_production")
             save(path,state)
         prod=read(OUT/"training-production.json") if (OUT/"training-production.json").exists() else {}
+        if state["stages"].get("3B") and not prod.get("fatal") and time()+180<cutoff("production"):
+            state["requires_recovery"]="production exited before the absolute stop without a native stop receipt"
+            raise RuntimeError(state["requires_recovery"])
         if prod.get("completed",0)>=16 and not prod.get("fatal") and time()+300<cutoff("evaluation"):
             state["stages"]["fit"]=guarded("evaluation","night_portfolio_fit")
             save(path,state)
+            if state["stages"]["fit"] and time()+90<cutoff("evaluation"):
+                state["requires_recovery"]="fit exited before the absolute stop"
+                raise RuntimeError(state["requires_recovery"])
             if not state["stages"]["fit"] and (OUT/"fit-index.json").exists() and time()+240<cutoff("evaluation"):
                 state["stages"]["evaluation"]=guarded("evaluation","night_portfolio_eval")
                 save(path,state)
@@ -71,6 +77,9 @@ def run():
         save(path,state)
         print(state["campaign_error"],flush=True)
     try:
+        if state.get("requires_recovery"):
+            print("campaign preserved for recovery",flush=True)
+            return
         if time()+10<cutoff("archive") and not (OUT/"archive.json").exists():
             final()
             status=guarded("archive","night_portfolio_archive")
