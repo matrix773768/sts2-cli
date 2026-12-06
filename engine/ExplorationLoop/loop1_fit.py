@@ -76,17 +76,19 @@ def candidates(data,group):
     targets=[]
     ids=[]
     label_rows=group["labels"]
+    draws=len(group["keys"])
+    assert draws in (4,8)
     for route in group["mix"]["routes"]:
         records=sorted((x for x in label_rows if x["candidate"]==route["id"]),key=lambda x:x["i"])
         end=route["endpoint"]
         terminal=bool(end.get("terminal"))
-        assert len(records)==(1 if terminal else 4)
+        assert len(records)==(1 if terminal else draws)
         assert all(x["verified"] and x["proof"]["status"]=="verified" for x in records)
         assert [x["sample"] for x in records]==group["keys"][:len(records)]
         values=[x["fight"]["hp"] for x in records]
         if terminal:
             assert values[0]==end["hp"]
-            values*=4
+            values*=draws
         ids.append(data.add(end,group["public"]["deck"]))
         targets.append(values)
     assert any(i>=0 for i in ids)
@@ -239,7 +241,7 @@ def update(model,opt,data,group_args,natural_args):
     return [float(t.detach()) for t in (loss,group,natural,relative,gradient)]
 
 
-def fit(arm,gen,container,feature_ref,initial,prior,history,stage,restore_probe=False):
+def fit(arm,gen,container,feature_ref,initial,prior,history,stage,restore_probe=False,diagnostic_roots=192):
     now=perf_counter()
     device="cuda" if torch.cuda.is_available() else "cpu"
     if device=="cuda":torch.cuda.reset_peak_memory_stats()
@@ -258,7 +260,7 @@ def fit(arm,gen,container,feature_ref,initial,prior,history,stage,restore_probe=
     groups=container["groups"]
     natural=container["natural"]
     data=tensorize(container["tensors"],device)
-    start=diagnose(model,container,device)
+    start=diagnose(model,container,device,max_roots=diagnostic_roots)
     dev_start=diagnose(model,history,device)
     initial_values=[v.detach().cpu().clone() for v in model.parameters()]
     samples=[]
@@ -312,7 +314,7 @@ def fit(arm,gen,container,feature_ref,initial,prior,history,stage,restore_probe=
             samples.extend(indices)
             n_batches+=1
     assert Counter(samples)==dict.fromkeys(range(len(groups)),EPOCHS)
-    after=diagnose(model,container,device)
+    after=diagnose(model,container,device,max_roots=diagnostic_roots)
     dev=diagnose(model,history,device)
     learned={k:v.detach().cpu().clone() for k,v in model.state_dict().items()}
     restored=p.value().model

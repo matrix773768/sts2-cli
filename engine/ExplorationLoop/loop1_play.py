@@ -183,15 +183,17 @@ def conditional(group,policy):
     LIVE.snapshot=root["step"]
     cases=[]
     checks=[]
-    keys=[int.from_bytes(rank("loop1-conditions",root["id"],i)[:8],"little")&((1<<63)-1) for i in range(4)]
-    assert len(set(keys))==4
+    draws=policy.get("draws",4)
+    namespace=policy.get("condition_namespace","loop1-conditions")
+    keys=[int.from_bytes(rank(namespace,root["id"],i)[:8],"little")&((1<<63)-1) for i in range(draws)]
+    assert len(set(keys))==draws
     for route in group["mix"]["routes"]:
         terminal=bool(route["endpoint"].get("terminal"))
         for i,k in enumerate(keys[:1] if terminal else keys):
             evidence,proof=get(LIVE,root,route,k,group["public"])
             cases.append(dict(evidence,i=i,runtime=LIVE.meter,deterministic_terminal=terminal))
             if proof is not None:checks.append(proof)
-    return dict(group,keys=keys,nominal=8,labels=cases,planned_slots_reused=8-len(cases)),checks
+    return dict(group,keys=keys,nominal=2*draws,labels=cases,planned_slots_reused=2*draws-len(cases)),checks
 
 
 def play(e,policy,explore):
@@ -232,8 +234,11 @@ def shard(path,policy,inputs,explore):
     hashes=[]
     checks=[]
     tick=perf_counter()
+    entrance_seconds=0.
     for token in inputs:
+        entrance_start=perf_counter()
         e=entrance(token)
+        entrance_seconds+=perf_counter()-entrance_start
         x,q,h,pending=play(e,policy,explore)
         rows.append(dict(x,deck=e["deck"],provenance=token if explore else None))
         requests.append(q)
@@ -251,9 +256,13 @@ def shard(path,policy,inputs,explore):
         verify(LIVE,suffix,checks)
         for z in suffix:
             assert z["verified"] and z["runtime"]["max_steps"]<=policy["roll"],z.get("failure")
-    save(path,dict(policy=policy,entrances=digest(inputs),rows=rows,proof_seconds=perf_counter()-proof_tick,
-                   work_seconds=perf_counter()-tick))
-    return pin(path)
+    details=dict(entrance_seconds=entrance_seconds) if policy.get("draws")==8 else {}
+    record=dict(policy=policy,entrances=digest(inputs),rows=rows,proof_seconds=perf_counter()-proof_tick,
+                work_seconds=perf_counter()-tick,**details)
+    write_tick=perf_counter()
+    save(path,record)
+    ref=pin(path)
+    return dict(ref,write_s=perf_counter()-write_tick) if details else ref
 
 
 def process(work,key,policy,entries,explore,hard_stop,block=8,progress=None):
