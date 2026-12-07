@@ -5,7 +5,7 @@ from multiprocessing.util import Finalize
 from time import perf_counter, time_ns
 import traceback
 
-from ceiling02_paths import OUT, P5C, RAW, SEED_PREFIX, checked, digest, pin, read, save
+from ceiling02_paths import HARD_AUDIT, OUT, P5C, RAW, SEED_PREFIX, checked, digest, pin, read, save
 
 LOCAL = None
 
@@ -28,7 +28,9 @@ def initialize(binding):
     import pipeline
     global LOCAL
     from pipeline import Native, Lane, p
-    pipeline.RAW = p.native.LOG = p.wire.LOG = RAW / "production"
+    log_root = RAW / "production"
+    log_root.mkdir(parents=True, exist_ok=True)
+    pipeline.RAW = p.native.LOG = p.wire.LOG = log_root
     p.torch.set_num_threads(1)
     lane = Lane("O96", "compact")
     model = checked(binding["teachers"]["J-B"]["weight"])[0]
@@ -50,6 +52,7 @@ def play(seed):
         assert all(q["stats"]["steps"] <= 96 for q in queries)
         status = "invalid_native_search" if any(q["stats"].get("invalid") for q in queries) else world["status"]
         captured = {}
+        terminal = {}
         for row in queries:
             entry = row["act1_entry"]
             options = row["options"]
@@ -59,14 +62,40 @@ def play(seed):
                 captured[entry] = {"step": row["step"], "transition_count": row["stats"]["steps"],
                                    "actions": [options[i]["actions"] for i in (chosen, alt)],
                                    "ends": [options[i]["end"] for i in (chosen, alt)]}
+            if HARD_AUDIT and entry not in terminal:
+                complete = next((o for o in options if o["end"].get("terminal") is True), None)
+                if complete is not None:
+                    terminal[entry] = {"step": row["step"], "transition_count": row["stats"]["steps"],
+                                       "actions": [complete["actions"]], "ends": [complete["end"]]}
         world = {k: world[k] for k in ("world", "status", "steps", "tape", "settled", "act1_rooms", "hash")}
         world["branch_samples"] = captured
+        if HARD_AUDIT:
+            world["terminal_samples"] = terminal
         return {"seed": seed, "world": world, "status": status, "wall": perf_counter() - t,
                 "clock": lane.clock, "native": {"transitions": sum(r["stats"]["steps"] for r in queries),
                                                "deployments": sum("chosen" in r for r in queries)}}
     except Exception as exc:
         return {"seed": seed, "status": "engineering_failure", "error": str(exc)[:1600],
                 "trace": traceback.format_exc(), "wall": perf_counter() - t}
+
+
+def battle_entry(row, index, room, battle):
+    world = row["world"]
+    at = room["step"]
+    tape = world["tape"]
+    steps = [a[1] for a in battle["actions"]] if battle else []
+    assert steps == tape[at:at + len(steps)]
+    branch = world["branch_samples"].get(at)
+    record = {"id": digest([SEED_PREFIX, row["seed"], at, room["enc"]]), "seed": row["seed"],
+            "source": index, "entry": at, "encounter": room["enc"], "category": room["room"],
+            "original_tape": tape[:at], "jb_tape": steps, "root_status": row["status"],
+            "branch": branch, "branch_prefix": tape[:branch["step"]] if branch else None,
+            "original_result": {"entry_hp": battle["entry"], "hp": battle["hp"], "win": battle["win"],
+                                "potions": battle["potions"]} if battle else None}
+    end = world.get("terminal_samples", {}).get(at)
+    if end is not None:
+        record.update(terminal_branch=end, terminal_prefix=tape[:end["step"]])
+    return record
 
 
 def entries(plan, rows):
@@ -76,21 +105,9 @@ def entries(plan, rows):
         if "world" not in row:
             continue
         world = row["world"]
-        room_tape = world["tape"]
         by_entry = {battle["entry_step"]: battle for battle in world["settled"]}
         for room in world["act1_rooms"]:
-            at = room["step"]
-            battle = by_entry.get(at)
-            steps = [x[1] for x in battle["actions"]] if battle else []
-            assert steps == room_tape[at:at + len(steps)]
-            entry = {"id": digest([SEED_PREFIX, row["seed"], at, room["enc"]]), "seed": row["seed"],
-                     "source": i, "entry": at, "encounter": room["enc"], "category": room["room"],
-                     "original_tape": room_tape[:at], "jb_tape": steps, "root_status": row["status"],
-                     "branch": world["branch_samples"].get(at),
-                     "branch_prefix": room_tape[:world["branch_samples"][at]["step"]] if at in world["branch_samples"] else None,
-                     "original_result": {
-                         "entry_hp": battle["entry"], "hp": battle["hp"], "win": battle["win"],
-                         "potions": battle["potions"]} if battle else None}
+            entry = battle_entry(row, i, room, by_entry.get(room["step"]))
             if room["room"] in {"Elite", "Boss"}:
                 difficult.setdefault((room["room"], room["enc"]), entry)
             elif not ordinary or ordinary[-1]["source"] != i:

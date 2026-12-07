@@ -3,6 +3,7 @@ from collections import Counter
 import re
 
 from ceiling01_capture import normalized_id as name
+from ceiling02_paths import HARD_AUDIT
 
 
 class Difference(Exception):
@@ -27,6 +28,10 @@ def card_name(row):
 def normalize_card(value):
     # Rust enum disambiguation suffixes from CardId::as_str, not card substitutions.
     norm = name(value)
+    if HARD_AUDIT:
+        norm = {"feedingfrenzycard": "feedingfrenzy", "jugglingcard": "juggling",
+                "barricadecard": "barricade", "juggernautcard": "juggernaut", "infernocard": "inferno",
+                "aggressioncard": "aggression"}.get(norm, norm)
     return {"setupstrikecard": "setupstrike", "crueltycard": "cruelty", "stampedecard": "stampede",
             "ragecard": "rage"}.get(norm, norm)
 
@@ -77,6 +82,18 @@ def compatible(rust, act, official, move, opening):
             desired = "readtheback"
         if run["event"] == "TheLegendsWereTrue":
             desired = {"findexit": "slowlyfindanexit", "nabmap": "nabthemap"}.get(desired, desired)
+        if HARD_AUDIT and run["event"] == "SunkenStatue" and desired == "dive":
+            return move["option"] == "SUNKEN_STATUE.pages.INITIAL.options.DIVE_INTO_WATER"
+        if HARD_AUDIT and run["event"] == "EndlessConveyor":
+            if desired == "observe":
+                return move["option"] == "ENDLESS_CONVEYOR.pages.INITIAL.options.OBSERVE_CHEF"
+            if desired == "grab":
+                effect = run["options"][option][1]
+                dish = {"Gain 4 Max HP.": "CAVIAR", "Upgrade a random card.": "SPICY_SNAPPY",
+                        "Transform a card.": "JELLY_LIVER", "Gain a random Colorless card.": "FRIED_EEL",
+                        "Procure a random potion.": "SUSPICIOUS_CONDIMENT", "Heal 10 HP.": "CLAM_ROLL",
+                        "Gain 75 gold.": "GOLDEN_FYSH", "Add Feeding Frenzy to your deck.": "SEAPUNK_SALAD"}.get(effect)
+                return dish is not None and move["option"] == "ENDLESS_CONVEYOR.pages.ALL.options." + dish
         # The localization key carries the actual option, not its menu ordinal.
         suffixes = [name(s) for s in (move["option"] or "").split(".")]
         return desired in suffixes
@@ -106,12 +123,19 @@ def compatible(rust, act, official, move, opening):
             return verb == "ChooseOption" and bool(move.get("bundle")) and [
                 name(card["id"]) for card in move["bundle"]] == desired
         offer = run["card_reward"][option]
+        selection = official["proof"]["selection"]
+        card_verb = verb == "PickOfferCard" or (HARD_AUDIT and verb == "SelectCard" and selection is not None
+                     and selection["kind"] == "SimpleGridRewards" and selection["MaxSelect"] == 1)
         if isinstance(offer, str):
-            return verb == "PickOfferCard" and move["entity"] is not None and normalize_card(offer) == normalize_card(move["entity"]["id"])
+            return card_verb and move["entity"] is not None and normalize_card(offer) == normalize_card(move["entity"]["id"])
         if isinstance(offer, list):
-            return (verb == "PickOfferCard" and move["entity"] is not None
+            return (card_verb and move["entity"] is not None
                     and normalize_card(offer[0]) == normalize_card(move["entity"]["id"]) and int(offer[1]) == move["entity"]["level"])
-        return verb == "PickOfferCard" and local_card_match(offer, move["entity"])
+        return card_verb and local_card_match(offer, move["entity"])
+    if HARD_AUDIT and kind == "GrantDeckCard":
+        picker = official["proof"]["selection"]
+        return (picker is not None and picker["kind"] == "SimpleGridRewards" and verb == "SelectCard"
+                and local_card_match(rust["grant"][option], move["entity"]))
     if kind == "PlayCard":
         target = f.get("target")
         pos = f["hand_idx"]
@@ -133,7 +157,8 @@ def compatible(rust, act, official, move, opening):
         ref, level, actual, _ = board["choice"]["options"][chosen]
         entity = move["entity"]
         return verb == "SelectCard" and (local_card_match(actual, entity) if actual is not None else
-                                         entity is not None and name(ref) == name(entity["id"]) and int(level) == entity["level"])
+                                         entity is not None and normalize_card(ref) == normalize_card(entity["id"])
+                                         and int(level) == entity["level"])
     if kind in {"RemoveDeckCard", "UpgradeDeckCard", "TransformDeckCard", "EnchantDeckCard", "SmithCard"}:
         pos = act["deck_position"]
         deck = run["deck"]
@@ -160,16 +185,18 @@ def compatible(rust, act, official, move, opening):
     return False
 
 
-def exact_picker(rust, act, official, uid):
+def exact_picker(rust, act, official, uid, original_position=None):
     selected = official["proof"]["selection"]
     if not selected or not selected.get("physical"):
         return None
     kind, fields = parts(act)
-    if kind in {"RemoveDeckCard", "UpgradeDeckCard", "TransformDeckCard", "EnchantDeckCard", "SmithCard"}:
+    if kind in {"RemoveDeckCard", "UpgradeDeckCard", "TransformDeckCard", "EnchantDeckCard", "SmithCard", "ShopRemoveCard"}:
         loc, position = "deck", act["deck_position"]
         if position is None:
             return None
         card = rust["run"]["deck"][position]
+        if original_position is not None:
+            position = original_position
         matches = [p for p in selected["physical"] if p["deck"] == position]
     elif kind == "CombatResolveChoice" and fields.get("option") is not None:
         option = fields["option"]
@@ -224,7 +251,9 @@ def completed_selection_wrapper(rust, official):
     selected = official["proof"]["selection"]
     actions = official["proof"]["actions"]
     if selected is not None and selected["MaxSelect"] > 0 and len(selected["picked"]) == selected["MaxSelect"]:
-        battle_done = (selected["kind"] == "CombatPile" and rust["board"] is not None
+        neutral_commit = selected["kind"] == "CombatPile" or (HARD_AUDIT and selected["kind"] == "HandDiscard"
+                                                               and selected["source"] == "GAMBLERS_BREW")
+        battle_done = (neutral_commit and rust["board"] is not None
                        and rust["board"]["choice"] is None and len(actions) == 1)
         deck_done = (selected["kind"].startswith("Deck") and rust["board"] is None and not rust["choice_positions"]
                      and all(a["verb"] in {"ConfirmSelection", "Cancel"} for a in actions))

@@ -14,7 +14,8 @@ from ceiling0_sn import CLR9, FLAGS
 from ceiling01_capture import connected_map, dependencies, first_map_delta, node_map, resources, rng_alignment
 from ceiling02_binding import (Difference, canonical_native, completed_selection_wrapper, for_tape, name,
                                normalize_card, parts, same_menu)
-from ceiling02_paths import CEILING0, DEPS, OUT, RAW, REPO, SEED_PREFIX, checked, digest, pin, read, save
+from ceiling02_paths import (CEILING0, DEPS, HARD_AUDIT, OUT, PLATING_RETIMED, PREVIOUS_RAW, RAW, REPO, SEED_PREFIX,
+                             artifact, checked, digest, pin, read, save)
 
 
 class JsonPipe:
@@ -50,9 +51,14 @@ class Official:
     def __init__(self, seed, directory, turn_probe=False):
         from spire.host import HostConfig, HostProcess
         from spire.schema import ResetFlag
-        path = RAW / ("c-host" if turn_probe else "official-host")
-        exe = checked(read(OUT / ("build-c-host.json" if turn_probe else "build-official.json"))["binary"])[0]
+        receipt = "build-c-host.json" if turn_probe else "build-official.json"
+        asset_root = RAW if (OUT / receipt).is_file() else PREVIOUS_RAW
+        path = asset_root / ("c-host" if turn_probe else "official-host")
+        exe = checked(artifact(receipt)["binary"])[0]
         self.proof = directory / "official.private.jsonl"
+        self.proof_offset = 0
+        self.proof_snapshot = None
+        self.proof_key = None
         self.log = directory / "official.stderr.log"
         self.pick = directory / "replay-pick.pending"
         self.env = dict(os.environ, CEILING02_HOST_SEED=f"{SEED_PREFIX}{seed}",
@@ -92,7 +98,19 @@ class Official:
         if frame.is_terminal:
             raise Difference("terminal_before_expected", state=frame.gvals.tolist())
         assert frame.hdraw is None
-        current = json.loads(self.proof.read_text(encoding="utf8").splitlines()[-1])
+        if HARD_AUDIT:
+            key = (frame.episode_id, frame.step_id)
+            if self.proof_key == key:
+                return self.proof_snapshot
+            with self.proof.open("rb") as archive:
+                archive.seek(self.proof_offset)
+                rows = archive.read().splitlines()
+                self.proof_offset = archive.tell()
+            if not rows:
+                raise Difference("original_proof_frame_missing", episode=key[0], step=key[1])
+            current = json.loads(rows[-1])
+        else:
+            current = json.loads(self.proof.read_text(encoding="utf8").splitlines()[-1])
         assert len(current["proof"]["actions"]) == len(frame.table(Table.ACTIONS))
         if current["proof"]["enemies"] is not None:
             intents = frame.table(Table.INTENTS)
@@ -105,6 +123,8 @@ class Official:
                                                for i in intents[head:head + count] if i[IntentCol.HITS] > 0])
             current["wire_cost"] = {int(r[CardCol.POS]): int(r[CardCol.ENERGY_COST])
                                     for r in frame.table(Table.CARDS) if r[CardCol.ZONE] == Zone.HAND}
+        if HARD_AUDIT:
+            self.proof_snapshot, self.proof_key = current, key
         return current
 
     def turn_rows(self):
@@ -116,6 +136,19 @@ class Official:
 def route_card(card, rust):
     cid = normalize_card(card["kind"] if rust else card["id"])
     raw = card.get("enchantments", "") if rust else card.get("enchantment")
+    if HARD_AUDIT:
+        if rust:
+            enchant = tuple((name(kind), int(amount)) for kind, amount in re.findall(r'\((\w+),\s*(-?\d+)\)', raw))
+            if raw not in {"[]", "None", ""} and not enchant:
+                raise Difference("rust_enchantment_state_unbound", card=cid, raw=raw)
+            status = re.fullmatch(r"Some\(CardAffliction \{ kind: (\w+), stacks: (\d+), applied_exhaust: (true|false) \}\)", card["affliction"])
+            if card["affliction"] != "None" and (not status or status[3] == "true"):
+                raise Difference("rust_affliction_state_unbound", card=cid, raw=card["affliction"])
+            affliction = (name(status[1]), int(status[2])) if status else None
+        else:
+            enchant = ((name(raw), card["enchantmentAmount"]),) if raw else ()
+            affliction = (name(card["affliction"]), card["afflictionAmount"]) if card["affliction"] else None
+        return cid, card["upgrade"], enchant, affliction
     ench = name(raw) if raw and raw not in {"[]", "None"} else None
     if rust and ench:
         tagged = re.search(r'\((\w+),\s*-?\d+\)', raw)
@@ -161,6 +194,11 @@ class StateGate:
         self.reverse = {}
         self.snapshots = Counter()
         self.battle_stamp = None
+        self.enemy_links = {}
+        self.enemy_reverse = {}
+        self.phrog_spawn = None
+        self.merc_spawn = None
+        self.normalizations = []
 
     def compare(self, rust, official, opening=False):
         if rust.get("error"):
@@ -195,7 +233,84 @@ class StateGate:
                 self.uid.clear()
                 self.reverse.clear()
                 self.battle_stamp = stamp
+                self.enemy_links.clear()
+                self.enemy_reverse.clear()
+                self.phrog_spawn = None
+                self.merc_spawn = None
             dead = [monster_id(e["kind"]) for e in board["enemies"] if e["hp"] <= 0]
+            matched_moves = [move_id(m["model"], m["current"]) for m, e in
+                             zip(src["monsters"], board["enemies"], strict=True) if e["hp"] > 0]
+            original_moves = [move_id(m["id"], m["next"]) for m in proof["enemies"]]
+            if HARD_AUDIT:
+                fields["gold"] = {"rust": board["gold"], "dotnet": player["Gold"]}
+                if board["gold"] != rust["run"]["gold"]:
+                    self.note("live_combat_gold", rust["step"], live=board["gold"], closed_run=rust["run"]["gold"], original=player["Gold"])
+                live = [(m, e) for m, e in zip(src["monsters"], board["enemies"], strict=True) if e["hp"] > 0]
+                if len(live) == len(proof["enemies"]):
+                    originals = official_enemy_instances(official)
+                    for i, ((m, e), o, instance) in enumerate(zip(live, proof["enemies"], originals, strict=True)):
+                        a, b = m["uid"], instance
+                        if self.enemy_links.setdefault(a, b) != b or self.enemy_reverse.setdefault(b, a) != a:
+                            raise Difference("physical_enemy_lineage_difference", rust=a, dotnet=b)
+                        alias = equivalent_move(m, e, o, matched_moves[i], original_moves[i])
+                        if alias:
+                            self.note("native_move_label", rust["step"], enemy=m["model"], rust_move=m["current"],
+                                      original_move=o["next"], attack=e["attack"], intents=e["visible_intents"])
+                            original_moves[i] = matched_moves[i]
+                if dead.count("phrogparasite") == 1 and stamp[1][0] == "PHROG_PARASITE_ELITE":
+                    corpse, = [(m, e) for m, e in zip(src["monsters"], board["enemies"], strict=True)
+                               if monster_id(m["model"]) == "phrogparasite"]
+                    parent, state = corpse
+                    if self.phrog_spawn is None:
+                        originals = official_enemy_instances(official)
+                        if (parent["uid"] in self.enemy_links and self.enemy_links[parent["uid"]] not in originals
+                                and state["hp"] == 0 and ["Infested", 0] in state["powers"]
+                                and len(live) == 4 and all(monster_id(m["model"]) == "wriggler" and m["current"] == "SPAWNED_MOVE"
+                                                           and e["visible_intents"] == ["Stun"] for m, e in live)
+                                and all(name(m["id"]) == "wriggler" and m["next"] == "SPAWNED_MOVE"
+                                        and m["intents"] == ["StunIntent"] and m["state"].get("Wriggler._startStunned") is True
+                                        for m in proof["enemies"]) and len(originals) == 4):
+                            self.phrog_spawn = (parent["uid"], {m["uid"] for m, _ in live})
+                            self.note("phrog_brood_death_window", rust["step"], parent=parent,
+                                      rust_children=[m for m, _ in live], original_children=proof["enemies"],
+                                      original_combat_ids=originals)
+                    if (self.phrog_spawn and self.phrog_spawn[0] == parent["uid"] and
+                            all(m["uid"] in self.phrog_spawn[1] for m, _ in live)):
+                        dead.remove("phrogparasite")
+                        if all(m["uid"] in self.phrog_spawn[1] for m, e in zip(src["monsters"], board["enemies"], strict=True)
+                               if monster_id(m["model"]) == "wriggler" and e["hp"] <= 0):
+                            dead = [mid for mid in dead if mid != "wriggler"]
+                if dead.count("gremlinmerc") == 1 and stamp[1][0] == "GREMLIN_MERC_NORMAL":
+                    parent, body = next((m,e) for m,e in zip(src["monsters"], board["enemies"], strict=True)
+                                        if monster_id(m["model"]) == "gremlinmerc")
+                    if self.merc_spawn is None:
+                        originals = official_enemy_instances(official)
+                        kinds = ["sneakygremlin", "fatgremlin"]
+                        if (parent["uid"] in self.enemy_links and self.enemy_links[parent["uid"]] not in originals
+                                and body["hp"] == 0 and ["Surprise", 0] in body["powers"]
+                                and [monster_id(m["model"]) for m, _ in live] == kinds
+                                and all(move_id(m["model"], m["current"]) == "spawned" and e["visible_intents"] == ["Stun"] for m,e in live)
+                                and [name(m["id"]) for m in proof["enemies"]] == kinds
+                                and all(m["next"] == "SPAWNED_MOVE" and m["intents"] == ["StunIntent"] for m in proof["enemies"])):
+                            self.merc_spawn = (parent["uid"], {m["uid"] for m, _ in live})
+                            self.note("merc_death_window", rust["step"], parent=parent, originals=originals,
+                                      rust_children=[e for _, e in live], original_children=proof["enemies"])
+                    if self.merc_spawn and self.merc_spawn[0] == parent["uid"] and all(m["uid"] in self.merc_spawn[1] for m, _ in live):
+                        dead = [mid for mid in dead if mid not in {"gremlinmerc", "sneakygremlin", "fatgremlin"}]
+                tombstones = {"INKLETS_NORMAL": {"inklet"}, "TWO_TAILED_RATS_NORMAL": {"twotailedrat"},
+                              "THE_KIN_BOSS": {"kinfollower"}, "RUBY_RAIDERS_NORMAL": {"assassinrubyraider", "crossbowrubyraider", "axerubyraider"},
+                              "OVERGROWTH_CRAWLERS": {"shrinkerbeetle"},
+                              "SLITHERING_STRANGLER_NORMAL": {"slitheringstrangler"},
+                              "CULTISTS_NORMAL": {"calcifiedcultist"}, "LIVING_FOG_NORMAL": {"gasbomb"}}.get(stamp[1][0], set())
+                if tombstones.intersection(dead):
+                    present = set(official_enemy_instances(official))
+                    for m,e in zip(src["monsters"], board["enemies"], strict=True):
+                        corpse_model = monster_id(m["model"])
+                        if corpse_model in tombstones and e["hp"] == 0 and m["uid"] in self.enemy_links:
+                            if self.enemy_links[m["uid"]] not in present:
+                                self.note("inert_native_death_slot", rust["step"], model=corpse_model,
+                                          rust_uid=m["uid"], original_id=self.enemy_links[m["uid"]])
+                                dead.remove(corpse_model)
             # These ordinary-combat enemies leave the official active roster
             # on death. Retain raw tombstones in the proof file.
             if any(id not in {"corpseslug", "toadpole", "twigslimes", "leafslimes", "leafslimem", "twigslimem",
@@ -206,9 +321,7 @@ class StateGate:
                 ("energy", board["energy"], player["energy"]), ("block", board["block"], player["block"]),
                 ("turn", board["turn"], proof["turn"]), ("round", board["round"], proof["round"]),
                 ("enemies", enemies(rust, False), enemies(official, True)),
-                ("monster_moves", [move_id(m["model"],m["current"]) for m,e in
-                                   zip(src["monsters"], board["enemies"], strict=True) if e["hp"] > 0],
-                 [move_id(m["id"],m["next"]) for m in proof["enemies"]]),
+                ("monster_moves", matched_moves, original_moves),
                 ("player_powers", sorted((power_id(k), v) for k, v in board["powers"]),
                  sorted((power_id(p["id"]), p["amount"]) for p in proof["powers"])),
                 ("potion_slots", [(s, name(n)) for s, n in zip(board["potion_slots"], board["potions"], strict=True)],
@@ -237,6 +350,36 @@ class StateGate:
         if mismatches:
             raise Difference("native_state_difference", phase=rust["run"]["phase"], detail=mismatches)
         self.snapshots["battle" if active else "outside"] += 1
+
+    def note(self, kind, tick, **values):
+        if len(self.normalizations) < 200:
+            self.normalizations.append({"kind": kind, "step": tick, **values})
+
+
+def official_enemy_instances(official):
+    rows = official["proof"]["enemies"]
+    if all("combat_id" in enemy for enemy in rows):
+        return [enemy["combat_id"] for enemy in rows]
+    names = {name(e["id"]) for e in rows}
+    actual = [e for e in official["enemies"] if name(e["id"]) in names]
+    if [(name(e["id"]), e["CurrentHp"]) for e in actual] != [(name(e["id"]), e["hp"]) for e in rows]:
+        raise Difference("original_enemy_instance_order_unbound", proof=rows, originals=actual)
+    return [e["CombatId"] for e in actual]
+
+
+def equivalent_move(monster, rust, original, left, right):
+    kind = monster_id(monster["model"])
+    if kind != name(original["id"]):
+        return False
+    labels = {
+        ("terroreel", "stun", "stunned"): (["Stun"], ["StunIntent"]),
+        ("ceremonialbeast", "stun", "stunned"): (["Stun"], ["StunIntent"]),
+        ("lagavulinmatriarch", "wakeup", "stunned"): (["Stun"], ["StunIntent"]),
+        ("cubexconstruct", "repeater", "repeaterblast"): (["Attack", "Buff"], ["SingleAttackIntent", "BuffIntent"]),
+        ("cubexconstruct", "repeater2", "repeaterblastmove2"): (["Attack", "Buff"], ["SingleAttackIntent", "BuffIntent"]),
+        ("slitheringstrangler", "twack", "thwack"): (["Attack", "Defend"], ["SingleAttackIntent", "DefendIntent"]),
+    }
+    return labels.get((kind, left, right)) == (rust["visible_intents"], original["intents"])
 
 
 def score_worker():
@@ -274,13 +417,21 @@ def payload_hash(frame):
 
 def card_at_c(card, original=False):
     if original:
-        return (normalize_card(card["id"]), card["level"], name(card["affliction"]) or None,
+        affliction = (name(card["affliction"]), card["afflictionAmount"]) if HARD_AUDIT and card["affliction"] else name(card["affliction"]) or None
+        return (normalize_card(card["id"]), card["level"], affliction,
                 ((name(card["enchant"]), card["enchantAmount"]),) if card["enchant"] else ())
-    return (normalize_card(card["kind"]), card["level"], None if card["affliction"] == "None" else name(card["affliction"]),
+    affliction = None if card["affliction"] == "None" else name(card["affliction"])
+    if HARD_AUDIT and affliction:
+        # C's public CardFact retains the amount in the runtime affliction literal.
+        details = re.search(r"kind: (\w+), stacks: (\d+), applied_exhaust: false", card["affliction"])
+        if not details:
+            raise Difference("c_affliction_unbound", card=card["kind"], affliction=card["affliction"])
+        affliction = (name(details[1]), int(details[2]))
+    return (normalize_card(card["kind"]), card["level"], affliction,
             tuple((name(n), value) for n, value in card["enchantments"]))
 
 
-def c_boundary(expected, rows):
+def c_boundary(expected, rows, physical=None, uid=None):
     if expected.get("terminal") is not None:
         return {"status": "terminal_route"}
     if len(rows) != 1 or expected["phase"] != "PlayerTurnStart":
@@ -302,14 +453,57 @@ def c_boundary(expected, rows):
         want[card_at_c(card)] += count
     got = Counter(draw)
     fields["draw_multiset"] = (sorted(want.items(), key=str), sorted(got.items(), key=str))
+    if HARD_AUDIT:
+        fields["potions"] = ([(i, name(p)) for i, p in zip(expected["potion_slots"], expected["potions"], strict=True)],
+                             [(i, name(p)) for i, p in enumerate(o["potions"]) if p is not None])
+        original_relics = {name(r["id"]): r["counter"] for r in o["relics"]}
+        fields["relic_order"] = ([name(n) for n, _ in expected["relics"]], list(original_relics))
+        fields["relic_public_counters"] = ([(name(n), c) for n, c in expected["relics"] if c is not None],
+                                           [(name(n), original_relics.get(name(n))) for n,c in expected["relics"] if c is not None])
+        fields["rng_streams"] = ([], [k for k, v in rng_alignment(physical["rng"], o).items() if v != "equal"])
+        wanted_top = [card_at_c(c) for c in expected["top"]]
+        wanted_bottom = [card_at_c(c) for c in expected["bottom"]]
+        fields["known_top"] = (wanted_top, draw[:len(wanted_top)])
+        fields["known_bottom"] = (wanted_bottom, list(reversed(draw))[:len(wanted_bottom)])
+        native_draw = physical["draw_uids"]
+        original_draw = o["piles"]["draw"]
+        for side, rust_order, original_order in (("top", native_draw, original_draw),
+                                                   ("bottom", native_draw[::-1], original_draw[::-1])):
+            pins = physical[side + "_uids"]
+            fields[f"{side}_rust_physical_order"] = (pins, rust_order[:len(pins)])
+            fields[f"{side}_original_instance_order"] = ([uid.get(i, "unmapped") for i in pins],
+                                                            [c["instance"] for c in original_order[:len(pins)]])
     differences = {k: {"rust": a, "original": b} for k, (a,b) in fields.items() if a != b}
-    if expected["top"] or expected["bottom"]:
+    if not HARD_AUDIT and (expected["top"] or expected["bottom"]):
         return {"status": "known_draw_order_requires_separate_proof", "differences": differences}
     return {"status": "c_fields_differ" if differences else "c_fields_match", "differences": differences,
             "fields": list(fields)}
 
 
-def run_tape(entry, where, mode, cold=None):
+def probe_branch(rust, planned, expected):
+    probes = [rust.ask({"probe": planned, "salt": salt}) for salt in (None, 117, 3907)]
+    terminal = expected.get("terminal") is not None
+    outcomes = [probe.get("end") if not terminal else {"terminal": probe.get("status") == "terminal", "hp": probe.get("hp")}
+                for probe in probes]
+    end = outcomes[0]
+    correct = (end == expected or PLATING_RETIMED and not terminal and plating_boundary_delta(expected, end))
+    if not correct or any(probe.get("actions") != len(planned) or value != end
+                          for probe, value in zip(probes, outcomes, strict=True)):
+        raise Difference("search_branch_end_not_reproduced", expected=expected, physical=probes[0], blindfolded=probes[1:])
+    return end, probes
+
+
+def plating_boundary_delta(previous, current):
+    if current is None or {k:v for k,v in previous.items() if k != "powers"} != {k:v for k,v in current.items() if k != "powers"}:
+        return False
+    # The scoped change shifts exactly one player's Plating tick out of C.
+    old = Counter(dict(previous["powers"]))
+    new = Counter(dict(current["powers"]))
+    old["Plating"] += 1
+    return old == new
+
+
+def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
     from spire.schema import G, SeatCol, Table, TerminalReason
     where.mkdir(parents=True)
     begin = perf_counter()
@@ -321,11 +515,19 @@ def run_tape(entry, where, mode, cold=None):
     at = 0
     root_hash = None
     gate = StateGate()
-    native = checked(read(OUT / "build-auditor.json")["binary"])[0]
+    if HARD_AUDIT:
+        from ceiling03_rewards import RewardReplay
+        from ceiling03_prefix import translate
+        rewards = RewardReplay()
+    native_ref = artifact("build-auditor-plating.json" if PLATING_RETIMED else "build-auditor.json")["binary"]
+    native = checked(native_ref)[0]
     env = {k: v for k, v in os.environ.items() if not k.startswith("CEILING02_HOST_")}
     branch = mode.startswith("branch")
     c_probe = branch and (OUT / "build-c-host.json").exists() and read(OUT / "build-c-host.json")["exit"] == 0
     prefix = entry["branch_prefix"] if branch else entry["original_tape"]
+    if checkpoint is not None:
+        assert inspect_root is not None and 0 < checkpoint < len(prefix)
+        prefix = prefix[:checkpoint]
     planned = entry["branch"]["actions"][int(mode[-1])] if branch else entry["jb_tape"]
     try:
         with ExitStack() as ctx:
@@ -339,6 +541,13 @@ def run_tape(entry, where, mode, cold=None):
             frame = host.reset()
             while at < len(prefix):
                 o = host.state(frame)
+                if HARD_AUDIT:
+                    leave = rewards.close_declined(state, o)
+                    if leave:
+                        anchors.append({"rust_step": state["step"], "dotnet_row": leave["row"], "public": payload_hash(frame),
+                                        "native_id": None, "wrapper": "proceed_after_recorded_declines"})
+                        frame = host.step(leave)
+                        o = host.state(frame)
                 wrapper = completed_selection_wrapper(state, o)
                 wrapper_name = "confirm_at_selection_cap"
                 if (o["decision"] == "Treasure" and state["run"]["phase"] == "Rewards" and
@@ -352,6 +561,20 @@ def run_tape(entry, where, mode, cold=None):
                     frame = host.host.step(wrapper)
                     o = host.state(frame)
                 gate.compare(state, o, opening=(state["step"] == 0))
+                if HARD_AUDIT:
+                    digest_before = payload_hash(frame)
+                    swap = rewards.take_full_belt(state, o, prefix, at, rust, host, frame)
+                    if swap is not None:
+                        state, frame, evidence = swap
+                        anchors.append({"rust_step": state["step"] - 2, "public": digest_before, **evidence})
+                        at += 2
+                        continue
+                    transaction = translate(state, o, prefix, at, rust, host, frame)
+                    if transaction is not None:
+                        state, frame, native_steps, evidence = transaction
+                        anchors.append({"rust_step": state["step"] - native_steps, "public": digest_before, **evidence})
+                        at += native_steps
+                        continue
                 action, advance = for_tape(state, o, first, prefix[at], gate.uid)
                 digest_frame = payload_hash(frame)
                 anchors.append({"rust_step": state["step"], "dotnet_row": action["row"], "public": digest_frame,
@@ -363,15 +586,33 @@ def run_tape(entry, where, mode, cold=None):
                     at += 1
                 if len(anchors) > len(prefix) * 3 + 10:
                     raise Difference("prefix_interface_loop")
-            gate = StateGate()
+            if HARD_AUDIT:
+                gate.snapshots.clear()
+            else:
+                gate = StateGate()
             root = host.state(frame)
             gate.compare(state, root)
-            assert state["private"]["encounter"][0] == entry["encounter"]
-            assert name(root["room"]) == name(entry["encounter"])
-            same_menu(state, root, first, gate.uid)
+            if checkpoint is None:
+                assert state["private"]["encounter"][0] == entry["encounter"]
+                assert name(root["room"]) == name(entry["encounter"])
+                root_menu = same_menu(state, root, first, gate.uid)
+            else:
+                root_menu = None
             root_hash = digest({"rust": state, "public": payload_hash(frame), "native_dotnet": root})
             save(where / "root-rust.private.json.gz", state)
             save(where / "root-dotnet.private.json.gz", root)
+            if inspect_root is not None:
+                result = inspect_root(rust, host, state, frame, root_menu, gate)
+                result.update(root=root_hash, prefix_steps=at, prefix=anchors, native=native_ref,
+                              wall_s=perf_counter() - begin)
+                save(where / "receipt.private.json.gz", result)
+                return result
+            expected_end = entry["branch"]["ends"][int(mode[-1])] if branch else None
+            if branch and HARD_AUDIT:
+                archived = expected_end
+                expected_end, probes = probe_branch(rust, planned, expected_end)
+                save(where / "branch-probes.private.json.gz", {"tape": planned, "archived_c": archived,
+                                                             "isolated_c": expected_end, "probes": probes, "auditor": native_ref})
             prev = -1
             active = True
             start_combat = perf_counter()
@@ -433,7 +674,15 @@ def run_tape(entry, where, mode, cold=None):
                 result = {"status": "branch_replayed", "boundary": "next_decision" if active else "terminal",
                           "private_end": state, "official_end": None if frame.is_terminal else host.state(frame)}
                 if c_probe:
-                    result["c_proof"] = c_boundary(entry["branch"]["ends"][int(mode[-1])], host.turn_rows()[before_c:])
+                    if HARD_AUDIT and expected_end.get("terminal") is not None:
+                        reason = int(frame.gvals[G.TERMINAL_REASON]) if frame.is_terminal else None
+                        original_hp = int(frame.table(Table.SEATS)[0, SeatCol.HP])
+                        matched = not active and reason in {None, int(TerminalReason.DEATH)} and expected_end["hp"] == original_hp
+                        result["c_proof"] = {"status": "terminal_match" if matched else "terminal_mismatch",
+                                             "original_hp": original_hp, "search_hp": expected_end["hp"], "original_reason": reason}
+                    else:
+                        result["c_proof"] = c_boundary(expected_end, host.turn_rows()[before_c:],
+                                                       probes[0] if HARD_AUDIT else None, gate.uid)
             elif active:
                 raise Difference("battle_unresolved", moves=len(chosen))
             else:
@@ -460,7 +709,8 @@ def run_tape(entry, where, mode, cold=None):
     except Exception as exc:
         result = {"status": "interface_exception", "error": type(exc).__name__, "detail": str(exc)[:600]}
         save(where / "first-rust.private.json.gz", state if "state" in locals() else None)
-    result.update(mode=mode, prefix_steps=at, prefix=anchors, moves=chosen, interface_steps=wrappers,
+    result.update(mode=mode, prefix_steps=at, prefix=anchors, moves=chosen, interface_steps=wrappers, native=native_ref,
+                  verified_normalizations=gate.normalizations,
                   terminal=terminal, root=root_hash,
                   wall_s=perf_counter() - begin)
     save(where / "receipt.private.json.gz", result)
@@ -468,50 +718,53 @@ def run_tape(entry, where, mode, cold=None):
 
 
 def summarize(row):
-    return {k: v for k, v in row.items() if k not in {"moves", "prefix", "interface_steps", "private_end", "official_end"}}
+    return {k: v for k, v in row.items() if k not in {"moves", "prefix", "interface_steps", "private_end", "official_end", "verified_normalizations"}}
+
+
+def verify_entry(entry, batch):
+    base = batch / entry["id"]
+    jb = run_tape(entry, base / "jb", "jb")
+    if jb["root"] is None:
+        modes = {"jb": jb}
+    else:
+        sn = run_tape(entry, base / "sn", "sn")
+        modes = {"jb": jb, "sn": sn}
+        if sn["status"] in {"native_win", "native_death"}:
+            modes["sn_cold"] = run_tape(entry, base / "sn-cold", "sn", cold=sn)
+    confirmed = (jb["status"] in {"native_win", "native_death"} and "sn_cold" in modes
+                 and modes["sn"]["terminal"] == modes["sn_cold"]["terminal"] and
+                 modes["jb"]["root"] == modes["sn"]["root"] == modes["sn_cold"].get("root")
+                 and [{k: v for k, v in step.items() if k != "score"} for step in modes["sn"]["interface_steps"]]
+                 == modes["sn_cold"]["interface_steps"])
+    print(entry["category"], entry["id"][:9], entry["encounter"], {k:v["status"] for k,v in modes.items()},
+          "paired=" + str(confirmed), flush=True)
+    record = {"id": entry["id"], "encounter": entry["encounter"], "category": entry["category"],
+            "independent_paired": confirmed, "attempts": {k: summarize(v) for k, v in modes.items()},
+            "assets": [pin(p) for p in base.glob("*/*") if p.is_file()]}
+    save(base / "result.json", record)
+    return record
 
 
 def run(limit):
     dependencies()
     begin = perf_counter()
-    production = read(OUT / "production.json")
+    production = artifact("production.json")
     entries = read(checked(production["selected"])[0])
     batch = RAW / "paired" / str(time_ns())
     batch.mkdir(parents=True)
     roots = entries[:limit]
 
-    def one(entry):
-        base = batch / entry["id"]
-        jb = run_tape(entry, base / "jb", "jb")
-        if jb["root"] is None:
-            modes = {"jb": jb}
-        else:
-            sn = run_tape(entry, base / "sn", "sn")
-            modes = {"jb": jb, "sn": sn}
-            if sn["status"] in {"native_win", "native_death"}:
-                modes["sn_cold"] = run_tape(entry, base / "sn-cold", "sn", cold=sn)
-        confirmed = (jb["status"] in {"native_win", "native_death"} and "sn_cold" in modes
-                     and modes["sn"]["terminal"] == modes["sn_cold"]["terminal"] and
-                     modes["jb"]["root"] == modes["sn"]["root"] == modes["sn_cold"].get("root")
-                     and [{k: v for k, v in step.items() if k != "score"} for step in modes["sn"]["interface_steps"]]
-                     == modes["sn_cold"]["interface_steps"])
-        print(entry["category"], entry["id"][:9], entry["encounter"], {k:v["status"] for k,v in modes.items()},
-              "paired=" + str(confirmed), flush=True)
-        return {"id": entry["id"], "encounter": entry["encounter"], "category": entry["category"],
-                "independent_paired": confirmed, "attempts": {k: summarize(v) for k, v in modes.items()},
-                "assets": [pin(p) for p in base.glob("*/*") if p.is_file()]}
-
     with ThreadPoolExecutor(4) as pool:
-        records = list(pool.map(one, roots))
+        records = list(pool.map(lambda entry: verify_entry(entry, batch), roots))
     save(OUT / f"pair-{len(roots):02}.json", {"requested": len(roots), "first": production["selected"],
          "confirmed": sum(row["independent_paired"] for row in records), "results": records,
          "wall_s": perf_counter() - begin})
 
 
-def branches():
+def branches(extra=False):
     dependencies()
     begin = perf_counter()
-    production = read(OUT / "production.json")
+    production = artifact("production.json")
     plan = read(checked(production["selected"])[0])
     cases = []
     seen = Counter()
@@ -521,25 +774,52 @@ def branches():
         if case["branch"] and seen[room] < 2:
             cases.append(case)
             seen[room] += 1
+    tasks = [(case, i) for case in cases for i in range(2)]
+    if HARD_AUDIT:
+        previous = read(OUT / "pilot-plan.json")["branches"]
+        assert [(case["id"], i) for case, i in tasks] == [(b["id"], b["index"]) for b in previous]
+        if extra:
+            known = {case["id"] for case in cases}
+            evaluated = [r for p in sorted(OUT.glob("pair-*.json")) + sorted(OUT.glob("target-*.json"))
+                         for r in read(p)["results"] if r.get("independent_paired")]
+            admitted = {r["id"] for r in evaluated}
+            extra_cases = []
+            for category in ("Boss", "Elite"):
+                available = [case for case in plan if case["id"] in admitted - known and case["branch"]
+                             and case["category"] == category]
+                # Prioritize recorded public pins to exercise ordered availability.
+                available.sort(key=lambda e: not any(c.get("top") or c.get("bottom") for c in e["branch"]["ends"]))
+                extra_cases.extend(available[:2])
+            tasks = [(case, i) for case in extra_cases for i in range(2)]
     folder = RAW / "branches" / str(time_ns())
     folder.mkdir(parents=True)
+    selected = [{"id": case["id"], "encounter": case["encounter"], "number": i} for case,i in tasks]
+    save(folder / "plan.json", selected)
 
     def one(task):
         entry, i = task
         dest = folder / entry["id"] / f"candidate{i}"
         result = run_tape(entry, dest, f"branch{i}")
-        replayed = result["status"] == "branch_replayed"
-        return {"id": entry["id"], "encounter": entry["encounter"], "category": entry["category"],
+        transitions = result["status"] == "branch_replayed"
+        c_pass = result.get("c_proof", {}).get("status") in {"c_fields_match", "terminal_match"}
+        receipt = {"id": entry["id"], "encounter": entry["encounter"], "category": entry["category"],
                 "number": i, "o96_generation": entry["branch"]["transition_count"],
                 "forcing": entry["branch"]["actions"][i], "search_c_terminal": entry["branch"]["ends"][i].get("terminal"),
-                "candidate_end_sha256": digest(entry["branch"]["ends"][i]), "replayed": replayed,
+                "candidate_end_sha256": digest(entry["branch"]["ends"][i]), "replayed": transitions,
+                "boundary_certified": transitions and c_pass,
                 "outcome": summarize(result), "assets": [pin(p) for p in dest.iterdir() if p.is_file()]}
+        save(dest / "result.json", receipt)
+        return receipt
 
     with ThreadPoolExecutor(4) as pool:
-        results = list(pool.map(one, ((case, i) for case in cases for i in range(2))))
-    save(OUT / "branches.json", {"requested": len(results), "native_transitions_replayed": sum(r["replayed"] for r in results),
+        results = list(pool.map(one, tasks))
+    summary = {"requested": len(results), "native_transitions_replayed": sum(r["replayed"] for r in results),
+         "certified_boundaries": sum(r["boundary_certified"] for r in results), "plan": pin(folder / "plan.json"),
          "observation_boundary": "next real prompt or terminal; optional original pre-draw StartTurn C field comparison",
-         "records": results, "wall_s": perf_counter() - begin})
+         "records": results, "wall_s": perf_counter() - begin}
+    save(folder / "summary.json", summary)
+    suffix = ("-extra" if extra else "") + ("-plating" if PLATING_RETIMED else "")
+    save(OUT / (f"branches{suffix}.json"), {**summary, "receipt": pin(folder / "summary.json")})
     print(Counter(r["outcome"]["status"] for r in results), flush=True)
 
 
@@ -549,5 +829,7 @@ if __name__ == "__main__":
         score_worker()
     elif sys.argv[1:] == ["--branches"]:
         branches()
+    elif HARD_AUDIT and sys.argv[1:] == ["--branches-extra"]:
+        branches(extra=True)
     else:
         run(int(sys.argv[1]) if len(sys.argv) > 1 else 24)
