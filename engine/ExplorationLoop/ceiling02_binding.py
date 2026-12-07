@@ -3,7 +3,7 @@ from collections import Counter
 import re
 
 from ceiling01_capture import normalized_id as name
-from ceiling02_paths import CEILING1, HARD_AUDIT
+from ceiling02_paths import CEILING1, CEILING2, HARD_AUDIT
 
 
 class Difference(Exception):
@@ -35,6 +35,11 @@ def normalize_card(value):
     if CEILING1:
         from ceiling1_bindings import CARD_IDS
         norm = CARD_IDS.get(norm, norm)
+    if CEILING2:
+        norm = {"nostalgiacard":"nostalgia", "feelnopaincard":"feelnopain",
+                "helloworldcard":"helloworld", "focusedstrikecard":"focusedstrike",
+                "infinitebladescard":"infiniteblades", "parrycard":"parry", "mayhemcard":"mayhem",
+                "calamitycard":"calamity", "speedstercard":"speedster"}.get(norm,norm)
     return {"setupstrikecard": "setupstrike", "crueltycard": "cruelty", "stampedecard": "stampede",
             "ragecard": "rage"}.get(norm, norm)
 
@@ -275,6 +280,12 @@ def completed_selection_wrapper(rust, official):
     if selected is not None and selected["MaxSelect"] > 0 and len(selected["picked"]) == selected["MaxSelect"]:
         neutral_commit = selected["kind"] == "CombatPile" or (HARD_AUDIT and selected["kind"] == "HandDiscard"
                                                                and selected["source"] == "GAMBLERS_BREW")
+        if (CEILING2 and selected["kind"] == "Hand" and selected["source"] == "ASHWATER"
+                and selected["PromptKey"] == "ASHWATER.selectionScreenPrompt" and selected["MaxSelect"] == 2):
+            neutral_commit = True
+        if (CEILING2 and selected["kind"] == "Hand" and selected["source"] == "PURITY"
+                and selected["PromptKey"] == "PURITY.selectionScreenPrompt" and selected["MaxSelect"] == 3):
+            neutral_commit = True
         battle_done = (neutral_commit and rust["board"] is not None
                        and rust["board"]["choice"] is None and len(actions) == 1)
         deck_done = (selected["kind"].startswith("Deck") and rust["board"] is None and not rust["choice_positions"]

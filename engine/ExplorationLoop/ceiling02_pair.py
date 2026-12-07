@@ -15,7 +15,7 @@ from ceiling0_sn import CLR9, FLAGS
 from ceiling01_capture import connected_map, dependencies, first_map_delta, node_map, resources, rng_alignment
 from ceiling02_binding import (Difference, canonical_native, completed_selection_wrapper, for_tape, name,
                                normalize_card, parts, same_menu)
-from ceiling02_paths import (CEILING0, CEILING1, DEPS, HARD_AUDIT, OUT, PLATING_RETIMED, PREVIOUS_RAW, RAW, REPO,
+from ceiling02_paths import (CEILING0, CEILING1, CEILING2, DEPS, HARD_AUDIT, OUT, PLATING_RETIMED, PREVIOUS_RAW, RAW, REPO,
                              SEED_PREFIX, artifact, artifact_path, checked, digest, pin, read, save)
 
 
@@ -178,11 +178,14 @@ def enemies(part, official):
 
 def monster_id(value):
     literal = re.fullmatch(r'MonsterId\("(.+)"\)', value)
-    return name(literal[1] if literal else value)
+    result = name(literal[1] if literal else value)
+    return "wriggler" if CEILING2 and result == "densevegetationwriggler" else result
 
 
 def power_id(value):
     norm = name(value)
+    if CEILING2 and norm == "freepowerpower":
+        return "free"
     return norm[:-5] if norm.endswith("power") else norm
 
 
@@ -305,12 +308,19 @@ class StateGate:
                     if self.merc_spawn is None:
                         originals = official_enemy_instances(official)
                         kinds = ["sneakygremlin", "fatgremlin"]
+                        rust_started = all(move_id(m["model"], m["current"]) == "spawned"
+                                           and e["visible_intents"] == ["Stun"] for m,e in live)
+                        original_started = all(m["next"] == "SPAWNED_MOVE" and m["intents"] == ["StunIntent"]
+                                               for m in proof["enemies"])
+                        after_spawn = (CEILING2 and [(m["current"],e["visible_intents"]) for m,e in live]
+                                       == [("TACKLE",["Attack"]),("FLEE",["Escape"])]
+                                       and [(m["next"],m["intents"]) for m in proof["enemies"]]
+                                       == [("TACKLE_MOVE",["SingleAttackIntent"]),("FLEE_MOVE",["EscapeIntent"])])
                         if (parent["uid"] in self.enemy_links and self.enemy_links[parent["uid"]] not in originals
                                 and body["hp"] == 0 and ["Surprise", 0] in body["powers"]
                                 and [monster_id(m["model"]) for m, _ in live] == kinds
-                                and all(move_id(m["model"], m["current"]) == "spawned" and e["visible_intents"] == ["Stun"] for m,e in live)
                                 and [name(m["id"]) for m in proof["enemies"]] == kinds
-                                and all(m["next"] == "SPAWNED_MOVE" and m["intents"] == ["StunIntent"] for m in proof["enemies"])):
+                                and (rust_started and original_started or after_spawn)):
                             self.merc_spawn = (parent["uid"], {m["uid"] for m, _ in live})
                             self.note("merc_death_window", rust["step"], parent=parent, originals=originals,
                                       rust_children=[e for _, e in live], original_children=proof["enemies"])
@@ -324,6 +334,10 @@ class StateGate:
                 if CEILING1:
                     from ceiling1_bindings import verified_dead_slots
                     tombstones |= verified_dead_slots(stamp[1][0])
+                if CEILING2 and official["room"] == "DENSE_VEGETATION_EVENT_ENCOUNTER":
+                    tombstones.add("wriggler")
+                if CEILING2 and stamp[1][0] == "SNAPPING_JAXFRUIT_NORMAL":
+                    tombstones.add("flyconid")
                 if tombstones.intersection(dead):
                     present = set(official_enemy_instances(official))
                     for m,e in zip(src["monsters"], board["enemies"], strict=True):
@@ -592,6 +606,11 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
             state = rust.ask({"seed": entry["seed"]})
             first = state["private"]["opening"]
             frame = host.reset()
+            if CEILING2 and entry.get("sn_source_tape") and not branch:
+                from ceiling2_inverse import replay_verified_prefix
+                gate.compare(state, host.state(frame), opening=True)
+                state, frame, anchors = replay_verified_prefix(entry, rust, state, host, frame)
+                at = len(prefix)
             while at < len(prefix):
                 o = host.state(frame)
                 if HARD_AUDIT:
@@ -649,6 +668,15 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
                     at += 1
                 if len(anchors) > len(prefix) * 3 + 10:
                     raise Difference("prefix_interface_loop")
+            if CEILING2 and mode == "source-death":
+                outcome = state["private"]["ended"]
+                reason = int(frame.gvals[G.TERMINAL_REASON]) if frame.is_terminal else None
+                if outcome != "Death" or reason != int(TerminalReason.DEATH):
+                    raise Difference("source_death_outcome_delta", rust=outcome, original=reason)
+                result = {"status":"verified_source_death","terminal":{"reason":"DEATH","hp":0,
+                           "public":payload_hash(frame)},"prefix_steps":at,"prefix":anchors,"wall_s":perf_counter()-begin}
+                save(where/"receipt.private.json.gz",result)
+                return result
             if HARD_AUDIT:
                 gate.snapshots.clear()
             else:
@@ -662,6 +690,9 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
             else:
                 root_menu = None
             root_hash = digest({"rust": state, "public": payload_hash(frame), "native_dotnet": root})
+            if CEILING2 and entry.get("expected_physical_root") and not branch:
+                if root_hash != entry["expected_physical_root"]:
+                    raise Difference("ceiling2_common_root_replay_delta", expected=entry["expected_physical_root"], actual=root_hash)
             costs = {"restoration_s": perf_counter() - begin, "prefix_execute_s": host.execution_s}
             save(where / "root-rust.private.json.gz", state)
             save(where / "root-dotnet.private.json.gz", root)
@@ -796,8 +827,8 @@ def summarize(row):
     return {k: v for k, v in row.items() if k not in {"moves", "prefix", "interface_steps", "private_end", "official_end", "verified_normalizations"}}
 
 
-def verify_entry(entry, batch):
-    base = batch / entry["id"]
+def verify_entry(entry, batch, directory_key=None):
+    base = batch / (directory_key if directory_key is not None else entry["id"])
     jb = run_tape(entry, base / "jb", "jb")
     if jb["root"] is None:
         modes = {"jb": jb}
