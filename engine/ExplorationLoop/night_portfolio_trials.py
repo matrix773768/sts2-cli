@@ -1,7 +1,7 @@
 """Atomic shared-key rollouts with independent physical proofs."""
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED,wait
-from time import perf_counter,time
+from time import perf_counter,sleep,time
 import traceback
 
 import night_portfolio_runtime as runtime
@@ -35,10 +35,32 @@ def entrance_tasks(scope,entry,keys):
             for lo in range(0,len(keys),BLOCK) for name in NAMES]
 
 
+def destination(q):
+    root,route,name,fold,subset=(q[k] for k in ("root","route","name","fold","keys"))
+    home=RAW/q["scope"]/"trials"/root["id"]
+    old=home/route["id"]/fold/name/f"{subset[0][0]:03}.json.gz"
+    if old.exists():
+        return old
+    role={"anchor":"a","alternative":"b","entrance":"e"}[route["id"]]
+    stamp=f"{role}-{fold}-{NAMES.index(name)}-{subset[0][0]:03}"
+    return home/f"{stamp}.json.gz"
+
+
+def retry_storage(action):
+    for delay in (0.,.05,.2,.55,1.15,2.):
+        if delay:
+            sleep(delay)
+        try:
+            return action()
+        except OSError as error:
+            if getattr(error,"winerror",None) not in (3,5,32,33,145) or delay==2.:
+                raise
+
+
 def shard(q):
     root,route,name,fold,subset=(q[k] for k in ("root","route","name","fold","keys"))
-    home=RAW/q["scope"]/"trials"/root["id"]/route["id"]/fold/name
-    dest=home/f"{subset[0][0]:03}.json.gz"
+    dest=destination(q)
+    home=dest.parent
     key=digest([root["id"],route["id"],name,fold,subset])
     if dest.exists():
         saved=read(dest)
@@ -56,14 +78,14 @@ def shard(q):
                 checks.append(check)
         proof_s=rt.prove(rows,checks)
     except Exception:
-        save(home/f"{subset[0][0]:03}.failure.json.gz",
+        save(dest.with_suffix(".failure.json.gz"),
              dict(trial_key=key,root=root["id"],route=route["id"],teacher=name,fold=fold,
                   keys=subset,rows=rows,checks=checks,error=traceback.format_exc()))
         raise
     counts=Counter(row["status"] if row["verified"] else "unverified:"+row["status"] for row in rows)
     summary=dict(root=root["id"],route=route["id"],teacher=name,fold=fold,counts=dict(counts),
                  attempted=len(rows),verified=sum(r["verified"] for r in rows),proof_s=proof_s,work_s=perf_counter()-t)
-    save(dest,dict(trial_key=key,summary=summary,rows=rows))
+    retry_storage(lambda:save(dest,dict(trial_key=key,summary=summary,rows=rows)))
     return pin(dest),summary
 
 
@@ -83,6 +105,8 @@ def collect(pool,jobs,deadline,advance=None):
             item=next(iterator,None)
             if item is None:
                 break
+            dest=destination(item)
+            retry_storage(lambda:dest.parent.mkdir(parents=True,exist_ok=True))
             future=pool.submit(shard,item)
             pending[future]=item
             scheduled+=1

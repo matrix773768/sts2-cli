@@ -4,7 +4,7 @@ import numpy as np
 
 from night_portfolio_diagnosis import decide,estimates
 from night_portfolio_paths import JB,NAMES
-from night_portfolio_trials import scores
+from night_portfolio_trials import destination,request,retry_storage,scores
 
 
 def fake():
@@ -40,6 +40,27 @@ class PortfolioNightChecks(unittest.TestCase):
         x["by_C"]["E"]["mean"]=.12
         self.assertEqual(decide({"64":x,"32":y},{},{})["path"],"E")
         self.assertEqual(decide({}, {}, {"native":"incorrect pre-draw boundary"})["path"],"STOP")
+
+    def test_short_shard_names_keep_candidate_identity(self):
+        root={"id":"deterministic-unit-test"}
+        q=request("unit-test",root,{"id":"anchor"},JB,"B",[(0,19)])
+        r=request("unit-test",root,{"id":"alternative"},JB,"B",[(0,19)])
+        self.assertNotEqual(destination(q),destination(r))
+        self.assertEqual(destination(q).parent,destination(r).parent)
+
+    def test_windows_transient_storage_can_retry(self):
+        from unittest.mock import patch
+        calls=[]
+        def attempt():
+            calls.append(1)
+            if len(calls)==1:
+                failure=PermissionError("transient directory creation")
+                failure.winerror=5
+                raise failure
+            return "saved"
+        with patch("night_portfolio_trials.sleep"):
+            self.assertEqual(retry_storage(attempt),"saved")
+        self.assertEqual(len(calls),2)
 
     def test_verified_terminal_reuses_without_independent_samples(self):
         key=("root","A","terminal",JB)

@@ -66,6 +66,7 @@ def shard(task):
         sol=iter(scored)
         delay=[]
         streak=longest=0
+        opportunities=0
         for m in log:
             if "chosen" not in m and "score_only" not in m:
                 streak=0
@@ -75,6 +76,7 @@ def shard(task):
                 streak=0
                 continue
             wins=[o["end"]["hp"] for o in m["options"] if o["end"].get("terminal") and o["end"]["hp"]>0]
+            opportunities+=bool(wins)
             if wins and not m["options"][m["chosen"]]["end"].get("terminal"):
                 streak+=1
                 longest=max(longest,streak)
@@ -84,7 +86,8 @@ def shard(task):
         assert next(sol,None) is None
         checks.append(dict(job,open=True,search=False,force=actions))
         data.append(dict(base,entry=f["entry"],room=f["room"],fight=f,actions=actions,
-                         search=search,hash=w["hash"],deferrals=delay,maximum_streak=longest))
+                         search=search,hash=w["hash"],opportunities=opportunities,
+                         deferrals=delay,maximum_streak=longest))
     proving=perf_counter()
     try:
         other=p.sim(checks,ASSET/rt.plan["physical"]["path"]) if checks else []
@@ -124,9 +127,14 @@ def run_panel(pool,kind,q,name,entries,base):
     met=loop1_eval.partitions(verified,base,name) if verified else {}
     for section in met.values():
         section["coverage_scope"]="complete developer panel" if len(verified)==len(entries) else "partial verified developer subset"
+    clock=Counter()
+    for r in records:
+        clock.update(r["timing"])
     return dict(expected=len(entries),verified=len(verified),files=refs,failed=failed,summary=met,
                 elapsed=perf_counter()-tick,actions_max=max((r["steps"] for r in records),default=0),
                 max_deferral_streak=max((r.get("maximum_streak",0) for r in records),default=0),
+                status=Counter(r["status"] for r in records),timing=dict(clock),
+                opportunities=sum(r.get("opportunities",0) for r in records),
                 deferrals=sum(len(r.get("deferrals",[])) for r in records))
 
 

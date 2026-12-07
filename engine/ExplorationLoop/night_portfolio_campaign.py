@@ -85,6 +85,9 @@ def run():
             status=guarded("archive","night_portfolio_archive")
             if status:
                 print("archive Job exit",status,flush=True)
+            else:
+                from night_portfolio_archive import seal_reclaimed
+                seal_reclaimed()
         if (OUT/"archive.json").exists() and time()+8<cutoff("deadline"):
             commit()
     finally:
