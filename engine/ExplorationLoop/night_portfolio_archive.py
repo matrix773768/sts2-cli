@@ -10,7 +10,10 @@ from night_portfolio_report import diagnosis,final
 
 
 def sha(path):
-    return sha256(path.read_bytes()).hexdigest()
+    data=path.read_bytes()
+    if path.suffix in {".json",".md",".py"}:
+        data=data.replace(b"\r\n",b"\n")
+    return sha256(data).hexdigest()
 
 
 def ledger_references(outputs, closed_logs):
@@ -82,7 +85,7 @@ def run():
         path=OUT/name
         if path.exists():
             summaries[name]=sha(path)
-    result=dict(base=CLOCK["base"],clock=CLOCK,elapsed=time()-cutoff("start"),
+    result=dict(base=CLOCK["base"],clock=CLOCK,elapsed=time()-cutoff("start"),repo_text_hash="sha256-lf-v1",
                 finished=datetime.now().astimezone().isoformat(),active=0,rehashed=len(verified),assets=len(ordered),
                 archive_faults=faults,verified_stages=summaries,manifest=sha(manifest),
                 failed_or_stopped_jobs=[name for name,s in jobs.items() if s["exit"]],
