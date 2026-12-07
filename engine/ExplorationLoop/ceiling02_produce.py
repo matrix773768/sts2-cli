@@ -5,7 +5,7 @@ from multiprocessing.util import Finalize
 from time import perf_counter, time_ns
 import traceback
 
-from ceiling02_paths import HARD_AUDIT, OUT, P5C, RAW, SEED_PREFIX, checked, digest, pin, read, save
+from ceiling02_paths import CEILING1, HARD_AUDIT, OUT, P5C, RAW, SEED_PREFIX, checked, digest, pin, read, save
 
 LOCAL = None
 
@@ -51,6 +51,10 @@ def play(seed):
         queries = world["search_log"]
         assert all(q["stats"]["steps"] <= 96 for q in queries)
         status = "invalid_native_search" if any(q["stats"].get("invalid") for q in queries) else world["status"]
+        if CEILING1:
+            boss_rooms = {r["step"] for r in world["act1_rooms"] if r["room"] == "Boss"}
+            lane.clock["search_generation_ns"] = sum(q["generation_ns"] for q in queries)
+            lane.clock["boss_search_generation_ns"] = sum(q["generation_ns"] for q in queries if q["act1_entry"] in boss_rooms)
         captured = {}
         terminal = {}
         for row in queries:

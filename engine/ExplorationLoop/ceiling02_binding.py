@@ -3,7 +3,7 @@ from collections import Counter
 import re
 
 from ceiling01_capture import normalized_id as name
-from ceiling02_paths import HARD_AUDIT
+from ceiling02_paths import CEILING1, HARD_AUDIT
 
 
 class Difference(Exception):
@@ -32,6 +32,9 @@ def normalize_card(value):
         norm = {"feedingfrenzycard": "feedingfrenzy", "jugglingcard": "juggling",
                 "barricadecard": "barricade", "juggernautcard": "juggernaut", "infernocard": "inferno",
                 "aggressioncard": "aggression"}.get(norm, norm)
+    if CEILING1:
+        from ceiling1_bindings import CARD_IDS
+        norm = CARD_IDS.get(norm, norm)
     return {"setupstrikecard": "setupstrike", "crueltycard": "cruelty", "stampedecard": "stampede",
             "ragecard": "rage"}.get(norm, norm)
 
@@ -63,6 +66,13 @@ def target_index(board, target):
     return sum(enemy["hp"] > 0 for enemy in board["enemies"][:target])
 
 
+def legal_target(board, target, official, move):
+    if CEILING1:
+        from ceiling1_bindings import same_target
+        return same_target(board, target, official, move)
+    return move["target"] == target_index(board, target)
+
+
 def compatible(rust, act, official, move, opening):
     kind, f = parts(act)
     verb = move["verb"]
@@ -84,6 +94,13 @@ def compatible(rust, act, official, move, opening):
             desired = {"findexit": "slowlyfindanexit", "nabmap": "nabthemap"}.get(desired, desired)
         if HARD_AUDIT and run["event"] == "SunkenStatue" and desired == "dive":
             return move["option"] == "SUNKEN_STATUE.pages.INITIAL.options.DIVE_INTO_WATER"
+        if CEILING1:
+            from ceiling1_bindings import EVENT_KEYS, potion_trade
+            if run["event"] == "TheFutureOfPotions":
+                return potion_trade(run, option, official, move)
+            key = EVENT_KEYS.get((run["event"], desired))
+            if key is not None:
+                return move["option"] == key
         if HARD_AUDIT and run["event"] == "EndlessConveyor":
             if desired == "observe":
                 return move["option"] == "ENDLESS_CONVEYOR.pages.INITIAL.options.OBSERVE_CHEF"
@@ -119,13 +136,18 @@ def compatible(rust, act, official, move, opening):
         if option is None:
             return verb == "Skip" or (move["alternative"] or "").lower() == "skip"
         if run["card_reward_bundles"] is not None:
-            desired = list(map(name, run["card_reward_bundles"][option]))
+            normalize = normalize_card if CEILING1 else name
+            desired = list(map(normalize, run["card_reward_bundles"][option]))
             return verb == "ChooseOption" and bool(move.get("bundle")) and [
-                name(card["id"]) for card in move["bundle"]] == desired
+                normalize(card["id"]) for card in move["bundle"]] == desired and (
+                    not CEILING1 or all(card["level"] == 0 for card in move["bundle"]))
         offer = run["card_reward"][option]
         selection = official["proof"]["selection"]
         card_verb = verb == "PickOfferCard" or (HARD_AUDIT and verb == "SelectCard" and selection is not None
                      and selection["kind"] == "SimpleGridRewards" and selection["MaxSelect"] == 1)
+        if CEILING1 and not card_verb and verb == "SelectCard":
+            from ceiling1_bindings import neow_offer
+            card_verb = neow_offer(run, official, normalize_card)
         if isinstance(offer, str):
             return card_verb and move["entity"] is not None and normalize_card(offer) == normalize_card(move["entity"]["id"])
         if isinstance(offer, list):
@@ -140,14 +162,14 @@ def compatible(rust, act, official, move, opening):
         target = f.get("target")
         pos = f["hand_idx"]
         return (verb == "PlayCard" and move["hand"] == pos and local_card_match(board["hand"][pos], move["entity"])
-                and move["target"] == target_index(board, target))
+                and legal_target(board, target, official, move))
     if kind == "DrinkPotion" or kind == "DiscardPotion" or kind == "UsePotionOutOfCombat":
         src = board if board is not None else run
         i = f["potion_slot"]
         target = f.get("target")
         return (verb == ("DiscardPotion" if kind == "DiscardPotion" else "UsePotion")
                 and move["Index"] == src["potion_slots"][i] and name(move["potion"]) == name(src["potions"][i])
-                and move["target"] == target_index(board, target))
+                and legal_target(board, target, official, move))
     if kind == "EndTurn":
         return verb == "EndTurn"
     if kind == "CombatResolveChoice":

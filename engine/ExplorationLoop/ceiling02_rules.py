@@ -9,7 +9,7 @@ from time import perf_counter, time_ns
 
 from ceiling0_sn import CLR9, FLAGS
 from ceiling01_capture import dependencies
-from ceiling02_paths import OUT, RAW, REPO, checked, pin, read, save
+from ceiling02_paths import CEILING1, OUT, RAW, REPO, artifact, checked, pin, read, save
 
 
 def official_case(case, directory, host):
@@ -86,9 +86,9 @@ def run():
 
 def leakage():
     from spire.schema import ResetFlag
-    receipt = read(OUT / "build-official.json")
+    receipt = artifact("build-official.json") if CEILING1 else read(OUT / "build-official.json")
     binary = checked(receipt["binary"])[0]
-    host = RAW / "official-host"
+    host = binary.parents[2] if CEILING1 else RAW / "official-host"
     log = RAW / f"official-leakage-{time_ns()}.log"
     flags = FLAGS & ~int(ResetFlag.AUTO_SINGLE)
     env = {key: value for key, value in os.environ.items()

@@ -2,6 +2,7 @@
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
+import gzip
 from hashlib import sha256
 import json
 import os
@@ -14,8 +15,8 @@ from ceiling0_sn import CLR9, FLAGS
 from ceiling01_capture import connected_map, dependencies, first_map_delta, node_map, resources, rng_alignment
 from ceiling02_binding import (Difference, canonical_native, completed_selection_wrapper, for_tape, name,
                                normalize_card, parts, same_menu)
-from ceiling02_paths import (CEILING0, DEPS, HARD_AUDIT, OUT, PLATING_RETIMED, PREVIOUS_RAW, RAW, REPO, SEED_PREFIX,
-                             artifact, checked, digest, pin, read, save)
+from ceiling02_paths import (CEILING0, CEILING1, DEPS, HARD_AUDIT, OUT, PLATING_RETIMED, PREVIOUS_RAW, RAW, REPO,
+                             SEED_PREFIX, artifact, artifact_path, checked, digest, pin, read, save)
 
 
 class JsonPipe:
@@ -53,12 +54,13 @@ class Official:
         from spire.schema import ResetFlag
         receipt = "build-c-host.json" if turn_probe else "build-official.json"
         asset_root = RAW if (OUT / receipt).is_file() else PREVIOUS_RAW
-        path = asset_root / ("c-host" if turn_probe else "official-host")
         exe = checked(artifact(receipt)["binary"])[0]
+        path = exe.parents[2] if CEILING1 else asset_root / ("c-host" if turn_probe else "official-host")
         self.proof = directory / "official.private.jsonl"
         self.proof_offset = 0
         self.proof_snapshot = None
         self.proof_key = None
+        self.execution_s = 0.0
         self.log = directory / "official.stderr.log"
         self.pick = directory / "replay-pick.pending"
         self.env = dict(os.environ, CEILING02_HOST_SEED=f"{SEED_PREFIX}{seed}",
@@ -88,7 +90,9 @@ class Official:
         exact = binding.get("replay_instance") if force else None
         if exact is not None:
             self.pick.write_text(f"{row},{exact[0]},{exact[1]}", encoding="ascii")
+        start = perf_counter()
         result = self.host.step(row)
+        self.execution_s += perf_counter() - start
         if self.pick.exists():
             raise Difference("original_ignored_exact_replay_card", binding=binding)
         return result
@@ -123,6 +127,9 @@ class Official:
                                                for i in intents[head:head + count] if i[IntentCol.HITS] > 0])
             current["wire_cost"] = {int(r[CardCol.POS]): int(r[CardCol.ENERGY_COST])
                                     for r in frame.table(Table.CARDS) if r[CardCol.ZONE] == Zone.HAND}
+        if CEILING1 and current["decision"] == "Event" and current["room"] == "THE_FUTURE_OF_POTIONS":
+            from ceiling1_bindings import public_potion_offers
+            current["wire_potion_trades"] = public_potion_offers(frame)
         if HARD_AUDIT:
             self.proof_snapshot, self.proof_key = current, key
         return current
@@ -161,6 +168,8 @@ def route_card(card, rust):
 def enemies(part, official):
     if official:
         rows = part["proof"]["enemies"]
+        if CEILING1:
+            rows = [e for e in rows if e["hp"] > 0]
         return [(name(e["id"]), e["hp"], e["maxHp"], e["block"],
                  sorted((power_id(p["id"]), p["amount"]) for p in e["powers"])) for e in rows]
     return [(monster_id(e["kind"]), e["hp"], e["max_hp"], e["block"],
@@ -240,15 +249,20 @@ class StateGate:
             dead = [monster_id(e["kind"]) for e in board["enemies"] if e["hp"] <= 0]
             matched_moves = [move_id(m["model"], m["current"]) for m, e in
                              zip(src["monsters"], board["enemies"], strict=True) if e["hp"] > 0]
-            original_moves = [move_id(m["id"], m["next"]) for m in proof["enemies"]]
+            original_roster = proof["enemies"]
+            if CEILING1:
+                original_roster = [e for e in original_roster if e["hp"] > 0]
+            original_moves = [move_id(m["id"], m["next"]) for m in original_roster]
             if HARD_AUDIT:
                 fields["gold"] = {"rust": board["gold"], "dotnet": player["Gold"]}
                 if board["gold"] != rust["run"]["gold"]:
                     self.note("live_combat_gold", rust["step"], live=board["gold"], closed_run=rust["run"]["gold"], original=player["Gold"])
                 live = [(m, e) for m, e in zip(src["monsters"], board["enemies"], strict=True) if e["hp"] > 0]
-                if len(live) == len(proof["enemies"]):
-                    originals = official_enemy_instances(official)
-                    for i, ((m, e), o, instance) in enumerate(zip(live, proof["enemies"], originals, strict=True)):
+                if CEILING1:
+                    self.reconcile_retained_corpse(rust, official, dead, stamp[1][0])
+                if len(live) == len(original_roster):
+                    originals = [e["combat_id"] for e in original_roster] if CEILING1 else official_enemy_instances(official)
+                    for i, ((m, e), o, instance) in enumerate(zip(live, original_roster, originals, strict=True)):
                         a, b = m["uid"], instance
                         if self.enemy_links.setdefault(a, b) != b or self.enemy_reverse.setdefault(b, a) != a:
                             raise Difference("physical_enemy_lineage_difference", rust=a, dotnet=b)
@@ -257,6 +271,11 @@ class StateGate:
                             self.note("native_move_label", rust["step"], enemy=m["model"], rust_move=m["current"],
                                       original_move=o["next"], attack=e["attack"], intents=e["visible_intents"])
                             original_moves[i] = matched_moves[i]
+                if CEILING1:
+                    original_targets = {enemy["combat_id"]: i for i, enemy in enumerate(proof["enemies"]) if enemy["hp"] > 0}
+                    official["audited_enemy_targets"] = {i: original_targets[self.enemy_links[m["uid"]]]
+                        for i, (m, e) in enumerate(zip(src["monsters"], board["enemies"], strict=True))
+                        if e["hp"] > 0 and self.enemy_links.get(m["uid"]) in original_targets}
                 if dead.count("phrogparasite") == 1 and stamp[1][0] == "PHROG_PARASITE_ELITE":
                     corpse, = [(m, e) for m, e in zip(src["monsters"], board["enemies"], strict=True)
                                if monster_id(m["model"]) == "phrogparasite"]
@@ -302,6 +321,9 @@ class StateGate:
                               "OVERGROWTH_CRAWLERS": {"shrinkerbeetle"},
                               "SLITHERING_STRANGLER_NORMAL": {"slitheringstrangler"},
                               "CULTISTS_NORMAL": {"calcifiedcultist"}, "LIVING_FOG_NORMAL": {"gasbomb"}}.get(stamp[1][0], set())
+                if CEILING1:
+                    from ceiling1_bindings import verified_dead_slots
+                    tombstones |= verified_dead_slots(stamp[1][0])
                 if tombstones.intersection(dead):
                     present = set(official_enemy_instances(official))
                     for m,e in zip(src["monsters"], board["enemies"], strict=True):
@@ -351,6 +373,31 @@ class StateGate:
             raise Difference("native_state_difference", phase=rust["run"]["phase"], detail=mismatches)
         self.snapshots["battle" if active else "outside"] += 1
 
+    def reconcile_retained_corpse(self, rust, official, dead, encounter):
+        roster = official["proof"]["enemies"]
+        for original_pos, original in enumerate(roster):
+            if original["hp"] > 0:
+                continue
+            model = name(original["id"])
+            if (encounter, model) != ("FOGMOG_NORMAL", "eyewithteeth"):
+                raise Difference("unverified_original_retained_corpse", encounter=encounter, corpse=original)
+            original_id = original["combat_id"]
+            rust_id = self.enemy_reverse.get(original_id)
+            matched = [(m, e) for m, e in zip(rust["private"]["monsters"], rust["board"]["enemies"], strict=True)
+                       if m["uid"] == rust_id and monster_id(m["model"]) == model and e["hp"] == 0]
+            original_powers = sorted((power_id(p["id"]), p["amount"]) for p in original["powers"])
+            if (len(matched) != 1 or model not in dead or original["hp"] != 0
+                    or any(a["target"] == original_pos for a in official["proof"]["actions"])):
+                raise Difference("retained_corpse_not_inert", encounter=encounter, corpse=original)
+            m, e = matched[0]
+            if (original["maxHp"] != e["max_hp"] or original["block"] != e["block"]
+                    or original_powers != sorted((power_id(k), v) for k, v in e["powers"])
+                    or original_powers != [("illusion", 1), ("minion", 1)]):
+                raise Difference("retained_corpse_state_mismatch", rust=e, original=original)
+            dead.remove(model)
+            self.note("linked_retained_nontargetable_corpse", rust["step"], rust_uid=m["uid"], original_id=original_id,
+                      original_slot=original_pos, powers=original_powers)
+
     def note(self, kind, tick, **values):
         if len(self.normalizations) < 200:
             self.normalizations.append({"kind": kind, "step": tick, **values})
@@ -371,6 +418,8 @@ def equivalent_move(monster, rust, original, left, right):
     kind = monster_id(monster["model"])
     if kind != name(original["id"]):
         return False
+    if CEILING1 and (kind, left, right) == ("cubexconstruct", "expelblast", "expel"):
+        return rust["visible_intents"] == ["MultiAttack"] and original["intents"] == ["MultiAttackIntent"]
     labels = {
         ("terroreel", "stun", "stunned"): (["Stun"], ["StunIntent"]),
         ("ceremonialbeast", "stun", "stunned"): (["Stun"], ["StunIntent"]),
@@ -514,6 +563,7 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
     terminal = None
     at = 0
     root_hash = None
+    costs = None
     gate = StateGate()
     if HARD_AUDIT:
         from ceiling03_rewards import RewardReplay
@@ -523,7 +573,8 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
     native = checked(native_ref)[0]
     env = {k: v for k, v in os.environ.items() if not k.startswith("CEILING02_HOST_")}
     branch = mode.startswith("branch")
-    c_probe = branch and (OUT / "build-c-host.json").exists() and read(OUT / "build-c-host.json")["exit"] == 0
+    c_host = artifact_path("build-c-host.json") if CEILING1 else OUT / "build-c-host.json"
+    c_probe = branch and c_host.exists() and read(c_host)["exit"] == 0
     prefix = entry["branch_prefix"] if branch else entry["original_tape"]
     if checkpoint is not None:
         assert inspect_root is not None and 0 < checkpoint < len(prefix)
@@ -533,6 +584,8 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
         with ExitStack() as ctx:
             rust = ctx.enter_context(JsonPipe([native], where / "rust.stderr.log", env))
             host = ctx.enter_context(Official(entry["seed"], where, c_probe))
+            observations = (ctx.enter_context(gzip.open(where / "observations.public.jsonl.gz", "wt",
+                            encoding="utf-8", compresslevel=1)) if CEILING1 and not branch and cold is None else None)
             score = None
             if mode == "sn" and cold is None:
                 score = ctx.enter_context(JsonPipe([sys.executable, "-u", __file__, "--score"], where / "score.stderr.log", env))
@@ -569,6 +622,13 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
                         anchors.append({"rust_step": state["step"] - 2, "public": digest_before, **evidence})
                         at += 2
                         continue
+                    if CEILING1:
+                        skip = rewards.skip_last_gold(state, o, prefix, at, rust, host, frame)
+                        if skip is not None:
+                            state, frame, evidence = skip
+                            anchors.append({"rust_step": state["step"] - 1, "public": digest_before, **evidence})
+                            at += 1
+                            continue
                     transaction = translate(state, o, prefix, at, rust, host, frame)
                     if transaction is not None:
                         state, frame, native_steps, evidence = transaction
@@ -576,6 +636,9 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
                         at += native_steps
                         continue
                 action, advance = for_tape(state, o, first, prefix[at], gate.uid)
+                if CEILING1 and advance and state["run"]["phase"] != "Combat":
+                    native_action = next(a for a in state["menu"] if a["id"] == prefix[at])
+                    rewards.track_card_reward(state, o, action, native_action)
                 digest_frame = payload_hash(frame)
                 anchors.append({"rust_step": state["step"], "dotnet_row": action["row"], "public": digest_frame,
                                 "native_id": prefix[at] if advance else None,
@@ -599,6 +662,7 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
             else:
                 root_menu = None
             root_hash = digest({"rust": state, "public": payload_hash(frame), "native_dotnet": root})
+            costs = {"restoration_s": perf_counter() - begin, "prefix_execute_s": host.execution_s}
             save(where / "root-rust.private.json.gz", state)
             save(where / "root-dotnet.private.json.gz", root)
             if inspect_root is not None:
@@ -642,6 +706,9 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
                         raise Difference("sn_scoring_error", message=model_info["error"])
                     row = model_info["row"]
                     native_row = canonical_native(mapping, row, current)
+                if observations is not None:
+                    observations.write(json.dumps({"decision": i + len(wrappers), "previous": prev, "row": row,
+                                      "frame": bytes(frame.payload).hex()}, separators=(",", ":")) + "\n")
                 raw = next(action for action in state["menu"] if action["id"] == native_row)
                 chosen.append({"native": native_row, "row": row, "public": current_hash, "rust_action": raw["debug"],
                                "dotnet_action": mapping[native_row],
@@ -665,8 +732,11 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
                                                "decision": i + len(wrappers) + 1})
                             assert probe.get("row") == wrapper
                             record["score"] = probe
+                        if observations is not None:
+                            observations.write(json.dumps({"decision": i + len(wrappers) + 1, "previous": prev,
+                                              "row": wrapper, "frame": bytes(frame.payload).hex()}, separators=(",", ":")) + "\n")
                         wrappers.append(record)
-                        frame = host.host.step(wrapper)
+                        frame = host.step({"row": wrapper})
                         prev = wrapper
                         step = host.state(frame)
                     gate.compare(state, step)
@@ -702,6 +772,9 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
                     assert all(terminal[name] == expected[name] for name in ("win", "hp", "potions"))
                 result = {"status": "native_win" if terminal["win"] else "native_death"}
             result.update(root=root_hash, snapshots=gate.snapshots, combat_wall_s=perf_counter() - start_combat)
+            costs.update(combat_execute_s=host.execution_s - costs["prefix_execute_s"],
+                         sn_infer_s=sum(m["score"]["cpu_wall_s"] for m in [*chosen, *wrappers] if m.get("score")),
+                         sn_infer_calls=sum(bool(m.get("score")) for m in [*chosen, *wrappers]))
     except Difference as exc:
         mismatch = exc.evidence
         result = {"status": exc.category, "first_difference": mismatch}
@@ -713,6 +786,8 @@ def run_tape(entry, where, mode, cold=None, inspect_root=None, checkpoint=None):
                   verified_normalizations=gate.normalizations,
                   terminal=terminal, root=root_hash,
                   wall_s=perf_counter() - begin)
+    if CEILING1 and costs is not None:
+        result["timing"] = costs
     save(where / "receipt.private.json.gz", result)
     return result
 

@@ -5,6 +5,8 @@ from ceiling02_binding import Difference, name, parts, same_reward
 class RewardReplay:
     def __init__(self):
         self.declined = set()
+        self.card_in_picker = None
+        self.skipped_cards = set()
 
     @staticmethod
     def offers(original):
@@ -85,3 +87,47 @@ class RewardReplay:
             raise Difference("full_belt_proceed_unbound", left=sorted(left))
         self.declined.clear()
         return proceeds[0]
+
+    def track_card_reward(self, rust, original, action, native):
+        kind, params = parts(native)
+        if original["decision"] not in {"Reward", "CardReward"}:
+            self.card_in_picker = None
+            self.skipped_cards.clear()
+        if kind == "TakeReward" and action.get("reward") and name(action["reward"]["type"]) == "card":
+            selected = [offer for offer in self.offers(original) if offer["ordinal"] == action["Index"]
+                        and offer["item"] == action["reward"]]
+            if len(selected) == 1:
+                self.card_in_picker = self.key(selected[0])
+        if kind == "PickCardReward" and rust["run"]["phase"] == "CardReward":
+            if (self.card_in_picker and params.get("idx") is None and original["decision"] == "CardReward"
+                    and (action.get("alternative") == "Skip" or action["verb"] == "Skip")):
+                self.skipped_cards.add(self.card_in_picker)
+            self.card_in_picker = None
+
+    def skip_last_gold(self, rust, original, tape, at, driver, host, frame):
+        if rust["run"]["phase"] != "Rewards" or original["decision"] != "Reward":
+            return None
+        action = next(a for a in rust["menu"] if a["id"] == tape[at])
+        kind, options = parts(action)
+        remaining = rust["run"]["rewards"]
+        if kind != "SkipReward" or len(remaining) != 1:
+            return None
+        slot, label = remaining[0]
+        if slot != options["idx"] or not label.startswith("Gold/"):
+            return None
+        offers = self.offers(original)
+        gold = [offer for offer in offers if offer["ordinal"] == slot and same_reward(label, offer["item"])]
+        proceeds = [a for a in original["proof"]["actions"] if a["verb"] == "Proceed"]
+        if len(gold) != 1 or len(proceeds) != 1:
+            return None
+        expected = {self.key(gold[0])} | self.skipped_cards | self.declined
+        if {self.key(offer) for offer in offers} != expected:
+            return None
+        final = driver.ask({"action": tape[at]})
+        if final["run"]["phase"] == "Rewards" or final["run"]["gold"] != rust["run"]["gold"]:
+            raise Difference("skip_final_gold_changed_resources", reward=label, next_phase=final["run"]["phase"])
+        frame = host.step(proceeds[0])
+        self.skipped_cards.clear()
+        self.declined.clear()
+        return final, frame, {"wrapper": "skip_last_gold_after_verified_card_decline",
+                              "native_id": tape[at], "dotnet_row": proceeds[0]["row"], "unclaimed": offers}

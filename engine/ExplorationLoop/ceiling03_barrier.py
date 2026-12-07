@@ -7,7 +7,7 @@ from time import time_ns
 from ceiling01_capture import dependencies
 from ceiling02_binding import Difference, parts
 from ceiling02_pair import run_tape, summarize
-from ceiling02_paths import OUT, RAW, checked, pin, read, save
+from ceiling02_paths import CEILING1, CEILING03, OUT, RAW, checked, pin, read, save
 
 
 RECORDED_CASES = {"LAGAVULIN_MATRIARCH_BOSS": ("PlayCard", "Discovery"),
@@ -49,7 +49,7 @@ def probe(rust, host, state, frame, mapping, gate, requirement):
 
 def run():
     dependencies()
-    plan = read(OUT / "pilot-plan.json")
+    plan = read((CEILING03 if CEILING1 else OUT) / "pilot-plan.json")
     entries = read(checked(plan["upstream"])[0])
     batch = RAW / "barriers" / str(time_ns())
     batch.mkdir(parents=True)
