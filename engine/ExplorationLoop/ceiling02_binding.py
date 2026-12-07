@@ -1,0 +1,262 @@
+"""Semantic translation at a matched decision. Unlinked actions fail closed."""
+from collections import Counter
+import re
+
+from ceiling01_capture import normalized_id as name
+
+
+class Difference(Exception):
+    def __init__(self, category, **evidence):
+        self.category = category
+        self.evidence = evidence
+        super().__init__(category)
+
+
+PARAM = re.compile(r"(\w+): (?:(?:Some\()?(-?\d+)\)?|(None))")
+
+
+def parts(action):
+    kind = action["debug"].split(" ", 1)[0]
+    return kind, {field: None if none else int(n) for field, n, none in PARAM.findall(action["debug"])}
+
+
+def card_name(row):
+    return normalize_card(row["kind"])
+
+
+def normalize_card(value):
+    # Rust enum disambiguation suffixes from CardId::as_str, not card substitutions.
+    norm = name(value)
+    return {"setupstrikecard": "setupstrike", "crueltycard": "cruelty", "stampedecard": "stampede",
+            "ragecard": "rage"}.get(norm, norm)
+
+
+def reward_kind(value):
+    return {"cardpick": "card", "cards": "card", "cardreward": "card"}.get(name(value), name(value))
+
+
+def same_reward(label, official):
+    if label is None:
+        return False
+    token, _, detail = label.partition("/")
+    if reward_kind(token) != reward_kind(official["type"]):
+        return False
+    if not detail:
+        return True
+    if name(token) == "gold":
+        return official["amount"] == int(detail)
+    return name(detail) == name(official["id"])
+
+
+def local_card_match(card, dot):
+    return card is not None and dot is not None and card_name(card) == normalize_card(dot["id"]) and card["level"] == dot["level"]
+
+
+def target_index(board, target):
+    if target is None:
+        return -1
+    return sum(enemy["hp"] > 0 for enemy in board["enemies"][:target])
+
+
+def compatible(rust, act, official, move, opening):
+    kind, f = parts(act)
+    verb = move["verb"]
+    run, board = rust["run"], rust["board"]
+    option = f.get("idx")
+    if kind == "Move":
+        return verb == "Travel" and move["coords"] == dict(rust["map_moves"]).get(f["col"])
+    if kind == "EventChoice":
+        if verb != "ChooseOption" or move["kind"] != "EventOption":
+            return False
+        if run["event"] == "Neow" and rust["step"] == 0:
+            desired = name(opening["neow_offers"][option])
+            matches = [x for x in official["eventOptions"] or [] if x["Legal"] and name(x["relic"]) == desired]
+            return len(matches) == 1 and matches[0]["Index"] == move["Index"]
+        desired = name(run["options"][option][0])
+        if run["event"] == "SelfHelpBook" and desired == "readback":
+            desired = "readtheback"
+        if run["event"] == "TheLegendsWereTrue":
+            desired = {"findexit": "slowlyfindanexit", "nabmap": "nabthemap"}.get(desired, desired)
+        # The localization key carries the actual option, not its menu ordinal.
+        suffixes = [name(s) for s in (move["option"] or "").split(".")]
+        return desired in suffixes
+    if kind == "TakeReward":
+        wanted = dict(run["rewards"]).get(option)
+        if wanted is not None and wanted.startswith("Chest/") and move["kind"] == "TreasureRelic":
+            return name(wanted.partition("/")[2]) == name(move["relic"])
+        return verb == "ChooseOption" and move["reward"] is not None and move["Index"] == option and same_reward(wanted, move["reward"])
+    if kind in {"SkipRewardScreen", "ProceedRewards", "Proceed", "LeaveShop"}:
+        return verb == "Proceed"
+    if kind in {"ShopBuyCard", "ShopBuyRelic", "ShopBuyPotion"}:
+        shop = move.get("shop")
+        if verb != "ChooseOption" or shop is None:
+            return False
+        section = {"ShopBuyCard": "cards", "ShopBuyRelic": "relics", "ShopBuyPotion": "potions"}[kind]
+        item, price, *_ = run["shop"][section][option]
+        if price != shop["cost"]:
+            return False
+        if section == "cards":
+            return local_card_match(item, shop["card"])
+        return name(item) == name(shop["id"])
+    if kind == "PickCardReward":
+        if option is None:
+            return verb == "Skip" or (move["alternative"] or "").lower() == "skip"
+        if run["card_reward_bundles"] is not None:
+            desired = list(map(name, run["card_reward_bundles"][option]))
+            return verb == "ChooseOption" and bool(move.get("bundle")) and [
+                name(card["id"]) for card in move["bundle"]] == desired
+        offer = run["card_reward"][option]
+        if isinstance(offer, str):
+            return verb == "PickOfferCard" and move["entity"] is not None and normalize_card(offer) == normalize_card(move["entity"]["id"])
+        if isinstance(offer, list):
+            return (verb == "PickOfferCard" and move["entity"] is not None
+                    and normalize_card(offer[0]) == normalize_card(move["entity"]["id"]) and int(offer[1]) == move["entity"]["level"])
+        return verb == "PickOfferCard" and local_card_match(offer, move["entity"])
+    if kind == "PlayCard":
+        target = f.get("target")
+        pos = f["hand_idx"]
+        return (verb == "PlayCard" and move["hand"] == pos and local_card_match(board["hand"][pos], move["entity"])
+                and move["target"] == target_index(board, target))
+    if kind == "DrinkPotion" or kind == "DiscardPotion" or kind == "UsePotionOutOfCombat":
+        src = board if board is not None else run
+        i = f["potion_slot"]
+        target = f.get("target")
+        return (verb == ("DiscardPotion" if kind == "DiscardPotion" else "UsePotion")
+                and move["Index"] == src["potion_slots"][i] and name(move["potion"]) == name(src["potions"][i])
+                and move["target"] == target_index(board, target))
+    if kind == "EndTurn":
+        return verb == "EndTurn"
+    if kind == "CombatResolveChoice":
+        chosen = f.get("option")
+        if chosen is None:
+            return verb in {"ConfirmSelection", "Skip"}
+        ref, level, actual, _ = board["choice"]["options"][chosen]
+        entity = move["entity"]
+        return verb == "SelectCard" and (local_card_match(actual, entity) if actual is not None else
+                                         entity is not None and name(ref) == name(entity["id"]) and int(level) == entity["level"])
+    if kind in {"RemoveDeckCard", "UpgradeDeckCard", "TransformDeckCard", "EnchantDeckCard", "SmithCard"}:
+        pos = act["deck_position"]
+        deck = run["deck"]
+        other = move["deck"]
+        if pos is None or verb != "SelectCard" or other < 0 or not local_card_match(deck[pos], move["entity"]):
+            return False
+        if other == pos:
+            return True
+        # Advisor may merge indistinguishable adjacent deck copies on the picker.
+        # Their removal must leave the same ordered serialized deck. The next gate
+        # independently checks the resulting deck, resources and RNG.
+        return (kind in {"TransformDeckCard", "RemoveDeckCard"} and deck[pos] == deck[other]
+                and deck[:pos] + deck[pos + 1:] == deck[:other] + deck[other + 1:])
+    if kind == "ConfirmDeckSelection":
+        return verb in {"ConfirmSelection", "Skip", "Cancel"}
+    if kind == "RestOption":
+        desired = run["rest_options"][option].split(" ", 1)[0]
+        desired = {"Rest": "Heal"}.get(desired, desired)
+        return verb == "ChooseOption" and move["rest"] is not None and name(desired) == name(move["rest"])
+    if kind == "CollectTreasure":
+        return verb == "OpenChest"
+    if kind == "ProceedFromTreasure":
+        return verb == "Proceed"
+    return False
+
+
+def exact_picker(rust, act, official, uid):
+    selected = official["proof"]["selection"]
+    if not selected or not selected.get("physical"):
+        return None
+    kind, fields = parts(act)
+    if kind in {"RemoveDeckCard", "UpgradeDeckCard", "TransformDeckCard", "EnchantDeckCard", "SmithCard"}:
+        loc, position = "deck", act["deck_position"]
+        if position is None:
+            return None
+        card = rust["run"]["deck"][position]
+        matches = [p for p in selected["physical"] if p["deck"] == position]
+    elif kind == "CombatResolveChoice" and fields.get("option") is not None:
+        option = fields["option"]
+        ids = rust["private"].get("choice_uids")
+        if not ids or option >= len(ids) or ids[option] not in uid:
+            return None
+        loc, position = "battle", uid[ids[option]]
+        card = rust["board"]["choice"]["options"][option][2]
+        matches = [p for p in selected["physical"] if p["card"]["instance"] == position]
+    else:
+        return None
+    if len(matches) != 1 or matches[0]["picked"] or not local_card_match(card, matches[0]["card"]):
+        raise Difference("physical_picker_unbound", action=act, location=loc, coordinate=position)
+    (member,) = matches
+    choices = [o for o in official["proof"]["actions"] if o["verb"] == "SelectCard" and o["Index"] == member["ordinal"]]
+    if len(choices) != 1:
+        raise Difference("physical_picker_illegal_class", action=act, member=member)
+    return {**choices[0], "replay_instance": [loc, position]}
+
+
+def same_menu(rust, official, opening, uid):
+    official_actions = official["proof"]["actions"]
+    forward = {}
+    for r in rust["menu"]:
+        picked = exact_picker(rust, r, official, uid)
+        forward[r["id"]] = [picked] if picked else [o for o in official_actions if compatible(rust, r, official, o, opening)]
+    inverse = Counter(o["row"] for rows in forward.values() for o in rows)
+    selected = official["proof"]["selection"]
+    counts = {o["row"]: sum(not p["picked"] and p["ordinal"] == o["Index"] for p in selected["physical"])
+              if selected and selected.get("physical") and o["verb"] == "SelectCard" else 1 for o in official_actions}
+    if any(len(rows) != 1 for rows in forward.values()) or inverse != counts:
+        raise Difference("legal_menu_unbound", rust=rust["menu"], official=official_actions,
+                         mapping={k: [a["row"] for a in rows] for k,rows in forward.items()}, physical_counts=counts)
+    return {key: rows[0] for key, rows in forward.items()}
+
+
+def canonical_native(mapping, row, official):
+    mapped = [(n, a) for n, a in mapping.items() if a["row"] == row]
+    if len(mapped) == 1:
+        return mapped[0][0]
+    selected = official["proof"]["selection"]
+    if mapped and selected and selected.get("physical"):
+        ordinal = mapped[0][1]["Index"]
+        actual = next(p for p in selected["physical"] if p["ordinal"] == ordinal and not p["picked"])
+        candidates = [n for n,a in mapped if a.get("replay_instance") == ["battle", actual["card"]["instance"]]]
+        if len(candidates) == 1:
+            return candidates[0]
+    raise Difference("canonical_select_instance_unbound", row=row, candidates=[n for n,_ in mapped])
+
+
+def completed_selection_wrapper(rust, official):
+    selected = official["proof"]["selection"]
+    actions = official["proof"]["actions"]
+    if selected is not None and selected["MaxSelect"] > 0 and len(selected["picked"]) == selected["MaxSelect"]:
+        battle_done = (selected["kind"] == "CombatPile" and rust["board"] is not None
+                       and rust["board"]["choice"] is None and len(actions) == 1)
+        deck_done = (selected["kind"].startswith("Deck") and rust["board"] is None and not rust["choice_positions"]
+                     and all(a["verb"] in {"ConfirmSelection", "Cancel"} for a in actions))
+        confirms = [a["row"] for a in actions if a["verb"] == "ConfirmSelection"]
+        if (battle_done or deck_done) and len(confirms) == 1:
+            return confirms[0]
+    return None
+
+
+def for_tape(rust, official, opening, native, uid):
+    action = next((q for q in rust["menu"] if q["id"] == native), None)
+    if action is None:
+        raise Difference("archived_action_absent", native=native, menu=rust["menu"])
+    pick = exact_picker(rust, action, official, uid)
+    if pick is not None:
+        return pick, True
+    options = official["proof"]["actions"]
+    rows = [move for move in options if compatible(rust, action, official, move, opening)]
+    if len(rows) == 1:
+        return rows[0], True
+    kind, _ = parts(action)
+    if rust["run"]["phase"] == "MapChoice" and not rust["board"]:
+        proceed = [o for o in options if o["verb"] == "Proceed" and
+                   (official["decision"] == "Rest" and not any(x.get("rest") for x in options)
+                    or official["decision"] == "Treasure" and all(x["verb"] in {"Proceed", "DiscardPotion", "UsePotion"}
+                                                                  for x in options)
+                    or official["decision"] == "Reward" and all(reward_kind(x["reward"]["type"]) == "card"
+                                                              for x in options if x.get("reward"))
+                    or official["decision"] == "Event" and any(x["IsProceed"] and x["Legal"]
+                                                               for x in official["eventOptions"] or []))]
+        if len(proceed) == 1:
+            return proceed[0], False
+    raise Difference("prefix_binding_unavailable", rust_action=action, rust_phase=rust["run"]["phase"],
+                     dotnet_phase=official["decision"], official=options, matching=[o["row"] for o in rows],
+                     expected_kind=kind)
