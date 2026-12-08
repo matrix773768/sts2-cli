@@ -1,5 +1,9 @@
 # Codex 交接
 
+## research/m1-rep-9d2a 的正式战斗策略
+
+REP-20-OUTER-0 将 v0.113.0 Ironclad A10 NoSL 的正式战斗身份更新为 B2-NBC。普通房沿用 J-B-2048/O96 并启用 B/C 类 P-A/K2。精英与 Boss 使用 B40@98,304/O96 和 B 类 P-A/K2。未知房使用 J-B-2048/O96。Actor 保持 U5313，局外保持 B-XL@32000 与 REP-5。历史终局保障另有独立身份。 [正式配置](../configs/rep-battle-official.json) · [局外研究与复现](m1-rep-20-outer-0-results.md)
+
 ## REP-7B.1 正式夜训已完成
 
 累计八小时从更新 36 推进到 8213。开发机制 Best 为 5056，战力 Best 为 5120。独立自然战斗面板上 Latest 胜 1,112/1,258，512 个新 A10 开局平均到达 18.94 层，完整通关 0 次。[正式报告](m1-rep-7b1-night-final.md) · [检查点索引](../experiments/m1-rep-7b1-final/checkpoints.json)
@@ -28,7 +32,7 @@ REP-5.1 和 REP-6A 已完成，四臂的迁移点、一次更新中断点及两�
 
 REP-5 从 `7b26ccb` 及 REP-4B.1 ready-best 迁移，使用 v0.113.0 Rust 模拟器。训练、检查点身份、独立配对评测、未覆盖的动作预览和分叉命令集中在 [REP-5 报告](m1-rep-5-results.md)。既有 ready-best 保留在相邻 `rep4b1-work`；REP-5 工作产物位于相邻 `rep5-work`。继续运行前以归档 SHA-256 和恢复合同核对部署。C+2 等资源比较尚待独立运行。
 
-## 当前基线
+## port/v0.113.1 工程基线
 
 - 仓库 `matrix773768/sts2-cli`，分支 `port/v0.113.1`。每次启动先执行 `git status -sb` 和 `git rev-parse HEAD`。稳定化起点为 `5043f95467ee88a9e41375c51278a651b93ad14d`。
 - 正式全量验收基线为 Solver `0.51.5-iik.3b`、II-K.4B 战斗宿主、常规 Headless `logs/iik5-main-host/bin/Debug/net9.0`、STS2 v0.113.1 Build 26660232 与 CoreCLR 9.0.7。战斗宿主部署在 `logs/iik4b-host-final/Headless/bin/Debug/net9.0`，五项产物 SHA-256 与运行身份见 [II-K.5 报告](m1-nosl3c-iik5-integration.md)。
