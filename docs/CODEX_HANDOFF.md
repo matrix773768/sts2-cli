@@ -6,6 +6,8 @@ REP-20-OUTER-0 将 v0.113.0 Ironclad A10 NoSL 的正式战斗身份更新为 B2-
 
 REP-20 的长期构筑评价设计、机制语义及后续研究边界见设计备忘。OUTER-1 的当前实现和差异记录见架构说明。 [设计备忘](m1-rep-20-outer-design-notes.md) · [BV64 架构](m1-rep-20-outer-1-architecture.md)
 
+OUTER-2 扩展到合法局外探索、自然战斗资产、失败构筑满血 Boss 测试及 OV64 多时间尺度预测。候选能力以冻结续策下的一次动作诊断为证据范围。正式局内及局外路线继续沿用上面的配置。 [OUTER-2 报告](m1-rep-20-outer-2-results.md) · [架构](m1-rep-20-outer-2-architecture.md) · [研究索引及可复用资产](../experiments/m1-rep-20-outer-2/README.md)
+
 ## REP-7B.1 正式夜训已完成
 
 累计八小时从更新 36 推进到 8213。开发机制 Best 为 5056，战力 Best 为 5120。独立自然战斗面板上 Latest 胜 1,112/1,258，512 个新 A10 开局平均到达 18.94 层，完整通关 0 次。[正式报告](m1-rep-7b1-night-final.md) · [检查点索引](../experiments/m1-rep-7b1-final/checkpoints.json)
