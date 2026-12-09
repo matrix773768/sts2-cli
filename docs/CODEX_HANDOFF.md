@@ -8,6 +8,8 @@ REP-20 的长期构筑评价设计、机制语义及后续研究边界见设计�
 
 OUTER-2 扩展到合法局外探索、自然战斗资产、失败构筑满血 Boss 测试及 OV64 多时间尺度预测。候选能力以冻结续策下的一次动作诊断为证据范围。正式局内及局外路线继续沿用上面的配置。 [OUTER-2 报告](m1-rep-20-outer-2-results.md) · [架构](m1-rep-20-outer-2-architecture.md) · [研究索引及可复用资产](../experiments/m1-rep-20-outer-2/README.md)
 
+OUTER-3 在隔离的 BV64 固定库存中复用 OUTER-1 合法训练、OUTER-2 自然战斗与满血 Boss 测试，并新增广覆盖原生查询。相同主体和原两个任务用于 DATA 与 PROGRESS 的比较，后者增加连续 Boss 进度。冻结的 OUTER-1 Best 和正式策略继续保留独立身份。 [OUTER-3 报告](m1-rep-20-outer-3-results.md) · [架构](m1-rep-20-outer-3-architecture.md) · [外置资产与验证索引](../experiments/m1-rep-20-outer-3/README.md)
+
 ## REP-7B.1 正式夜训已完成
 
 累计八小时从更新 36 推进到 8213。开发机制 Best 为 5056，战力 Best 为 5120。独立自然战斗面板上 Latest 胜 1,112/1,258，512 个新 A10 开局平均到达 18.94 层，完整通关 0 次。[正式报告](m1-rep-7b1-night-final.md) · [检查点索引](../experiments/m1-rep-7b1-final/checkpoints.json)
