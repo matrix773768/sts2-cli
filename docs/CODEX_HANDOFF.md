@@ -16,6 +16,8 @@ REP-21-PERF-0 冻结 BATTLE、RUN、BUILD、RELABEL、LEARN 五个回归面板�
 
 REP-21-PERF-1 已验收 BUILD 独立证明入口缓存和 RELABEL 版本化公开库存。512 条固定 BUILD 的完整证明服务减少 24.4%，6 工作者吞吐增加 8.3%。六个公开库存分片在更换封存 BV64 权重后重算全部预测及标签，耗时从 60.71 降至 5.57 秒。O96 排他剖析中 Actor 前向和编码合计 53.5%。其根内精确前向缓存为可选研究路径，在 128 局吞吐对照中提高 1.2–1.6%。保留正式 B2-NBC、NoSL 和原局外身份。第一幕专项性能研究至此关闭。 [结果及复用条件](m1-rep-21-perf-1-results.md) · [可执行入口与归档](../experiments/m1-rep-21-perf-1/README.md)
 
+REP-22-ACT2-0 建立自然前两幕 FULL 跑局。1,024 个共同开局三臂均完成独立核验，Legacy、OV1、Growth 两幕通过率为 11.43%、10.64%、10.94%，配对差区间均跨零。第二幕延续 B2-NBC，并为 Crystal Sphere 使用原生固定盲挖兼容身份。旧 B40 对第二幕 Boss 平均高估终局 HP 14.02 点，旧 BV64 的第二幕 Query 入口仍不兼容。第一幕 TRACE 10% 在隔离对照中有吞吐收益，SAMPLE 仍属研究状态。正式策略与正式数据验证入口继续按冻结配置运行。 [研究结果](m1-rep-22-act2-0-results.md) · [验证制度](m1-rep-22-verification-policy.md) · [复现与资产](../experiments/m1-rep-22-act2-0/README.md)
+
 ## REP-7B.1 正式夜训已完成
 
 累计八小时从更新 36 推进到 8213。开发机制 Best 为 5056，战力 Best 为 5120。独立自然战斗面板上 Latest 胜 1,112/1,258，512 个新 A10 开局平均到达 18.94 层，完整通关 0 次。[正式报告](m1-rep-7b1-night-final.md) · [检查点索引](../experiments/m1-rep-7b1-final/checkpoints.json)

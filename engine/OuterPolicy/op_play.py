@@ -145,6 +145,13 @@ class Lab(Official):
         self.verify_world(world,job,result)
         assert result["verified"] and not result["invalid"],result.get("failure")
         tick=perf_counter()
+        responses=self.verify_outside(seed,world,scope)
+        result.pop("world",None)
+        return dict(variant=variant,seed=seed,world=world,result=result,verified=True,
+                    outside_proof_s=perf_counter()-tick,model_requests=list(responses.values()))
+
+    def verify_outside(self,seed,world,scope,*,act2=False):
+        """Replay public outside actions and permanent resources from a fresh seed."""
         native,=self.outer_proof.check([p.full(seed,ov_transcript=world["tape"])])
         trace=native["ov_transcript"]
         assert trace["steps"]==world["steps"] and trace["end"]==world["ov_end"]
@@ -159,7 +166,7 @@ class Lab(Official):
             if decision["kind"]=="fixed":
                 assert action==decision["base"]
                 continue
-            if scope=="off":
+            if scope=="off" or (act2 and raw["ov_pre"]["act"]>1):
                 assert action==decision["base"]
             else:
                 assert responses[raw["step"]]["choice"]==action
@@ -174,9 +181,7 @@ class Lab(Official):
                 assert all(a["node"] in replay["pre"]["moves"] for a in options)
                 assert nodes[chosen["node"]][0]==replay["post"]["pos"]
         assert (world["status"]=="Death")== (trace["status"]=="Death")
-        result.pop("world",None)
-        return dict(variant=variant,seed=seed,world=world,result=result,verified=True,
-                    outside_proof_s=perf_counter()-tick,model_requests=list(responses.values()))
+        return responses
 
 
 def setup():

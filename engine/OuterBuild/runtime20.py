@@ -48,16 +48,23 @@ class Lab(Official):
         assert a["outer_inspect"]==b["outer_inspect"]
         return a["outer_inspect"]
 
-    def battle(self,seed,query,arm):
+    def collect_battle(self,seed,query,arm):
         # Task A preserves the exact ordinary C route and key request contract.
         # The isolated entrance stops at its first physical battle settlement.
         job=p.full(seed,infer=True,extended=True,outer_query=query)
         original=self.bridge
         try:
             self.bridge=self.lab
-            world,data=self.run(job,arm)
+            return self.run(job,arm)
         finally:
             self.bridge=original
+
+    def battle(self,seed,query,arm):
+        world,data=self.collect_battle(seed,query,arm)
+        return self.prove_battle(seed,query,arm,world,data)
+
+    def prove_battle(self,seed,query,arm,world,data,keep_quote=None):
+        """Replay the actual battle and the selected quote groups; default to all groups."""
         begin=perf_counter()
         launch=world["outer_root"]
         crosscheck_query(launch,query)
@@ -81,13 +88,17 @@ class Lab(Official):
         assert actual["actions"]==[a[2] for a in fight["actions"]]
         assert [a[1] for a in fight["actions"]]==tape and not data["invalid"]
         pending=[]
+        selected_C=[]
         for key in ("conditional_B","conditional_C"):
             for quote in result[key]:
                 step=quote["step"]
                 assert quote["entry"]==0 and quote["room"]==launch["room"]
-                for row in quote["samples"]:
-                    job=proof_job(dict(job=dict(base,outer_battle_prefix=tape[:step])),row)
-                    pending.append((row,job))
+                if keep_quote is None or keep_quote(key,quote):
+                    for row in quote["samples"]:
+                        job=proof_job(dict(job=dict(base,outer_battle_prefix=tape[:step])),row)
+                        pending.append((row,job))
+                    if key=="conditional_C":
+                        selected_C.append(quote)
                 if key=="conditional_B":
                     values=[r["quote"] for r in quote["samples"] if not r.get("failure")]
                     ref=fmean(values) if len(values)==2 and all(map(isfinite,values)) else None
@@ -106,11 +117,11 @@ class Lab(Official):
         finally:
             self.audit.proof=normal
         assert all(j is None or r["verified"] for r,j in pending)
-        for quote in result["conditional_C"]:
+        for quote in selected_C:
             quotes=certified_quotes([(r,True if r.get("verified") else None) for r in quote["samples"]],
                                     quote["candidates"])
             assert quotes==quote["estimates"] and pick(quotes,quote["candidates"])==quote["chosen"]
-        result.update(verified=True, fight=fight, hp=fight["hp"], win=fight["win"],
+        result.update(verified=keep_quote is None, fight=fight, hp=fight["hp"], win=fight["win"],
                       proof_s=perf_counter()-begin, short_verified=sum(r.get("verified",False) for r,_ in pending))
         return result
 
