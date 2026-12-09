@@ -9,7 +9,7 @@ from enemy_features import ENEMY_NUM
 D=64
 
 
-class BV64(nn.Module):
+class BuildEncoder(nn.Module):
     def __init__(self):
         super().__init__()
         self.ids=nn.Embedding(4096,24,padding_idx=0)
@@ -20,14 +20,6 @@ class BV64(nn.Module):
         self.qkv=nn.Linear(D,3*D)
         self.residual=nn.Linear(D,D)
         self.norm=nn.LayerNorm(D)
-        self.enemy=nn.Sequential(nn.Linear(24+ENEMY_NUM,48),nn.SiLU(),nn.Linear(48,32))
-        self.encounter=nn.Sequential(nn.Linear(24+32*3+4+QUERY_CTX,D),nn.SiLU(),nn.Linear(D,D))
-        self.reader_key=nn.Linear(D,D)
-        self.reader_value=nn.Linear(D,D)
-        self.fuse=nn.Sequential(nn.Linear(D*3+(2*D+1)*CATS+2*RES_NUM,96),
-                                nn.LayerNorm(96),nn.SiLU(),nn.Linear(96,48),nn.SiLU())
-        self.death=nn.Linear(48,1)
-        self.loss=nn.Linear(48,1)
 
     def encode_build(self,build):
         kind,ids,nums,rids,rnums,_,mask=build
@@ -53,8 +45,33 @@ class BV64(nn.Module):
         total=(res*mask.unsqueeze(-1)).sum(-2)
         return torch.cat((total/8,total/mask.sum(-1).clamp_min(1).unsqueeze(-1)),-1)
 
-    def score_queries(self,encoded,resources,query):
+    def read_build(self,encoded,resources,q):
         z,mask,summary=encoded
+        k=self.reader_key(z)
+        v=self.reader_value(z)
+        logits=(q@k.transpose(1,2))*D**-.5
+        weights=logits.masked_fill(~mask[:,None,:],-torch.inf).softmax(-1)
+        attn=weights@v
+        gate=torch.sigmoid(logits)*mask[:,None,:]
+        pooled=(gate@v)/8
+        repeats=q.shape[1]
+        return self.fuse(torch.cat((q,attn,pooled,summary[:,None,:].expand(-1,repeats,-1),
+                                   resources[:,None,:].expand(-1,repeats,-1)),-1))
+
+
+class BV64(BuildEncoder):
+    def __init__(self):
+        super().__init__()
+        self.enemy=nn.Sequential(nn.Linear(24+ENEMY_NUM,48),nn.SiLU(),nn.Linear(48,32))
+        self.encounter=nn.Sequential(nn.Linear(24+32*3+4+QUERY_CTX,D),nn.SiLU(),nn.Linear(D,D))
+        self.reader_key=nn.Linear(D,D)
+        self.reader_value=nn.Linear(D,D)
+        self.fuse=nn.Sequential(nn.Linear(D*3+(2*D+1)*CATS+2*RES_NUM,96),
+                                nn.LayerNorm(96),nn.SiLU(),nn.Linear(96,48),nn.SiLU())
+        self.death=nn.Linear(48,1)
+        self.loss=nn.Linear(48,1)
+
+    def score_queries(self,encoded,resources,query):
         qtag,tag,num,roster,context=query
         active=tag[...,0]!=0
         e=self.enemy(torch.cat((self.ids(tag).sum(-2)*.4,num),-1))
@@ -64,16 +81,7 @@ class BV64(nn.Module):
         emax=e.masked_fill(~active.unsqueeze(-1),-torch.inf).amax(-2)
         emax=torch.where(torch.isfinite(emax),emax,0.)
         q=self.encounter(torch.cat((self.ids(qtag),esum,eavg,emax,roster,context),-1))
-        k=self.reader_key(z)
-        v=self.reader_value(z)
-        logits=(q@k.transpose(1,2))*D**-.5
-        weights=logits.masked_fill(~mask[:,None,:],-torch.inf).softmax(-1)
-        attn=weights@v
-        gate=torch.sigmoid(logits)*mask[:,None,:]
-        pooled=(gate@v)/8
-        repeats=q.shape[1]
-        h=self.fuse(torch.cat((q,attn,pooled,summary[:,None,:].expand(-1,repeats,-1),
-                              resources[:,None,:].expand(-1,repeats,-1)),-1))
+        h=self.read_build(encoded,resources,q)
         return torch.cat((self.death(h),self.loss(h)),-1)
 
     def multi(self,build,queries):

@@ -22,6 +22,8 @@ REP-22-ACT2-1 复用 14,252 场第二幕自然战斗并训练 A2-H40-N。Hard �
 
 REP-22-ACT2-REVIEW 准备了 12 局分层抽样的 Legacy-A2 FULL 人工材料，包含开局到终止的构筑、171 个原生卡奖、263 个终战动作及 289 条已证实的确定性候选展示。先用 case-01 的卡奖与 Boss 开局作独立判断，每个原生步可以由封存动作带恢复公开题面。正式策略身份为 B2-NBC。 [复盘入口](../experiments/m1-rep-22-act2-review/README.md) · [首例全文](../experiments/m1-rep-22-act2-review/case-01-complete.md)
 
+REP-23-RANK-0 从 1,022 个完整原生卡奖菜单训练共享结构的 Absolute、Rank、Delta。63 个独立菜单上，三臂相对 B-XL 的综合减损分别为 +0.27、+0.22、+0.15 HP，区间均跨零。用户在收到开发结果、尚未收到正式独立确认结果时修订自然准入，使用开发已封存的 Delta Best@512 跑完 512 对新 FULL 开局。两幕通过 60 → 49，第一幕通过 389 → 362。Delta 的普通和精英累计战损下降。第一幕 Boss 抵达后的击破率从 81.55% 降至 74.64%。正式入口继续使用 B-XL、REP-5 与 B2-NBC。 [结果](m1-rep-23-rank-0-results.md) · [复现及归档](../experiments/m1-rep-23-rank-0/README.md)
+
 ## REP-7B.1 正式夜训已完成
 
 累计八小时从更新 36 推进到 8213。开发机制 Best 为 5056，战力 Best 为 5120。独立自然战斗面板上 Latest 胜 1,112/1,258，512 个新 A10 开局平均到达 18.94 层，完整通关 0 次。[正式报告](m1-rep-7b1-night-final.md) · [检查点索引](../experiments/m1-rep-7b1-final/checkpoints.json)

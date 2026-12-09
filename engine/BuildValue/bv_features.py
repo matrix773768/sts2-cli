@@ -104,12 +104,15 @@ class Codec:
         self.queries.append((tag,e_t,e_n,roster,np.asarray(context,np.float32)))
         return len(self.queries)-1
 
-    def arrays(self,device="cpu"):
+    def build_arrays(self):
         group,tags,nums,rt,rn,res=zip(*self.entities,strict=True)
         widths=max(map(len,self.builds))
         ids=np.zeros((len(self.builds),widths),np.int32)
         for i,es in enumerate(self.builds):
             ids[i,:len(es)]=es
+        return ids,np.asarray(group,np.int64),np.stack(tags),np.stack(nums),np.stack(rt),np.stack(rn),np.stack(res)
+
+    def arrays(self,device="cpu"):
         enemies=max(len(q[1]) for q in self.queries)
         et=np.zeros((len(self.queries),enemies,ENEMY_TOK),np.int32)
         en=np.zeros((len(self.queries),enemies,ENEMY_NUM),np.float32)
@@ -117,18 +120,24 @@ class Codec:
             et[i,:len(t)]=t
             en[i,:len(n)]=n
         qt,_,_,roster,ctx=zip(*self.queries,strict=True)
-        data=[ids, np.asarray(group,np.int64), np.stack(tags),np.stack(nums),np.stack(rt),np.stack(rn),np.stack(res),
+        data=[*self.build_arrays(),
               np.asarray(qt,np.int32),et,en,np.stack(roster),np.stack(ctx)]
         return Batch(tuple(torch.from_numpy(x).to(device) for x in data))
 
 
-class Batch:
+class BuildBatch:
     def __init__(self,arrays):
-        self.ids,self.group,self.tags,self.nums,self.rt,self.rn,self.res,self.qt,self.et,self.en,self.roster,self.ctx=arrays
+        self.ids,self.group,self.tags,self.nums,self.rt,self.rn,self.res=arrays
 
     def builds(self,ids):
         e=self.ids[ids].long()
         return (self.group[e],self.tags[e],self.nums[e],self.rt[e],self.rn[e],self.res[e],e!=0)
+
+
+class Batch(BuildBatch):
+    def __init__(self,arrays):
+        super().__init__(arrays[:7])
+        self.qt,self.et,self.en,self.roster,self.ctx=arrays[7:]
 
     def queries(self,ids):
         return self.qt[ids],self.et[ids],self.en[ids],self.roster[ids],self.ctx[ids]
