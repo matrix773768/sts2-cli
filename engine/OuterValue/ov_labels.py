@@ -126,20 +126,28 @@ class FeatureRows:
                               future=[self.state(f) if f is not None else -1 for f in futures]))
         return True
 
+    def fixed_arrays(self):
+        if not self.rows:
+            return None, []
+        result = {name: np.stack([r[name] for r in self.rows]) for name in self.rows[0] if name != "meta"}
+        result["graphs"] = np.stack(self.graphs)
+        result["world_id"] = np.asarray([r["meta"]["seed"] for r in self.rows], np.int64)
+        return result, [r["meta"] for r in self.rows]
+
     def tensor(self):
         blocks = []
         for i in range(0, len(self.states), BV_BATCH):
             blocks.extend(self.bv.many(self.states[i:i+BV_BATCH]))
-        if not self.rows:
+        arrays, meta = self.fixed_arrays()
+        if arrays is None:
             return None, []
         state, query, prediction = (np.stack(part) for part in zip(*blocks, strict=True))
-        result = {name: np.stack([r[name] for r in self.rows]) for name in self.rows[0] if name != "meta"}
-        result.update(state=state, query=query, bv=prediction, graphs=np.stack(self.graphs))
-        result["world_id"] = np.asarray([r["meta"]["seed"] for r in self.rows], np.int64)
-        return result, [r["meta"] for r in self.rows]
+        graphs, world_id = arrays.pop("graphs"), arrays.pop("world_id")
+        arrays.update(state=state, query=query, bv=prediction, graphs=graphs, world_id=world_id)
+        return arrays, meta
 
 
-def label(rows, bv, split):
+def feature_rows(rows, split, bv=None):
     bank = FeatureRows(bv)
     receipt = Counter()
     for record in rows:
@@ -182,7 +190,12 @@ def label(rows, bv, split):
                     assert bank.add(ipt, (np.zeros_like(y), np.zeros_like(mask), [None]*3),
                                     dict(seed=spec["seed"], step=row["step"], alt=option["id"], action=option["action"]))
                     receipt["unvisited_candidates"] += 1
-    return *bank.tensor(), dict(receipt)
+    return bank, dict(receipt)
+
+
+def label(rows, bv, split):
+    bank, receipt = feature_rows(rows, split, bv)
+    return *bank.tensor(), receipt
 
 
 def store_arrays(path, arrays):

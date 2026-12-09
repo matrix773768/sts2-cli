@@ -1,0 +1,5503 @@
+{
+  "actor-base-full": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "actor-original",
+        "none",
+        "6"
+      ],
+      "start": 1796801419.9997864,
+      "stop": 1796801495.6588569,
+      "deadline": 1796801959.995787,
+      "pid": 32852,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 136.125,
+      "peak_mb": 1839.54296875,
+      "log": "run_stage-1796801419998790300.log",
+      "process_identity": {
+        "pid": 32852,
+        "created": 134412750200020933
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.29302633973842274,
+      "sample_n": 25
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 15.759389100014232,
+      "input_s": 53.911166900070384,
+      "execution_epoch": [
+        1796801479.5081744,
+        1796801495.257214
+      ],
+      "verified": 96,
+      "exact": 96,
+      "attempts": 96,
+      "latency_s": {
+        "n": 96,
+        "mean": 0.460256338542725,
+        "median": 0.30119214998558164,
+        "p95": 1.2585717999609187,
+        "max": 2.7814922999823466
+      },
+      "warm_s": {
+        "n": 90,
+        "mean": 0.4399657822214067,
+        "median": 0.2921921999659389,
+        "p95": 1.2585717999609187,
+        "max": 2.7814922999823466
+      },
+      "work": {
+        "roots": 757,
+        "candidates": 14888,
+        "root_legal_actions": 4844,
+        "admitted": 4844,
+        "attempts": 22517,
+        "budget_frontiers": 36566,
+        "chance": 6794,
+        "duplicates": 656,
+        "frontier_pending": 678,
+        "invalid": 0,
+        "known_draws": 38,
+        "search_legal_actions": 4844,
+        "pending_visits": 971,
+        "root_tried": 4837,
+        "steps": 49049,
+        "terminal": 3002,
+        "uncertain_kept": 6228,
+        "unknown_draw": 2860,
+        "generation_ns": 12628526000,
+        "plan_ns": 0,
+        "reference_stop/C": 297,
+        "reference_stop/unknown_draw": 149,
+        "reference_stop/terminal": 108,
+        "reference_stop/mechanism_rng": 203
+      },
+      "search_profile": {
+        "bitwise_actor_calls": 26532,
+        "bitwise_logits": 80582
+      },
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 17624673500,
+        "decode_ns": 383798600,
+        "request_bytes": 20029560,
+        "expand_cards_ns": 52946900,
+        "reply_ns": 32418700,
+        "reply_bytes": 15953,
+        "outside_ns": 860572600,
+        "episode_bytes": 5993078,
+        "episode_read_decode_ns": 921839000
+      },
+      "stages": {
+        "seconds": 44.184608500101604,
+        "live_s": 23.205007000244223,
+        "proof_s": 20.857318000635132,
+        "actions": 1674,
+        "B": 418,
+        "C": 592
+      },
+      "proof_median_s": 0.09404724999330938,
+      "worker_setup_s": [
+        0.5524198999628425,
+        0.5856420999625698,
+        0.5736688999459147,
+        0.6437252999749035,
+        0.6505098999477923,
+        0.6655486000236124
+      ],
+      "verified_per_s": 6.091606685433847,
+      "execution_sampled": {
+        "covered_s": 12.518166542053223,
+        "cpu_s": 66.015625,
+        "mean_logical_cpu": 5.2735857745803845,
+        "system_cpu": 0.5615210784695706
+      }
+    }
+  },
+  "actor-base-v1": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "actor-original",
+        "none",
+        "2",
+        "12"
+      ],
+      "start": 1796798548.300881,
+      "stop": 1796798564.6843963,
+      "deadline": 1796799028.298875,
+      "pid": 12756,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 21.90625,
+      "peak_mb": 547.8125,
+      "log": "run_stage-1796798548300881000.log",
+      "process_identity": {
+        "pid": 12756,
+        "created": 134412721483033633
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.44769769769769774,
+      "sample_n": 6
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 2,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 9.088813600013964,
+      "input_s": 6.595861900015734,
+      "execution_epoch": [
+        1796798555.5706563,
+        1796798564.6537724
+      ],
+      "verified": 12,
+      "exact": 12,
+      "attempts": 12,
+      "latency_s": {
+        "n": 12,
+        "mean": 0.40714637501514517,
+        "median": 0.37665760004892945,
+        "p95": 0.7883017000276595,
+        "max": 0.7883017000276595
+      },
+      "warm_s": {
+        "n": 10,
+        "mean": 0.3487876500119455,
+        "median": 0.3197068499866873,
+        "p95": 0.7883017000276595,
+        "max": 0.7883017000276595
+      },
+      "work": {
+        "roots": 97,
+        "candidates": 2036,
+        "root_legal_actions": 651,
+        "admitted": 651,
+        "attempts": 2803,
+        "budget_frontiers": 5622,
+        "chance": 607,
+        "duplicates": 141,
+        "frontier_pending": 0,
+        "invalid": 0,
+        "known_draws": 0,
+        "search_legal_actions": 651,
+        "pending_visits": 16,
+        "root_tried": 651,
+        "steps": 6230,
+        "terminal": 393,
+        "uncertain_kept": 842,
+        "unknown_draw": 218,
+        "generation_ns": 1593813100,
+        "plan_ns": 0,
+        "reference_stop/C": 42,
+        "reference_stop/unknown_draw": 16,
+        "reference_stop/terminal": 13,
+        "reference_stop/mechanism_rng": 26
+      },
+      "search_profile": {
+        "bitwise_actor_calls": 3427,
+        "bitwise_logits": 11172
+      },
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 2333425000,
+        "decode_ns": 28473800,
+        "request_bytes": 2544740,
+        "expand_cards_ns": 5867300,
+        "reply_ns": 3381100,
+        "reply_bytes": 1653,
+        "outside_ns": 20054200,
+        "episode_bytes": 722707,
+        "episode_read_decode_ns": 101989500
+      },
+      "stages": {
+        "seconds": 4.885756500181742,
+        "live_s": 2.90870020003058,
+        "proof_s": 1.9447280000895262,
+        "actions": 224,
+        "B": 60,
+        "C": 18
+      },
+      "proof_median_s": 0.10469869995722547,
+      "worker_setup_s": [
+        4.752336699981242,
+        4.781799799995497
+      ],
+      "verified_per_s": 1.3203043354285056,
+      "execution_sampled": {
+        "covered_s": 6.222750186920166,
+        "cpu_s": 10.390625,
+        "mean_logical_cpu": 1.6697801916973058,
+        "system_cpu": 0.4988990248505819
+      }
+    }
+  },
+  "actor-check-full": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "actor-check",
+        "search-v1",
+        "6"
+      ],
+      "start": 1796801496.0253365,
+      "stop": 1796801573.3075507,
+      "deadline": 1796802036.025336,
+      "pid": 10916,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 137.984375,
+      "peak_mb": 1841.07421875,
+      "log": "run_stage-1796801496025336500.log",
+      "process_identity": {
+        "pid": 10916,
+        "created": 134412750960350722
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.27840864898498874,
+      "sample_n": 25
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 15.658170400070958,
+      "input_s": 55.20536059990991,
+      "execution_epoch": [
+        1796801557.1544096,
+        1796801572.8079484
+      ],
+      "verified": 96,
+      "exact": 96,
+      "attempts": 96,
+      "latency_s": {
+        "n": 96,
+        "mean": 0.46474927188076737,
+        "median": 0.30575604998739436,
+        "p95": 1.190921499975957,
+        "max": 2.9382357000140473
+      },
+      "warm_s": {
+        "n": 90,
+        "mean": 0.4404606922270937,
+        "median": 0.2922866999870166,
+        "p95": 1.0871345999184996,
+        "max": 2.9382357000140473
+      },
+      "work": {
+        "roots": 757,
+        "candidates": 14888,
+        "root_legal_actions": 4844,
+        "admitted": 4844,
+        "attempts": 22517,
+        "budget_frontiers": 36566,
+        "chance": 6794,
+        "duplicates": 656,
+        "frontier_pending": 678,
+        "invalid": 0,
+        "known_draws": 38,
+        "search_legal_actions": 4844,
+        "pending_visits": 971,
+        "root_tried": 4837,
+        "steps": 49049,
+        "terminal": 3002,
+        "uncertain_kept": 6228,
+        "unknown_draw": 2860,
+        "generation_ns": 13368762000,
+        "plan_ns": 0,
+        "reference_stop/C": 297,
+        "reference_stop/unknown_draw": 149,
+        "reference_stop/terminal": 108,
+        "reference_stop/mechanism_rng": 203
+      },
+      "search_profile": {
+        "actor_calls": 26532,
+        "actor_encode_ns": 1190303900,
+        "actor_forward_ns": 6889877300,
+        "binding_ns": 93212800,
+        "copy_ns": 584743300,
+        "equivalence_ns": 87621600,
+        "frame_ns": 887939000,
+        "initial_copies": 757,
+        "open_plan_ns": 13346818900,
+        "owner_moves": 5874,
+        "physics_ns": 743578400,
+        "queue_rank_ns": 97647400,
+        "roots": 757,
+        "shared_copies": 16643,
+        "sibling_copies": 14073,
+        "bitwise_actor_calls": 26532,
+        "bitwise_logits": 80582
+      },
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 18492197100,
+        "decode_ns": 371621400,
+        "request_bytes": 20029581,
+        "expand_cards_ns": 50877300,
+        "reply_ns": 30524200,
+        "reply_bytes": 15953,
+        "outside_ns": 865267400,
+        "episode_bytes": 6024705,
+        "episode_read_decode_ns": 796711000
+      },
+      "stages": {
+        "seconds": 44.61593010055367,
+        "live_s": 23.8103218000615,
+        "proof_s": 20.67026430030819,
+        "actions": 1674,
+        "B": 418,
+        "C": 592
+      },
+      "proof_median_s": 0.09354844997869805,
+      "worker_setup_s": [
+        0.6022937999805436,
+        0.6491377999773249,
+        0.6221882000099868,
+        0.6694178999168798,
+        0.7092127000214532,
+        0.7196242999052629
+      ],
+      "verified_per_s": 6.130984498646468,
+      "execution_sampled": {
+        "covered_s": 12.509912252426147,
+        "cpu_s": 66.484375,
+        "mean_logical_cpu": 5.314535678466182,
+        "system_cpu": 0.5654347995937183
+      }
+    }
+  },
+  "actor-check-v1": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "actor-check",
+        "search-v1",
+        "2",
+        "12"
+      ],
+      "start": 1796798565.1543357,
+      "stop": 1796798585.469046,
+      "deadline": 1796799045.152078,
+      "pid": 6820,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 27.765625,
+      "peak_mb": 551.05859375,
+      "log": "run_stage-1796798565154335700.log",
+      "process_identity": {
+        "pid": 6820,
+        "created": 134412721651572567
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.6183135023279875,
+      "sample_n": 7
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 2,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 11.623654099996202,
+      "input_s": 7.755157300038263,
+      "execution_epoch": [
+        1796798573.8220158,
+        1796798585.4458723
+      ],
+      "verified": 12,
+      "exact": 12,
+      "attempts": 12,
+      "latency_s": {
+        "n": 12,
+        "mean": 0.4769166500288217,
+        "median": 0.36389285000041127,
+        "p95": 0.9633979999925941,
+        "max": 0.9633979999925941
+      },
+      "warm_s": {
+        "n": 10,
+        "mean": 0.401474220037926,
+        "median": 0.33999315003165975,
+        "p95": 0.8666000000666827,
+        "max": 0.8666000000666827
+      },
+      "work": {
+        "roots": 97,
+        "candidates": 2036,
+        "root_legal_actions": 651,
+        "admitted": 651,
+        "attempts": 2803,
+        "budget_frontiers": 5622,
+        "chance": 607,
+        "duplicates": 141,
+        "frontier_pending": 0,
+        "invalid": 0,
+        "known_draws": 0,
+        "search_legal_actions": 651,
+        "pending_visits": 16,
+        "root_tried": 651,
+        "steps": 6230,
+        "terminal": 393,
+        "uncertain_kept": 842,
+        "unknown_draw": 218,
+        "generation_ns": 2030555700,
+        "plan_ns": 0,
+        "reference_stop/C": 42,
+        "reference_stop/unknown_draw": 16,
+        "reference_stop/terminal": 13,
+        "reference_stop/mechanism_rng": 26
+      },
+      "search_profile": {
+        "actor_calls": 3427,
+        "actor_encode_ns": 180656600,
+        "actor_forward_ns": 1008203700,
+        "binding_ns": 14033200,
+        "copy_ns": 87560900,
+        "equivalence_ns": 17576200,
+        "frame_ns": 125737000,
+        "initial_copies": 97,
+        "open_plan_ns": 2028038800,
+        "owner_moves": 686,
+        "physics_ns": 126180300,
+        "queue_rank_ns": 15629100,
+        "roots": 97,
+        "shared_copies": 2117,
+        "sibling_copies": 1768,
+        "bitwise_actor_calls": 3427,
+        "bitwise_logits": 11172
+      },
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 2811581800,
+        "decode_ns": 76397200,
+        "request_bytes": 2544760,
+        "expand_cards_ns": 7492700,
+        "reply_ns": 3881700,
+        "reply_bytes": 1653,
+        "outside_ns": 27343800,
+        "episode_bytes": 726682,
+        "episode_read_decode_ns": 115870400
+      },
+      "stages": {
+        "seconds": 5.72299980034586,
+        "live_s": 3.5887409002752975,
+        "proof_s": 2.090291899978183,
+        "actions": 224,
+        "B": 60,
+        "C": 18
+      },
+      "proof_median_s": 0.12385739997262135,
+      "worker_setup_s": [
+        6.610976300085895,
+        6.53115290007554
+      ],
+      "verified_per_s": 1.0323775894194858,
+      "execution_sampled": {
+        "covered_s": 9.48082685470581,
+        "cpu_s": 16.3125,
+        "mean_logical_cpu": 1.7205777776548348,
+        "system_cpu": 0.6347915594441584
+      }
+    }
+  },
+  "battle-duplicates": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "duplicates",
+        "duplicate-bin-v1",
+        "2",
+        "24"
+      ],
+      "start": 1796800279.9124305,
+      "stop": 1796800315.5360382,
+      "deadline": 1796801179.908617,
+      "pid": 35496,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 40.109375,
+      "peak_mb": 780.56640625,
+      "log": "run_stage-1796800279912430500.log",
+      "process_identity": {
+        "pid": 35496,
+        "created": 134412738799191562
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.22419272458997785,
+      "sample_n": 12
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 2,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 13.188012600061484,
+      "input_s": 16.16813230002299,
+      "execution_epoch": [
+        1796800301.947586,
+        1796800315.1306443
+      ],
+      "verified": 24,
+      "exact": 24,
+      "attempts": 24,
+      "latency_s": {
+        "n": 24,
+        "mean": 0.47798039999421843,
+        "median": 0.27632750000339,
+        "p95": 1.9579703999916092,
+        "max": 2.441357299918309
+      },
+      "warm_s": {
+        "n": 22,
+        "mean": 0.35266707272438164,
+        "median": 0.26684629992814735,
+        "p95": 0.7313760999822989,
+        "max": 1.9579703999916092
+      },
+      "work": {
+        "roots": 186,
+        "candidates": 3520,
+        "root_legal_actions": 1214,
+        "admitted": 1214,
+        "attempts": 5216,
+        "budget_frontiers": 9406,
+        "chance": 1407,
+        "duplicates": 247,
+        "frontier_pending": 17,
+        "invalid": 0,
+        "known_draws": 2,
+        "search_legal_actions": 1214,
+        "pending_visits": 55,
+        "root_tried": 1214,
+        "steps": 11320,
+        "terminal": 705,
+        "uncertain_kept": 1393,
+        "unknown_draw": 504,
+        "generation_ns": 2268185600,
+        "plan_ns": 0,
+        "reference_stop/C": 70,
+        "reference_stop/unknown_draw": 30,
+        "reference_stop/terminal": 28,
+        "reference_stop/mechanism_rng": 58
+      },
+      "search_profile": {
+        "actor_calls": 6104,
+        "actor_encode_ns": 242286800,
+        "actor_forward_ns": 742784800,
+        "actor_inputs_checked": 6104,
+        "actor_inputs_repeated": 1958,
+        "binding_ns": 18032600,
+        "copy_ns": 113848200,
+        "duplicate_audit_ns": 398615400,
+        "equivalence_ns": 18656800,
+        "frame_ns": 180105800,
+        "initial_copies": 186,
+        "open_plan_ns": 2205268800,
+        "owner_moves": 1286,
+        "physics_ns": 147810900,
+        "physics_states_checked": 11320,
+        "physics_states_repeated": 5519,
+        "queue_rank_ns": 19425000,
+        "roots": 186,
+        "shared_copies": 3930,
+        "sibling_copies": 3209
+      },
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 3493468700,
+        "decode_ns": 151222100,
+        "request_bytes": 4794577,
+        "expand_cards_ns": 9331500,
+        "reply_ns": 6095500,
+        "reply_bytes": 3823,
+        "outside_ns": 91291200,
+        "episode_bytes": 1455509,
+        "episode_read_decode_ns": 195034300
+      },
+      "stages": {
+        "seconds": 11.471529599861242,
+        "live_s": 6.461691400036216,
+        "proof_s": 4.966760299983434,
+        "actions": 389,
+        "B": 122,
+        "C": 90
+      },
+      "proof_median_s": 0.1006228500045836,
+      "worker_setup_s": [
+        0.5571289000799879,
+        0.6206345999380574
+      ],
+      "verified_per_s": 1.81983447603683,
+      "execution_sampled": {
+        "covered_s": 9.368692874908447,
+        "cpu_s": 13.28125,
+        "mean_logical_cpu": 1.4176203849707034,
+        "system_cpu": 0.2707159256940096
+      }
+    }
+  },
+  "battle-duplicates-v2": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "duplicates",
+        "duplicate-bin-v2",
+        "2",
+        "24"
+      ],
+      "start": 1796801383.8364859,
+      "stop": 1796801418.6950698,
+      "deadline": 1796801863.832549,
+      "pid": 5340,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 39.71875,
+      "peak_mb": 772.36328125,
+      "log": "run_stage-1796801383835934300.log",
+      "process_identity": {
+        "pid": 5340,
+        "created": 134412749838403714
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.25690537445930284,
+      "sample_n": 12
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 2,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 13.158249600091949,
+      "input_s": 15.744375600013882,
+      "execution_epoch": [
+        1796801405.1220758,
+        1796801418.280429
+      ],
+      "verified": 24,
+      "exact": 24,
+      "attempts": 24,
+      "latency_s": {
+        "n": 24,
+        "mean": 0.4851559791665447,
+        "median": 0.2728054000181146,
+        "p95": 1.9684297000057995,
+        "max": 2.4784784000366926
+      },
+      "warm_s": {
+        "n": 22,
+        "mean": 0.36115125454538927,
+        "median": 0.2576329499715939,
+        "p95": 0.7591226999647915,
+        "max": 1.9684297000057995
+      },
+      "work": {
+        "roots": 186,
+        "candidates": 3520,
+        "root_legal_actions": 1214,
+        "admitted": 1214,
+        "attempts": 5216,
+        "budget_frontiers": 9406,
+        "chance": 1407,
+        "duplicates": 247,
+        "frontier_pending": 17,
+        "invalid": 0,
+        "known_draws": 2,
+        "search_legal_actions": 1214,
+        "pending_visits": 55,
+        "root_tried": 1214,
+        "steps": 11320,
+        "terminal": 705,
+        "uncertain_kept": 1393,
+        "unknown_draw": 504,
+        "generation_ns": 2329941100,
+        "plan_ns": 0,
+        "reference_stop/C": 70,
+        "reference_stop/unknown_draw": 30,
+        "reference_stop/terminal": 28,
+        "reference_stop/mechanism_rng": 58
+      },
+      "search_profile": {
+        "actor_calls": 6104,
+        "actor_encode_ns": 249442400,
+        "actor_forward_ns": 753573300,
+        "actor_inputs_checked": 6104,
+        "actor_inputs_repeated": 1958,
+        "binding_ns": 18300900,
+        "copy_ns": 116703300,
+        "duplicate_audit_ns": 412869700,
+        "equivalence_ns": 20306700,
+        "frame_ns": 186628400,
+        "initial_copies": 186,
+        "open_plan_ns": 2263748400,
+        "owner_moves": 1286,
+        "physics_ns": 151649300,
+        "physics_states_checked": 11320,
+        "physics_states_repeated": 5519,
+        "queue_rank_ns": 19843900,
+        "roots": 186,
+        "same_physics_and_action": 520,
+        "shared_copies": 3930,
+        "sibling_copies": 3209
+      },
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 3653383200,
+        "decode_ns": 158713800,
+        "request_bytes": 4794620,
+        "expand_cards_ns": 8965700,
+        "reply_ns": 6312100,
+        "reply_bytes": 3823,
+        "outside_ns": 103051800,
+        "episode_bytes": 1456125,
+        "episode_read_decode_ns": 197177400
+      },
+      "stages": {
+        "seconds": 11.643743499997072,
+        "live_s": 6.667249499820173,
+        "proof_s": 4.937542000086978,
+        "actions": 389,
+        "B": 122,
+        "C": 90
+      },
+      "proof_median_s": 0.10042805003467947,
+      "worker_setup_s": [
+        0.6109217000193894,
+        0.6116190999746323
+      ],
+      "verified_per_s": 1.823950808763522,
+      "execution_sampled": {
+        "covered_s": 9.416571140289307,
+        "cpu_s": 13.953125,
+        "mean_logical_cpu": 1.4817628191965548,
+        "system_cpu": 0.27628565479908396
+      }
+    }
+  },
+  "battle-original": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "original",
+        "none",
+        "6",
+        "0"
+      ],
+      "start": 1796800049.8474195,
+      "stop": 1796800124.7846336,
+      "deadline": 1796800949.841236,
+      "pid": 20220,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 129.46875,
+      "peak_mb": 1828.82421875,
+      "log": "run_stage-1796800049847419500.log",
+      "process_identity": {
+        "pid": 20220,
+        "created": 134412736498502421
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2859110798984388,
+      "sample_n": 24
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 14.564220999949612,
+      "input_s": 53.34300159988925,
+      "execution_epoch": [
+        1796800109.7724178,
+        1796800124.3335564
+      ],
+      "verified": 96,
+      "exact": 96,
+      "attempts": 96,
+      "latency_s": {
+        "n": 96,
+        "mean": 0.3981618718777706,
+        "median": 0.24389864999102429,
+        "p95": 1.1137715999502689,
+        "max": 2.680890400079079
+      },
+      "warm_s": {
+        "n": 90,
+        "mean": 0.37775028778188346,
+        "median": 0.2334872999927029,
+        "p95": 1.1137715999502689,
+        "max": 2.680890400079079
+      },
+      "work": {
+        "roots": 757,
+        "candidates": 14888,
+        "root_legal_actions": 4844,
+        "admitted": 4844,
+        "attempts": 22517,
+        "budget_frontiers": 36566,
+        "chance": 6794,
+        "duplicates": 656,
+        "frontier_pending": 678,
+        "invalid": 0,
+        "known_draws": 38,
+        "search_legal_actions": 4844,
+        "pending_visits": 971,
+        "root_tried": 4837,
+        "steps": 49049,
+        "terminal": 3002,
+        "uncertain_kept": 6228,
+        "unknown_draw": 2860,
+        "generation_ns": 7083379700,
+        "plan_ns": 0,
+        "reference_stop/C": 297,
+        "reference_stop/unknown_draw": 149,
+        "reference_stop/terminal": 108,
+        "reference_stop/mechanism_rng": 203
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 11918371800,
+        "decode_ns": 641386600,
+        "request_bytes": 20029448,
+        "expand_cards_ns": 49819500,
+        "reply_ns": 29797700,
+        "reply_bytes": 15953,
+        "outside_ns": 784169200,
+        "episode_bytes": 5992918,
+        "episode_read_decode_ns": 813852800
+      },
+      "stages": {
+        "seconds": 38.223539700265974,
+        "live_s": 17.332270099781454,
+        "proof_s": 20.756364400149323,
+        "actions": 1674,
+        "B": 418,
+        "C": 592
+      },
+      "proof_median_s": 0.09724039997672662,
+      "worker_setup_s": [
+        0.5302803000668064,
+        0.5692273000022396,
+        0.603094800026156,
+        0.6785211999667808,
+        0.604711199994199,
+        0.6313122999854386
+      ],
+      "verified_per_s": 6.591495693475959,
+      "execution_sampled": {
+        "covered_s": 9.41010046005249,
+        "cpu_s": 49.5625,
+        "mean_logical_cpu": 5.266946958791929,
+        "system_cpu": 0.5572970728669296
+      }
+    }
+  },
+  "battle-profile-off": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "search-off",
+        "search-v1",
+        "6",
+        "0"
+      ],
+      "start": 1796800125.217032,
+      "stop": 1796800201.3574262,
+      "deadline": 1796801025.217031,
+      "pid": 38020,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 134.203125,
+      "peak_mb": 1827.7890625,
+      "log": "run_stage-1796800125217031900.log",
+      "process_identity": {
+        "pid": 38020,
+        "created": 134412737252223695
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.28393133711925655,
+      "sample_n": 25
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 15.360994199989364,
+      "input_s": 54.49015199998394,
+      "execution_epoch": [
+        1796800185.5384474,
+        1796800200.899469
+      ],
+      "verified": 96,
+      "exact": 96,
+      "attempts": 96,
+      "latency_s": {
+        "n": 96,
+        "mean": 0.39772392291464104,
+        "median": 0.2550934499595314,
+        "p95": 1.138441399903968,
+        "max": 2.70308320003096
+      },
+      "warm_s": {
+        "n": 90,
+        "mean": 0.38020942888817644,
+        "median": 0.2342271499801427,
+        "p95": 1.138441399903968,
+        "max": 2.70308320003096
+      },
+      "work": {
+        "roots": 757,
+        "candidates": 14888,
+        "root_legal_actions": 4844,
+        "admitted": 4844,
+        "attempts": 22517,
+        "budget_frontiers": 36566,
+        "chance": 6794,
+        "duplicates": 656,
+        "frontier_pending": 678,
+        "invalid": 0,
+        "known_draws": 38,
+        "search_legal_actions": 4844,
+        "pending_visits": 971,
+        "root_tried": 4837,
+        "steps": 49049,
+        "terminal": 3002,
+        "uncertain_kept": 6228,
+        "unknown_draw": 2860,
+        "generation_ns": 7358176600,
+        "plan_ns": 0,
+        "reference_stop/C": 297,
+        "reference_stop/unknown_draw": 149,
+        "reference_stop/terminal": 108,
+        "reference_stop/mechanism_rng": 203
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 12403209000,
+        "decode_ns": 329568700,
+        "request_bytes": 20029627,
+        "expand_cards_ns": 51583600,
+        "reply_ns": 32382100,
+        "reply_bytes": 15953,
+        "outside_ns": 868361400,
+        "episode_bytes": 5992952,
+        "episode_read_decode_ns": 785234900
+      },
+      "stages": {
+        "seconds": 38.18149659980554,
+        "live_s": 17.613186300033703,
+        "proof_s": 20.429410099750385,
+        "actions": 1674,
+        "B": 418,
+        "C": 592
+      },
+      "proof_median_s": 0.09681799996178597,
+      "worker_setup_s": [
+        0.6029839999973774,
+        0.5654370000120252,
+        0.5492614000104368,
+        0.6183347000041977,
+        0.6586195999989286,
+        0.642283600056544
+      ],
+      "verified_per_s": 6.249595485171557,
+      "execution_sampled": {
+        "covered_s": 12.56420111656189,
+        "cpu_s": 65.34375,
+        "mean_logical_cpu": 5.200788286798842,
+        "system_cpu": 0.5726283048211509
+      }
+    }
+  },
+  "battle-profile-on": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "search-on",
+        "search-v1",
+        "6",
+        "0"
+      ],
+      "start": 1796800201.724451,
+      "stop": 1796800279.5357955,
+      "deadline": 1796801101.724451,
+      "pid": 30196,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 134.71875,
+      "peak_mb": 1834.80859375,
+      "log": "run_stage-1796800201724451100.log",
+      "process_identity": {
+        "pid": 30196,
+        "created": 134412738017347439
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.25943163844737727,
+      "sample_n": 25
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 15.013247899943963,
+      "input_s": 56.17789030005224,
+      "execution_epoch": [
+        1796800264.0906231,
+        1796800279.099133
+      ],
+      "verified": 96,
+      "exact": 96,
+      "attempts": 96,
+      "latency_s": {
+        "n": 96,
+        "mean": 0.39930741770149325,
+        "median": 0.2401028000167571,
+        "p95": 1.1865508999908343,
+        "max": 2.701469099964015
+      },
+      "warm_s": {
+        "n": 90,
+        "mean": 0.3785381711049316,
+        "median": 0.23370849998900667,
+        "p95": 1.1865508999908343,
+        "max": 2.701469099964015
+      },
+      "work": {
+        "roots": 757,
+        "candidates": 14888,
+        "root_legal_actions": 4844,
+        "admitted": 4844,
+        "attempts": 22517,
+        "budget_frontiers": 36566,
+        "chance": 6794,
+        "duplicates": 656,
+        "frontier_pending": 678,
+        "invalid": 0,
+        "known_draws": 38,
+        "search_legal_actions": 4844,
+        "pending_visits": 971,
+        "root_tried": 4837,
+        "steps": 49049,
+        "terminal": 3002,
+        "uncertain_kept": 6228,
+        "unknown_draw": 2860,
+        "generation_ns": 7580004000,
+        "plan_ns": 0,
+        "reference_stop/C": 297,
+        "reference_stop/unknown_draw": 149,
+        "reference_stop/terminal": 108,
+        "reference_stop/mechanism_rng": 203
+      },
+      "search_profile": {
+        "actor_calls": 26532,
+        "actor_encode_ns": 1022122600,
+        "actor_forward_ns": 3021742100,
+        "binding_ns": 77189300,
+        "copy_ns": 513303700,
+        "equivalence_ns": 74537200,
+        "frame_ns": 819144300,
+        "initial_copies": 757,
+        "open_plan_ns": 7558816100,
+        "owner_moves": 5874,
+        "physics_ns": 610211200,
+        "queue_rank_ns": 83554800,
+        "roots": 757,
+        "shared_copies": 16643,
+        "sibling_copies": 14073
+      },
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 12527267000,
+        "decode_ns": 521475000,
+        "request_bytes": 20029577,
+        "expand_cards_ns": 51107000,
+        "reply_ns": 30704700,
+        "reply_bytes": 15953,
+        "outside_ns": 840455500,
+        "episode_bytes": 6024447,
+        "episode_read_decode_ns": 864056500
+      },
+      "stages": {
+        "seconds": 38.33351209934335,
+        "live_s": 17.973994500003755,
+        "proof_s": 20.233502499526367,
+        "actions": 1674,
+        "B": 418,
+        "C": 592
+      },
+      "proof_median_s": 0.09364134998759255,
+      "worker_setup_s": [
+        0.5724384000059217,
+        0.5406759000616148,
+        0.6406138999154791,
+        0.6367063999641687,
+        0.7189953000051901,
+        0.665326299960725
+      ],
+      "verified_per_s": 6.394352550480321,
+      "execution_sampled": {
+        "covered_s": 12.492018461227417,
+        "cpu_s": 64.46875,
+        "mean_logical_cpu": 5.160795287014453,
+        "system_cpu": 0.542428249202769
+      }
+    }
+  },
+  "build-cache-first": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "build",
+        "cache",
+        "proof-v1",
+        "6",
+        "0"
+      ],
+      "start": 1796799055.3831491,
+      "stop": 1796799232.4593217,
+      "deadline": 1796799955.380753,
+      "pid": 12868,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 343.265625,
+      "peak_mb": 1989.296875,
+      "log": "run_stage-1796799055382148400.log",
+      "process_identity": {
+        "pid": 12868,
+        "created": 134412726553845758
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.27880567465812467,
+      "sample_n": 57
+    },
+    "result": {
+      "panel": "build",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 40.51884469995275,
+      "input_s": 130.55376399995293,
+      "execution_epoch": [
+        1796799191.436003,
+        1796799231.9550154
+      ],
+      "verified": 512,
+      "exact": 512,
+      "attempts": 512,
+      "latency_s": {
+        "n": 512,
+        "mean": 0.32533756660654944,
+        "median": 0.24576650001108646,
+        "p95": 0.8453405000036582,
+        "max": 2.187274600029923
+      },
+      "warm_s": {
+        "n": 506,
+        "mean": 0.32128199229726434,
+        "median": 0.24328104994492605,
+        "p95": 0.8453405000036582,
+        "max": 2.187274600029923
+      },
+      "work": {
+        "roots": 4289,
+        "candidates": 89242,
+        "root_legal_actions": 27361,
+        "admitted": 27361,
+        "attempts": 127323,
+        "budget_frontiers": 209278,
+        "chance": 33234,
+        "duplicates": 3849,
+        "frontier_pending": 5536,
+        "invalid": 0,
+        "known_draws": 455,
+        "search_legal_actions": 27361,
+        "pending_visits": 6144,
+        "root_tried": 27332,
+        "steps": 280302,
+        "terminal": 14033,
+        "uncertain_kept": 35426,
+        "unknown_draw": 14541,
+        "generation_ns": 41779024400,
+        "plan_ns": 0,
+        "reference_stop/C": 1952,
+        "reference_stop/unknown_draw": 755,
+        "reference_stop/terminal": 527,
+        "reference_stop/mechanism_rng": 1055
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 63983978500,
+        "decode_ns": 2740771200,
+        "request_bytes": 115394394,
+        "expand_cards_ns": 316317800,
+        "reply_ns": 163756700,
+        "reply_bytes": 78608,
+        "outside_ns": 4033449300,
+        "episode_bytes": 33193553,
+        "episode_read_decode_ns": 4697989400
+      },
+      "stages": {
+        "seconds": 166.57283410255332,
+        "live_s": 93.69305689807516,
+        "proof_s": 72.6540715006413,
+        "actions": 10094,
+        "B": 2108,
+        "C": 2768
+      },
+      "proof_median_s": 0.08400355000048876,
+      "worker_setup_s": [
+        0.5657418000046164,
+        0.5459611000260338,
+        0.5891185000073165,
+        0.6364405000349507,
+        0.6385717999655753,
+        0.6355642999988049
+      ],
+      "verified_per_s": 12.636095717719144,
+      "execution_sampled": {
+        "covered_s": 37.57403016090393,
+        "cpu_s": 200.625,
+        "mean_logical_cpu": 5.339459172754693,
+        "system_cpu": 0.5390076454985178
+      }
+    }
+  },
+  "build-cache-metered": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "build",
+        "cache-meters",
+        "proof-v1",
+        "6",
+        "0"
+      ],
+      "start": 1796799869.2722085,
+      "stop": 1796800049.395546,
+      "deadline": 1796800769.269715,
+      "pid": 16220,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 346.3125,
+      "peak_mb": 1993.17578125,
+      "log": "run_stage-1796799869272208400.log",
+      "process_identity": {
+        "pid": 16220,
+        "created": 134412734692742497
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2827574905088357,
+      "sample_n": 58
+    },
+    "result": {
+      "panel": "build",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 40.72813469998073,
+      "input_s": 132.77751730009913,
+      "execution_epoch": [
+        1796800008.0981832,
+        1796800048.8266108
+      ],
+      "verified": 512,
+      "exact": 512,
+      "attempts": 512,
+      "latency_s": {
+        "n": 512,
+        "mean": 0.33070127363384927,
+        "median": 0.25572605000343174,
+        "p95": 0.8242562999948859,
+        "max": 2.1903002999024466
+      },
+      "warm_s": {
+        "n": 506,
+        "mean": 0.32693638913140155,
+        "median": 0.2552186499815434,
+        "p95": 0.8141868999227881,
+        "max": 2.1903002999024466
+      },
+      "work": {
+        "roots": 4289,
+        "candidates": 89242,
+        "root_legal_actions": 27361,
+        "admitted": 27361,
+        "attempts": 127323,
+        "budget_frontiers": 209278,
+        "chance": 33234,
+        "duplicates": 3849,
+        "frontier_pending": 5536,
+        "invalid": 0,
+        "known_draws": 455,
+        "search_legal_actions": 27361,
+        "pending_visits": 6144,
+        "root_tried": 27332,
+        "steps": 280302,
+        "terminal": 14033,
+        "uncertain_kept": 35426,
+        "unknown_draw": 14541,
+        "generation_ns": 41971290300,
+        "plan_ns": 0,
+        "reference_stop/C": 1952,
+        "reference_stop/unknown_draw": 755,
+        "reference_stop/terminal": 527,
+        "reference_stop/mechanism_rng": 1055
+      },
+      "search_profile": {},
+      "proof_cache": {
+        "entrance_rebuilds": 512,
+        "prefix_steps_reused": 30225,
+        "snapshot_copies": 6624,
+        "snapshot_copy_ns": 242858700,
+        "total_prepare_ns": 4142930600,
+        "entrance_hits": 4876
+      },
+      "proof_native": {
+        "battle_prefix_ns": 539246000,
+        "battle_prefix_steps": 4103,
+        "entrance_initialize_ns": 312085800,
+        "evidence_projection_ns": 47477300,
+        "paired_executed_actions": 27760,
+        "paired_proofs": 5388,
+        "paired_verify_ns": 2831561600,
+        "serialize_write_proofs_ns": 1224328300,
+        "source_prefix_ns": 1554815000,
+        "source_prefix_steps": 43140,
+        "condition_builds": 4876,
+        "condition_total_ns": 804269100
+      },
+      "proof_rpc_s": 73.02783340122551,
+      "host": {
+        "pipe_read_and_native_ns": 64466290600,
+        "decode_ns": 3314552200,
+        "request_bytes": 115394301,
+        "expand_cards_ns": 322169300,
+        "reply_ns": 165022700,
+        "reply_bytes": 78608,
+        "outside_ns": 3927497900,
+        "episode_bytes": 33193623,
+        "episode_read_decode_ns": 4685821300
+      },
+      "stages": {
+        "seconds": 169.31905210053083,
+        "live_s": 95.19006969919428,
+        "proof_s": 73.90012240037322,
+        "actions": 10094,
+        "B": 2108,
+        "C": 2768
+      },
+      "proof_median_s": 0.0889968000119552,
+      "worker_setup_s": [
+        0.5821450999937952,
+        0.5790468000341207,
+        0.5811106999171898,
+        0.6516020999988541,
+        0.6869984000222757,
+        0.640884599997662
+      ],
+      "verified_per_s": 12.571162508953357,
+      "execution_sampled": {
+        "covered_s": 37.625694036483765,
+        "cpu_s": 200.46875,
+        "mean_logical_cpu": 5.327974809065726,
+        "system_cpu": 0.5657645501959054
+      }
+    }
+  },
+  "build-cache-repeat": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "build",
+        "cache",
+        "proof-v1",
+        "6",
+        "0"
+      ],
+      "start": 1796799232.8529272,
+      "stop": 1796799412.4903314,
+      "deadline": 1796800132.852927,
+      "pid": 26676,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 344.328125,
+      "peak_mb": 1998.1171875,
+      "log": "run_stage-1796799232852927200.log",
+      "process_identity": {
+        "pid": 26676,
+        "created": 134412728328618745
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.28480623445603614,
+      "sample_n": 58
+    },
+    "result": {
+      "panel": "build",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 39.289699899964035,
+      "input_s": 133.54254260007292,
+      "execution_epoch": [
+        1796799372.7014582,
+        1796799411.9910324
+      ],
+      "verified": 512,
+      "exact": 512,
+      "attempts": 512,
+      "latency_s": {
+        "n": 512,
+        "mean": 0.315701888087915,
+        "median": 0.2409099999931641,
+        "p95": 0.8575159999309108,
+        "max": 2.245290399994701
+      },
+      "warm_s": {
+        "n": 506,
+        "mean": 0.31182555869804224,
+        "median": 0.23907185002462938,
+        "p95": 0.8573383000912145,
+        "max": 2.245290399994701
+      },
+      "work": {
+        "roots": 4289,
+        "candidates": 89242,
+        "root_legal_actions": 27361,
+        "admitted": 27361,
+        "attempts": 127323,
+        "budget_frontiers": 209278,
+        "chance": 33234,
+        "duplicates": 3849,
+        "frontier_pending": 5536,
+        "invalid": 0,
+        "known_draws": 455,
+        "search_legal_actions": 27361,
+        "pending_visits": 6144,
+        "root_tried": 27332,
+        "steps": 280302,
+        "terminal": 14033,
+        "uncertain_kept": 35426,
+        "unknown_draw": 14541,
+        "generation_ns": 40400678500,
+        "plan_ns": 0,
+        "reference_stop/C": 1952,
+        "reference_stop/unknown_draw": 755,
+        "reference_stop/terminal": 527,
+        "reference_stop/mechanism_rng": 1055
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 62433336700,
+        "decode_ns": 3008280100,
+        "request_bytes": 115394193,
+        "expand_cards_ns": 321528700,
+        "reply_ns": 162835200,
+        "reply_bytes": 78608,
+        "outside_ns": 3866873600,
+        "episode_bytes": 33193523,
+        "episode_read_decode_ns": 4722578300
+      },
+      "stages": {
+        "seconds": 161.63936670101248,
+        "live_s": 92.35163510171697,
+        "proof_s": 69.04395200172439,
+        "actions": 10094,
+        "B": 2108,
+        "C": 2768
+      },
+      "proof_median_s": 0.0771019000094384,
+      "worker_setup_s": [
+        0.5610525999218225,
+        0.6111501000123098,
+        0.6312325999606401,
+        0.6100830999203026,
+        0.6454861999955028,
+        0.6344052000204101
+      ],
+      "verified_per_s": 13.031405210617775,
+      "execution_sampled": {
+        "covered_s": 34.48936724662781,
+        "cpu_s": 187.0,
+        "mean_logical_cpu": 5.421960880372019,
+        "system_cpu": 0.5443507302162346
+      }
+    }
+  },
+  "build-cache-scan-4": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "build",
+        "cache",
+        "proof-v1",
+        "4",
+        "96"
+      ],
+      "start": 1796801003.5243402,
+      "stop": 1796801078.689481,
+      "deadline": 1796801903.52434,
+      "pid": 22948,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 107.40625,
+      "peak_mb": 1349.17578125,
+      "log": "run_stage-1796801003524340300.log",
+      "process_identity": {
+        "pid": 22948,
+        "created": 134412746035320804
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2511294467739754,
+      "sample_n": 24
+    },
+    "result": {
+      "panel": "build",
+      "workers": 4,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 14.892269600066356,
+      "input_s": 54.23937720002141,
+      "execution_epoch": [
+        1796801063.4192047,
+        1796801078.3111188
+      ],
+      "verified": 96,
+      "exact": 96,
+      "attempts": 96,
+      "latency_s": {
+        "n": 96,
+        "mean": 0.30918137291276554,
+        "median": 0.22525015007704496,
+        "p95": 0.9800770001020283,
+        "max": 1.716430800035596
+      },
+      "warm_s": {
+        "n": 92,
+        "mean": 0.297083964127207,
+        "median": 0.21869454998522997,
+        "p95": 0.9800770001020283,
+        "max": 1.716430800035596
+      },
+      "work": {
+        "roots": 827,
+        "candidates": 17199,
+        "root_legal_actions": 5343,
+        "admitted": 5343,
+        "attempts": 25057,
+        "budget_frontiers": 40449,
+        "chance": 6898,
+        "duplicates": 755,
+        "frontier_pending": 673,
+        "invalid": 0,
+        "known_draws": 60,
+        "search_legal_actions": 5343,
+        "pending_visits": 708,
+        "root_tried": 5329,
+        "steps": 54412,
+        "terminal": 2607,
+        "uncertain_kept": 6761,
+        "unknown_draw": 2742,
+        "generation_ns": 6852660800,
+        "plan_ns": 0,
+        "reference_stop/C": 371,
+        "reference_stop/unknown_draw": 135,
+        "reference_stop/terminal": 101,
+        "reference_stop/mechanism_rng": 220
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 10906350500,
+        "decode_ns": 492268200,
+        "request_bytes": 23115323,
+        "expand_cards_ns": 44317300,
+        "reply_ns": 28040200,
+        "reply_bytes": 16206,
+        "outside_ns": 661374600,
+        "episode_bytes": 6385695,
+        "episode_read_decode_ns": 812827300
+      },
+      "stages": {
+        "seconds": 29.681411799625494,
+        "live_s": 15.621152799925767,
+        "proof_s": 13.977662399527617,
+        "actions": 1916,
+        "B": 422,
+        "C": 608
+      },
+      "proof_median_s": 0.08400754991453141,
+      "worker_setup_s": [
+        0.48853450000751764,
+        0.5016905999509618,
+        0.5399625999853015,
+        0.5507068000733852
+      ],
+      "verified_per_s": 6.446297480376815,
+      "execution_sampled": {
+        "covered_s": 9.343951940536499,
+        "cpu_s": 32.96875,
+        "mean_logical_cpu": 3.528351837617333,
+        "system_cpu": 0.3893169512703041
+      }
+    }
+  },
+  "build-cache-scan-6": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "build",
+        "cache",
+        "proof-v1",
+        "6",
+        "96"
+      ],
+      "start": 1796801079.2322462,
+      "stop": 1796801155.5567384,
+      "deadline": 1796801979.232246,
+      "pid": 28984,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 130.75,
+      "peak_mb": 1837.3359375,
+      "log": "run_stage-1796801079232246200.log",
+      "process_identity": {
+        "pid": 28984,
+        "created": 134412746792379948
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2595965999508364,
+      "sample_n": 25
+    },
+    "result": {
+      "panel": "build",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 14.570493100094609,
+      "input_s": 55.61403290007729,
+      "execution_epoch": [
+        1796801140.5464199,
+        1796801155.1125236
+      ],
+      "verified": 96,
+      "exact": 96,
+      "attempts": 96,
+      "latency_s": {
+        "n": 96,
+        "mean": 0.36506196562671295,
+        "median": 0.25589060003403574,
+        "p95": 1.1123241999885067,
+        "max": 2.1392423000652343
+      },
+      "warm_s": {
+        "n": 90,
+        "mean": 0.34823420777942776,
+        "median": 0.2519381999736652,
+        "p95": 1.1123241999885067,
+        "max": 2.1392423000652343
+      },
+      "work": {
+        "roots": 827,
+        "candidates": 17199,
+        "root_legal_actions": 5343,
+        "admitted": 5343,
+        "attempts": 25057,
+        "budget_frontiers": 40449,
+        "chance": 6898,
+        "duplicates": 755,
+        "frontier_pending": 673,
+        "invalid": 0,
+        "known_draws": 60,
+        "search_legal_actions": 5343,
+        "pending_visits": 708,
+        "root_tried": 5329,
+        "steps": 54412,
+        "terminal": 2607,
+        "uncertain_kept": 6761,
+        "unknown_draw": 2742,
+        "generation_ns": 7935628300,
+        "plan_ns": 0,
+        "reference_stop/C": 371,
+        "reference_stop/unknown_draw": 135,
+        "reference_stop/terminal": 101,
+        "reference_stop/mechanism_rng": 220
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 12985382600,
+        "decode_ns": 554064200,
+        "request_bytes": 23115754,
+        "expand_cards_ns": 60405500,
+        "reply_ns": 31269800,
+        "reply_bytes": 16206,
+        "outside_ns": 911404600,
+        "episode_bytes": 6385852,
+        "episode_read_decode_ns": 837197800
+      },
+      "stages": {
+        "seconds": 35.045948700164445,
+        "live_s": 18.98534449993167,
+        "proof_s": 15.938118300051428,
+        "actions": 1916,
+        "B": 422,
+        "C": 608
+      },
+      "proof_median_s": 0.08516040001995862,
+      "worker_setup_s": [
+        0.5491901000496,
+        0.6361253000795841,
+        0.6049293000251055,
+        0.5884403999662027,
+        0.6643761999439448,
+        0.6933501000748947
+      ],
+      "verified_per_s": 6.588658279476942,
+      "execution_sampled": {
+        "covered_s": 12.469884872436523,
+        "cpu_s": 64.0625,
+        "mean_logical_cpu": 5.137377021146681,
+        "system_cpu": 0.5410336726703211
+      }
+    }
+  },
+  "build-cache-scan-8": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "build",
+        "cache",
+        "proof-v1",
+        "8",
+        "96"
+      ],
+      "start": 1796801156.0456233,
+      "stop": 1796801234.0668874,
+      "deadline": 1796802056.042656,
+      "pid": 8660,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 156.28125,
+      "peak_mb": 2304.74609375,
+      "log": "run_stage-1796801156045623200.log",
+      "process_identity": {
+        "pid": 8660,
+        "created": 134412747560492371
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.28904556018644745,
+      "sample_n": 25
+    },
+    "result": {
+      "panel": "build",
+      "workers": 8,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 15.586792599991895,
+      "input_s": 55.7900128000183,
+      "execution_epoch": [
+        1796801217.9584875,
+        1796801233.5453207
+      ],
+      "verified": 96,
+      "exact": 96,
+      "attempts": 96,
+      "latency_s": {
+        "n": 96,
+        "mean": 0.4184400531242621,
+        "median": 0.29481464996933937,
+        "p95": 1.2077997999731451,
+        "max": 2.2425158999394625
+      },
+      "warm_s": {
+        "n": 88,
+        "mean": 0.3948961079533381,
+        "median": 0.27291454997612163,
+        "p95": 1.2077997999731451,
+        "max": 2.2425158999394625
+      },
+      "work": {
+        "roots": 827,
+        "candidates": 17199,
+        "root_legal_actions": 5343,
+        "admitted": 5343,
+        "attempts": 25057,
+        "budget_frontiers": 40449,
+        "chance": 6898,
+        "duplicates": 755,
+        "frontier_pending": 673,
+        "invalid": 0,
+        "known_draws": 60,
+        "search_legal_actions": 5343,
+        "pending_visits": 708,
+        "root_tried": 5329,
+        "steps": 54412,
+        "terminal": 2607,
+        "uncertain_kept": 6761,
+        "unknown_draw": 2742,
+        "generation_ns": 9653806700,
+        "plan_ns": 0,
+        "reference_stop/C": 371,
+        "reference_stop/unknown_draw": 135,
+        "reference_stop/terminal": 101,
+        "reference_stop/mechanism_rng": 220
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 15653862300,
+        "decode_ns": 498506400,
+        "request_bytes": 23115998,
+        "expand_cards_ns": 66105100,
+        "reply_ns": 35601200,
+        "reply_bytes": 16206,
+        "outside_ns": 1064673400,
+        "episode_bytes": 6385967,
+        "episode_read_decode_ns": 913809400
+      },
+      "stages": {
+        "seconds": 40.17024509992916,
+        "live_s": 22.524758299579844,
+        "proof_s": 17.474252799875103,
+        "actions": 1916,
+        "B": 422,
+        "C": 608
+      },
+      "proof_median_s": 0.08399820001795888,
+      "worker_setup_s": [
+        0.6293184999376535,
+        0.630577800096944,
+        0.6328242999734357,
+        0.7147845999570563,
+        0.6854046999942511,
+        0.7474527000449598,
+        0.7997418000595644,
+        0.7612346999812871
+      ],
+      "verified_per_s": 6.159060588260468,
+      "execution_sampled": {
+        "covered_s": 12.533321619033813,
+        "cpu_s": 82.390625,
+        "mean_logical_cpu": 6.573726223930687,
+        "system_cpu": 0.648166887211022
+      }
+    }
+  },
+  "build-old-first": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "build",
+        "original",
+        "none",
+        "6",
+        "0"
+      ],
+      "start": 1796798880.27465,
+      "stop": 1796799055.0559175,
+      "deadline": 1796799780.27465,
+      "pid": 37588,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 357.921875,
+      "peak_mb": 1826.15234375,
+      "log": "run_stage-1796798880274650200.log",
+      "process_identity": {
+        "pid": 37588,
+        "created": 134412724802824191
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2898797957431425,
+      "sample_n": 56
+    },
+    "result": {
+      "panel": "build",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 43.44121590000577,
+      "input_s": 130.48774599994067,
+      "execution_epoch": [
+        1796799011.5330215,
+        1796799054.9632585
+      ],
+      "verified": 512,
+      "exact": 512,
+      "attempts": 512,
+      "latency_s": {
+        "n": 512,
+        "mean": 0.36628732753956683,
+        "median": 0.25993225001730025,
+        "p95": 1.0466531000565737,
+        "max": 3.0511259000049904
+      },
+      "warm_s": {
+        "n": 506,
+        "mean": 0.3624521280634732,
+        "median": 0.25881840009242296,
+        "p95": 1.0466531000565737,
+        "max": 3.0511259000049904
+      },
+      "work": {
+        "roots": 4289,
+        "candidates": 89242,
+        "root_legal_actions": 27361,
+        "admitted": 27361,
+        "attempts": 127323,
+        "budget_frontiers": 209278,
+        "chance": 33234,
+        "duplicates": 3849,
+        "frontier_pending": 5536,
+        "invalid": 0,
+        "known_draws": 455,
+        "search_legal_actions": 27361,
+        "pending_visits": 6144,
+        "root_tried": 27332,
+        "steps": 280302,
+        "terminal": 14033,
+        "uncertain_kept": 35426,
+        "unknown_draw": 14541,
+        "generation_ns": 41203698500,
+        "plan_ns": 0,
+        "reference_stop/C": 1952,
+        "reference_stop/unknown_draw": 755,
+        "reference_stop/terminal": 527,
+        "reference_stop/mechanism_rng": 1055
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 63217655400,
+        "decode_ns": 3149445400,
+        "request_bytes": 115394157,
+        "expand_cards_ns": 315798600,
+        "reply_ns": 163012000,
+        "reply_bytes": 78608,
+        "outside_ns": 3896732900,
+        "episode_bytes": 33193569,
+        "episode_read_decode_ns": 4574429600
+      },
+      "stages": {
+        "seconds": 187.53911170025822,
+        "live_s": 92.79851210024208,
+        "proof_s": 94.51122060033958,
+        "actions": 10094,
+        "B": 2108,
+        "C": 2768
+      },
+      "proof_median_s": 0.09592299995711073,
+      "worker_setup_s": [
+        5.281069699907675,
+        5.323090299963951,
+        5.265028800000437,
+        5.313369299983606,
+        5.378461499931291,
+        5.315692599979229
+      ],
+      "verified_per_s": 11.786042112139222,
+      "execution_sampled": {
+        "covered_s": 40.74130630493164,
+        "cpu_s": 220.59375,
+        "mean_logical_cpu": 5.414498699402224,
+        "system_cpu": 0.5345935998852855
+      }
+    }
+  },
+  "build-old-metered": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "build",
+        "baseline-meters",
+        "proof-v1",
+        "6",
+        "0"
+      ],
+      "start": 1796799593.8700476,
+      "stop": 1796799868.9509857,
+      "deadline": 1796800493.866116,
+      "pid": 18424,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 456.21875,
+      "peak_mb": 1985.7109375,
+      "log": "run_stage-1796799593870047500.log",
+      "process_identity": {
+        "pid": 18424,
+        "created": 134412731938723210
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.30120049913225566,
+      "sample_n": 87
+    },
+    "result": {
+      "panel": "build",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 44.770796500029974,
+      "input_s": 223.75927310006227,
+      "execution_epoch": [
+        1796799823.6972604,
+        1796799868.468573
+      ],
+      "verified": 512,
+      "exact": 512,
+      "attempts": 512,
+      "latency_s": {
+        "n": 512,
+        "mean": 0.37204487343547044,
+        "median": 0.2649424999835901,
+        "p95": 1.0699872999684885,
+        "max": 3.158642200054601
+      },
+      "warm_s": {
+        "n": 506,
+        "mean": 0.36827853043276537,
+        "median": 0.260430849972181,
+        "p95": 1.0699872999684885,
+        "max": 3.158642200054601
+      },
+      "work": {
+        "roots": 4289,
+        "candidates": 89242,
+        "root_legal_actions": 27361,
+        "admitted": 27361,
+        "attempts": 127323,
+        "budget_frontiers": 209278,
+        "chance": 33234,
+        "duplicates": 3849,
+        "frontier_pending": 5536,
+        "invalid": 0,
+        "known_draws": 455,
+        "search_legal_actions": 27361,
+        "pending_visits": 6144,
+        "root_tried": 27332,
+        "steps": 280302,
+        "terminal": 14033,
+        "uncertain_kept": 35426,
+        "unknown_draw": 14541,
+        "generation_ns": 41042735800,
+        "plan_ns": 0,
+        "reference_stop/C": 1952,
+        "reference_stop/unknown_draw": 755,
+        "reference_stop/terminal": 527,
+        "reference_stop/mechanism_rng": 1055
+      },
+      "search_profile": {},
+      "proof_cache": {
+        "entrance_rebuilds": 5388,
+        "total_prepare_ns": 28176507000
+      },
+      "proof_native": {
+        "battle_prefix_ns": 2071743900,
+        "battle_prefix_steps": 34328,
+        "entrance_initialize_ns": 4106356100,
+        "evidence_projection_ns": 46206200,
+        "paired_executed_actions": 27760,
+        "paired_proofs": 5388,
+        "paired_verify_ns": 2689729700,
+        "serialize_write_proofs_ns": 1211495700,
+        "source_prefix_ns": 21784658800,
+        "source_prefix_steps": 521150,
+        "condition_builds": 4876,
+        "condition_total_ns": 810564200
+      },
+      "proof_rpc_s": 96.92189110023901,
+      "host": {
+        "pipe_read_and_native_ns": 63041945600,
+        "decode_ns": 2751394600,
+        "request_bytes": 115393988,
+        "expand_cards_ns": 321765000,
+        "reply_ns": 163129500,
+        "reply_bytes": 78608,
+        "outside_ns": 3963558300,
+        "episode_bytes": 33193543,
+        "episode_read_decode_ns": 4338768100
+      },
+      "stages": {
+        "seconds": 190.48697519896086,
+        "live_s": 92.50322090019472,
+        "proof_s": 97.76129719871096,
+        "actions": 10094,
+        "B": 2108,
+        "C": 2768
+      },
+      "proof_median_s": 0.09832089999690652,
+      "worker_setup_s": [
+        0.5673128000926226,
+        0.5750924999592826,
+        0.5866260000038892,
+        0.6299089000094682,
+        0.666562500060536,
+        0.6258038999512792
+      ],
+      "verified_per_s": 11.436026160482921,
+      "execution_sampled": {
+        "covered_s": 40.76617217063904,
+        "cpu_s": 220.1875,
+        "mean_logical_cpu": 5.401230684066662,
+        "system_cpu": 0.557767397293089
+      }
+    }
+  },
+  "build-old-repeat": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "build",
+        "original",
+        "none",
+        "6",
+        "0"
+      ],
+      "start": 1796799412.7897165,
+      "stop": 1796799593.5065033,
+      "deadline": 1796800312.788722,
+      "pid": 18704,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 362.15625,
+      "peak_mb": 1980.22265625,
+      "log": "run_stage-1796799412789716600.log",
+      "process_identity": {
+        "pid": 18704,
+        "created": 134412730127928546
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2802727768685216,
+      "sample_n": 58
+    },
+    "result": {
+      "panel": "build",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 42.99506260000635,
+      "input_s": 131.76243240002077,
+      "execution_epoch": [
+        1796799550.0180771,
+        1796799593.0073087
+      ],
+      "verified": 512,
+      "exact": 512,
+      "attempts": 512,
+      "latency_s": {
+        "n": 512,
+        "mean": 0.36000174199648427,
+        "median": 0.24864625005284324,
+        "p95": 1.010345600079745,
+        "max": 3.01481170009356
+      },
+      "warm_s": {
+        "n": 506,
+        "mean": 0.3562753624545057,
+        "median": 0.2436407000059262,
+        "p95": 1.010345600079745,
+        "max": 3.01481170009356
+      },
+      "work": {
+        "roots": 4289,
+        "candidates": 89242,
+        "root_legal_actions": 27361,
+        "admitted": 27361,
+        "attempts": 127323,
+        "budget_frontiers": 209278,
+        "chance": 33234,
+        "duplicates": 3849,
+        "frontier_pending": 5536,
+        "invalid": 0,
+        "known_draws": 455,
+        "search_legal_actions": 27361,
+        "pending_visits": 6144,
+        "root_tried": 27332,
+        "steps": 280302,
+        "terminal": 14033,
+        "uncertain_kept": 35426,
+        "unknown_draw": 14541,
+        "generation_ns": 39821267900,
+        "plan_ns": 0,
+        "reference_stop/C": 1952,
+        "reference_stop/unknown_draw": 755,
+        "reference_stop/terminal": 527,
+        "reference_stop/mechanism_rng": 1055
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 61724776200,
+        "decode_ns": 2754843400,
+        "request_bytes": 115394137,
+        "expand_cards_ns": 320401100,
+        "reply_ns": 162601900,
+        "reply_bytes": 78608,
+        "outside_ns": 3910208800,
+        "episode_bytes": 33193426,
+        "episode_read_decode_ns": 4550175500
+      },
+      "stages": {
+        "seconds": 184.32089190219995,
+        "live_s": 91.09136970120016,
+        "proof_s": 93.00049910054076,
+        "actions": 10094,
+        "B": 2108,
+        "C": 2768
+      },
+      "proof_median_s": 0.09303609997732565,
+      "worker_setup_s": [
+        0.5704410000471398,
+        0.6028527000453323,
+        0.5754463999764994,
+        0.5743800000054762,
+        0.6346768999937922,
+        0.6700267000123858
+      ],
+      "verified_per_s": 11.908344099025092,
+      "execution_sampled": {
+        "covered_s": 40.74958300590515,
+        "cpu_s": 220.859375,
+        "mean_logical_cpu": 5.419917425118057,
+        "system_cpu": 0.5388209920920202
+      }
+    }
+  },
+  "duplicate-bin-v1": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "native-duplicates"
+      ],
+      "start": 1796798527.7968833,
+      "stop": 1796798645.8362207,
+      "deadline": 1796799487.793484,
+      "pid": 34748,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 334.859375,
+      "peak_mb": 2009.1328125,
+      "log": "run_stage-1796798527796883500.log",
+      "process_identity": {
+        "pid": 34748,
+        "created": 134412721278016928
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.4730324248988296,
+      "sample_n": 38
+    },
+    "artifact": {
+      "binary": {
+        "path": "experiment-logs/rep21-perf-1/duplicate-bin-v1/target/release/rep21_perf1_duplicates.exe",
+        "sha256": "1ba47a9bce3bae026a1eb8936b5a9e849c16f7d3f8085f041ab87bbb4d8bca96",
+        "bytes": 15095827
+      },
+      "parent": {
+        "path": "engine-builds/rep20-outer-3/target-collector-1/release/rep20_bs_collector.exe",
+        "sha256": "5af131ebc49493de4e6524b647defa0c657354f49f93ed552aebaa793c90456e",
+        "bytes": 14987008
+      },
+      "source": [
+        {
+          "path": "experiment-logs/rep21-perf-1/duplicate-bin-v1/source/Cargo.toml",
+          "sha256": "7145ced2b34fca582cc4200735f275f3ac6cd30db25f7fdd5e92505ffc70490f",
+          "bytes": 1220
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/duplicate-bin-v1/source/src/bin/collect.rs",
+          "sha256": "92df2d8ca8bd27ac77a835a17e824dcec11170e682ad10b9123e4646af75a22f",
+          "bytes": 84404
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/duplicate-bin-v1/source/src/lib.rs",
+          "sha256": "337ca8ebedf45e274dfffd47592989b8dfffedfb89a660cf62d9dc18069f1dd7",
+          "bytes": 691
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/duplicate-bin-v1/source/src/perf21_clock.rs",
+          "sha256": "0ad3da22ff7d54954481031df4d33df015f94b047b6672f88d1ec82cf7c92fec",
+          "bytes": 2364
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/duplicate-bin-v1/source/src/entity_input/frame.rs",
+          "sha256": "f6875fe756131611df722388a20091558932465b6dc3a1f6e35b6ef30f08df2a",
+          "bytes": 11661
+        }
+      ]
+    }
+  },
+  "duplicate-bin-v2": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "native-duplicates"
+      ],
+      "start": 1796801256.294024,
+      "stop": 1796801383.3778439,
+      "deadline": 1796802096.294023,
+      "pid": 20124,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 343.203125,
+      "peak_mb": 1999.37109375,
+      "log": "run_stage-1796801256294023900.log",
+      "process_identity": {
+        "pid": 20124,
+        "created": 134412748562999471
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.3820868492744347,
+      "sample_n": 41
+    },
+    "artifact": {
+      "binary": {
+        "path": "experiment-logs/rep21-perf-1/duplicate-bin-v2/target/release/rep21_perf1_duplicates.exe",
+        "sha256": "13f4fde5ecc51c16c217a6238a8a52eca27091ecd5c703a82a4677c7ead008e1",
+        "bytes": 15092101
+      },
+      "parent": {
+        "path": "engine-builds/rep20-outer-3/target-collector-1/release/rep20_bs_collector.exe",
+        "sha256": "5af131ebc49493de4e6524b647defa0c657354f49f93ed552aebaa793c90456e",
+        "bytes": 14987008
+      },
+      "source": [
+        {
+          "path": "experiment-logs/rep21-perf-1/duplicate-bin-v2/source/Cargo.toml",
+          "sha256": "7145ced2b34fca582cc4200735f275f3ac6cd30db25f7fdd5e92505ffc70490f",
+          "bytes": 1220
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/duplicate-bin-v2/source/src/bin/collect.rs",
+          "sha256": "3788a31ed1b576b074fb4244536926255a3695c037f1da0c8f8083a5a2e1df95",
+          "bytes": 84435
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/duplicate-bin-v2/source/src/lib.rs",
+          "sha256": "337ca8ebedf45e274dfffd47592989b8dfffedfb89a660cf62d9dc18069f1dd7",
+          "bytes": 691
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/duplicate-bin-v2/source/src/perf21_clock.rs",
+          "sha256": "dbe026876cfca2e1ed2524e0cbbf89fd456f5f74acb59be18e9b2284437cebf5",
+          "bytes": 2561
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/duplicate-bin-v2/source/src/entity_input/frame.rs",
+          "sha256": "f6875fe756131611df722388a20091558932465b6dc3a1f6e35b6ef30f08df2a",
+          "bytes": 11661
+        }
+      ]
+    }
+  },
+  "invalidation-v1": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "negative",
+        "proof-v1"
+      ],
+      "start": 1796798268.096383,
+      "stop": 1796798285.7630932,
+      "deadline": 1796798748.094365,
+      "pid": 22816,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 15.0625,
+      "peak_mb": 372.0078125,
+      "log": "run_stage-1796798268096383100.log",
+      "process_identity": {
+        "pid": 22816,
+        "created": 134412718681023678
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.4335677276091784,
+      "sample_n": 6
+    },
+    "result": {
+      "exact": true,
+      "rows": [
+        {
+          "id": "train/00000308",
+          "proofs": 23,
+          "rejected": [
+            "entry_hp_out_of_range",
+            "outside_region_pool",
+            "masked_or_absent_action",
+            "masked_or_absent_action"
+          ],
+          "changed_hp": 80,
+          "meters": {
+            "cache": {
+              "entrance_hits": 17,
+              "entrance_rebuilds": 6,
+              "prefix_steps_reused": 0,
+              "snapshot_copies": 20,
+              "snapshot_copy_ns": 1098700,
+              "total_prepare_ns": 56530300
+            },
+            "native": {
+              "battle_prefix_ns": 1851200,
+              "battle_prefix_steps": 0,
+              "condition_builds": 16,
+              "condition_total_ns": 4466800,
+              "entrance_initialize_ns": 4032500,
+              "evidence_projection_ns": 521200,
+              "paired_executed_actions": 62,
+              "paired_proofs": 19,
+              "paired_verify_ns": 13320100,
+              "serialize_write_proofs_ns": 3990800,
+              "source_prefix_ns": 39446500,
+              "source_prefix_steps": 520
+            },
+            "rpc_s": 1.456042299978435,
+            "jobs": 23
+          }
+        },
+        {
+          "id": "train/00000178",
+          "proofs": 11,
+          "rejected": [
+            "entry_hp_out_of_range",
+            "outside_region_pool",
+            "masked_or_absent_action",
+            "masked_or_absent_action"
+          ],
+          "changed_hp": 80,
+          "meters": {
+            "cache": {
+              "entrance_hits": 5,
+              "entrance_rebuilds": 6,
+              "prefix_steps_reused": 0,
+              "snapshot_copies": 8,
+              "snapshot_copy_ns": 205700,
+              "total_prepare_ns": 6663900
+            },
+            "native": {
+              "battle_prefix_ns": 393400,
+              "battle_prefix_steps": 0,
+              "condition_builds": 4,
+              "condition_total_ns": 413000,
+              "entrance_initialize_ns": 1585900,
+              "evidence_projection_ns": 242900,
+              "paired_executed_actions": 56,
+              "paired_proofs": 7,
+              "paired_verify_ns": 4461500,
+              "serialize_write_proofs_ns": 2027500,
+              "source_prefix_ns": 2491000,
+              "source_prefix_steps": 75
+            },
+            "rpc_s": 0.2786816000007093,
+            "jobs": 11
+          }
+        },
+        {
+          "id": "train/00000151",
+          "proofs": 11,
+          "rejected": [
+            "entry_hp_out_of_range",
+            "outside_region_pool",
+            "masked_or_absent_action",
+            "masked_or_absent_action"
+          ],
+          "changed_hp": 85,
+          "meters": {
+            "cache": {
+              "entrance_hits": 5,
+              "entrance_rebuilds": 6,
+              "prefix_steps_reused": 4,
+              "snapshot_copies": 10,
+              "snapshot_copy_ns": 539800,
+              "total_prepare_ns": 60737100
+            },
+            "native": {
+              "battle_prefix_ns": 1471000,
+              "battle_prefix_steps": 4,
+              "condition_builds": 4,
+              "condition_total_ns": 1222700,
+              "entrance_initialize_ns": 4032700,
+              "evidence_projection_ns": 707600,
+              "paired_executed_actions": 72,
+              "paired_proofs": 7,
+              "paired_verify_ns": 16621600,
+              "serialize_write_proofs_ns": 3243700,
+              "source_prefix_ns": 49882400,
+              "source_prefix_steps": 625
+            },
+            "rpc_s": 0.34277989994734526,
+            "jobs": 11
+          }
+        }
+      ],
+      "artifact": {
+        "path": "experiment-logs/rep21-perf-1/proof-v1/target/release/rep21_perf1_build.exe",
+        "sha256": "4bf98e21d5c2c2dc9ee29111945469fc480771937ecc7d5312fc642729cf042d",
+        "bytes": 14813225
+      }
+    }
+  },
+  "inventory-full": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "relabel",
+        "all"
+      ],
+      "start": 1796798648.782172,
+      "stop": 1796798879.8567283,
+      "deadline": 1796799548.779171,
+      "pid": 1088,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 221.4375,
+      "peak_mb": 4017.18359375,
+      "log": "run_stage-1796798648782171900.log",
+      "process_identity": {
+        "pid": 1088,
+        "created": 134412722487863890
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.21555464627607435,
+      "sample_n": 74
+    },
+    "result": {
+      "phases": {
+        "baseline_best": {
+          "wall_s": 59.82540010008961,
+          "rows": [
+            {
+              "index": 0,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1758
+              },
+              "states": 1198
+            },
+            {
+              "index": 37,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1780
+              },
+              "states": 1207
+            },
+            {
+              "index": 74,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1782
+              },
+              "states": 1190
+            },
+            {
+              "index": 111,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1715
+              },
+              "states": 1139
+            },
+            {
+              "index": 148,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1647
+              },
+              "states": 1122
+            },
+            {
+              "index": 185,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1738
+              },
+              "states": 1163
+            }
+          ]
+        },
+        "build_L1": {
+          "wall_s": 74.60733670007903,
+          "shards": [
+            {
+              "shard": "train-00000",
+              "seconds": 10.87608660000842,
+              "states": 1198,
+              "rows": 1758
+            },
+            {
+              "shard": "train-00037",
+              "seconds": 9.966897699981928,
+              "states": 1207,
+              "rows": 1780
+            },
+            {
+              "shard": "train-00074",
+              "seconds": 10.72987020004075,
+              "states": 1190,
+              "rows": 1782
+            },
+            {
+              "shard": "train-00111",
+              "seconds": 11.28539960004855,
+              "states": 1139,
+              "rows": 1715
+            },
+            {
+              "shard": "train-00148",
+              "seconds": 9.828196300077252,
+              "states": 1122,
+              "rows": 1647
+            },
+            {
+              "shard": "train-00185",
+              "seconds": 10.248463400057517,
+              "states": 1163,
+              "rows": 1738
+            },
+            {
+              "shard": "confirm-00000",
+              "seconds": 11.668997399974614,
+              "states": 1787,
+              "rows": 2820
+            }
+          ],
+          "bytes": 14869203
+        },
+        "best": {
+          "wall_s": 4.927773100091144,
+          "bytes": 37491880,
+          "weights": {
+            "path": "checkpoints/rep20-outer-3/first/best-BV64-PROGRESS-12288.pt",
+            "sha256": "0f084b0f4494a90b34a5f9775bc22eb2cad03622fabd7edc3620b70a7ab36a16",
+            "bytes": 901447
+          },
+          "neural_rows": 70190
+        },
+        "latest": {
+          "wall_s": 5.565366900060326,
+          "bytes": 37491814,
+          "weights": {
+            "path": "checkpoints/rep20-outer-3/first/step-24576.pt",
+            "sha256": "a95761063a14fda4b95bd2b45f9d3ea1e1ea6c61f1679ce360aebe17d1d3ca73",
+            "bytes": 5418963
+          },
+          "neural_rows": 70190
+        },
+        "baseline_latest": {
+          "wall_s": 60.710636500036344,
+          "rows": [
+            {
+              "index": 0,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1758
+              },
+              "states": 1198
+            },
+            {
+              "index": 37,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1780
+              },
+              "states": 1207
+            },
+            {
+              "index": 74,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1782
+              },
+              "states": 1190
+            },
+            {
+              "index": 111,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1715
+              },
+              "states": 1139
+            },
+            {
+              "index": 148,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1647
+              },
+              "states": 1122
+            },
+            {
+              "index": 185,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1738
+              },
+              "states": 1163
+            }
+          ]
+        },
+        "cached_latest": {
+          "wall_s": 0.28879669995512813
+        },
+        "partial_rebuild": {
+          "wall_s": 10.983278200030327,
+          "shard": "train-00000"
+        }
+      },
+      "verification": [
+        {
+          "shard": "train-00000",
+          "weights": "best",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": {
+            "state": 4.76837158203125e-07,
+            "bv": 1.9073486328125e-05
+          }
+        },
+        {
+          "shard": "train-00000",
+          "weights": "latest",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": null
+        },
+        {
+          "shard": "train-00037",
+          "weights": "best",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": {
+            "state": 4.172325134277344e-07,
+            "bv": 1.52587890625e-05
+          }
+        },
+        {
+          "shard": "train-00037",
+          "weights": "latest",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": null
+        },
+        {
+          "shard": "train-00074",
+          "weights": "best",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": {
+            "state": 0.0,
+            "bv": 1.52587890625e-05
+          }
+        },
+        {
+          "shard": "train-00074",
+          "weights": "latest",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": null
+        },
+        {
+          "shard": "train-00111",
+          "weights": "best",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": {
+            "state": 4.76837158203125e-07,
+            "bv": 1.52587890625e-05
+          }
+        },
+        {
+          "shard": "train-00111",
+          "weights": "latest",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": null
+        },
+        {
+          "shard": "train-00148",
+          "weights": "best",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": {
+            "state": 0.0,
+            "bv": 1.52587890625e-05
+          }
+        },
+        {
+          "shard": "train-00148",
+          "weights": "latest",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": null
+        },
+        {
+          "shard": "train-00185",
+          "weights": "best",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": {
+            "state": 0.0,
+            "bv": 7.62939453125e-06
+          }
+        },
+        {
+          "shard": "train-00185",
+          "weights": "latest",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": null
+        }
+      ],
+      "confirmation": {
+        "rows": 2820,
+        "candidate_groups": 422,
+        "max_action_score_error": 1.1920928955078125e-07,
+        "error": {
+          "state": 0.0,
+          "bv": 1.52587890625e-05
+        }
+      },
+      "worlds": 192,
+      "decisions": 10420,
+      "device": "cuda",
+      "contract": {
+        "schema": "sts2.rep.public-inventory.v1",
+        "game": "0.113.0",
+        "role": "Ironclad A10 NoSL",
+        "query_panel": [
+          [
+            "SHRINKER_BEETLE_WEAK",
+            "Overgrowth",
+            "Weak"
+          ],
+          [
+            "SLIMES_WEAK",
+            "Overgrowth",
+            "Weak"
+          ],
+          [
+            "SLITHERING_STRANGLER_NORMAL",
+            "Overgrowth",
+            "Normal"
+          ],
+          [
+            "VINE_SHAMBLER_NORMAL",
+            "Overgrowth",
+            "Normal"
+          ],
+          [
+            "PHROG_PARASITE_ELITE",
+            "Overgrowth",
+            "Elite"
+          ],
+          [
+            "BYGONE_EFFIGY_ELITE",
+            "Overgrowth",
+            "Elite"
+          ],
+          [
+            "THE_KIN_BOSS",
+            "Overgrowth",
+            "Boss"
+          ],
+          [
+            "VANTOM_BOSS",
+            "Overgrowth",
+            "Boss"
+          ],
+          [
+            "CEREMONIAL_BEAST_BOSS",
+            "Overgrowth",
+            "Boss"
+          ],
+          [
+            "CORPSE_SLUGS_WEAK",
+            "Underdocks",
+            "Weak"
+          ],
+          [
+            "TOADPOLES_WEAK",
+            "Underdocks",
+            "Weak"
+          ],
+          [
+            "HAUNTED_SHIP_NORMAL",
+            "Underdocks",
+            "Normal"
+          ],
+          [
+            "PUNCH_CONSTRUCT_NORMAL",
+            "Underdocks",
+            "Normal"
+          ],
+          [
+            "SKULKING_COLONY_ELITE",
+            "Underdocks",
+            "Elite"
+          ],
+          [
+            "TERROR_EEL_ELITE",
+            "Underdocks",
+            "Elite"
+          ],
+          [
+            "WATERFALL_GIANT_BOSS",
+            "Underdocks",
+            "Boss"
+          ],
+          [
+            "LAGAVULIN_MATRIARCH_BOSS",
+            "Underdocks",
+            "Boss"
+          ],
+          [
+            "SOUL_FYSH_BOSS",
+            "Underdocks",
+            "Boss"
+          ]
+        ],
+        "contract_files": {
+          "engine/OuterValue/ov_labels.py": "f4f5a61859997faf13f50e4a1aa8b3b22e7256a64f2a2fd2fd2b673906a68187",
+          "engine/OuterValue/ov_features.py": "ee5cc95cdbbcbcb7b67fab1dd68ff4a6a20a096ef63df013858666731eccd8ba",
+          "engine/BuildValue/bv_features.py": "9fbb5b374e6c9604d900c994ffff8cfda4e325b12c34286ac5dfb6e6a8f26ae7",
+          "engine/BuildValue/enemy_features.py": "197019d6c09e272290cab2f0d6372bd331fae9eeccb61b628a2e8091c9a5ef24"
+        }
+      }
+    }
+  },
+  "inventory-probe-v1": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "relabel",
+        "probe"
+      ],
+      "start": 1796798360.9647017,
+      "stop": 1796798361.4988825,
+      "deadline": 1796798840.964701,
+      "pid": 26800,
+      "exit": 1,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 0.375,
+      "peak_mb": 26.6328125,
+      "log": "run_stage-1796798360964701700.log",
+      "process_identity": {
+        "pid": 26800,
+        "created": 134412719609697708
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": null,
+      "sample_n": 1
+    }
+  },
+  "inventory-probe-v2": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "relabel",
+        "probe"
+      ],
+      "start": 1796798527.7960417,
+      "stop": 1796798585.3226554,
+      "deadline": 1796799127.793484,
+      "pid": 12868,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 53.859375,
+      "peak_mb": 2975.609375,
+      "log": "run_stage-1796798527796041800.log",
+      "process_identity": {
+        "pid": 12868,
+        "created": 134412721277995648
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.5737123169681309,
+      "sample_n": 19
+    },
+    "result": {
+      "phases": {
+        "baseline_best": {
+          "wall_s": 9.952704399940558,
+          "rows": [
+            {
+              "index": 0,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1758
+              },
+              "states": 1198
+            }
+          ]
+        },
+        "build_L1": {
+          "wall_s": 15.191347699961625,
+          "shards": [
+            {
+              "shard": "train-00000",
+              "seconds": 7.170891599962488,
+              "states": 1198,
+              "rows": 1758
+            },
+            {
+              "shard": "confirm-00000",
+              "seconds": 8.020140599925071,
+              "states": 1787,
+              "rows": 2820
+            }
+          ],
+          "bytes": 4746166
+        },
+        "best": {
+          "wall_s": 0.8112278000917286,
+          "bytes": 6379939,
+          "weights": {
+            "path": "checkpoints/rep20-outer-3/first/best-BV64-PROGRESS-12288.pt",
+            "sha256": "0f084b0f4494a90b34a5f9775bc22eb2cad03622fabd7edc3620b70a7ab36a16",
+            "bytes": 901447
+          },
+          "neural_rows": 11980
+        },
+        "latest": {
+          "wall_s": 0.7954974999884143,
+          "bytes": 6379928,
+          "weights": {
+            "path": "checkpoints/rep20-outer-3/first/step-24576.pt",
+            "sha256": "a95761063a14fda4b95bd2b45f9d3ea1e1ea6c61f1679ce360aebe17d1d3ca73",
+            "bytes": 5418963
+          },
+          "neural_rows": 11980
+        },
+        "baseline_latest": {
+          "wall_s": 8.009897500043735,
+          "rows": [
+            {
+              "index": 0,
+              "role": "train",
+              "stats": {
+                "resolved_worlds": 32,
+                "actual_rows": 1758
+              },
+              "states": 1198
+            }
+          ]
+        },
+        "cached_latest": {
+          "wall_s": 0.04945440008305013
+        },
+        "partial_rebuild": {
+          "wall_s": 9.641864800010808,
+          "shard": "train-00000"
+        }
+      },
+      "verification": [
+        {
+          "shard": "train-00000",
+          "weights": "best",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": {
+            "state": 4.76837158203125e-07,
+            "bv": 1.9073486328125e-05
+          }
+        },
+        {
+          "shard": "train-00000",
+          "weights": "latest",
+          "baseline_error": {
+            "state": 0.0,
+            "bv": 0.0
+          },
+          "archive_error": null
+        }
+      ],
+      "confirmation": {
+        "rows": 2820,
+        "candidate_groups": 422,
+        "max_action_score_error": 1.1920928955078125e-07,
+        "error": {
+          "state": 0.0,
+          "bv": 1.52587890625e-05
+        }
+      },
+      "worlds": 32,
+      "decisions": 1758,
+      "device": "cuda",
+      "contract": {
+        "schema": "sts2.rep.public-inventory.v1",
+        "game": "0.113.0",
+        "role": "Ironclad A10 NoSL",
+        "query_panel": [
+          [
+            "SHRINKER_BEETLE_WEAK",
+            "Overgrowth",
+            "Weak"
+          ],
+          [
+            "SLIMES_WEAK",
+            "Overgrowth",
+            "Weak"
+          ],
+          [
+            "SLITHERING_STRANGLER_NORMAL",
+            "Overgrowth",
+            "Normal"
+          ],
+          [
+            "VINE_SHAMBLER_NORMAL",
+            "Overgrowth",
+            "Normal"
+          ],
+          [
+            "PHROG_PARASITE_ELITE",
+            "Overgrowth",
+            "Elite"
+          ],
+          [
+            "BYGONE_EFFIGY_ELITE",
+            "Overgrowth",
+            "Elite"
+          ],
+          [
+            "THE_KIN_BOSS",
+            "Overgrowth",
+            "Boss"
+          ],
+          [
+            "VANTOM_BOSS",
+            "Overgrowth",
+            "Boss"
+          ],
+          [
+            "CEREMONIAL_BEAST_BOSS",
+            "Overgrowth",
+            "Boss"
+          ],
+          [
+            "CORPSE_SLUGS_WEAK",
+            "Underdocks",
+            "Weak"
+          ],
+          [
+            "TOADPOLES_WEAK",
+            "Underdocks",
+            "Weak"
+          ],
+          [
+            "HAUNTED_SHIP_NORMAL",
+            "Underdocks",
+            "Normal"
+          ],
+          [
+            "PUNCH_CONSTRUCT_NORMAL",
+            "Underdocks",
+            "Normal"
+          ],
+          [
+            "SKULKING_COLONY_ELITE",
+            "Underdocks",
+            "Elite"
+          ],
+          [
+            "TERROR_EEL_ELITE",
+            "Underdocks",
+            "Elite"
+          ],
+          [
+            "WATERFALL_GIANT_BOSS",
+            "Underdocks",
+            "Boss"
+          ],
+          [
+            "LAGAVULIN_MATRIARCH_BOSS",
+            "Underdocks",
+            "Boss"
+          ],
+          [
+            "SOUL_FYSH_BOSS",
+            "Underdocks",
+            "Boss"
+          ]
+        ],
+        "contract_files": {
+          "engine/OuterValue/ov_labels.py": "f4f5a61859997faf13f50e4a1aa8b3b22e7256a64f2a2fd2fd2b673906a68187",
+          "engine/OuterValue/ov_features.py": "ee5cc95cdbbcbcb7b67fab1dd68ff4a6a20a096ef63df013858666731eccd8ba",
+          "engine/BuildValue/bv_features.py": "9fbb5b374e6c9604d900c994ffff8cfda4e325b12c34286ac5dfb6e6a8f26ae7",
+          "engine/BuildValue/enemy_features.py": "197019d6c09e272290cab2f0d6372bd331fae9eeccb61b628a2e8091c9a5ef24"
+        }
+      }
+    }
+  },
+  "inventory-reuse-cache": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "relabel",
+        "reuse",
+        "inventory-full",
+        "latest",
+        "cuda",
+        "inventory-reuse-path"
+      ],
+      "start": 1796802443.2616584,
+      "stop": 1796802453.6517901,
+      "deadline": 1796803943.259128,
+      "pid": 38376,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 8.703125,
+      "peak_mb": 1828.1171875,
+      "log": "run_stage-1796802443261658400.log",
+      "process_identity": {
+        "pid": 38376,
+        "created": 134412760432638639
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2372058668354965,
+      "sample_n": 4
+    },
+    "result": {
+      "wall_s": 0.505555700045079,
+      "weights_setup_s": 0.2942645000293851,
+      "phases": {
+        "L1_columns_s": 0.07808519981335849,
+        "L0_fingerprint_verification_s": 0.15466900006867945,
+        "L2_reads_s": 0.16585009987466037,
+        "L3_write_s": 0.10129019990563393
+      },
+      "weights": {
+        "path": "checkpoints/rep20-outer-3/first/step-24576.pt",
+        "sha256": "a95761063a14fda4b95bd2b45f9d3ea1e1ea6c61f1679ce360aebe17d1d3ca73",
+        "bytes": 5418963
+      },
+      "worlds": 192,
+      "rows": 10420,
+      "neural_rows": 0,
+      "prediction_shard_hits": 6,
+      "static_shards_verified": 6,
+      "verification": [
+        {
+          "state": 0.0,
+          "bv": 0.0
+        },
+        {
+          "state": 0.0,
+          "bv": 0.0
+        },
+        {
+          "state": 0.0,
+          "bv": 0.0
+        },
+        {
+          "state": 0.0,
+          "bv": 0.0
+        },
+        {
+          "state": 0.0,
+          "bv": 0.0
+        },
+        {
+          "state": 0.0,
+          "bv": 0.0
+        }
+      ],
+      "confirmation": {
+        "rows": 2820,
+        "candidate_groups": 422,
+        "max_action_score_error": 1.1920928955078125e-07,
+        "error": {
+          "state": 0.0,
+          "bv": 1.52587890625e-05
+        }
+      },
+      "training": {
+        "decisions": 10420,
+        "shards": 6,
+        "boundary_decisions": 12,
+        "manifest": {
+          "path": "experiment-logs/rep21-perf-1/inventory-reuse-cache/labels-train.json",
+          "sha256": "8be580cc3cacc29767c29c3596b59e6f55333bc3d1baafe5fcaa1b5e6e9ce32a",
+          "bytes": 5341
+        }
+      }
+    }
+  },
+  "inventory-reuse-latest": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "relabel",
+        "reuse",
+        "inventory-full",
+        "latest",
+        "cuda"
+      ],
+      "start": 1796801240.3703463,
+      "stop": 1796801255.9563825,
+      "deadline": 1796801720.366106,
+      "pid": 18716,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 13.109375,
+      "peak_mb": 1896.7265625,
+      "log": "run_stage-1796801240370346200.log",
+      "process_identity": {
+        "pid": 18716,
+        "created": 134412748403741949
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2251998119417019,
+      "sample_n": 5
+    },
+    "result": {
+      "wall_s": 5.101306899916381,
+      "weights_setup_s": 0.311509000021033,
+      "phases": {
+        "L1_columns_s": 0.06976689992006868,
+        "L0_fingerprint_verification_s": 0.13578500016592443,
+        "L1_parse_states_s": 1.0212430000538006,
+        "prediction_s": 3.5104068998480216,
+        "L2_write_s": 0.23389199993107468,
+        "L3_write_s": 0.08183230005670339
+      },
+      "weights": {
+        "path": "checkpoints/rep20-outer-3/first/step-24576.pt",
+        "sha256": "a95761063a14fda4b95bd2b45f9d3ea1e1ea6c61f1679ce360aebe17d1d3ca73",
+        "bytes": 5418963
+      },
+      "worlds": 192,
+      "rows": 10420,
+      "neural_rows": 70190,
+      "verification": [
+        {
+          "state": 0.0,
+          "bv": 0.0
+        },
+        {
+          "state": 0.0,
+          "bv": 0.0
+        },
+        {
+          "state": 0.0,
+          "bv": 0.0
+        },
+        {
+          "state": 0.0,
+          "bv": 0.0
+        },
+        {
+          "state": 0.0,
+          "bv": 0.0
+        },
+        {
+          "state": 0.0,
+          "bv": 0.0
+        }
+      ],
+      "confirmation": {
+        "rows": 2820,
+        "candidate_groups": 422,
+        "max_action_score_error": 1.1920928955078125e-07,
+        "error": {
+          "state": 0.0,
+          "bv": 1.52587890625e-05
+        }
+      }
+    }
+  },
+  "inventory-reuse-path": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "relabel",
+        "reuse",
+        "inventory-full",
+        "checkpoints/rep20-outer-3/first/step-24576.pt",
+        "cuda"
+      ],
+      "start": 1796802427.1707985,
+      "stop": 1796802442.8763292,
+      "deadline": 1796803927.170798,
+      "pid": 7776,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 12.9375,
+      "peak_mb": 1946.36328125,
+      "log": "run_stage-1796802427170798600.log",
+      "process_identity": {
+        "pid": 7776,
+        "created": 134412760271761871
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.19011478391770686,
+      "sample_n": 6
+    },
+    "result": {
+      "wall_s": 5.145669299992733,
+      "weights_setup_s": 0.3039909000508487,
+      "phases": {
+        "L1_columns_s": 0.0711994000012055,
+        "L0_fingerprint_verification_s": 0.1558904998237267,
+        "L1_parse_states_s": 1.0671308999881148,
+        "prediction_s": 3.480819199932739,
+        "L2_write_s": 0.2300954998936504,
+        "L3_write_s": 0.0908342000329867
+      },
+      "weights": {
+        "path": "checkpoints/rep20-outer-3/first/step-24576.pt",
+        "sha256": "a95761063a14fda4b95bd2b45f9d3ea1e1ea6c61f1679ce360aebe17d1d3ca73",
+        "bytes": 5418963
+      },
+      "worlds": 192,
+      "rows": 10420,
+      "neural_rows": 70190,
+      "prediction_shard_hits": 0,
+      "static_shards_verified": 6,
+      "verification": [],
+      "confirmation": {
+        "rows": 2820,
+        "candidate_groups": 422,
+        "max_action_score_error": 1.1920928955078125e-07,
+        "error": {
+          "state": 0.0,
+          "bv": 1.52587890625e-05
+        }
+      },
+      "training": {
+        "decisions": 10420,
+        "shards": 6,
+        "boundary_decisions": 12,
+        "manifest": {
+          "path": "experiment-logs/rep21-perf-1/inventory-reuse-path/labels-train.json",
+          "sha256": "fbffa1a9aeefe2cf313677753e8a3b00a09f9a63ca2950b193fd4694fe354282",
+          "bytes": 5335
+        }
+      }
+    }
+  },
+  "memo-battle-bin": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "native-actor-battle"
+      ],
+      "start": 1796801576.0605412,
+      "stop": 1796801696.0258176,
+      "deadline": 1796802296.058554,
+      "pid": 25628,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 319.953125,
+      "peak_mb": 2002.234375,
+      "log": "run_stage-1796801576060541100.log",
+      "process_identity": {
+        "pid": 25628,
+        "created": 134412751760632563
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.3722940166446217,
+      "sample_n": 39
+    },
+    "artifact": {
+      "binary": {
+        "path": "experiment-logs/rep21-perf-1/memo-battle-bin/target/release/rep21_perf1_actor-battle.exe",
+        "sha256": "37bcf53a7b4431fa20ad9ba539edc60fe58014e69061fef2f68fe118758eb8ed",
+        "bytes": 15095523
+      },
+      "parent": {
+        "path": "engine-builds/rep20-outer-3/target-collector-1/release/rep20_bs_collector.exe",
+        "sha256": "5af131ebc49493de4e6524b647defa0c657354f49f93ed552aebaa793c90456e",
+        "bytes": 14987008
+      },
+      "source": [
+        {
+          "path": "experiment-logs/rep21-perf-1/memo-battle-bin/source/Cargo.toml",
+          "sha256": "0de3c143b2be397e73eecfe87b233fa89434076d941b46dfdcdc7ef62f7d8ac5",
+          "bytes": 1222
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/memo-battle-bin/source/src/bin/collect.rs",
+          "sha256": "2f4052bec82c2e9217fc6275339d10975676b3f9377475c3e763e1e0c63dcdd4",
+          "bytes": 84717
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/memo-battle-bin/source/src/lib.rs",
+          "sha256": "337ca8ebedf45e274dfffd47592989b8dfffedfb89a660cf62d9dc18069f1dd7",
+          "bytes": 691
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/memo-battle-bin/source/src/perf21_clock.rs",
+          "sha256": "dbe026876cfca2e1ed2524e0cbbf89fd456f5f74acb59be18e9b2284437cebf5",
+          "bytes": 2561
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/memo-battle-bin/source/src/entity_input/frame.rs",
+          "sha256": "f6875fe756131611df722388a20091558932465b6dc3a1f6e35b6ef30f08df2a",
+          "bytes": 11661
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/memo-battle-bin/source/src/bin/perf21_actor_memo.rs",
+          "sha256": "fce70fb503da0b0c3f448bb8a2a789289e7c17d072bed0ed2c8616f9255fb2b2",
+          "bytes": 2158
+        }
+      ]
+    }
+  },
+  "memo-counted-battle": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "memo-metered",
+        "memo-battle-bin",
+        "6"
+      ],
+      "start": 1796802349.4760005,
+      "stop": 1796802426.264095,
+      "deadline": 1796802889.473987,
+      "pid": 35612,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 131.171875,
+      "peak_mb": 1841.80859375,
+      "log": "run_stage-1796802349476000600.log",
+      "process_identity": {
+        "pid": 35612,
+        "created": 134412759494805899
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.26698159732135907,
+      "sample_n": 25
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 14.493863399955444,
+      "input_s": 55.924885599990375,
+      "execution_epoch": [
+        1796802411.2705107,
+        1796802425.7694213
+      ],
+      "verified": 96,
+      "exact": 96,
+      "attempts": 96,
+      "latency_s": {
+        "n": 96,
+        "mean": 0.38461839687321725,
+        "median": 0.22967580001568422,
+        "p95": 1.0912423999980092,
+        "max": 2.7247880999930203
+      },
+      "warm_s": {
+        "n": 90,
+        "mean": 0.368527222217785,
+        "median": 0.22360574995400384,
+        "p95": 1.0912423999980092,
+        "max": 2.7247880999930203
+      },
+      "work": {
+        "roots": 757,
+        "candidates": 14888,
+        "root_legal_actions": 4844,
+        "admitted": 4844,
+        "attempts": 22517,
+        "budget_frontiers": 36566,
+        "chance": 6794,
+        "duplicates": 656,
+        "frontier_pending": 678,
+        "invalid": 0,
+        "known_draws": 38,
+        "search_legal_actions": 4844,
+        "pending_visits": 971,
+        "root_tried": 4837,
+        "steps": 49049,
+        "terminal": 3002,
+        "uncertain_kept": 6228,
+        "unknown_draw": 2860,
+        "generation_ns": 6593792200,
+        "plan_ns": 0,
+        "reference_stop/C": 297,
+        "reference_stop/unknown_draw": 149,
+        "reference_stop/terminal": 108,
+        "reference_stop/mechanism_rng": 203
+      },
+      "search_profile": {
+        "actor_cache_hits": 8305,
+        "actor_cache_ns": 69677400,
+        "actor_calls": 26532,
+        "actor_encode_ns": 964549200,
+        "actor_forward_calls": 18227,
+        "actor_forward_ns": 2195815300,
+        "binding_ns": 71943800,
+        "copy_ns": 495148800,
+        "equivalence_ns": 68691900,
+        "frame_ns": 771169900,
+        "initial_copies": 757,
+        "open_plan_ns": 6572202200,
+        "owner_moves": 5874,
+        "physics_ns": 554483500,
+        "queue_rank_ns": 81784900,
+        "roots": 757,
+        "shared_copies": 16643,
+        "sibling_copies": 14073
+      },
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 11448629500,
+        "decode_ns": 366471500,
+        "request_bytes": 20029626,
+        "expand_cards_ns": 52157600,
+        "reply_ns": 29554800,
+        "reply_bytes": 15953,
+        "outside_ns": 845893900,
+        "episode_bytes": 6031266,
+        "episode_read_decode_ns": 775851500
+      },
+      "stages": {
+        "seconds": 36.923366099828854,
+        "live_s": 16.536980100092478,
+        "proof_s": 20.25468960031867,
+        "actions": 1674,
+        "B": 418,
+        "C": 592
+      },
+      "proof_median_s": 0.09500094997929409,
+      "worker_setup_s": [
+        0.5918622999452055,
+        0.594308799947612,
+        0.6053504999727011,
+        0.6065575999673456,
+        0.6611489999340847,
+        0.6249240000033751
+      ],
+      "verified_per_s": 6.623492808707933,
+      "execution_sampled": {
+        "covered_s": 12.481366395950317,
+        "cpu_s": 64.984375,
+        "mean_logical_cpu": 5.206511285582059,
+        "system_cpu": 0.5372261635612381
+      }
+    }
+  },
+  "memo-off-battle": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "search-off",
+        "memo-battle-bin",
+        "6"
+      ],
+      "start": 1796801893.7604866,
+      "stop": 1796801971.8090777,
+      "deadline": 1796802433.759485,
+      "pid": 19760,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 134.953125,
+      "peak_mb": 1844.43359375,
+      "log": "run_stage-1796801893760486700.log",
+      "process_identity": {
+        "pid": 19760,
+        "created": 134412754937666477
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2671690380150712,
+      "sample_n": 25
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 15.02335040003527,
+      "input_s": 57.05110159993637,
+      "execution_epoch": [
+        1796801956.3124757,
+        1796801971.3355129
+      ],
+      "verified": 96,
+      "exact": 96,
+      "attempts": 96,
+      "latency_s": {
+        "n": 96,
+        "mean": 0.3966605947886516,
+        "median": 0.25075180002022535,
+        "p95": 1.0836246999679133,
+        "max": 2.605864099925384
+      },
+      "warm_s": {
+        "n": 90,
+        "mean": 0.3786630722189633,
+        "median": 0.24209880002308637,
+        "p95": 1.0836246999679133,
+        "max": 2.605864099925384
+      },
+      "work": {
+        "roots": 757,
+        "candidates": 14888,
+        "root_legal_actions": 4844,
+        "admitted": 4844,
+        "attempts": 22517,
+        "budget_frontiers": 36566,
+        "chance": 6794,
+        "duplicates": 656,
+        "frontier_pending": 678,
+        "invalid": 0,
+        "known_draws": 38,
+        "search_legal_actions": 4844,
+        "pending_visits": 971,
+        "root_tried": 4837,
+        "steps": 49049,
+        "terminal": 3002,
+        "uncertain_kept": 6228,
+        "unknown_draw": 2860,
+        "generation_ns": 7400597700,
+        "plan_ns": 0,
+        "reference_stop/C": 297,
+        "reference_stop/unknown_draw": 149,
+        "reference_stop/terminal": 108,
+        "reference_stop/mechanism_rng": 203
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 12286357000,
+        "decode_ns": 436552500,
+        "request_bytes": 20029580,
+        "expand_cards_ns": 51149500,
+        "reply_ns": 30146300,
+        "reply_bytes": 15953,
+        "outside_ns": 751820900,
+        "episode_bytes": 5992938,
+        "episode_read_decode_ns": 790265800
+      },
+      "stages": {
+        "seconds": 38.079417099710554,
+        "live_s": 17.444921799120493,
+        "proof_s": 20.503498199861497,
+        "actions": 1674,
+        "B": 418,
+        "C": 592
+      },
+      "proof_median_s": 0.09319270000560209,
+      "worker_setup_s": [
+        0.5679311999119818,
+        0.5973369999555871,
+        0.5869038000237197,
+        0.5883853000123054,
+        0.609241500031203,
+        0.664495800039731
+      ],
+      "verified_per_s": 6.390052647628762,
+      "execution_sampled": {
+        "covered_s": 12.49166202545166,
+        "cpu_s": 62.953125,
+        "mean_logical_cpu": 5.039611612268529,
+        "system_cpu": 0.5551834255004284
+      }
+    }
+  },
+  "memo-off-run": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "run",
+        "search-off",
+        "memo-run-bin",
+        "8"
+      ],
+      "start": 1796802455.370531,
+      "stop": 1796802760.2931545,
+      "deadline": 1796803955.370531,
+      "pid": 40176,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 585.03125,
+      "peak_mb": 2696.81640625,
+      "log": "run_stage-1796802455370531100.log",
+      "process_identity": {
+        "pid": 40176,
+        "created": 134412760553867126
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2846295585164915,
+      "sample_n": 97
+    },
+    "result": {
+      "panel": "run",
+      "workers": 8,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 46.46982940007001,
+      "input_s": 252.2024618999567,
+      "execution_epoch": [
+        1796802713.3298695,
+        1796802759.8078973
+      ],
+      "verified": 128,
+      "exact": 128,
+      "attempts": 128,
+      "latency_s": {
+        "n": 128,
+        "mean": 1.7871975218795342,
+        "median": 1.6604311499977484,
+        "p95": 3.0394063000567257,
+        "max": 3.6674872000003234
+      },
+      "warm_s": {
+        "n": 120,
+        "mean": 1.7476662908379998,
+        "median": 1.6283506500185467,
+        "p95": 3.03102959995158,
+        "max": 3.3099347000243142
+      },
+      "work": {
+        "roots": 7550,
+        "candidates": 128300,
+        "root_legal_actions": 46052,
+        "admitted": 46052,
+        "attempts": 210860,
+        "budget_frontiers": 328547,
+        "chance": 75502,
+        "duplicates": 5543,
+        "frontier_pending": 7841,
+        "invalid": 0,
+        "known_draws": 716,
+        "search_legal_actions": 46052,
+        "pending_visits": 8451,
+        "root_tried": 45997,
+        "steps": 453033,
+        "terminal": 18160,
+        "uncertain_kept": 49239,
+        "unknown_draw": 24018,
+        "generation_ns": 75334782500,
+        "plan_ns": 0,
+        "reference_stop/mechanism_rng": 2730,
+        "reference_stop/C": 2628,
+        "reference_stop/unknown_draw": 1265,
+        "reference_stop/terminal": 927
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 124005711900,
+        "decode_ns": 5999072100,
+        "request_bytes": 229671081,
+        "outside_ns": 23158574000,
+        "reply_ns": 356037900,
+        "reply_bytes": 196365,
+        "expand_cards_ns": 490491800,
+        "episode_bytes": 135122002,
+        "episode_read_decode_ns": 3881431200
+      },
+      "stages": {
+        "seconds": 228.76128280058037,
+        "live_s": 186.67997229960747,
+        "actual_proof_s": 4.241733599337749,
+        "B_proof_s": 7.674262201064266,
+        "C_proof_s": 13.214860400068574,
+        "outside_proof_s": 16.57018289959524,
+        "steps": 23605,
+        "fights": 981,
+        "B": 2944,
+        "C": 12760
+      },
+      "proof_median_s": 0.290415900060907,
+      "worker_setup_s": [
+        0.5716875999933109,
+        0.6009051000000909,
+        0.5838603000156581,
+        0.6340685000177473,
+        0.626175899989903,
+        0.6704279000405222,
+        0.6657630000263453,
+        0.6497078000102192
+      ],
+      "verified_per_s": 2.7544753585819524,
+      "execution_sampled": {
+        "covered_s": 43.88449501991272,
+        "cpu_s": 325.140625,
+        "mean_logical_cpu": 7.409009146680769,
+        "system_cpu": 0.6525736931160389
+      }
+    }
+  },
+  "memo-on-battle": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "memo-on",
+        "memo-battle-bin",
+        "6"
+      ],
+      "start": 1796801972.1935663,
+      "stop": 1796802047.8628104,
+      "deadline": 1796802512.19124,
+      "pid": 38936,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 129.953125,
+      "peak_mb": 1836.2578125,
+      "log": "run_stage-1796801972193566200.log",
+      "process_identity": {
+        "pid": 38936,
+        "created": 134412755721963674
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2665675885241664,
+      "sample_n": 25
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 14.318313799914904,
+      "input_s": 55.10056629998144,
+      "execution_epoch": [
+        1796802033.0251467,
+        1796802047.342834
+      ],
+      "verified": 96,
+      "exact": 96,
+      "attempts": 96,
+      "latency_s": {
+        "n": 96,
+        "mean": 0.38837789479172596,
+        "median": 0.23030689998995513,
+        "p95": 1.16160160000436,
+        "max": 2.6092948999721557
+      },
+      "warm_s": {
+        "n": 90,
+        "mean": 0.3688823244443888,
+        "median": 0.22298035002313554,
+        "p95": 1.16160160000436,
+        "max": 2.6092948999721557
+      },
+      "work": {
+        "roots": 757,
+        "candidates": 14888,
+        "root_legal_actions": 4844,
+        "admitted": 4844,
+        "attempts": 22517,
+        "budget_frontiers": 36566,
+        "chance": 6794,
+        "duplicates": 656,
+        "frontier_pending": 678,
+        "invalid": 0,
+        "known_draws": 38,
+        "search_legal_actions": 4844,
+        "pending_visits": 971,
+        "root_tried": 4837,
+        "steps": 49049,
+        "terminal": 3002,
+        "uncertain_kept": 6228,
+        "unknown_draw": 2860,
+        "generation_ns": 6591177000,
+        "plan_ns": 0,
+        "reference_stop/C": 297,
+        "reference_stop/unknown_draw": 149,
+        "reference_stop/terminal": 108,
+        "reference_stop/mechanism_rng": 203
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 11459745100,
+        "decode_ns": 409941200,
+        "request_bytes": 20029543,
+        "expand_cards_ns": 50854700,
+        "reply_ns": 30405100,
+        "reply_bytes": 15953,
+        "outside_ns": 818548300,
+        "episode_bytes": 5992883,
+        "episode_read_decode_ns": 907348200
+      },
+      "stages": {
+        "seconds": 37.28427790000569,
+        "live_s": 16.689118699752726,
+        "proof_s": 20.465618699905463,
+        "actions": 1674,
+        "B": 418,
+        "C": 592
+      },
+      "proof_median_s": 0.09849955001845956,
+      "worker_setup_s": [
+        0.5656033999985084,
+        0.5864634000463411,
+        0.6055896000470966,
+        0.6111219000304118,
+        0.607809100067243,
+        0.606641500024125
+      ],
+      "verified_per_s": 6.704700102366142,
+      "execution_sampled": {
+        "covered_s": 9.346965074539185,
+        "cpu_s": 48.984375,
+        "mean_logical_cpu": 5.24067166287288,
+        "system_cpu": 0.5275574112734864
+      }
+    }
+  },
+  "memo-on-run": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "run",
+        "memo-on",
+        "memo-run-bin",
+        "8"
+      ],
+      "start": 1796802048.2029457,
+      "stop": 1796802346.9258347,
+      "deadline": 1796802888.201944,
+      "pid": 25120,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 570.78125,
+      "peak_mb": 2708.58984375,
+      "log": "run_stage-1796802048202945700.log",
+      "process_identity": {
+        "pid": 25120,
+        "created": 134412756482057239
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2919517414428109,
+      "sample_n": 95
+    },
+    "result": {
+      "panel": "run",
+      "workers": 8,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 45.89987770002335,
+      "input_s": 246.70970060001127,
+      "execution_epoch": [
+        1796802300.6042688,
+        1796802346.497173
+      ],
+      "verified": 128,
+      "exact": 128,
+      "attempts": 128,
+      "latency_s": {
+        "n": 128,
+        "mean": 1.7600211945227784,
+        "median": 1.6255053500062786,
+        "p95": 3.0049357999814674,
+        "max": 3.600124099990353
+      },
+      "warm_s": {
+        "n": 120,
+        "mean": 1.7061873274923225,
+        "median": 1.587648749933578,
+        "p95": 2.9177965000271797,
+        "max": 3.2845629999646917
+      },
+      "work": {
+        "roots": 7550,
+        "candidates": 128300,
+        "root_legal_actions": 46052,
+        "admitted": 46052,
+        "attempts": 210860,
+        "budget_frontiers": 328547,
+        "chance": 75502,
+        "duplicates": 5543,
+        "frontier_pending": 7841,
+        "invalid": 0,
+        "known_draws": 716,
+        "search_legal_actions": 46052,
+        "pending_visits": 8451,
+        "root_tried": 45997,
+        "steps": 453033,
+        "terminal": 18160,
+        "uncertain_kept": 49239,
+        "unknown_draw": 24018,
+        "generation_ns": 67876194700,
+        "plan_ns": 0,
+        "reference_stop/mechanism_rng": 2730,
+        "reference_stop/C": 2628,
+        "reference_stop/unknown_draw": 1265,
+        "reference_stop/terminal": 927
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 117122647000,
+        "decode_ns": 7029520700,
+        "request_bytes": 229671541,
+        "outside_ns": 23368778600,
+        "reply_ns": 358833300,
+        "reply_bytes": 196365,
+        "expand_cards_ns": 493812100,
+        "episode_bytes": 135121516,
+        "episode_read_decode_ns": 2853073100
+      },
+      "stages": {
+        "seconds": 225.28271289891563,
+        "live_s": 182.2969553990988,
+        "actual_proof_s": 4.847827900433913,
+        "B_proof_s": 7.866065500304103,
+        "C_proof_s": 12.989709799643606,
+        "outside_proof_s": 16.903705100296065,
+        "steps": 23605,
+        "fights": 981,
+        "B": 2944,
+        "C": 12760
+      },
+      "proof_median_s": 0.3001854000031017,
+      "worker_setup_s": [
+        0.5211221999488771,
+        0.5465965000912547,
+        0.5249186999863014,
+        0.4959056000225246,
+        0.5012160999467596,
+        0.6288636000826955,
+        0.6457687000511214,
+        0.662447499926202
+      ],
+      "verified_per_s": 2.788678454364049,
+      "execution_sampled": {
+        "covered_s": 40.783923387527466,
+        "cpu_s": 304.796875,
+        "mean_logical_cpu": 7.473456442722059,
+        "system_cpu": 0.6652223871307512
+      }
+    }
+  },
+  "memo-repeat-run": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "run",
+        "memo-on",
+        "memo-run-bin",
+        "8"
+      ],
+      "start": 1796802760.5864036,
+      "stop": 1796803063.401471,
+      "deadline": 1796804260.584379,
+      "pid": 25448,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 577.078125,
+      "peak_mb": 2687.0078125,
+      "log": "run_stage-1796802760586403700.log",
+      "process_identity": {
+        "pid": 25448,
+        "created": 134412763605883154
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.28092810120046474,
+      "sample_n": 97
+    },
+    "result": {
+      "panel": "run",
+      "workers": 8,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 45.756565700052306,
+      "input_s": 250.8907704000594,
+      "execution_epoch": [
+        1796803017.1883647,
+        1796803062.9450002
+      ],
+      "verified": 128,
+      "exact": 128,
+      "attempts": 128,
+      "latency_s": {
+        "n": 128,
+        "mean": 1.7367795335940173,
+        "median": 1.6199936499469914,
+        "p95": 2.935011800029315,
+        "max": 3.6317992999684066
+      },
+      "warm_s": {
+        "n": 120,
+        "mean": 1.701038420832871,
+        "median": 1.5887273999396712,
+        "p95": 2.8793683000840247,
+        "max": 3.314610500005074
+      },
+      "work": {
+        "roots": 7550,
+        "candidates": 128300,
+        "root_legal_actions": 46052,
+        "admitted": 46052,
+        "attempts": 210860,
+        "budget_frontiers": 328547,
+        "chance": 75502,
+        "duplicates": 5543,
+        "frontier_pending": 7841,
+        "invalid": 0,
+        "known_draws": 716,
+        "search_legal_actions": 46052,
+        "pending_visits": 8451,
+        "root_tried": 45997,
+        "steps": 453033,
+        "terminal": 18160,
+        "uncertain_kept": 49239,
+        "unknown_draw": 24018,
+        "generation_ns": 67690191800,
+        "plan_ns": 0,
+        "reference_stop/mechanism_rng": 2730,
+        "reference_stop/C": 2628,
+        "reference_stop/unknown_draw": 1265,
+        "reference_stop/terminal": 927
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 117028574700,
+        "decode_ns": 6130059800,
+        "request_bytes": 229671468,
+        "outside_ns": 23430443200,
+        "reply_ns": 356650200,
+        "reply_bytes": 196365,
+        "expand_cards_ns": 503857900,
+        "episode_bytes": 135121496,
+        "episode_read_decode_ns": 3227535400
+      },
+      "stages": {
+        "seconds": 222.3077803000342,
+        "live_s": 180.8879618998617,
+        "actual_proof_s": 4.121245600166731,
+        "B_proof_s": 7.920005300315097,
+        "C_proof_s": 12.577617000206374,
+        "outside_proof_s": 16.351932600489818,
+        "steps": 23605,
+        "fights": 981,
+        "B": 2944,
+        "C": 12760
+      },
+      "proof_median_s": 0.28076390002388507,
+      "worker_setup_s": [
+        0.542797299916856,
+        0.5884732999838889,
+        0.5597667000256479,
+        0.6510463999584317,
+        0.6264644999755546,
+        0.7225750000216067,
+        0.7162069999612868,
+        0.666296900017187
+      ],
+      "verified_per_s": 2.797412743759606,
+      "execution_sampled": {
+        "covered_s": 40.782285928726196,
+        "cpu_s": 307.484375,
+        "mean_logical_cpu": 7.539655220341986,
+        "system_cpu": 0.6716525068804595
+      }
+    }
+  },
+  "memo-run-bin": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "native-actor-run"
+      ],
+      "start": 1796801696.4554882,
+      "stop": 1796801815.3794699,
+      "deadline": 1796802416.454028,
+      "pid": 24332,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 322.59375,
+      "peak_mb": 1909.35546875,
+      "log": "run_stage-1796801696455488300.log",
+      "process_identity": {
+        "pid": 24332,
+        "created": 134412752964594740
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.3791627342591344,
+      "sample_n": 38
+    },
+    "artifact": {
+      "binary": {
+        "path": "experiment-logs/rep21-perf-1/memo-run-bin/target/release/rep21_perf1_actor-run.exe",
+        "sha256": "bc02f5fd9c974a0f620559ac9a691ee5ffec9a806ae8d5883dd08ed7f66511cd",
+        "bytes": 15067707
+      },
+      "parent": {
+        "path": "engine-builds/rep20-outer-4/target/release/rep20_ov_deploy.exe",
+        "sha256": "670e73aae85ee6afd5324aca7b34687bee00eceac03e2e1bac839471469c1ef6",
+        "bytes": 14969819
+      },
+      "source": [
+        {
+          "path": "experiment-logs/rep21-perf-1/memo-run-bin/source/Cargo.toml",
+          "sha256": "44c363cd9f9a56cf515492cb7c6a3cc46d8a0baa54f07db1ad6e03a656821727",
+          "bytes": 1219
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/memo-run-bin/source/src/bin/collect.rs",
+          "sha256": "cc6dbe8487c9e158be8f813d8f08b66830c0b88a35d56aabf27e318e0d628c6f",
+          "bytes": 85404
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/memo-run-bin/source/src/lib.rs",
+          "sha256": "4500b84c74ea2dd806346e2765f0ee4fb6d56b02a4219bfcf2a151d3fd2f700b",
+          "bytes": 669
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/memo-run-bin/source/src/perf21_clock.rs",
+          "sha256": "dbe026876cfca2e1ed2524e0cbbf89fd456f5f74acb59be18e9b2284437cebf5",
+          "bytes": 2561
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/memo-run-bin/source/src/entity_input/frame.rs",
+          "sha256": "f6875fe756131611df722388a20091558932465b6dc3a1f6e35b6ef30f08df2a",
+          "bytes": 11661
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/memo-run-bin/source/src/bin/perf21_actor_memo.rs",
+          "sha256": "fce70fb503da0b0c3f448bb8a2a789289e7c17d072bed0ed2c8616f9255fb2b2",
+          "bytes": 2158
+        }
+      ]
+    }
+  },
+  "memo-shadow-full": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "memo-shadow",
+        "memo-battle-bin",
+        "6"
+      ],
+      "start": 1796801815.826236,
+      "stop": 1796801893.3824465,
+      "deadline": 1796802355.822938,
+      "pid": 24540,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 133.078125,
+      "peak_mb": 1827.40234375,
+      "log": "run_stage-1796801815826236000.log",
+      "process_identity": {
+        "pid": 24540,
+        "created": 134412754158299217
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2778446524029563,
+      "sample_n": 25
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 6,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 16.120343699934892,
+      "input_s": 55.53838809998706,
+      "execution_epoch": [
+        1796801876.7690039,
+        1796801892.8899655
+      ],
+      "verified": 96,
+      "exact": 96,
+      "attempts": 96,
+      "latency_s": {
+        "n": 96,
+        "mean": 0.4537794354243185,
+        "median": 0.24166305002290756,
+        "p95": 1.8331407000077888,
+        "max": 2.6865279000485316
+      },
+      "warm_s": {
+        "n": 90,
+        "mean": 0.38452245889800707,
+        "median": 0.23311665002256632,
+        "p95": 1.1761807000730187,
+        "max": 2.6865279000485316
+      },
+      "work": {
+        "roots": 757,
+        "candidates": 14888,
+        "root_legal_actions": 4844,
+        "admitted": 4844,
+        "attempts": 22517,
+        "budget_frontiers": 36566,
+        "chance": 6794,
+        "duplicates": 656,
+        "frontier_pending": 678,
+        "invalid": 0,
+        "known_draws": 38,
+        "search_legal_actions": 4844,
+        "pending_visits": 971,
+        "root_tried": 4837,
+        "steps": 49049,
+        "terminal": 3002,
+        "uncertain_kept": 6228,
+        "unknown_draw": 2860,
+        "generation_ns": 7770639500,
+        "plan_ns": 0,
+        "reference_stop/C": 297,
+        "reference_stop/unknown_draw": 149,
+        "reference_stop/terminal": 108,
+        "reference_stop/mechanism_rng": 203
+      },
+      "search_profile": {
+        "actor_cache_bitwise_checks": 20254,
+        "actor_cache_hits": 8305,
+        "actor_cache_ns": 73646300,
+        "actor_calls": 26532,
+        "actor_encode_ns": 1045612000,
+        "actor_forward_calls": 26532,
+        "actor_forward_ns": 3031510800,
+        "binding_ns": 74568100,
+        "copy_ns": 525714200,
+        "equivalence_ns": 79630300,
+        "frame_ns": 813096500,
+        "initial_copies": 757,
+        "open_plan_ns": 7749201200,
+        "owner_moves": 5874,
+        "physics_ns": 606576600,
+        "queue_rank_ns": 90095800,
+        "roots": 757,
+        "shared_copies": 16643,
+        "sibling_copies": 14073
+      },
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 12835423100,
+        "decode_ns": 418978500,
+        "request_bytes": 20029591,
+        "expand_cards_ns": 51320300,
+        "reply_ns": 30149300,
+        "reply_bytes": 15953,
+        "outside_ns": 800561800,
+        "episode_bytes": 6034571,
+        "episode_read_decode_ns": 804675100
+      },
+      "stages": {
+        "seconds": 43.56282580073457,
+        "live_s": 22.81415480026044,
+        "proof_s": 20.59408079960849,
+        "actions": 1674,
+        "B": 418,
+        "C": 592
+      },
+      "proof_median_s": 0.09741409996058792,
+      "worker_setup_s": [
+        0.5636461999965832,
+        0.5754131999565288,
+        0.6343998999800533,
+        0.5800570999272168,
+        0.626028300030157,
+        0.6776586000341922
+      ],
+      "verified_per_s": 5.95520801460255,
+      "execution_sampled": {
+        "covered_s": 12.51583743095398,
+        "cpu_s": 60.71875,
+        "mean_logical_cpu": 4.851353362087567,
+        "system_cpu": 0.5572465464762351
+      }
+    }
+  },
+  "proof-pilot-v1": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "build",
+        "cache-meters",
+        "proof-v1",
+        "2",
+        "12"
+      ],
+      "start": 1796798286.3333132,
+      "stop": 1796798766.3338647,
+      "deadline": 1796798766.330278,
+      "pid": 22480,
+      "exit": 124,
+      "forced": true,
+      "active_after": 0,
+      "cpu": 15.203125,
+      "peak_mb": 267.19921875,
+      "log": "run_stage-1796798286331295100.log",
+      "process_identity": {
+        "pid": 22480,
+        "created": 134412718863350667
+      },
+      "active_before_drain": 0,
+      "deadline_fired": true,
+      "estimated_total_system_cpu": 0.34287807983362706,
+      "sample_n": 153
+    }
+  },
+  "proof-pilot-v2": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "build",
+        "cache-meters",
+        "proof-v1",
+        "2",
+        "12"
+      ],
+      "start": 1796798360.8759906,
+      "stop": 1796798385.330261,
+      "deadline": 1796798840.87599,
+      "pid": 12480,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 31.234375,
+      "peak_mb": 547.33203125,
+      "log": "run_stage-1796798360875990600.log",
+      "process_identity": {
+        "pid": 12480,
+        "created": 134412719608894027
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.4878349245457345,
+      "sample_n": 8
+    },
+    "result": {
+      "panel": "build",
+      "workers": 2,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 11.216244800016284,
+      "input_s": 12.50169909989927,
+      "execution_epoch": [
+        1796798374.081409,
+        1796798385.2975662
+      ],
+      "verified": 12,
+      "exact": 12,
+      "attempts": 12,
+      "latency_s": {
+        "n": 12,
+        "mean": 0.3905046583289125,
+        "median": 0.37192314997082576,
+        "p95": 0.9931778999743983,
+        "max": 0.9931778999743983
+      },
+      "warm_s": {
+        "n": 10,
+        "mean": 0.31620890999911355,
+        "median": 0.3157865999964997,
+        "p95": 0.4847143000224605,
+        "max": 0.4847143000224605
+      },
+      "work": {
+        "roots": 107,
+        "candidates": 2086,
+        "root_legal_actions": 733,
+        "admitted": 733,
+        "attempts": 3065,
+        "budget_frontiers": 5887,
+        "chance": 812,
+        "duplicates": 147,
+        "frontier_pending": 2,
+        "invalid": 0,
+        "known_draws": 0,
+        "search_legal_actions": 733,
+        "pending_visits": 22,
+        "root_tried": 733,
+        "steps": 6571,
+        "terminal": 384,
+        "uncertain_kept": 798,
+        "unknown_draw": 340,
+        "generation_ns": 1201984400,
+        "plan_ns": 0,
+        "reference_stop/C": 43,
+        "reference_stop/unknown_draw": 21,
+        "reference_stop/terminal": 15,
+        "reference_stop/mechanism_rng": 28
+      },
+      "search_profile": {},
+      "proof_cache": {
+        "entrance_rebuilds": 12,
+        "prefix_steps_reused": 648,
+        "snapshot_copies": 139,
+        "snapshot_copy_ns": 5302500,
+        "total_prepare_ns": 97705000,
+        "entrance_hits": 92
+      },
+      "proof_native": {
+        "battle_prefix_ns": 11278600,
+        "battle_prefix_steps": 78,
+        "entrance_initialize_ns": 9310500,
+        "evidence_projection_ns": 1170300,
+        "paired_executed_actions": 589,
+        "paired_proofs": 104,
+        "paired_verify_ns": 66321500,
+        "serialize_write_proofs_ns": 32487000,
+        "source_prefix_ns": 42028100,
+        "source_prefix_steps": 1074,
+        "condition_builds": 92,
+        "condition_total_ns": 16301000
+      },
+      "proof_rpc_s": 1.8387308000819758,
+      "host": {
+        "pipe_read_and_native_ns": 2004546000,
+        "decode_ns": 40758900,
+        "request_bytes": 2763701,
+        "expand_cards_ns": 7661400,
+        "reply_ns": 4442700,
+        "reply_bytes": 1961,
+        "outside_ns": 32013800,
+        "episode_bytes": 790412,
+        "episode_read_decode_ns": 122063000
+      },
+      "stages": {
+        "seconds": 4.68605589994695,
+        "live_s": 2.7630899000214413,
+        "proof_s": 1.8719930996885523,
+        "actions": 217,
+        "B": 74,
+        "C": 18
+      },
+      "proof_median_s": 0.14771474996814504,
+      "worker_setup_s": [
+        6.723909799940884,
+        6.720292699988931
+      ],
+      "verified_per_s": 1.069876791560628,
+      "execution_sampled": {
+        "covered_s": 6.298762559890747,
+        "cpu_s": 10.65625,
+        "mean_logical_cpu": 1.6918005558515345,
+        "system_cpu": 0.7850496277915633
+      }
+    }
+  },
+  "proof-v1": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "native-build"
+      ],
+      "start": 1796798003.518683,
+      "stop": 1796798153.5133963,
+      "deadline": 1796799083.516289,
+      "pid": 31296,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 311.484375,
+      "peak_mb": 1892.62890625,
+      "log": "run_stage-1796798003518682800.log",
+      "process_identity": {
+        "pid": 31296,
+        "created": 134412716035212241
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.348725291333572,
+      "sample_n": 48
+    },
+    "artifact": {
+      "binary": {
+        "path": "experiment-logs/rep21-perf-1/proof-v1/target/release/rep21_perf1_build.exe",
+        "sha256": "4bf98e21d5c2c2dc9ee29111945469fc480771937ecc7d5312fc642729cf042d",
+        "bytes": 14813225
+      },
+      "parent": {
+        "path": "engine-builds/rep20-outer-3/target-proof-1/release/rep20_bs_proof.exe",
+        "sha256": "8b023805584f56dfc529e40891abf60b4438c3f3286d3a1b5973345858fd3825",
+        "bytes": 14727407
+      },
+      "source": [
+        {
+          "path": "experiment-logs/rep21-perf-1/proof-v1/source/Cargo.toml",
+          "sha256": "178ec638cfdebbbf71acf075d0f91e793660acd622cf10525a0db53a0f53b86e",
+          "bytes": 1215
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/proof-v1/source/src/bin/collect.rs",
+          "sha256": "09656165bc30a768ffaf39c16781723fef868cb83dc98792f8fbc3c70f94e4de",
+          "bytes": 61389
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/proof-v1/source/src/lib.rs",
+          "sha256": "337ca8ebedf45e274dfffd47592989b8dfffedfb89a660cf62d9dc18069f1dd7",
+          "bytes": 691
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/proof-v1/source/src/perf21_clock.rs",
+          "sha256": "12c436680f25f755e9a92ad5f8ed9b26a9bc9e8cb3c6a11ecc6d0e441d82c823",
+          "bytes": 838
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/proof-v1/source/src/outer_build.rs",
+          "sha256": "351f9651bb86223820f5bdc9fba18664307590bb348952f823c211158d1ea6a7",
+          "bytes": 7735
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/proof-v1/source/src/bin/perf21_proof.rs",
+          "sha256": "3a34978dfe725ff177b6b840c2c278b6ce988f54839eb0763a67865c53eae735",
+          "bytes": 3692
+        }
+      ]
+    }
+  },
+  "run-original": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "run",
+        "original",
+        "none",
+        "8",
+        "0"
+      ],
+      "start": 1796800315.8526921,
+      "stop": 1796800695.6098933,
+      "deadline": 1796801215.850171,
+      "pid": 2968,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 652.734375,
+      "peak_mb": 2700.9296875,
+      "log": "run_stage-1796800315852692300.log",
+      "process_identity": {
+        "pid": 2968,
+        "created": 134412739158553020
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.28588699512812465,
+      "sample_n": 121
+    },
+    "result": {
+      "panel": "run",
+      "workers": 8,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 47.035755400080234,
+      "input_s": 326.43800830002874,
+      "execution_epoch": [
+        1796800648.0465043,
+        1796800695.0820317
+      ],
+      "verified": 128,
+      "exact": 128,
+      "attempts": 128,
+      "latency_s": {
+        "n": 128,
+        "mean": 1.817364245313911,
+        "median": 1.701242299983278,
+        "p95": 3.1415816000662744,
+        "max": 3.669316599960439
+      },
+      "warm_s": {
+        "n": 120,
+        "mean": 1.7604764925005536,
+        "median": 1.6484231499489397,
+        "p95": 3.060555800097063,
+        "max": 3.4852710000704974
+      },
+      "work": {
+        "roots": 7550,
+        "candidates": 128300,
+        "root_legal_actions": 46052,
+        "admitted": 46052,
+        "attempts": 210860,
+        "budget_frontiers": 328547,
+        "chance": 75502,
+        "duplicates": 5543,
+        "frontier_pending": 7841,
+        "invalid": 0,
+        "known_draws": 716,
+        "search_legal_actions": 46052,
+        "pending_visits": 8451,
+        "root_tried": 45997,
+        "steps": 453033,
+        "terminal": 18160,
+        "uncertain_kept": 49239,
+        "unknown_draw": 24018,
+        "generation_ns": 74394388200,
+        "plan_ns": 0,
+        "reference_stop/mechanism_rng": 2730,
+        "reference_stop/C": 2628,
+        "reference_stop/unknown_draw": 1265,
+        "reference_stop/terminal": 927
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 123077497400,
+        "decode_ns": 6965832100,
+        "request_bytes": 229670275,
+        "outside_ns": 23257779400,
+        "reply_ns": 357874500,
+        "reply_bytes": 196365,
+        "expand_cards_ns": 537444000,
+        "episode_bytes": 135121952,
+        "episode_read_decode_ns": 2693719900
+      },
+      "stages": {
+        "seconds": 232.6226234001806,
+        "live_s": 186.6394986998057,
+        "actual_proof_s": 5.796055700164288,
+        "B_proof_s": 8.326380200567655,
+        "C_proof_s": 13.100167401018552,
+        "outside_proof_s": 18.372957799234428,
+        "steps": 23605,
+        "fights": 981,
+        "B": 2944,
+        "C": 12760
+      },
+      "proof_median_s": 0.3021569999982603,
+      "worker_setup_s": [
+        0.5952547000488266,
+        0.6188138000434265,
+        0.604156699962914,
+        0.7023616000078619,
+        0.6688179000047967,
+        0.716658900026232,
+        0.7733901999890804,
+        0.706257599988021
+      ],
+      "verified_per_s": 2.7213339917951367,
+      "execution_sampled": {
+        "covered_s": 43.86682319641113,
+        "cpu_s": 320.84375,
+        "mean_logical_cpu": 7.314041150494097,
+        "system_cpu": 0.6566955051931589
+      }
+    }
+  },
+  "run-profile-off": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "run",
+        "search-off",
+        "run-v1",
+        "8",
+        "0"
+      ],
+      "start": 1796800696.0683541,
+      "stop": 1796801003.2225583,
+      "deadline": 1796801596.067526,
+      "pid": 40152,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 589.578125,
+      "peak_mb": 2671.80078125,
+      "log": "run_stage-1796800696068354000.log",
+      "process_identity": {
+        "pid": 40152,
+        "created": 134412742960735282
+      },
+      "active_before_drain": 0,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.2837207963172088,
+      "sample_n": 98
+    },
+    "result": {
+      "panel": "run",
+      "workers": 8,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 47.22323929995764,
+      "input_s": 254.0472202000674,
+      "execution_epoch": [
+        1796800955.4847794,
+        1796801002.708047
+      ],
+      "verified": 128,
+      "exact": 128,
+      "attempts": 128,
+      "latency_s": {
+        "n": 128,
+        "mean": 1.8249124578151168,
+        "median": 1.6742956499801949,
+        "p95": 3.092529400018975,
+        "max": 3.680490800063126
+      },
+      "warm_s": {
+        "n": 120,
+        "mean": 1.7694209933348855,
+        "median": 1.649541999970097,
+        "p95": 3.0549076000461355,
+        "max": 3.4862898000283167
+      },
+      "work": {
+        "roots": 7550,
+        "candidates": 128300,
+        "root_legal_actions": 46052,
+        "admitted": 46052,
+        "attempts": 210860,
+        "budget_frontiers": 328547,
+        "chance": 75502,
+        "duplicates": 5543,
+        "frontier_pending": 7841,
+        "invalid": 0,
+        "known_draws": 716,
+        "search_legal_actions": 46052,
+        "pending_visits": 8451,
+        "root_tried": 45997,
+        "steps": 453033,
+        "terminal": 18160,
+        "uncertain_kept": 49239,
+        "unknown_draw": 24018,
+        "generation_ns": 76061765800,
+        "plan_ns": 0,
+        "reference_stop/mechanism_rng": 2730,
+        "reference_stop/C": 2628,
+        "reference_stop/unknown_draw": 1265,
+        "reference_stop/terminal": 927
+      },
+      "search_profile": {},
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 125518867600,
+        "decode_ns": 6257007500,
+        "request_bytes": 229670464,
+        "outside_ns": 23564815400,
+        "reply_ns": 358705900,
+        "reply_bytes": 196365,
+        "expand_cards_ns": 552711600,
+        "episode_bytes": 135122053,
+        "episode_read_decode_ns": 3116975900
+      },
+      "stages": {
+        "seconds": 233.58879460033495,
+        "live_s": 191.05584229971282,
+        "actual_proof_s": 4.301509500364773,
+        "B_proof_s": 8.095305999042466,
+        "C_proof_s": 13.42739410023205,
+        "outside_proof_s": 16.315651300363243,
+        "steps": 23605,
+        "fights": 981,
+        "B": 2944,
+        "C": 12760
+      },
+      "proof_median_s": 0.2940312999417074,
+      "worker_setup_s": [
+        0.5582889000652358,
+        0.5197226000018418,
+        0.5709829000988975,
+        0.4997195000760257,
+        0.524278900003992,
+        0.6533911000005901,
+        0.6428644000552595,
+        0.7090802000602707
+      ],
+      "verified_per_s": 2.7105298555856336,
+      "execution_sampled": {
+        "covered_s": 43.866732120513916,
+        "cpu_s": 323.796875,
+        "mean_logical_cpu": 7.381376714145047,
+        "system_cpu": 0.7026672009974174
+      }
+    }
+  },
+  "run-v1": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "native-run"
+      ],
+      "start": 1796798370.3330112,
+      "stop": 1796798491.1041083,
+      "deadline": 1796799450.333011,
+      "pid": 37980,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 321.125,
+      "peak_mb": 1901.05859375,
+      "log": "run_stage-1796798370333011200.log",
+      "process_identity": {
+        "pid": 37980,
+        "created": 134412719703391130
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.3913575984743868,
+      "sample_n": 39
+    },
+    "artifact": {
+      "binary": {
+        "path": "experiment-logs/rep21-perf-1/run-v1/target/release/rep21_perf1_run.exe",
+        "sha256": "4bc7b323af27085422ebb93984906f4e36f0aa27f702d44c8710bca45407ee31",
+        "bytes": 14985352
+      },
+      "parent": {
+        "path": "engine-builds/rep20-outer-4/target/release/rep20_ov_deploy.exe",
+        "sha256": "670e73aae85ee6afd5324aca7b34687bee00eceac03e2e1bac839471469c1ef6",
+        "bytes": 14969819
+      },
+      "source": [
+        {
+          "path": "experiment-logs/rep21-perf-1/run-v1/source/Cargo.toml",
+          "sha256": "74d87ef14b3757e47f8fb16e13b4bc393d3b3a4b247a621f65c9fa77bb9cd4f1",
+          "bytes": 1213
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/run-v1/source/src/bin/collect.rs",
+          "sha256": "63cd897b50477b5814c9cc8afd798653e1e99c30c57106abd32189778f58373f",
+          "bytes": 84913
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/run-v1/source/src/lib.rs",
+          "sha256": "4500b84c74ea2dd806346e2765f0ee4fb6d56b02a4219bfcf2a151d3fd2f700b",
+          "bytes": 669
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/run-v1/source/src/perf21_clock.rs",
+          "sha256": "12c436680f25f755e9a92ad5f8ed9b26a9bc9e8cb3c6a11ecc6d0e441d82c823",
+          "bytes": 838
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/run-v1/source/src/entity_input/frame.rs",
+          "sha256": "f6875fe756131611df722388a20091558932465b6dc3a1f6e35b6ef30f08df2a",
+          "bytes": 11661
+        }
+      ]
+    }
+  },
+  "search-pilot-v1": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "trial",
+        "battle",
+        "search-on",
+        "search-v1",
+        "2",
+        "12"
+      ],
+      "start": 1796798527.7944856,
+      "stop": 1796798547.9018502,
+      "deadline": 1796799007.792484,
+      "pid": 31880,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 25.84375,
+      "peak_mb": 543.84375,
+      "log": "run_stage-1796798527794485600.log",
+      "process_identity": {
+        "pid": 31880,
+        "created": 134412721277983050
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.6454031843862352,
+      "sample_n": 7
+    },
+    "result": {
+      "panel": "battle",
+      "workers": 2,
+      "profile": false,
+      "official_only": true,
+      "manifest": "f6c53397bacd7745e4e19c284422de667a0d3429084b6c1d136d2d9e35a8b7d0",
+      "wall_s": 11.750710000051185,
+      "input_s": 7.536030599963851,
+      "execution_epoch": [
+        1796798536.1272612,
+        1796798547.8782015
+      ],
+      "verified": 12,
+      "exact": 12,
+      "attempts": 12,
+      "latency_s": {
+        "n": 12,
+        "mean": 0.49739290834016475,
+        "median": 0.28650225000455976,
+        "p95": 2.0415313000557944,
+        "max": 2.0415313000557944
+      },
+      "warm_s": {
+        "n": 10,
+        "mean": 0.2982849500025623,
+        "median": 0.27925244998186827,
+        "p95": 0.750841400003992,
+        "max": 0.750841400003992
+      },
+      "work": {
+        "roots": 97,
+        "candidates": 2036,
+        "root_legal_actions": 651,
+        "admitted": 651,
+        "attempts": 2803,
+        "budget_frontiers": 5622,
+        "chance": 607,
+        "duplicates": 141,
+        "frontier_pending": 0,
+        "invalid": 0,
+        "known_draws": 0,
+        "search_legal_actions": 651,
+        "pending_visits": 16,
+        "root_tried": 651,
+        "steps": 6230,
+        "terminal": 393,
+        "uncertain_kept": 842,
+        "unknown_draw": 218,
+        "generation_ns": 1046422600,
+        "plan_ns": 0,
+        "reference_stop/C": 42,
+        "reference_stop/unknown_draw": 16,
+        "reference_stop/terminal": 13,
+        "reference_stop/mechanism_rng": 26
+      },
+      "search_profile": {
+        "actor_calls": 3427,
+        "actor_encode_ns": 139441700,
+        "actor_forward_ns": 408703000,
+        "binding_ns": 10525200,
+        "copy_ns": 68533000,
+        "equivalence_ns": 13546200,
+        "frame_ns": 105844200,
+        "initial_copies": 97,
+        "open_plan_ns": 1044161000,
+        "owner_moves": 686,
+        "physics_ns": 86992600,
+        "queue_rank_ns": 13445600,
+        "roots": 97,
+        "shared_copies": 2117,
+        "sibling_copies": 1768
+      },
+      "proof_cache": {},
+      "proof_native": {},
+      "proof_rpc_s": 0,
+      "host": {
+        "pipe_read_and_native_ns": 1811877100,
+        "decode_ns": 70768200,
+        "request_bytes": 2544770,
+        "expand_cards_ns": 6477200,
+        "reply_ns": 3900800,
+        "reply_bytes": 1653,
+        "outside_ns": 28171200,
+        "episode_bytes": 726640,
+        "episode_read_decode_ns": 103457800
+      },
+      "stages": {
+        "seconds": 5.968714900081977,
+        "live_s": 3.9352702000178397,
+        "proof_s": 1.9936883999034762,
+        "actions": 224,
+        "B": 60,
+        "C": 18
+      },
+      "proof_median_s": 0.12428014999022707,
+      "worker_setup_s": [
+        6.450722299981862,
+        6.433318099938333
+      ],
+      "verified_per_s": 1.0212148882874081,
+      "execution_sampled": {
+        "covered_s": 9.448943853378296,
+        "cpu_s": 14.28125,
+        "mean_logical_cpu": 1.511412304021047,
+        "system_cpu": 0.7018396031417942
+      }
+    }
+  },
+  "search-v1": {
+    "job": {
+      "module": "run_stage",
+      "args": [
+        "native-search"
+      ],
+      "start": 1796798153.9666026,
+      "stop": 1796798369.8912628,
+      "deadline": 1796799233.963637,
+      "pid": 5888,
+      "exit": 0,
+      "forced": false,
+      "active_after": 0,
+      "cpu": 637.609375,
+      "peak_mb": 1653.91796875,
+      "log": "run_stage-1796798153966602400.log",
+      "process_identity": {
+        "pid": 5888,
+        "created": 134412717539694817
+      },
+      "active_before_drain": 1,
+      "deadline_fired": false,
+      "estimated_total_system_cpu": 0.38808663441528113,
+      "sample_n": 69
+    },
+    "artifact": {
+      "binary": {
+        "path": "experiment-logs/rep21-perf-1/search-v1/target/release/rep21_perf1_search.exe",
+        "sha256": "503ab60555da58216fb5f758553b9ba8770d06d76cf8845eb0743229d00cb06d",
+        "bytes": 14997208
+      },
+      "parent": {
+        "path": "engine-builds/rep20-outer-3/target-collector-1/release/rep20_bs_collector.exe",
+        "sha256": "5af131ebc49493de4e6524b647defa0c657354f49f93ed552aebaa793c90456e",
+        "bytes": 14987008
+      },
+      "source": [
+        {
+          "path": "experiment-logs/rep21-perf-1/search-v1/source/Cargo.toml",
+          "sha256": "acdb814d5df440e5a924deb1f81b28d82031e034774e1cbd6d72c60915f12777",
+          "bytes": 1216
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/search-v1/source/src/bin/collect.rs",
+          "sha256": "fec8a84f603300a4ce1e8aae8251f15036ad3288f5de19d1b5efc9f9be285f38",
+          "bytes": 84226
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/search-v1/source/src/lib.rs",
+          "sha256": "337ca8ebedf45e274dfffd47592989b8dfffedfb89a660cf62d9dc18069f1dd7",
+          "bytes": 691
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/search-v1/source/src/perf21_clock.rs",
+          "sha256": "12c436680f25f755e9a92ad5f8ed9b26a9bc9e8cb3c6a11ecc6d0e441d82c823",
+          "bytes": 838
+        },
+        {
+          "path": "experiment-logs/rep21-perf-1/search-v1/source/src/entity_input/frame.rs",
+          "sha256": "f6875fe756131611df722388a20091558932465b6dc3a1f6e35b6ef30f08df2a",
+          "bytes": 11661
+        }
+      ]
+    }
+  }
+}

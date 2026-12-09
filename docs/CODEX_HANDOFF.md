@@ -14,6 +14,8 @@ OUTER-4 完成首次 OV64 局外接管、BV64-PROGRESS 历史重标注与 Direct
 
 REP-21-PERF-0 冻结 BATTLE、RUN、BUILD、RELABEL、LEARN 五个回归面板。BATTLE 调查确认 O96 原生分支生成是当前最大的具名实跑开销，BUILD 的独立复验约占服务工时一半。后续用相同名单和证明合同对比，先区分执行窗口、老证据预读和 Windows Job 总工时。 [性能结果](m1-rep-21-perf-0-results.md) · [优先验证方向](m1-rep-21-performance-roadmap.md) · [统一入口与收据](../experiments/m1-rep-21-perf-0/README.md)
 
+REP-21-PERF-1 已验收 BUILD 独立证明入口缓存和 RELABEL 版本化公开库存。512 条固定 BUILD 的完整证明服务减少 24.4%，6 工作者吞吐增加 8.3%。六个公开库存分片在更换封存 BV64 权重后重算全部预测及标签，耗时从 60.71 降至 5.57 秒。O96 排他剖析中 Actor 前向和编码合计 53.5%。其根内精确前向缓存为可选研究路径，在 128 局吞吐对照中提高 1.2–1.6%。保留正式 B2-NBC、NoSL 和原局外身份。第一幕专项性能研究至此关闭。 [结果及复用条件](m1-rep-21-perf-1-results.md) · [可执行入口与归档](../experiments/m1-rep-21-perf-1/README.md)
+
 ## REP-7B.1 正式夜训已完成
 
 累计八小时从更新 36 推进到 8213。开发机制 Best 为 5056，战力 Best 为 5120。独立自然战斗面板上 Latest 胜 1,112/1,258，512 个新 A10 开局平均到达 18.94 层，完整通关 0 次。[正式报告](m1-rep-7b1-night-final.md) · [检查点索引](../experiments/m1-rep-7b1-final/checkpoints.json)

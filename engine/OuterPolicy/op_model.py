@@ -38,8 +38,8 @@ class OVProgress(OV64):
 
 
 class Panel(OldPanel):
-    def __init__(self,role,device,metadata=False):
-        self.manifest=read(OUT/f"labels-{role}.json")
+    def __init__(self,role,device,metadata=False,*,manifest_path=None):
+        self.manifest=read(OUT/f"labels-{role}.json" if manifest_path is None else manifest_path)
         assert tuple(map(tuple,self.manifest["query_panel"]))==query_lock()
         self.metadata=[]
         blocks={}
