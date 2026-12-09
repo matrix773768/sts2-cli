@@ -1,0 +1,91 @@
+{
+  "schema": "rep22-act2-human-review-v1",
+  "case": {
+    "case": "case-12",
+    "stratum": "act1/death",
+    "seed": 4022710851,
+    "source": {
+      "path": "experiment-logs/rep22-act2-0/confirm-v1/worlds/00212.json.gz",
+      "sha256": "ac0b2bdc583d605cdcf04837e9fdcbdab322620cb413dc2c9a39a29e7bd2b941",
+      "bytes": 4501646
+    },
+    "arm": "Legacy-A2",
+    "status": "Death",
+    "eligible": true,
+    "verification": "FULL",
+    "act": 1,
+    "room": "Elite",
+    "encounter": "TERROR_EEL_ELITE",
+    "floor": 11,
+    "boss": 0,
+    "entry_step": 159,
+    "entry_hp": 25,
+    "final_hp": 0,
+    "win": false,
+    "end_step": 168,
+    "hash": 4900879775040750646,
+    "eligible_count": 226,
+    "selection_key": "002be07b0da01917e35125d1d515c7d6e26e9229ac05530e89b01d79b0cbf491"
+  },
+  "original": {
+    "asset": {
+      "path": "experiment-logs/rep22-act2-0/confirm-v1/worlds/00212.json.gz",
+      "sha256": "ac0b2bdc583d605cdcf04837e9fdcbdab322620cb413dc2c9a39a29e7bd2b941",
+      "bytes": 4501646
+    },
+    "arm": "Legacy-A2",
+    "seed": 4022710851,
+    "verification": "FULL",
+    "historic_id": "ACT2-0 confirm-v1"
+  },
+  "raw": {
+    "path": "experiment-logs/rep22-act2-review/panel-v2/cases/case-12.json.gz",
+    "sha256": "5151c19bc96c0103859b88680f68694ace430f2ff61c9eee004dceb4049e7ac3",
+    "bytes": 263766
+  },
+  "candidate_display": {
+    "path": "experiment-logs/rep22-act2-review/candidate-display-v1/paths.json.gz",
+    "sha256": "961ffd96593b1cc7f0353602a3c883a0d84ae9ec5de07429aa89dd38fbb052a7",
+    "bytes": 34177
+  },
+  "native_replay": {
+    "path": "experiment-logs/rep22-act2-review/observer-v2/target/release/review_replay.exe",
+    "sha256": "d49e7f44fb461cb185ed9079f1150e675317487273b5952e512945e2845377da",
+    "bytes": 13365130
+  },
+  "coverage": {
+    "outside": 38,
+    "rewards": 6,
+    "reward_faces": 6,
+    "bxl": 6,
+    "outside_logits": 38,
+    "combat": 10,
+    "actor": 10,
+    "C": 2,
+    "search_roots": 5,
+    "roots_without_complete_C": 0,
+    "roots_without_scoring": 0,
+    "complete_options": 78,
+    "b_quotes": 20,
+    "c_quotes": 6
+  },
+  "new_checks": {
+    "tape_exact": true,
+    "actions_exact": true,
+    "entry_exact": true,
+    "settlement_exact": true,
+    "review_detail": true
+  },
+  "decision_sha256": "0fd345af34c04fba76fbc9a2f3c7e61430cb411ba2c5ce0d0688671b3c2b7382",
+  "focus": {
+    "final_entry": 159,
+    "final_action": 168,
+    "final_search_steps": [
+      159,
+      162,
+      163,
+      164,
+      166
+    ]
+  }
+}

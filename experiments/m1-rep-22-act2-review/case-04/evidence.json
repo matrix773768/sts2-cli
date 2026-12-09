@@ -1,0 +1,106 @@
+{
+  "schema": "rep22-act2-human-review-v1",
+  "case": {
+    "case": "case-04",
+    "stratum": "KNOWLEDGE_DEMON_BOSS/win",
+    "seed": 4022710085,
+    "source": {
+      "path": "experiment-logs/rep22-act2-0/confirm-v1/worlds/00021.json.gz",
+      "sha256": "55af9ca33ca8823457c0e094c97f7a892ce41fd8d1b05f4e810dd4d57dd3cf45",
+      "bytes": 4811776
+    },
+    "arm": "Legacy-A2",
+    "status": "Boss2Clear",
+    "eligible": true,
+    "verification": "FULL",
+    "act": 2,
+    "room": "Boss",
+    "encounter": "KNOWLEDGE_DEMON_BOSS",
+    "floor": 31,
+    "boss": 2,
+    "entry_step": 267,
+    "entry_hp": 80,
+    "final_hp": 31,
+    "win": true,
+    "end_step": 300,
+    "hash": 14372775823873026398,
+    "eligible_count": 49,
+    "selection_key": "0322946d93b042a02cf032b8562b3cc8c2aa477d979c55d936a0626cb51dd12c"
+  },
+  "original": {
+    "asset": {
+      "path": "experiment-logs/rep22-act2-0/confirm-v1/worlds/00021.json.gz",
+      "sha256": "55af9ca33ca8823457c0e094c97f7a892ce41fd8d1b05f4e810dd4d57dd3cf45",
+      "bytes": 4811776
+    },
+    "arm": "Legacy-A2",
+    "seed": 4022710085,
+    "verification": "FULL",
+    "historic_id": "ACT2-0 confirm-v1"
+  },
+  "raw": {
+    "path": "experiment-logs/rep22-act2-review/panel-v2/cases/case-04.json.gz",
+    "sha256": "77dc42f1135e020247589346dd0f105f0f3db4a5cc81d498613f0ff25fdc6e4c",
+    "bytes": 496358
+  },
+  "candidate_display": {
+    "path": "experiment-logs/rep22-act2-review/candidate-display-v1/paths.json.gz",
+    "sha256": "961ffd96593b1cc7f0353602a3c883a0d84ae9ec5de07429aa89dd38fbb052a7",
+    "bytes": 34177
+  },
+  "native_replay": {
+    "path": "experiment-logs/rep22-act2-review/observer-v2/target/release/review_replay.exe",
+    "sha256": "d49e7f44fb461cb185ed9079f1150e675317487273b5952e512945e2845377da",
+    "bytes": 13365130
+  },
+  "coverage": {
+    "outside": 113,
+    "rewards": 17,
+    "reward_faces": 17,
+    "bxl": 16,
+    "outside_logits": 113,
+    "combat": 34,
+    "actor": 34,
+    "C": 5,
+    "search_roots": 20,
+    "roots_without_complete_C": 11,
+    "roots_without_scoring": 0,
+    "complete_options": 176,
+    "b_quotes": 14,
+    "c_quotes": 10
+  },
+  "new_checks": {
+    "tape_exact": true,
+    "actions_exact": true,
+    "entry_exact": true,
+    "settlement_exact": true,
+    "review_detail": true
+  },
+  "decision_sha256": "a8e150a1c9eb65e80295afa0df891e2e9cd4b7a2d79421f75c8ede3fad3000f0",
+  "focus": {
+    "final_entry": 267,
+    "final_action": 300,
+    "final_search_steps": [
+      267,
+      268,
+      274,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      288,
+      289,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300
+    ]
+  }
+}

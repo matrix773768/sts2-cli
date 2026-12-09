@@ -1,0 +1,18 @@
+# 案例索引 · 结果视图
+
+想先判断动作的读者从 [入口](README.md) 选择决策题，可直接跳到 `00-decisions.md`。
+
+| 决策题 | 种子 | 第一幕 | 第二幕 | 最终遭遇 | 战前构筑与资源 | 真实结算 | 完整性及覆盖 | 结果与复现 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [case-01](case-01/00-decisions.md) | 4022710058 | 通过，F16 | 通过，F31 | 帝皇蟹（`KAISER_CRAB_BOSS`） | 87/87 HP，30 张，11 遗物，0 药水 | 胜，28 HP | 卡奖 17/17，B-XL 17，Actor 29/29，完整搜索候选 217 | [构筑](case-01/01-build.md) · [战斗](case-01/02-combat.md) · [搜索](case-01/03-search.md) · [证据](case-01/evidence.json) |
+| [case-02](case-02/00-decisions.md) | 4022710100 | 通过，F16 | 死亡，F31 | 帝皇蟹（`KAISER_CRAB_BOSS`） | 95/95 HP，27 张，9 遗物，1 药水 | 死亡 · Z=0.727 | 卡奖 15/15，B-XL 15，Actor 42/42，完整搜索候选 244 | [构筑](case-02/01-build.md) · [战斗](case-02/02-combat.md) · [搜索](case-02/03-search.md) · [证据](case-02/evidence.json) |
+| [case-03](case-03/00-decisions.md) | 4022710819 | 通过，F16 | 死亡，F31 | 帝皇蟹（`KAISER_CRAB_BOSS`） | 89/89 HP，31 张，8 遗物，1 药水 | 死亡 · Z=0.348 | 卡奖 14/14，B-XL 13，Actor 19/19，完整搜索候选 127 | [构筑](case-03/01-build.md) · [战斗](case-03/02-combat.md) · [搜索](case-03/03-search.md) · [证据](case-03/evidence.json) |
+| [case-04](case-04/00-decisions.md) | 4022710085 | 通过，F16 | 通过，F31 | 知识恶魔（`KNOWLEDGE_DEMON_BOSS`） | 80/80 HP，36 张，8 遗物，1 药水 | 胜，31 HP | 卡奖 17/17，B-XL 16，Actor 34/34，完整搜索候选 176 | [构筑](case-04/01-build.md) · [战斗](case-04/02-combat.md) · [搜索](case-04/03-search.md) · [证据](case-04/evidence.json) |
+| [case-05](case-05/00-decisions.md) | 4022710096 | 通过，F16 | 死亡，F31 | 知识恶魔（`KNOWLEDGE_DEMON_BOSS`） | 69/80 HP，30 张，13 遗物，1 药水 | 死亡 · Z=0.897 | 卡奖 14/14，B-XL 10，Actor 30/30，完整搜索候选 95 | [构筑](case-05/01-build.md) · [战斗](case-05/02-combat.md) · [搜索](case-05/03-search.md) · [证据](case-05/evidence.json) |
+| [case-06](case-06/00-decisions.md) | 4022710502 | 通过，F16 | 死亡，F31 | 知识恶魔（`KNOWLEDGE_DEMON_BOSS`） | 43/80 HP，28 张，8 遗物，0 药水 | 死亡 · Z=0.333 | 卡奖 15/15，B-XL 14，Actor 16/16，完整搜索候选 101 | [构筑](case-06/01-build.md) · [战斗](case-06/02-combat.md) · [搜索](case-06/03-search.md) · [证据](case-06/evidence.json) |
+| [case-07](case-07/00-decisions.md) | 4022710475 | 通过，F16 | 通过，F31 | 无厌沙虫（`THE_INSATIABLE_BOSS`） | 79/87 HP，31 张，11 遗物，0 药水 | 胜，54 HP | 卡奖 13/13，B-XL 13，Actor 24/24，完整搜索候选 38 | [构筑](case-07/01-build.md) · [战斗](case-07/02-combat.md) · [搜索](case-07/03-search.md) · [证据](case-07/evidence.json) |
+| [case-08](case-08/00-decisions.md) | 4022710280 | 通过，F16 | 死亡，F31 | 无厌沙虫（`THE_INSATIABLE_BOSS`） | 37/80 HP，26 张，13 遗物，0 药水 | 死亡 · Z=0.950 | 卡奖 13/13，B-XL 13，Actor 20/20，完整搜索候选 136 | [构筑](case-08/01-build.md) · [战斗](case-08/02-combat.md) · [搜索](case-08/03-search.md) · [证据](case-08/evidence.json) |
+| [case-09](case-09/00-decisions.md) | 4022710089 | 通过，F16 | 死亡，F31 | 无厌沙虫（`THE_INSATIABLE_BOSS`） | 36/87 HP，23 张，9 遗物，1 药水 | 死亡 · Z=0.258 | 卡奖 14/14，B-XL 13，Actor 11/11，完整搜索候选 73 | [构筑](case-09/01-build.md) · [战斗](case-09/02-combat.md) · [搜索](case-09/03-search.md) · [证据](case-09/evidence.json) |
+| [case-10](case-10/00-decisions.md) | 4022710445 | 通过，F16 | 死亡，F29 | 残杀千足虫（`DECIMILLIPEDE_ELITE`） | 54/85 HP，29 张，8 遗物，0 药水 | 死亡 | 卡奖 17/17，B-XL 17，Actor 19/19，完整搜索候选 117 | [构筑](case-10/01-build.md) · [战斗](case-10/02-combat.md) · [搜索](case-10/03-search.md) · [证据](case-10/evidence.json) |
+| [case-11](case-11/00-decisions.md) | 4022710796 | 通过，F16 | 死亡，F28 | 直飞产卵虫（`OVICOPTER_NORMAL`） | 13/92 HP，28 张，8 遗物，1 药水 | 死亡 | 卡奖 16/16，B-XL 16，Actor 9/9，完整搜索候选 0 | [构筑](case-11/01-build.md) · [战斗](case-11/02-combat.md) · [搜索](case-11/03-search.md) · [证据](case-11/evidence.json) |
+| [case-12](case-12/00-decisions.md) | 4022710851 | 死亡，F11 | 未进入 | 骇鳗（`TERROR_EEL_ELITE`） | 25/80 HP，17 张，4 遗物，0 药水 | 死亡 | 卡奖 6/6，B-XL 6，Actor 10/10，完整搜索候选 78 | [构筑](case-12/01-build.md) · [战斗](case-12/02-combat.md) · [搜索](case-12/03-search.md) · [证据](case-12/evidence.json) |

@@ -20,6 +20,8 @@ REP-22-ACT2-0 建立自然前两幕 FULL 跑局。1,024 个共同开局三臂均
 
 REP-22-ACT2-1 复用 14,252 场第二幕自然战斗并训练 A2-H40-N。Hard 历史开发 RMSE 从 18.08 降到 11.53 HP，64 个独立同根的 Boss 候选差误差也下降。256 对自然困难战斗中 Boss 赢 36 → 29，512 对两幕确认赢 61 → 52，配对区间均跨零。正式战斗身份为 B2-NBC。Hive 已有 21 个遭遇的原生目录，以及 36 条 FULL Query 和三个 Boss 的连续进度见证。后续优先诊断 B 准入边界的同根反事实。 [研究结果](m1-rep-22-act2-1-results.md) · [复现与归档](../experiments/m1-rep-22-act2-1/README.md)
 
+REP-22-ACT2-REVIEW 准备了 12 局分层抽样的 Legacy-A2 FULL 人工材料，包含开局到终止的构筑、171 个原生卡奖、263 个终战动作及 289 条已证实的确定性候选展示。先用 case-01 的卡奖与 Boss 开局作独立判断，每个原生步可以由封存动作带恢复公开题面。正式策略身份为 B2-NBC。 [复盘入口](../experiments/m1-rep-22-act2-review/README.md) · [首例全文](../experiments/m1-rep-22-act2-review/case-01-complete.md)
+
 ## REP-7B.1 正式夜训已完成
 
 累计八小时从更新 36 推进到 8213。开发机制 Best 为 5056，战力 Best 为 5120。独立自然战斗面板上 Latest 胜 1,112/1,258，512 个新 A10 开局平均到达 18.94 层，完整通关 0 次。[正式报告](m1-rep-7b1-night-final.md) · [检查点索引](../experiments/m1-rep-7b1-final/checkpoints.json)

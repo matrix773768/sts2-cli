@@ -1,0 +1,105 @@
+{
+  "schema": "rep22-act2-human-review-v1",
+  "case": {
+    "case": "case-03",
+    "stratum": "KAISER_CRAB_BOSS/low",
+    "seed": 4022710819,
+    "source": {
+      "path": "experiment-logs/rep22-act2-0/confirm-v1/worlds/00204.json.gz",
+      "sha256": "fe3a30fd951e23bd3494d32b17fa3e011fff47893697f20b35c8d1f1bd3b407f",
+      "bytes": 5442959
+    },
+    "arm": "Legacy-A2",
+    "status": "Death",
+    "eligible": true,
+    "verification": "FULL",
+    "act": 2,
+    "room": "Boss",
+    "encounter": "KAISER_CRAB_BOSS",
+    "floor": 31,
+    "boss": 2,
+    "entry_step": 292,
+    "entry_hp": 89,
+    "final_hp": 0,
+    "win": false,
+    "end_step": 310,
+    "hash": 866820530818171087,
+    "eligible_count": 32,
+    "selection_key": "069783fd33f04b9693533e6d70523d9904743d19e809f7d65e0e84ac1695835f",
+    "z_bounds": [
+      0.05841121495327106,
+      0.3691588785046729
+    ],
+    "qualified_deaths": 128,
+    "all_deaths": 134,
+    "terminal_progress": 0.3481308411214953
+  },
+  "original": {
+    "asset": {
+      "path": "experiment-logs/rep22-act2-0/confirm-v1/worlds/00204.json.gz",
+      "sha256": "fe3a30fd951e23bd3494d32b17fa3e011fff47893697f20b35c8d1f1bd3b407f",
+      "bytes": 5442959
+    },
+    "arm": "Legacy-A2",
+    "seed": 4022710819,
+    "verification": "FULL",
+    "historic_id": "ACT2-0 confirm-v1"
+  },
+  "raw": {
+    "path": "experiment-logs/rep22-act2-review/panel-v2/cases/case-03.json.gz",
+    "sha256": "dfdaeba8d75270df9c51bf82dd48e957dbf6b0696726add2ba2ecb03ea6c8042",
+    "bytes": 470410
+  },
+  "candidate_display": {
+    "path": "experiment-logs/rep22-act2-review/candidate-display-v1/paths.json.gz",
+    "sha256": "961ffd96593b1cc7f0353602a3c883a0d84ae9ec5de07429aa89dd38fbb052a7",
+    "bytes": 34177
+  },
+  "native_replay": {
+    "path": "experiment-logs/rep22-act2-review/observer-v2/target/release/review_replay.exe",
+    "sha256": "d49e7f44fb461cb185ed9079f1150e675317487273b5952e512945e2845377da",
+    "bytes": 13365130
+  },
+  "coverage": {
+    "outside": 106,
+    "rewards": 14,
+    "reward_faces": 14,
+    "bxl": 13,
+    "outside_logits": 106,
+    "combat": 19,
+    "actor": 19,
+    "C": 4,
+    "search_roots": 12,
+    "roots_without_complete_C": 4,
+    "roots_without_scoring": 0,
+    "complete_options": 127,
+    "b_quotes": 13,
+    "c_quotes": 23
+  },
+  "new_checks": {
+    "tape_exact": true,
+    "actions_exact": true,
+    "entry_exact": true,
+    "settlement_exact": true,
+    "review_detail": true
+  },
+  "decision_sha256": "5ec27a1d5954b9ade75cea3dbbfb46c1a432bf3934852d032d24b0f3498068b3",
+  "focus": {
+    "final_entry": 292,
+    "final_action": 310,
+    "final_search_steps": [
+      292,
+      298,
+      299,
+      300,
+      302,
+      303,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310
+    ]
+  }
+}
