@@ -18,6 +18,8 @@ REP-21-PERF-1 已验收 BUILD 独立证明入口缓存和 RELABEL 版本化公�
 
 REP-22-ACT2-0 建立自然前两幕 FULL 跑局。1,024 个共同开局三臂均完成独立核验，Legacy、OV1、Growth 两幕通过率为 11.43%、10.64%、10.94%，配对差区间均跨零。第二幕延续 B2-NBC，并为 Crystal Sphere 使用原生固定盲挖兼容身份。旧 B40 对第二幕 Boss 平均高估终局 HP 14.02 点，旧 BV64 的第二幕 Query 入口仍不兼容。第一幕 TRACE 10% 在隔离对照中有吞吐收益，SAMPLE 仍属研究状态。正式策略与正式数据验证入口继续按冻结配置运行。 [研究结果](m1-rep-22-act2-0-results.md) · [验证制度](m1-rep-22-verification-policy.md) · [复现与资产](../experiments/m1-rep-22-act2-0/README.md)
 
+REP-22-ACT2-1 复用 14,252 场第二幕自然战斗并训练 A2-H40-N。Hard 历史开发 RMSE 从 18.08 降到 11.53 HP，64 个独立同根的 Boss 候选差误差也下降。256 对自然困难战斗中 Boss 赢 36 → 29，512 对两幕确认赢 61 → 52，配对区间均跨零。正式战斗身份为 B2-NBC。Hive 已有 21 个遭遇的原生目录，以及 36 条 FULL Query 和三个 Boss 的连续进度见证。后续优先诊断 B 准入边界的同根反事实。 [研究结果](m1-rep-22-act2-1-results.md) · [复现与归档](../experiments/m1-rep-22-act2-1/README.md)
+
 ## REP-7B.1 正式夜训已完成
 
 累计八小时从更新 36 推进到 8213。开发机制 Best 为 5056，战力 Best 为 5120。独立自然战斗面板上 Latest 胜 1,112/1,258，512 个新 A10 开局平均到达 18.94 层，完整通关 0 次。[正式报告](m1-rep-7b1-night-final.md) · [检查点索引](../experiments/m1-rep-7b1-final/checkpoints.json)

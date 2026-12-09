@@ -53,6 +53,9 @@ class RouteSession(Session):
         self.audit.workers.remove(self.audit.proof)
         self.audit.proof = self.proof
 
+    def score_lane(self, message, arm, use_hard):
+        return self.lanes["OLD" if arm == "OLD" else "B40" if use_hard else "JB"]
+
     def run(self, job, arm, *, trace=False, budget=96):
         full = job["task"] == "A"
         prefix = job.get("prefix", [])
@@ -129,7 +132,7 @@ class RouteSession(Session):
         def score(message):
             room = message["room"]
             use_hard = ((route or arm in {"B0", "GB0"}) and room in HARD) or arm in {"NEW", "D40", "GD40", "D2", "GD2"}
-            lane = self.lanes["OLD" if arm == "OLD" else "B40" if use_hard else "JB"]
+            lane = self.score_lane(message, arm, use_hard)
             best, values = lane.score(message)
             root = message.get("chance_root")
             if root is None:

@@ -83,7 +83,11 @@ def graph_stats(graph):
 
 @lru_cache(maxsize=64)
 def query(enc):
-    entry=registry()[enc]
+    return encode_entry(registry()[enc])
+
+
+def encode_entry(entry, focus=FOCUS):
+    """Encode a spawn-only population with explicit native graph and mechanism identities."""
     population=entry["worlds"]
     variants=defaultdict(list)
     graphs=entry["graphs"]
@@ -104,7 +108,7 @@ def query(enc):
         top=np.mean([x[2] for x in rows],0)
         hp=[e["max_hp"] for e in enemy]
         first=[e["block"] for e in enemy]
-        label,types,threshold=FOCUS.get(species,("registry_only",(0,0,0,0,0),None))
+        label,types,threshold=focus.get(species,("registry_only",(0,0,0,0,0),None))
         opening_str=np.mean([dict(e["powers"]).get("Strength",0) for e in enemy])/10
         passive_count=np.mean([len(e["powers"]) for e in enemy])/5
         tags.append([token("enemy/"+species),token(f"slot/{slot}"),token("condition/"+label)])
