@@ -213,7 +213,7 @@ def processor_groups(topology):
     return dict(groups)
 
 
-def figures(report,name,topology,destination=None):
+def figures(report,name,topology,destination=None,study="THROUGHPUT-1.1",series_labels=None):
     import plotly.graph_objects as go
     from plotly.subplots import make_subplots
     phases=report["phases"]
@@ -224,11 +224,12 @@ def figures(report,name,topology,destination=None):
     colors={"A":"#1c4874","S":"#ad4a21"}
     logical_groups=processor_groups(topology)
     block_counts=Counter()
+    labels=series_labels or {"A":"A","S":"S"}
     for i,p in enumerate(phases):
         ws=p["windows"]
         t=[((w["start"]+w["end"])/2-t0)/NS/60 for w in ws]
         block_counts[p["mode"]]+=1
-        block=f'{p["mode"]}{block_counts[p["mode"]]}'
+        block=f'{labels[p["mode"]]} {block_counts[p["mode"]]}'
         lines=[("collected","dash","Native"),("verified","dot","FULL verified"),("end","solid","Published")]
         for key,dash,label in lines:
             fig.add_trace(go.Scatter(x=t,y=[w["throughput"][key] for w in ws],mode="lines+markers",
@@ -252,7 +253,7 @@ def figures(report,name,topology,destination=None):
     fig.update_yaxes(title_text="logical cores",row=3,col=1,secondary_y=False)
     fig.update_yaxes(title_text="worker-seconds",row=3,col=1,secondary_y=True)
     fig.update_yaxes(title_text="logical cores",row=4,col=1)
-    fig.update_layout(template="plotly_white",height=1040,title=f"THROUGHPUT-1.1 | {name.title()} production, 60-second windows")
+    fig.update_layout(template="plotly_white",height=1040,title=f"{study} | {name.title()} production, 60-second windows")
     fig.write_html(str((destination or output())/f"{name}.html"),include_plotlyjs=True)
 
 

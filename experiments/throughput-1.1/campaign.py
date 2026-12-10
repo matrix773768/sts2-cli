@@ -41,11 +41,14 @@ def delta(after,before):
 
 def run_lane(task):
     from guard import cpu as job_cpu
-    number, work, warm, refs, arms, baseline, core, probes_on, thread_probe, probe_interval = task
+    number, work, warm, refs, arms, baseline, core, probes_on, thread_probe, probe_interval, native_profile = task
     assigned = pin_lane(core)
     home = output()/"tmp"/f"lane-{number:02}"
     home.mkdir()
     lab = Standard(home,open_pin(refs["binary"]),open_pin(refs["proof"]))
+    if native_profile:
+        native_run = lab.lab.run
+        lab.lab.run = lambda job,*args,**kwargs: native_run(job | {"perf21_search":True},*args,**kwargs)
     idle = lab.check
     idle.close()
     probe = None
@@ -112,6 +115,7 @@ def run_lane(task):
                         stages=stages,collector_cpu_cycles=native,verifier_cpu_cycles=independent,
                         host_cpu_cycles=python, o96_ns=sum(q["generation_ns"] for q in world["search_log"]),
                         o96_roots=len(world["search_log"]),
+                        **({"o96_profile":world["perf21_search"]} if native_profile else {}),
                         source_steps=sum(m.get("native",{}).get("source_prefix_steps",0) for m in stamps),
                         ancestor_hits=sum(m.get("native",{}).get("ancestor_hits",0) for m in stamps),
                         file=file)
@@ -188,7 +192,7 @@ def run_lane(task):
 
 def main():
     cli=ArgumentParser(description=__doc__)
-    cli.add_argument("panel",choices=("fixed","inventory","extension"))
+    cli.add_argument("panel",choices=("fixed","inventory","extension","holdout"))
     cli.add_argument("--workers",type=int,default=6)
     cli.add_argument("--arms",default="ASSA")
     cli.add_argument("--arrangement",choices=("dynamic","cohort"),default="dynamic")
@@ -196,13 +200,17 @@ def main():
     cli.add_argument("--affinity-masks", nargs="+", type=lambda value:int(value,0))
     cli.add_argument("--limit",type=int)
     cli.add_argument("--menu-cap",type=int,help="Matched supplemental cap, balanced across Acts I and II")
+    cli.add_argument("--menu-skip",type=int,default=0,help="Skip this many menus per Act before applying the cap")
     cli.add_argument("--baseline-ledgers",type=Path,help="Certified phase-zero evidence from the same production panel")
+    cli.add_argument("--collector-artifact",type=Path,help="Use an isolated collector; leave independent proof unchanged")
+    cli.add_argument("--native-profile",action="store_true")
     cli.add_argument("--probe",action="store_true")
     cli.add_argument("--probe-interval",type=int,default=180,help="Seconds between fixed native probe samples")
     cli.add_argument("--threads",action="store_true",help="Read matched owned-thread CPU endpoints")
     args=cli.parse_args()
     assert 1<=args.workers<=12 and args.arms and set(args.arms)<={"A","S"}
     assert args.probe_interval>=60
+    assert args.menu_skip>=0 and (not args.menu_skip or args.menu_cap)
     assert args.core=="default" or args.workers==1
     assert not args.affinity_masks or (args.core=="default" and len(set(args.affinity_masks))==len(args.affinity_masks)==args.workers)
     begin=clock()
@@ -213,7 +221,9 @@ def main():
         menus=plan["menus"]
         if args.menu_cap:
             assert args.menu_cap%2==0 and 2<=args.menu_cap<=len(menus)
-            menus=[m for act in (1,2) for m in [x for x in menus if x["group"][0]["act"]==act][:args.menu_cap//2]]
+            selected = slice(args.menu_skip, args.menu_skip+args.menu_cap//2)
+            menus=[m for act in (1,2) for m in [x for x in menus if x["group"][0]["act"]==act][selected]]
+            assert len(menus)==args.menu_cap
         cohorts=[m["group"] for m in menus]
         cases=[c for group in cohorts for c in group]
         assert args.arrangement=="dynamic" and args.limit is None
@@ -232,7 +242,7 @@ def main():
             assert baseline.keys()==selected
     else:
         assert not args.menu_cap and not args.baseline_ledgers
-        path=fixed
+        path=fixed if args.panel=="fixed" else TP1/"holdout-panel/panel.json"
         plan=read(path)
         cases=plan["cases"]
         if args.limit:
@@ -240,12 +250,24 @@ def main():
             cases=[c for a in (1,2) for t in ("N","E","Boss")
                    for c in [row for row in cases if (row["act"],row["tier"])==(a,t)][:args.limit//6]]
         cohorts=ancestry_groups(cases)
-        baseline=meters_of(read(TP0/"prod6b/result.json"))
+        if args.panel=="fixed":
+            baseline=meters_of(read(TP0/"prod6b/result.json"))
+        else:
+            historical=read(TP1/"holdout-run/result.json")
+            assert historical["panel"]==pin(path)
+            old=defaultdict(set)
+            for row in historical["rows"]:
+                old[row["id"]].add(row["digest"])
+            assert all(len(values)==1 for values in old.values())
+            baseline={case: next(iter(values)) for case,values in old.items()}
+        assert {case["id"] for case in cases}<=baseline.keys()
     assert plan["policy"]==sha(POLICY)
     ref={k:plan[k] for k in ("binary","proof")}
     ref["candidate"]=read(TP1/"frozen-choice/selection.json")["verifier"]
     if "candidate" in plan:
         assert ref["candidate"]==plan["candidate"]
+    if args.collector_artifact:
+        ref["binary"]=read(args.collector_artifact)["binary"]
     dynamic=args.arrangement=="dynamic"
     if dynamic:
         # Fixed same ordering for A/S, heavier cohorts first using public features only.
@@ -257,7 +279,7 @@ def main():
     from multiprocessing import get_context
     ctx=get_context("spawn")
     layout=args.affinity_masks or [args.core]*args.workers
-    tasks=[(i,allocation,warm[i],ref,args.arms,baseline,layout[i],args.probe,args.threads,args.probe_interval*10**9)
+    tasks=[(i,allocation,warm[i],ref,args.arms,baseline,layout[i],args.probe,args.threads,args.probe_interval*10**9,args.native_profile)
            for i,allocation in enumerate(allocations)]
     with ProcessPoolExecutor(max_workers=len(tasks),mp_context=ctx,initializer=initialize,
                              initargs=(ctx.Barrier(len(tasks)),ctx.Value("i",0) if dynamic else None)) as workers:
