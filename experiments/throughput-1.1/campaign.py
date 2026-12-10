@@ -1,0 +1,265 @@
+"""Compare frozen A/S entries without replacing collection, FULL verification or semantics."""
+from argparse import ArgumentParser
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+import gzip
+import os
+from time import perf_counter_ns as clock
+
+from stability_entry import POLICY, ROOT, TP0, TP1, disk_admits, open_pin, output, pin, read, save, sha
+from bench import ARM, MODES, Standard, ancestry_groups, combined, groups, meters_of, p, publish, query_for, validated
+from client import Client
+from monitoring import affinity_mask, own_account, pin_lane, thread_accounts
+
+
+SYNC = None
+CURSOR = None
+
+
+def initialize(sync,cursor):
+    global SYNC,CURSOR
+    SYNC,CURSOR = sync,cursor
+
+
+def take_cases(groups):
+    if CURSOR is None:
+        yield from groups
+        return
+    while disk_admits():
+        with CURSOR.get_lock():
+            index = CURSOR.value
+            if index>=len(groups):
+                return
+            CURSOR.value += 1
+        yield from groups[index]
+
+
+def delta(after,before):
+    return [a-b if a is not None and b is not None and a>=b else None for a,b in zip(after,before,strict=True)]
+
+
+def run_lane(task):
+    from guard import cpu as job_cpu
+    number, work, warm, refs, arms, baseline, core, probes_on, thread_probe = task
+    assigned = pin_lane(core)
+    home = output()/"tmp"/f"lane-{number:02}"
+    home.mkdir()
+    lab = Standard(home,open_pin(refs["binary"]),open_pin(refs["proof"]))
+    idle = lab.check
+    idle.close()
+    probe = None
+    client = None
+    lane_file = output()/f"lane-{number:02}.jsonl"
+    phases = []
+    try:
+        if probes_on and number==0:
+            from probes import Probe
+            probe_home = output()/"tmp"/"probes"
+            probe_home.mkdir()
+            probe = Probe(probe_home,assigned)
+
+        def execute(case,mode,phase):
+            _,bundle,compact,window,profile = MODES[mode]
+            client.compact,client.window,client.profile = compact,window if phase is not None else 0,profile
+            client.receipts.clear()
+            seed,query = case["menu"]["seed"],query_for(case)
+            start = clock()
+            collector = lab.lab.proc
+            proof_proc = client.proc
+            native0 = own_account(collector._handle) if collector else (0,0)
+            independent0 = own_account(proof_proc._handle) if proof_proc else (0,0)
+            python0 = own_account()
+            world,data = lab.collect_battle(seed,query,ARM)
+            collected = clock()
+            if bundle:
+                proof = combined(lab,client,seed,query,world,data,Counter())
+            else:
+                proof = lab.prove_battle(seed,query,ARM,world,data)
+            verified = clock()
+            stamps = list(client.receipts)
+            assert 1+proof["short_verified"]==sum(r["host"]["jobs"] for r in stamps)
+            digest = validated(case,proof)
+            if case["id"] in baseline and digest != baseline[case["id"]]:
+                save(output()/f"first-difference-{phase}-{case['id']}.json.gz",
+                     dict(historical=baseline[case["id"]],actual=digest,proof=proof))
+                raise RuntimeError(f"frozen semantic mismatch case {case['id']}")
+            if phase is None:
+                assert affinity_mask(lab.lab.proc._handle)==assigned and affinity_mask(client.proc._handle)==assigned
+                return None
+            before_serialize = clock()
+            raw = p.orjson.dumps(dict(proof=proof,meters=stamps,digest=digest))
+            serialized = clock()
+            body = gzip.compress(raw,compresslevel=1,mtime=0)
+            compressed = clock()
+            file,new = publish(output()/f"p{phase:02}-{case['id']:05}.json.gz",body,digest)
+            assert new
+            end = clock()
+            native = delta(own_account(lab.lab.proc._handle),native0)
+            independent = delta(own_account(client.proc._handle),independent0)
+            python = delta(own_account(),python0)
+            stages = dict(native=collected-start,proof=verified-collected,digest=before_serialize-verified,
+                          serialize=serialized-before_serialize,compress=compressed-serialized,publish=end-compressed)
+            return dict(id=case["id"],mode=mode,phase=phase,act=case["act"],tier=case["tier"],start=start,
+                        collected=collected,verified=verified,end=end,digest=digest,short=proof["short_verified"],
+                        stages=stages,collector_cpu_cycles=native,verifier_cpu_cycles=independent,
+                        host_cpu_cycles=python, o96_ns=sum(q["generation_ns"] for q in world["search_log"]),
+                        o96_roots=len(world["search_log"]),
+                        source_steps=sum(m.get("native",{}).get("source_prefix_steps",0) for m in stamps),
+                        ancestor_hits=sum(m.get("native",{}).get("ancestor_hits",0) for m in stamps),
+                        file=file)
+
+        with lane_file.open("xb",buffering=0) as ledger:
+            for phase,mode in enumerate(arms):
+                transport=MODES[mode][0]
+                client=Client(open_pin(refs["proof"] if mode=="A" else refs["candidate"]),transport)
+                lab.check=client
+                if disk_admits():
+                    execute(warm,mode,None)
+                    if probe and phase==0:
+                        probe.sample("before",phase)
+                SYNC.wait(timeout=240)
+                if CURSOR is not None:
+                    if number==0:
+                        CURSOR.value=0
+                    SYNC.wait(timeout=240)
+                if thread_probe and lab.lab.proc is not None and client.proc is not None:
+                    tree={os.getpid():"host",lab.lab.proc.pid:"collector",client.proc.pid:"verifier"}
+                    threads_before=thread_accounts(tree)
+                else:
+                    tree={}
+                    threads_before={}
+                begin=clock()
+                cpu0=job_cpu()
+                next_probe=begin+180_000_000_000
+                count=0
+                for case in take_cases(work):
+                    if not disk_admits():
+                        break
+                    if probe and clock()>=next_probe:
+                        probe.sample("during",phase)
+                        next_probe=clock()+180_000_000_000
+                    row=execute(case,mode,phase)
+                    ledger.write(p.orjson.dumps(row)+b"\n")
+                    count+=1
+                    if count%80==0:
+                        print(f"lane={number} phase={phase} mode={mode} FULL={count}",flush=True)
+                finish=clock()
+                cpu_end=job_cpu()
+                final_threads=thread_accounts(tree) if tree else {}
+                thread_deltas={k:sorted((max(0,v-threads_before[k][t]) for t,v in after.items()
+                                           if t in threads_before[k]),reverse=True) for k,after in final_threads.items() if k in threads_before}
+                phases.append(dict(start=begin,end=finish,job_begin=cpu0,job_end=cpu_end,complete=count,
+                                   verifier_memory=client.memory(),mask=assigned,thread_deltas=thread_deltas))
+                print(f"lane={number} phase={phase} mode={mode} completed={count}",flush=True)
+                SYNC.wait(timeout=240)
+                if probe and phase==len(arms)-1 and disk_admits():
+                    probe.sample("after",phase)
+                client.close()
+                client=None
+        return phases
+    except BaseException:
+        SYNC.abort()
+        if client is not None:
+            client.err.flush()
+            save(output()/f"lane-{number:02}-failure.json",dict(
+                verifier=(client.work/"stderr").read_text(errors="replace")[-12000:]))
+        raise
+    finally:
+        if client is not None:
+            client.close()
+        if probe is not None:
+            probe.close()
+        lab.check=idle
+        lab.close()
+
+
+def main():
+    cli=ArgumentParser(description=__doc__)
+    cli.add_argument("panel",choices=("fixed","inventory","extension"))
+    cli.add_argument("--workers",type=int,default=6)
+    cli.add_argument("--arms",default="ASSA")
+    cli.add_argument("--arrangement",choices=("dynamic","cohort"),default="dynamic")
+    cli.add_argument("--core",choices=("default","p","e"),default="default")
+    cli.add_argument("--limit",type=int)
+    cli.add_argument("--menu-cap",type=int,help="Matched supplemental cap, balanced across Acts I and II")
+    cli.add_argument("--probe",action="store_true")
+    cli.add_argument("--threads",action="store_true",help="Read matched owned-thread CPU endpoints")
+    args=cli.parse_args()
+    assert 1<=args.workers<=12 and args.arms and set(args.arms)<={"A","S"}
+    assert args.core=="default" or args.workers==1
+    begin=clock()
+    fixed=TP0/"panel/panel.json"
+    if args.panel in ("inventory","extension"):
+        path=ROOT/("freeze-v2" if args.panel=="inventory" else "freeze-extension")/"panel.json.gz"
+        plan=read(path)
+        menus=plan["menus"]
+        if args.menu_cap:
+            assert args.menu_cap%2==0 and 2<=args.menu_cap<=len(menus)
+            menus=[m for act in (1,2) for m in [x for x in menus if x["group"][0]["act"]==act][:args.menu_cap//2]]
+        cohorts=[m["group"] for m in menus]
+        cases=[c for group in cohorts for c in group]
+        assert args.arrangement=="dynamic" and args.limit is None
+        baseline={}
+    else:
+        assert not args.menu_cap
+        path=fixed
+        plan=read(path)
+        cases=plan["cases"]
+        if args.limit:
+            assert args.limit%6==0
+            cases=[c for a in (1,2) for t in ("N","E","Boss")
+                   for c in [row for row in cases if (row["act"],row["tier"])==(a,t)][:args.limit//6]]
+        cohorts=ancestry_groups(cases)
+        baseline=meters_of(read(TP0/"prod6b/result.json"))
+    assert plan["policy"]==sha(POLICY)
+    ref={k:plan[k] for k in ("binary","proof")}
+    ref["candidate"]=read(TP1/"frozen-choice/selection.json")["verifier"]
+    if "candidate" in plan:
+        assert ref["candidate"]==plan["candidate"]
+    dynamic=args.arrangement=="dynamic"
+    if dynamic:
+        # Fixed same ordering for A/S, heavier cohorts first using public features only.
+        cohorts.sort(key=lambda g:sum(len(x["source"]["deck"])+12*(x["tier"]=="N") for x in g),reverse=True)
+        allocations=[cohorts]*args.workers
+    else:
+        allocations=groups(cases,args.workers,"cohort")
+    warm=read(fixed)["cases"][:args.workers]
+    from multiprocessing import get_context
+    ctx=get_context("spawn")
+    tasks=[(i,allocation,warm[i],ref,args.arms,baseline,args.core,args.probe,args.threads) for i,allocation in enumerate(allocations)]
+    with ProcessPoolExecutor(max_workers=len(tasks),mp_context=ctx,initializer=initialize,
+                             initargs=(ctx.Barrier(len(tasks)),ctx.Value("i",0) if dynamic else None)) as workers:
+        results=list(workers.map(run_lane,tasks))
+    by_phase=defaultdict(dict)
+    errors=[]
+    for log in sorted(output().glob("lane-*.jsonl")):
+        with log.open("rb") as stream:
+            for line in stream:
+                row=p.orjson.loads(line)
+                seen=by_phase[row["phase"]]
+                assert row["id"] not in seen
+                seen[row["id"]]=(row["digest"],row["file"])
+    phases=[]
+    for i,mode in enumerate(args.arms):
+        lanes=[r[i] for r in results]
+        start,end=min(r["start"] for r in lanes),max(r["end"] for r in lanes)
+        completed=len(by_phase[i])
+        assert completed==sum(x["complete"] for x in lanes)
+        for idx,(value,ref_file) in by_phase[i].items():
+            first=by_phase[0].get(idx)
+            if first and first[0]!=value:
+                errors.append(dict(case=idx,phase=i,reference=first,alternate=(value,ref_file)))
+        phases.append(dict(mode=mode,start=start,end=end,completed=completed,wall_ns=end-start,
+                           cpu_s=max(r["job_end"] for r in lanes)-min(r["job_begin"] for r in lanes),
+                           tail_ns=end-min(r["end"] for r in lanes),lanes=lanes))
+    if errors:
+        save(output()/"first-differences.json",errors)
+        raise RuntimeError("A/S semantic differences; no equivalent performance result")
+    save(output()/"result.json",dict(panel=pin(path),workers=args.workers,configuration=ref,core=args.core,
+         expected=len(cases),phases=phases,wall_ns=clock()-begin,arrangement=args.arrangement,
+         completed=sum(x["completed"] for x in phases)))
+    print([(a["mode"],a["completed"],round(a["wall_ns"]/1e9,3)) for a in phases],flush=True)
+
+
+if __name__=="__main__":
+    main()
