@@ -12,7 +12,7 @@ from time import perf_counter_ns as clock, thread_time_ns
 from stability_entry import POLICY, ROOT, TP0, TP1, disk_admits, open_pin, output, pin, read, save, sha
 from bench import ARM, MODES, Standard, ancestry_groups, combined, groups, meters_of, p, publish, query_for, validated
 from client import Client
-from monitoring import affinity_mask, own_account, pin_lane, thread_accounts
+from monitoring import affinity_mask, own_account, open_process, close as close_handle, pin_lane, thread_accounts
 
 
 SYNC = None
@@ -43,11 +43,25 @@ def delta(after,before):
 
 def run_lane(task):
     from guard import cpu as job_cpu
-    number, work, warm, refs, arms, baseline, core, probes_on, thread_probe, probe_interval, native_profile, host_mode = task
+    number, work, warm, refs, arms, baseline, core, probes_on, thread_probe, probe_interval, native_profile, host_mode, pool_spec, score_spec, pool_p_mask = task
     assigned = pin_lane(core)
     home = output()/"tmp"/f"lane-{number:02}"
     home.mkdir()
     lab = Standard(home,open_pin(refs["binary"]),open_pin(refs["proof"]))
+    if pool_spec:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"throughput-4"))
+        original_lab=lab.lab
+        if pool_spec[0] in ("direct","direct-blocking"):
+            from direct_pipe import DirectNative
+            lab.lab=DirectNative(pool_spec[1],blocking=pool_spec[0]=="direct-blocking")
+        else:
+            from pool_bridge import PoolNative
+            lab.lab=PoolNative(pool_spec[1])
+        original_lab.close()
+    scorer = None
+    if score_spec:
+        from score_bridge import attach
+        scorer = attach(lab.lanes,score_spec)
     host = None
     if host_mode:
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"throughput-3"))
@@ -63,13 +77,20 @@ def run_lane(task):
     publisher = None
     lane_file = output()/f"lane-{number:02}.jsonl"
     phases = []
+    shared_collector=None
     try:
+        if pool_spec:
+            shared_collector=open_process(0x1000,False,lab.lab.pid)  # PROCESS_QUERY_LIMITED_INFORMATION
         def worker_masks():
-            children=(lab.lab.proc,client.proc)
+            children={"verifier":client.proc}
+            if not pool_spec:
+                children["collector"]=lab.lab.proc
             result={"host":(os.getpid(),affinity_mask()),
-                    **{role:(proc.pid,affinity_mask(proc._handle))
-                       for role,proc in zip(("collector","verifier"),children,strict=True)}}
-            assert all(mask==assigned for _,mask in result.values()), (assigned,result)
+                    **{role:(proc.pid,affinity_mask(proc._handle)) for role,proc in children.items()}}
+            if pool_spec:
+                result["collector"]=(lab.lab.pid,lab.lab.mask)
+            assert all(mask==(pool_p_mask if name=="collector" and pool_p_mask else assigned)
+                       for name,(_,mask) in result.items()), (assigned,result)
             return result
 
         if probes_on and number==0:
@@ -88,6 +109,8 @@ def run_lane(task):
                 host.profile.begin()
             collector = lab.lab.proc
             proof_proc = client.proc
+            if scorer:
+                scorer.reset()
             native0 = own_account(collector._handle) if collector else (0,0)
             independent0 = own_account(proof_proc._handle) if proof_proc else (0,0)
             python0 = own_account()
@@ -123,7 +146,7 @@ def run_lane(task):
                 file,new = host.publish(path,body,digest) if host else publish(path,body,digest)
                 assert new
             end = clock()
-            native = delta(own_account(lab.lab.proc._handle),native0)
+            native = [lab.lab.metrics["cpu_ns"],None] if pool_spec else delta(own_account(lab.lab.proc._handle),native0)
             independent = delta(own_account(client.proc._handle),independent0)
             python = [thread_time_ns()-thread0,None] if publisher else delta(own_account(),python0)
             stages = dict(native=collected-start,proof=verified-collected,digest=before_serialize-verified,
@@ -134,6 +157,8 @@ def run_lane(task):
                         host_cpu_cycles=python, o96_ns=sum(q["generation_ns"] for q in world["search_log"]),
                         o96_roots=len(world["search_log"]),
                         **({"host_profile":host.snapshot(raw,body,stamps,data["host"])} if host and host.profile else {}),
+                        **({"pool":dict(lab.lab.metrics,host={k:data["host"].get(k,0) for k in ("request_bytes","reply_bytes","episode_bytes")})} if pool_spec else {}),
+                        **({"shared_score":dict(scorer.metrics)} if scorer else {}),
                         **({"o96_profile":world["perf21_search"]} if native_profile else {}),
                         source_steps=sum(m.get("native",{}).get("source_prefix_steps",0) for m in stamps),
                         ancestor_hits=sum(m.get("native",{}).get("ancestor_hits",0) for m in stamps),
@@ -166,6 +191,7 @@ def run_lane(task):
                     threads_before={}
                 begin=clock()
                 cpu0=job_cpu()
+                collector_begin=own_account(shared_collector) if shared_collector else None
                 next_probe=begin+probe_interval
                 count=0
                 publisher=host.publisher(ledger) if host else None
@@ -200,6 +226,7 @@ def run_lane(task):
                     assert publisher.stats["committed"]==count
                 finish=clock()
                 cpu_end=job_cpu()
+                collector_end=own_account(shared_collector) if shared_collector else None
                 final_masks=worker_masks()
                 final_threads=thread_accounts(tree) if tree else {}
                 thread_deltas={k:sorted((max(0,v-threads_before[k][t]) for t,v in after.items()
@@ -207,6 +234,7 @@ def run_lane(task):
                 phases.append(dict(start=begin,end=finish,job_begin=cpu0,job_end=cpu_end,complete=count,
                                    verifier_memory=client.memory(),mask=assigned,affinity_start=initial_masks,
                                    affinity_end=final_masks,thread_deltas=thread_deltas,
+                                   **({"collector_begin":collector_begin,"collector_end":collector_end} if shared_collector else {}),
                                    **({"publication_profile":dict(publication_profile)} if publication_profile is not None else {}),
                                    **({"publisher":publisher.stats} if publisher else {})))
                 publisher=None
@@ -225,10 +253,14 @@ def run_lane(task):
                 verifier=(client.work/"stderr").read_text(errors="replace")[-12000:]))
         raise
     finally:
+        if shared_collector:
+            close_handle(shared_collector)
         if client is not None:
             client.close()
         if probe is not None:
             probe.close()
+        if scorer:
+            scorer.close()
         lab.check=idle
         lab.close()
 
@@ -248,6 +280,13 @@ def main():
     cli.add_argument("--collector-artifact",type=Path,help="Use an isolated collector; leave independent proof unchanged")
     cli.add_argument("--native-profile",action="store_true")
     cli.add_argument("--host-mode",choices=("P","Q","B","C","D","E","F"))
+    cli.add_argument("--pool-artifact",type=Path)
+    cli.add_argument("--pool-mode",choices=("pool","shared","compact"))
+    cli.add_argument("--pool-executors",type=int,default=8)
+    cli.add_argument("--pool-slots",type=int,default=16)
+    cli.add_argument("--pool-direct",action="store_true")
+    cli.add_argument("--pool-blocking-reader",action="store_true")
+    cli.add_argument("--pool-native-p",action="store_true")
     cli.add_argument("--probe",action="store_true")
     cli.add_argument("--probe-interval",type=int,default=180,help="Seconds between fixed native probe samples")
     cli.add_argument("--threads",action="store_true",help="Read matched owned-thread CPU endpoints")
@@ -257,6 +296,11 @@ def main():
     assert args.menu_skip>=0 and (not args.menu_skip or args.menu_cap)
     assert args.core=="default" or args.workers==1
     assert not args.affinity_masks or (args.core=="default" and len(set(args.affinity_masks))==len(args.affinity_masks)==args.workers)
+    assert bool(args.pool_mode)==bool(args.pool_artifact)
+    assert not args.pool_direct or args.pool_mode
+    assert not args.pool_blocking_reader or args.pool_direct
+    assert not args.pool_native_p or args.pool_mode
+    assert not args.pool_mode or (args.core=="default" and not args.affinity_masks and args.host_mode=="D" and args.pool_slots>=args.workers)
     begin=clock()
     fixed=TP0/"panel/panel.json"
     if args.panel in ("inventory","extension"):
@@ -323,11 +367,42 @@ def main():
     from multiprocessing import get_context
     ctx=get_context("spawn")
     layout=args.affinity_masks or [args.core]*args.workers
-    tasks=[(i,allocation,warm[i],ref,args.arms,baseline,layout[i],args.probe,args.threads,args.probe_interval*10**9,args.native_profile,args.host_mode)
-           for i,allocation in enumerate(allocations)]
-    with ProcessPoolExecutor(max_workers=len(tasks),mp_context=ctx,initializer=initialize,
-                             initargs=(ctx.Barrier(len(tasks)),ctx.Value("i",0) if dynamic else None)) as workers:
-        results=list(workers.map(run_lane,tasks))
+    pool_specs=score_specs=[None]*args.workers
+    pool_meta=None
+    pool_p_mask=None
+    with ExitStack() as services:
+        if args.pool_mode:
+            sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"throughput-4"))
+            if args.pool_direct:
+                from direct_pipe import DirectPool as Broker
+            else:
+                from pool_bridge import Broker
+            pool_meta=read(args.pool_artifact)["binary"]
+            broker=Broker(open_pin(pool_meta),output()/"tmp"/"native-pool",args.pool_executors,args.pool_slots,args.workers,
+                          migrate=os.getenv("TP4_FORCE_MIGRATION")=="1",shadow=os.getenv("TP4_ACTOR_SHADOW")=="1")
+            services.callback(broker.close)
+            if args.pool_native_p:
+                from pool_bridge import bind_performance
+                native=broker.proc if args.pool_direct else broker.engine.proc
+                pool_p_mask=bind_performance(native)
+                if args.pool_direct:
+                    broker.mask=pool_p_mask
+            transport="direct-blocking" if args.pool_blocking_reader else "direct" if args.pool_direct else "broker"
+            pool_specs=[(transport,spec) for spec in broker.specs()]
+            if args.pool_mode in ("shared","compact"):
+                from score_bridge import ScoreService
+                score_service=ScoreService(args.workers,args.pool_mode)
+                services.callback(score_service.close)
+                score_specs=score_service.specs()
+        tasks=[(i,allocation,warm[i],ref,args.arms,baseline,layout[i],args.probe,args.threads,args.probe_interval*10**9,args.native_profile,args.host_mode,pool_specs[i],score_specs[i],pool_p_mask)
+               for i,allocation in enumerate(allocations)]
+        with ProcessPoolExecutor(max_workers=len(tasks),mp_context=ctx,initializer=initialize,
+                                 initargs=(ctx.Barrier(len(tasks)),ctx.Value("i",0) if dynamic else None)) as workers:
+            results=list(workers.map(run_lane,tasks))
+    if pool_meta:
+        receipt=read(output()/"pool-control.json")
+        assert receipt["exit"]==0 and not receipt["error"] and not receipt["broker_errors"] and not receipt["active_handlers"],receipt
+        assert receipt["summary"]["completed"]==sum(row["complete"] for lanes in results for row in lanes)+args.workers*len(args.arms),receipt
     by_phase=defaultdict(dict)
     errors=[]
     for log in sorted(output().glob("lane-*.jsonl")):
@@ -355,7 +430,8 @@ def main():
         raise RuntimeError("A/S semantic differences; no equivalent performance result")
     save(output()/"result.json",dict(panel=pin(path),workers=args.workers,configuration=ref,core=args.core,
          expected=len(cases),phases=phases,wall_ns=clock()-begin,arrangement=args.arrangement,
-         completed=sum(x["completed"] for x in phases)))
+         completed=sum(x["completed"] for x in phases),**({"pool_binary":pool_meta,"pool_mode":args.pool_mode,
+                    "transport":transport,"native_p_mask":pool_p_mask} if pool_meta else {})))
     print([(a["mode"],a["completed"],round(a["wall_ns"]/1e9,3)) for a in phases],flush=True)
 
 

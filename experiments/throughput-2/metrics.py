@@ -14,7 +14,7 @@ ROOT = ASSET / "experiment-logs/throughput-2"
 NS = 10**9
 
 
-def run(folder):
+def run(folder, collector_mask=None):
     detail = campaign(folder)
     launch = read(folder/"launch.json")
     result = read(folder/"result.json")
@@ -36,7 +36,9 @@ def run(folder):
                for t in range(phase["start"],phase["end"]-120*NS+1,10*NS)]
     expected_masks=launch["masks"]
     for lane,mask in zip(result["phases"][0]["lanes"],expected_masks,strict=True):
-        assert lane["affinity_start"]==lane["affinity_end"] and all(m==mask for _,m in lane["affinity_start"].values())
+        assert lane["affinity_start"]==lane["affinity_end"] and all(
+            m==(collector_mask if role=="collector" and collector_mask else mask)
+            for role,(_,m) in lane["affinity_start"].items())
     groups=processor_groups(read(folder/"environment.json")["topology"])
     samples=[row for row in receipt["samples"] if phase["start"]<=row["qpc"]<=phase["end"]]
     for window in phase["windows"]:
