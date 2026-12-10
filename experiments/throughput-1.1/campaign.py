@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 import gzip
 import os
+from pathlib import Path
 from time import perf_counter_ns as clock
 
 from stability_entry import POLICY, ROOT, TP0, TP1, disk_admits, open_pin, output, pin, read, save, sha
@@ -40,7 +41,7 @@ def delta(after,before):
 
 def run_lane(task):
     from guard import cpu as job_cpu
-    number, work, warm, refs, arms, baseline, core, probes_on, thread_probe = task
+    number, work, warm, refs, arms, baseline, core, probes_on, thread_probe, probe_interval = task
     assigned = pin_lane(core)
     home = output()/"tmp"/f"lane-{number:02}"
     home.mkdir()
@@ -52,6 +53,14 @@ def run_lane(task):
     lane_file = output()/f"lane-{number:02}.jsonl"
     phases = []
     try:
+        def worker_masks():
+            children=(lab.lab.proc,client.proc)
+            result={"host":(os.getpid(),affinity_mask()),
+                    **{role:(proc.pid,affinity_mask(proc._handle))
+                       for role,proc in zip(("collector","verifier"),children,strict=True)}}
+            assert all(mask==assigned for _,mask in result.values()), (assigned,result)
+            return result
+
         if probes_on and number==0:
             from probes import Probe
             probe_home = output()/"tmp"/"probes"
@@ -79,12 +88,11 @@ def run_lane(task):
             stamps = list(client.receipts)
             assert 1+proof["short_verified"]==sum(r["host"]["jobs"] for r in stamps)
             digest = validated(case,proof)
-            if case["id"] in baseline and digest != baseline[case["id"]]:
+            if phase is not None and case["id"] in baseline and digest != baseline[case["id"]]:
                 save(output()/f"first-difference-{phase}-{case['id']}.json.gz",
                      dict(historical=baseline[case["id"]],actual=digest,proof=proof))
                 raise RuntimeError(f"frozen semantic mismatch case {case['id']}")
             if phase is None:
-                assert affinity_mask(lab.lab.proc._handle)==assigned and affinity_mask(client.proc._handle)==assigned
                 return None
             before_serialize = clock()
             raw = p.orjson.dumps(dict(proof=proof,meters=stamps,digest=digest))
@@ -115,8 +123,11 @@ def run_lane(task):
                 lab.check=client
                 if disk_admits():
                     execute(warm,mode,None)
+                    initial_masks=worker_masks()
                     if probe and phase==0:
                         probe.sample("before",phase)
+                else:
+                    raise RuntimeError("storage guard refused warm-up")
                 SYNC.wait(timeout=240)
                 if CURSOR is not None:
                     if number==0:
@@ -130,14 +141,14 @@ def run_lane(task):
                     threads_before={}
                 begin=clock()
                 cpu0=job_cpu()
-                next_probe=begin+180_000_000_000
+                next_probe=begin+probe_interval
                 count=0
                 for case in take_cases(work):
                     if not disk_admits():
                         break
                     if probe and clock()>=next_probe:
                         probe.sample("during",phase)
-                        next_probe=clock()+180_000_000_000
+                        next_probe=clock()+probe_interval
                     row=execute(case,mode,phase)
                     ledger.write(p.orjson.dumps(row)+b"\n")
                     count+=1
@@ -145,11 +156,13 @@ def run_lane(task):
                         print(f"lane={number} phase={phase} mode={mode} FULL={count}",flush=True)
                 finish=clock()
                 cpu_end=job_cpu()
+                final_masks=worker_masks()
                 final_threads=thread_accounts(tree) if tree else {}
                 thread_deltas={k:sorted((max(0,v-threads_before[k][t]) for t,v in after.items()
                                            if t in threads_before[k]),reverse=True) for k,after in final_threads.items() if k in threads_before}
                 phases.append(dict(start=begin,end=finish,job_begin=cpu0,job_end=cpu_end,complete=count,
-                                   verifier_memory=client.memory(),mask=assigned,thread_deltas=thread_deltas))
+                                   verifier_memory=client.memory(),mask=assigned,affinity_start=initial_masks,
+                                   affinity_end=final_masks,thread_deltas=thread_deltas))
                 print(f"lane={number} phase={phase} mode={mode} completed={count}",flush=True)
                 SYNC.wait(timeout=240)
                 if probe and phase==len(arms)-1 and disk_admits():
@@ -180,13 +193,18 @@ def main():
     cli.add_argument("--arms",default="ASSA")
     cli.add_argument("--arrangement",choices=("dynamic","cohort"),default="dynamic")
     cli.add_argument("--core",choices=("default","p","e"),default="default")
+    cli.add_argument("--affinity-masks", nargs="+", type=lambda value:int(value,0))
     cli.add_argument("--limit",type=int)
     cli.add_argument("--menu-cap",type=int,help="Matched supplemental cap, balanced across Acts I and II")
+    cli.add_argument("--baseline-ledgers",type=Path,help="Certified phase-zero evidence from the same production panel")
     cli.add_argument("--probe",action="store_true")
+    cli.add_argument("--probe-interval",type=int,default=180,help="Seconds between fixed native probe samples")
     cli.add_argument("--threads",action="store_true",help="Read matched owned-thread CPU endpoints")
     args=cli.parse_args()
     assert 1<=args.workers<=12 and args.arms and set(args.arms)<={"A","S"}
+    assert args.probe_interval>=60
     assert args.core=="default" or args.workers==1
+    assert not args.affinity_masks or (args.core=="default" and len(set(args.affinity_masks))==len(args.affinity_masks)==args.workers)
     begin=clock()
     fixed=TP0/"panel/panel.json"
     if args.panel in ("inventory","extension"):
@@ -200,8 +218,20 @@ def main():
         cases=[c for group in cohorts for c in group]
         assert args.arrangement=="dynamic" and args.limit is None
         baseline={}
+        if args.baseline_ledgers:
+            historic=read(args.baseline_ledgers/"result.json")
+            assert historic["panel"]==pin(path)
+            selected={case["id"] for case in cases}
+            for file in sorted(args.baseline_ledgers.glob("lane-*.jsonl")):
+                with file.open("rb") as ledger:
+                    for line in ledger:
+                        row=p.orjson.loads(line)
+                        if row["phase"]==0 and row["id"] in selected:
+                            assert row["id"] not in baseline
+                            baseline[row["id"]]=row["digest"]
+            assert baseline.keys()==selected
     else:
-        assert not args.menu_cap
+        assert not args.menu_cap and not args.baseline_ledgers
         path=fixed
         plan=read(path)
         cases=plan["cases"]
@@ -226,7 +256,9 @@ def main():
     warm=read(fixed)["cases"][:args.workers]
     from multiprocessing import get_context
     ctx=get_context("spawn")
-    tasks=[(i,allocation,warm[i],ref,args.arms,baseline,args.core,args.probe,args.threads) for i,allocation in enumerate(allocations)]
+    layout=args.affinity_masks or [args.core]*args.workers
+    tasks=[(i,allocation,warm[i],ref,args.arms,baseline,layout[i],args.probe,args.threads,args.probe_interval*10**9)
+           for i,allocation in enumerate(allocations)]
     with ProcessPoolExecutor(max_workers=len(tasks),mp_context=ctx,initializer=initialize,
                              initargs=(ctx.Barrier(len(tasks)),ctx.Value("i",0) if dynamic else None)) as workers:
         results=list(workers.map(run_lane,tasks))

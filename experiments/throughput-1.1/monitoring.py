@@ -70,6 +70,11 @@ def pin_lane(kind):
     initial = affinity_mask()
     if kind == "default":
         return initial
+    if isinstance(kind,int):
+        assert initial and kind>0 and kind.bit_count()==1 and initial&kind==kind
+        if not set_affinity(current(),kind) or affinity_mask()!=kind:
+            raise c.WinError(c.get_last_error())
+        return kind
     cores = topology()
     classes = sorted({x["efficiency_class"] for x in cores})
     assert len(classes)>1 and initial
