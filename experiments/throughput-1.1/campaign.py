@@ -2,10 +2,12 @@
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import ExitStack
 import gzip
 import os
 from pathlib import Path
-from time import perf_counter_ns as clock
+import sys
+from time import perf_counter_ns as clock, thread_time_ns
 
 from stability_entry import POLICY, ROOT, TP0, TP1, disk_admits, open_pin, output, pin, read, save, sha
 from bench import ARM, MODES, Standard, ancestry_groups, combined, groups, meters_of, p, publish, query_for, validated
@@ -41,11 +43,16 @@ def delta(after,before):
 
 def run_lane(task):
     from guard import cpu as job_cpu
-    number, work, warm, refs, arms, baseline, core, probes_on, thread_probe, probe_interval, native_profile = task
+    number, work, warm, refs, arms, baseline, core, probes_on, thread_probe, probe_interval, native_profile, host_mode = task
     assigned = pin_lane(core)
     home = output()/"tmp"/f"lane-{number:02}"
     home.mkdir()
     lab = Standard(home,open_pin(refs["binary"]),open_pin(refs["proof"]))
+    host = None
+    if host_mode:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"throughput-3"))
+        from host_pipeline import HostStudy
+        host = HostStudy(host_mode,lab)
     if native_profile:
         native_run = lab.lab.run
         lab.lab.run = lambda job,*args,**kwargs: native_run(job | {"perf21_search":True},*args,**kwargs)
@@ -53,6 +60,7 @@ def run_lane(task):
     idle.close()
     probe = None
     client = None
+    publisher = None
     lane_file = output()/f"lane-{number:02}.jsonl"
     phases = []
     try:
@@ -76,21 +84,27 @@ def run_lane(task):
             client.receipts.clear()
             seed,query = case["menu"]["seed"],query_for(case)
             start = clock()
+            if host and host.profile:
+                host.profile.begin()
             collector = lab.lab.proc
             proof_proc = client.proc
             native0 = own_account(collector._handle) if collector else (0,0)
             independent0 = own_account(proof_proc._handle) if proof_proc else (0,0)
             python0 = own_account()
+            thread0 = thread_time_ns() if publisher else None
             world,data = lab.collect_battle(seed,query,ARM)
             collected = clock()
             if bundle:
-                proof = combined(lab,client,seed,query,world,data,Counter())
+                if host:
+                    proof = host.do("proof_assembly_checks_other",combined,lab,client,seed,query,world,data,Counter())
+                else:
+                    proof = combined(lab,client,seed,query,world,data,Counter())
             else:
                 proof = lab.prove_battle(seed,query,ARM,world,data)
             verified = clock()
             stamps = list(client.receipts)
             assert 1+proof["short_verified"]==sum(r["host"]["jobs"] for r in stamps)
-            digest = validated(case,proof)
+            digest = host.digest(case,proof) if host else validated(case,proof)
             if phase is not None and case["id"] in baseline and digest != baseline[case["id"]]:
                 save(output()/f"first-difference-{phase}-{case['id']}.json.gz",
                      dict(historical=baseline[case["id"]],actual=digest,proof=proof))
@@ -98,16 +112,20 @@ def run_lane(task):
             if phase is None:
                 return None
             before_serialize = clock()
-            raw = p.orjson.dumps(dict(proof=proof,meters=stamps,digest=digest))
+            record=dict(proof=proof,meters=stamps,digest=digest)
+            raw = host.do("evidence_serialize",p.orjson.dumps,record) if host else p.orjson.dumps(record)
             serialized = clock()
-            body = gzip.compress(raw,compresslevel=1,mtime=0)
+            body = (host.do("evidence_compress",gzip.compress,raw,compresslevel=1,mtime=0)
+                    if host and not publisher else None if publisher else gzip.compress(raw,compresslevel=1,mtime=0))
             compressed = clock()
-            file,new = publish(output()/f"p{phase:02}-{case['id']:05}.json.gz",body,digest)
-            assert new
+            path=output()/f"p{phase:02}-{case['id']:05}.json.gz"
+            if not publisher:
+                file,new = host.publish(path,body,digest) if host else publish(path,body,digest)
+                assert new
             end = clock()
             native = delta(own_account(lab.lab.proc._handle),native0)
             independent = delta(own_account(client.proc._handle),independent0)
-            python = delta(own_account(),python0)
+            python = [thread_time_ns()-thread0,None] if publisher else delta(own_account(),python0)
             stages = dict(native=collected-start,proof=verified-collected,digest=before_serialize-verified,
                           serialize=serialized-before_serialize,compress=compressed-serialized,publish=end-compressed)
             return dict(id=case["id"],mode=mode,phase=phase,act=case["act"],tier=case["tier"],start=start,
@@ -115,15 +133,18 @@ def run_lane(task):
                         stages=stages,collector_cpu_cycles=native,verifier_cpu_cycles=independent,
                         host_cpu_cycles=python, o96_ns=sum(q["generation_ns"] for q in world["search_log"]),
                         o96_roots=len(world["search_log"]),
+                        **({"host_profile":host.snapshot(raw,body,stamps,data["host"])} if host and host.profile else {}),
                         **({"o96_profile":world["perf21_search"]} if native_profile else {}),
                         source_steps=sum(m.get("native",{}).get("source_prefix_steps",0) for m in stamps),
                         ancestor_hits=sum(m.get("native",{}).get("ancestor_hits",0) for m in stamps),
-                        file=file)
+                        **({"_pending":(path,raw)} if publisher else {"file":file}))
 
-        with lane_file.open("xb",buffering=0) as ledger:
+        with lane_file.open("xb",buffering=0) as ledger, ExitStack() as phase_cleanup:
             for phase,mode in enumerate(arms):
                 transport=MODES[mode][0]
                 client=Client(open_pin(refs["proof"] if mode=="A" else refs["candidate"]),transport)
+                if host:
+                    host.configure(client)
                 lab.check=client
                 if disk_admits():
                     execute(warm,mode,None)
@@ -147,6 +168,10 @@ def run_lane(task):
                 cpu0=job_cpu()
                 next_probe=begin+probe_interval
                 count=0
+                publisher=host.publisher(ledger) if host else None
+                publication_profile=Counter() if host and host.profile else None
+                if publisher:
+                    phase_cleanup.callback(publisher.close)
                 for case in take_cases(work):
                     if not disk_admits():
                         break
@@ -154,10 +179,25 @@ def run_lane(task):
                         probe.sample("during",phase)
                         next_probe=clock()+probe_interval
                     row=execute(case,mode,phase)
-                    ledger.write(p.orjson.dumps(row)+b"\n")
+                    if publisher:
+                        path,raw=row.pop("_pending")
+                        publisher.submit(row,path,raw)
+                    elif publication_profile is None:
+                        ledger.write(p.orjson.dumps(row)+b"\n")
+                    else:
+                        cpu,wall=thread_time_ns(),clock()
+                        receipt=p.orjson.dumps(row)+b"\n"
+                        serialized_cpu,serialized_wall=thread_time_ns(),clock()
+                        ledger.write(receipt)
+                        publication_profile.update(serialize_cpu_ns=serialized_cpu-cpu,serialize_wall_ns=serialized_wall-wall,
+                            append_cpu_ns=thread_time_ns()-serialized_cpu,append_wall_ns=clock()-serialized_wall,bytes=len(receipt))
                     count+=1
                     if count%80==0:
-                        print(f"lane={number} phase={phase} mode={mode} FULL={count}",flush=True)
+                        published=publisher.stats["committed"] if publisher else count
+                        print(f"lane={number} phase={phase} mode={mode} FULL={published}",flush=True)
+                if publisher:
+                    publisher.close()
+                    assert publisher.stats["committed"]==count
                 finish=clock()
                 cpu_end=job_cpu()
                 final_masks=worker_masks()
@@ -166,7 +206,10 @@ def run_lane(task):
                                            if t in threads_before[k]),reverse=True) for k,after in final_threads.items() if k in threads_before}
                 phases.append(dict(start=begin,end=finish,job_begin=cpu0,job_end=cpu_end,complete=count,
                                    verifier_memory=client.memory(),mask=assigned,affinity_start=initial_masks,
-                                   affinity_end=final_masks,thread_deltas=thread_deltas))
+                                   affinity_end=final_masks,thread_deltas=thread_deltas,
+                                   **({"publication_profile":dict(publication_profile)} if publication_profile is not None else {}),
+                                   **({"publisher":publisher.stats} if publisher else {})))
+                publisher=None
                 print(f"lane={number} phase={phase} mode={mode} completed={count}",flush=True)
                 SYNC.wait(timeout=240)
                 if probe and phase==len(arms)-1 and disk_admits():
@@ -204,6 +247,7 @@ def main():
     cli.add_argument("--baseline-ledgers",type=Path,help="Certified phase-zero evidence from the same production panel")
     cli.add_argument("--collector-artifact",type=Path,help="Use an isolated collector; leave independent proof unchanged")
     cli.add_argument("--native-profile",action="store_true")
+    cli.add_argument("--host-mode",choices=("P","Q","B","C","D","E","F"))
     cli.add_argument("--probe",action="store_true")
     cli.add_argument("--probe-interval",type=int,default=180,help="Seconds between fixed native probe samples")
     cli.add_argument("--threads",action="store_true",help="Read matched owned-thread CPU endpoints")
@@ -279,7 +323,7 @@ def main():
     from multiprocessing import get_context
     ctx=get_context("spawn")
     layout=args.affinity_masks or [args.core]*args.workers
-    tasks=[(i,allocation,warm[i],ref,args.arms,baseline,layout[i],args.probe,args.threads,args.probe_interval*10**9,args.native_profile)
+    tasks=[(i,allocation,warm[i],ref,args.arms,baseline,layout[i],args.probe,args.threads,args.probe_interval*10**9,args.native_profile,args.host_mode)
            for i,allocation in enumerate(allocations)]
     with ProcessPoolExecutor(max_workers=len(tasks),mp_context=ctx,initializer=initialize,
                              initargs=(ctx.Barrier(len(tasks)),ctx.Value("i",0) if dynamic else None)) as workers:
