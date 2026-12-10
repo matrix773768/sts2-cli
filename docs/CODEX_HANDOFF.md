@@ -28,6 +28,8 @@ REP-23-RANK-0.1 完成六个历史卡奖的 3,072 场满血和 128 场实际 HP 
 
 REP-23-RANK-0.2 验收了以完整原生键做区块双射的离线耦合。18 个自然菜单的首手原实例重合增加 0.63 张，综合差值方差比为 1.112，计入 CPU 后效率 0.887 倍。自适应分配的选牌兑现有所波动，固定剂量的候选差标签更稳。RANK-1 承接 Native-CRN 与固定剂量。 [合同](m1-rep-23-rank-0.2-contract.md) · [结果](m1-rep-23-rank-0.2-results.md) · [复现及归档](../experiments/m1-rep-23-rank-0.2/README.md)
 
+REP-23-RANK-1 重启后接纳 704 个完整菜单并补齐 318 个。新增原生训练、开发和确认合计 190,208 场 FULL。两臂匹配训练至 3,072 步，开发封存 Absolute@1024。64 个独立菜单的保守接管兑现 +0.073 HP，区间跨零。512 对自然开局均通过 FULL，第一幕通过 400 → 403，两幕通过 70 → 61，两项区间均跨零。正式身份由 B-XL@32000、REP-5 和 B2-NBC 保持。 [结果](m1-rep-23-rank-1-results.md) · [复现与资源账本](../experiments/m1-rep-23-rank-1/README.md)
+
 ## REP-7B.1 正式夜训已完成
 
 累计八小时从更新 36 推进到 8213。开发机制 Best 为 5056，战力 Best 为 5120。独立自然战斗面板上 Latest 胜 1,112/1,258，512 个新 A10 开局平均到达 18.94 层，完整通关 0 次。[正式报告](m1-rep-7b1-night-final.md) · [检查点索引](../experiments/m1-rep-7b1-final/checkpoints.json)
