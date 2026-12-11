@@ -57,6 +57,17 @@ class RouteSession(Session):
         return self.lanes["OLD" if arm == "OLD" else "B40" if use_hard else "JB"]
 
     def run(self, job, arm, *, trace=False, budget=96):
+        exchange = self.begin_exchange(job, arm, trace=trace, budget=budget)
+        request, score, extra, clocks = next(exchange)
+        result = self.bridge.run(request, score, extra, clocks)
+        try:
+            exchange.send(result)
+        except StopIteration as done:
+            return done.value
+        raise RuntimeError("route requested a second native exchange")
+
+    def begin_exchange(self, job, arm, *, trace=False, budget=96):
+        """Own the public B/C policy state across a collection exchange."""
         full = job["task"] == "A"
         prefix = job.get("prefix", [])
         guarded = arm in {"GB2", "GD40", "GJ", "GB0", "GD2", "NEW"}
@@ -161,7 +172,7 @@ class RouteSession(Session):
             return (best + len(values) if applied else best), values
 
         start = perf_counter()
-        world, answers, _ = self.bridge.run(req, score, extra, clocks)
+        world, answers, _ = yield req, score, extra, clocks
         seconds = perf_counter() - start
         assert not awaiting and offer_state is None
         scores = iter(answers)

@@ -43,7 +43,11 @@ def delta(after,before):
 
 def run_lane(task):
     from guard import cpu as job_cpu
-    number, work, warm, refs, arms, baseline, core, probes_on, thread_probe, probe_interval, native_profile, host_mode, pool_spec, score_spec, pool_p_mask = task
+    number, work, warm, refs, arms, baseline, core, probes_on, thread_probe, probe_interval, native_profile, host_mode, pool_spec, score_spec, pool_p_mask, unified = task
+    if unified:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"throughput-5"))
+        from unified import run_lane as schedule
+        return schedule(task,take_cases,SYNC,CURSOR)
     assigned = pin_lane(core)
     home = output()/"tmp"/f"lane-{number:02}"
     home.mkdir()
@@ -159,7 +163,7 @@ def run_lane(task):
                         **({"host_profile":host.snapshot(raw,body,stamps,data["host"])} if host and host.profile else {}),
                         **({"pool":dict(lab.lab.metrics,host={k:data["host"].get(k,0) for k in ("request_bytes","reply_bytes","episode_bytes")})} if pool_spec else {}),
                         **({"shared_score":dict(scorer.metrics)} if scorer else {}),
-                        **({"o96_profile":world["perf21_search"]} if native_profile else {}),
+                        **({"o96_profile":world["perf21_search"],"score_profile":data["host"]["C_score"]} if native_profile else {}),
                         source_steps=sum(m.get("native",{}).get("source_prefix_steps",0) for m in stamps),
                         ancestor_hits=sum(m.get("native",{}).get("ancestor_hits",0) for m in stamps),
                         **({"_pending":(path,raw)} if publisher else {"file":file}))
@@ -287,6 +291,8 @@ def main():
     cli.add_argument("--pool-direct",action="store_true")
     cli.add_argument("--pool-blocking-reader",action="store_true")
     cli.add_argument("--pool-native-p",action="store_true")
+    cli.add_argument("--unified",type=int)
+    cli.add_argument("--unified-trace",action="store_true")
     cli.add_argument("--probe",action="store_true")
     cli.add_argument("--probe-interval",type=int,default=180,help="Seconds between fixed native probe samples")
     cli.add_argument("--threads",action="store_true",help="Read matched owned-thread CPU endpoints")
@@ -300,6 +306,9 @@ def main():
     assert not args.pool_direct or args.pool_mode
     assert not args.pool_blocking_reader or args.pool_direct
     assert not args.pool_native_p or args.pool_mode
+    assert not args.unified_trace or args.unified
+    assert not args.unified or (args.pool_mode=="pool" and args.pool_direct and args.pool_blocking_reader
+        and args.arrangement=="dynamic" and args.arms=="S" and args.workers<=args.unified==args.pool_slots)
     assert not args.pool_mode or (args.core=="default" and not args.affinity_masks and args.host_mode=="D" and args.pool_slots>=args.workers)
     begin=clock()
     fixed=TP0/"panel/panel.json"
@@ -394,7 +403,10 @@ def main():
                 score_service=ScoreService(args.workers,args.pool_mode)
                 services.callback(score_service.close)
                 score_specs=score_service.specs()
-        tasks=[(i,allocation,warm[i],ref,args.arms,baseline,layout[i],args.probe,args.threads,args.probe_interval*10**9,args.native_profile,args.host_mode,pool_specs[i],score_specs[i],pool_p_mask)
+        per_host,extra=divmod(args.unified or 0,args.workers)
+        tasks=[(i,allocation,warm[i],ref,args.arms,baseline,layout[i],args.probe,args.threads,args.probe_interval*10**9,
+                args.native_profile,args.host_mode,pool_specs[i],score_specs[i],pool_p_mask,
+                (per_host+int(i<extra),args.unified_trace) if args.unified else None)
                for i,allocation in enumerate(allocations)]
         with ProcessPoolExecutor(max_workers=len(tasks),mp_context=ctx,initializer=initialize,
                                  initargs=(ctx.Barrier(len(tasks)),ctx.Value("i",0) if dynamic else None)) as workers:
@@ -431,7 +443,8 @@ def main():
     save(output()/"result.json",dict(panel=pin(path),workers=args.workers,configuration=ref,core=args.core,
          expected=len(cases),phases=phases,wall_ns=clock()-begin,arrangement=args.arrangement,
          completed=sum(x["completed"] for x in phases),**({"pool_binary":pool_meta,"pool_mode":args.pool_mode,
-                    "transport":transport,"native_p_mask":pool_p_mask} if pool_meta else {})))
+                    "transport":transport,"native_p_mask":pool_p_mask} if pool_meta else {}),
+         **({"unified_slots":args.unified} if args.unified else {})))
     print([(a["mode"],a["completed"],round(a["wall_ns"]/1e9,3)) for a in phases],flush=True)
 
 
