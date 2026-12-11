@@ -46,15 +46,20 @@ class ExactScore:
     def __init__(self,original):
         self.original=original;self.model=original.model;self.local=threading.local()
     @torch.inference_mode()
-    def values(self,boards,deck):
+    def values(self,boards,deck,*,indexed=None):
         where=[i for i,b in enumerate(boards) if b.get("terminal") is not True]
         values=[float(b["hp"]) for b in boards]
         if not where:return values
         context=getattr(self.local,"rows",None)
         if context is None or len(context.table)>50000:
             context=PublicRows();self.local.rows=context
-        deck_key=orjson.dumps(deck);ids=[context.card(c) for c in deck]
-        rows=[context.encode(boards[i],ids,deck_key) for i in where]
+        if indexed is None:
+            deck_key=orjson.dumps(deck);ids=[context.card(c) for c in deck]
+            rows=[context.encode(boards[i],ids,deck_key) for i in where]
+        else:
+            from score_rows import prepare
+            cards, native_ends = indexed
+            rows = prepare(context, [native_ends[i] for i in where], deck, cards)
         arr=np.zeros((len(rows),max(map(len,rows))),dtype=np.int32)
         for i,row in enumerate(rows):arr[i,:len(row)]=row
         groups=1+max(len(boards[i]["enemies"]) for i in where)

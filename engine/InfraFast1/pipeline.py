@@ -165,6 +165,10 @@ class Lane:
         self.client = None
         self.deployment = 'reference'
         self.capture_tensors = capture_tensors
+        self.indexed_rows = os.environ.get("TP6_SCORE_ROWS")
+        self.score_cpu = os.environ.get("TP6_SCORE_PROFILE")
+        self.indexed_input = None
+        self.indexed_shadow = False
         if service:
             from batch_client import Client
             connection,self.deployment = service
@@ -172,11 +176,19 @@ class Lane:
         forward = self.sc.model.forward
 
         def measured(table, indices, groups):
+            if self.indexed_shadow:
+                # Check the exact tensor consumed by the frozen menu model,
+                # including padding, with IDs interpreted in each local table.
+                self.indexed_input = (indices.shape, groups, table[indices.long()].numpy().tobytes())
             self.shapes[indices.shape[0],indices.shape[1],groups] += 1
             y = None
             if self.deployment in ('reference','shadow'):
                 tick = ns()
+                cpu = time.thread_time_ns() if self.score_cpu else 0
                 y = forward(table, indices, groups)
+                if self.score_cpu:
+                    self.clock['tp6_c_forward_cpu_ns'] += time.thread_time_ns()-cpu
+                    self.clock['tp6_c_forward_calls'] += 1
                 self.clock['c_forward_ns'] += ns()-tick
             if self.client or self.capture_tensors:
                 from batch_client import compact
@@ -196,6 +208,17 @@ class Lane:
         self.sc.model.forward = measured
         self.reference_forward = forward
 
+    def compact_values(self, ends, deck, *, indexed=None):
+        rows = getattr(self.sc.local, "rows", None)
+        if rows is None or len(rows.table) > 50000:
+            rows = self.sc.local.rows = MenuRows()
+        try:
+            if indexed is None:
+                return self.sc.values(ends, deck)
+            return self.sc.values(ends, deck, indexed=indexed)
+        finally:
+            rows.menu_ids.clear()
+
     def score(self, query):
         ends = [o['end'] for o in query['c_menu']]
         self.shadow = None
@@ -203,16 +226,42 @@ class Lane:
             return sum(self.clock[k] for k in ('c_forward_ns','c_compact_ns','service_roundtrip_ns'))
         previous = forward_cost()
         tick = ns()
-        if self.mode=='compact':
-            rows=getattr(self.sc.local,'rows',None)
-            if rows is None or len(rows.table)>50000:
-                rows=self.sc.local.rows=MenuRows()
-            try:
-                values=self.sc.values(ends,query['deck'])
-            finally:
-                rows.menu_ids.clear()
+        cpu = time.thread_time_ns() if self.score_cpu else 0
+        previous_cpu = self.clock["tp6_c_forward_cpu_ns"] if self.score_cpu else 0
+        batch = query.pop("_tp6_native_rows", None) if self.indexed_rows else None
+        if batch is not None:
+            from score_rows import same_score_bits
+            if self.indexed_rows == "shadow":
+                self.indexed_shadow = True
+                try:
+                    self.indexed_input = None
+                    values = self.compact_values(ends, query["deck"])
+                    reference_input = self.indexed_input
+                    primary_rows = self.sc.local.rows
+                    self.sc.local.rows = None
+                    self.indexed_input = None
+                    try:
+                        candidate_values = self.compact_values(ends, query["deck"], indexed=batch)
+                    finally:
+                        self.sc.local.rows = primary_rows
+                    assert self.indexed_input == reference_input and same_score_bits(values, candidate_values), (
+                        "indexed native score disagrees with frozen input or score", query["room"])
+                    self.clock["tp6_indexed_tensor_checks"] += 1
+                    self.clock["tp6_indexed_score_checks"] += len(values)
+                finally:
+                    self.indexed_shadow = False
+                    self.indexed_input = None
+            else:
+                values = self.compact_values(ends, query["deck"], indexed=batch)
+            self.clock["tp6_indexed_menus"] += 1
+            self.clock["tp6_indexed_card_rows"] += len(batch[0])
+        elif self.mode=='compact':
+            values = self.compact_values(ends, query["deck"])
         else:
             values = self.sc.values(ends, query['deck'])
+        if self.score_cpu:
+            self.clock["tp6_c_encode_other_cpu_ns"] += time.thread_time_ns()-cpu-(
+                self.clock["tp6_c_forward_cpu_ns"]-previous_cpu)
         self.clock['c_encode_pack_other_ns'] += ns()-tick-(forward_cost()-previous)
         ans = selected(values, ends)
         hp = [float(b['hp']) for b in ends]

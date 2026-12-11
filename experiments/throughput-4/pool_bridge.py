@@ -1,5 +1,6 @@
 """Route bounded native continuations to the frozen per-battle host controller."""
 from collections import Counter
+import ctypes
 from multiprocessing import Pipe
 import os
 from queue import Queue, Empty
@@ -14,6 +15,29 @@ from stability_entry import output, save
 
 LIMIT = 16 * 1024 * 1024
 WAIT_S = 120
+
+
+def qpc():
+    count = ctypes.c_int64()
+    if not ctypes.windll.kernel32.QueryPerformanceCounter(ctypes.byref(count)):
+        raise OSError("QueryPerformanceCounter")
+    return count.value
+
+
+def save_lifecycle(lane, seed, native, local):
+    stamps = ("request_ready", "queued", "send_start", "host_received", "host_taken",
+              "score_start", "score_end", "reply_start", "reply_received", "resume_queued", "resumed")
+    result = []
+    frequency = ctypes.c_int64()
+    assert ctypes.windll.kernel32.QueryPerformanceFrequency(ctypes.byref(frequency))
+    for left, right in zip(native, local, strict=True):
+        assert left["sequence"] == right["sequence"]
+        row = left | right
+        ticks = [row[key] for key in stamps]
+        assert 0 < ticks[0] and ticks == sorted(ticks), row
+        result.append(row)
+    with (output() / f"tp6-lifecycle-{lane:02}.jsonl").open("ab") as stream:
+        stream.write(j.dumps(dict(seed=seed, qpc_hz=frequency.value, requests=result), option=j.OPT_APPEND_NEWLINE))
 
 
 def bind_performance(process):
@@ -219,6 +243,9 @@ class PoolNative:
 
     def run(self, job, score, outer, clock, *, capture=False):
         started = perf_counter_ns()
+        indexed_rows = os.environ.get("TP6_SCORE_ROWS")
+        trace = os.environ.get("TP6_TRACE")
+        lifecycle = []
         self.conn.send_bytes(j.dumps(job))
         menus, public = [], []
         while True:
@@ -231,12 +258,16 @@ class PoolNative:
             if kind == b"D":
                 final = j.loads(raw)
                 self.metrics = final["metrics"]
+                if trace:
+                    save_lifecycle(self.conn.lane, job["seed"], self.metrics.pop("tp6_requests", []), lifecycle)
                 world = final["episode"]
                 clock["episode_bytes"] += len(raw)
                 clock["tp4_native_wall_ns"] += perf_counter_ns()-started
                 break
             if kind != b"Q":
                 raise RuntimeError("unexpected host frame")
+            if trace:
+                host_received, host_taken, sequence = self.conn.arrival, qpc(), self.conn.sequence
             began = perf_counter_ns()
             query = j.loads(raw)
             clock["decode_ns"] += perf_counter_ns()-began
@@ -244,17 +275,29 @@ class PoolNative:
             if "fast1_cards" in query:
                 from row_fast import host_cards
                 began = perf_counter_ns()
+                if indexed_rows and query["fast1_cards"]:
+                    from score_rows import native_rows
+                    query["_tp6_native_rows"] = native_rows(query)
                 host_cards(query)
                 clock["expand_cards_ns"] += perf_counter_ns()-began
+            if trace:
+                score_start = qpc()
             if "c_menu" in query:
                 response, values = score(query)
                 menus.append((query["c_menu"],response,values))
             else:
                 response = outer(query)
+            if trace:
+                score_end = qpc()
             if capture:
                 public.append((query,response))
             began = perf_counter_ns()
             payload = j.dumps(response)
+            if trace:
+                label = "c_menu" if "c_menu" in query else next(iter(query))
+                lifecycle.append(dict(sequence=sequence, type=label, bytes=len(raw), host_received=host_received,
+                                      host_taken=host_taken, score_start=score_start, score_end=score_end,
+                                      reply_start=qpc()))
             self.conn.send_bytes(payload)
             clock["reply_bytes"] += len(payload)
             clock["reply_ns"] += perf_counter_ns()-began

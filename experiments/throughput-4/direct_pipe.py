@@ -12,7 +12,7 @@ from time import monotonic, sleep
 from pipeline import j, p, REPO
 from monitoring import affinity_mask
 from stability_entry import output, save
-from pool_bridge import LIMIT, PoolNative
+from pool_bridge import LIMIT, PoolNative, qpc
 
 
 class DirectPool:
@@ -168,6 +168,8 @@ class BlockingPort(Port):
     """One bounded reader removes readiness polling from the inference hot path."""
     def __init__(self,reader,writer,lane):
         super().__init__(reader,writer,lane)
+        self.trace = bool(os.environ.get("TP6_TRACE"))
+        self.arrival = 0
         self.ready=Queue(maxsize=1)
         self.reader=Thread(target=self.read_loop,daemon=True)
         self.reader.start()
@@ -185,7 +187,8 @@ class BlockingPort(Port):
                     payload=stream.read(size)
                     if len(payload)!=size:
                         raise EOFError("truncated native direct packet")
-                    self.ready.put((kind,int(ident),int(sequence),payload))
+                    arrived = qpc() if self.trace and kind == b"Q" else 0
+                    self.ready.put((kind,int(ident),int(sequence),payload,arrived))
         except Exception as error:
             self.ready.put(error)
         else:
@@ -198,7 +201,7 @@ class BlockingPort(Port):
             return False
         if isinstance(packet,Exception):
             raise packet
-        kind,ident,sequence,payload=packet
+        kind,ident,sequence,payload,self.arrival=packet
         if ident!=self.ident:
             raise ValueError("native direct response belongs to another battle")
         if kind==b"D" and sequence==0:
