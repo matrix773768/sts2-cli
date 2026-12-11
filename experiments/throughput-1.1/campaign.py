@@ -140,6 +140,8 @@ def run_lane(task):
                 return None
             before_serialize = clock()
             record=dict(proof=proof,meters=stamps,digest=digest)
+            if "tp71_root_trace" in world:
+                record["search_observation"] = world["tp71_root_trace"]
             raw = host.do("evidence_serialize",p.orjson.dumps,record) if host else p.orjson.dumps(record)
             serialized = clock()
             body = (host.do("evidence_compress",gzip.compress,raw,compresslevel=1,mtime=0)
