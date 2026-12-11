@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import sys
 from time import perf_counter_ns as clock, thread_time_ns
+from traceback import format_exc
 
 from stability_entry import POLICY, ROOT, TP0, TP1, disk_admits, open_pin, output, pin, read, save, sha
 from bench import ARM, MODES, Standard, ancestry_groups, combined, groups, meters_of, p, publish, query_for, validated
@@ -107,7 +108,8 @@ def run_lane(task):
             _,bundle,compact,window,profile = MODES[mode]
             client.compact,client.window,client.profile = compact,window if phase is not None else 0,profile
             client.receipts.clear()
-            seed,query = case["menu"]["seed"],query_for(case)
+            seed=case["menu"]["seed"]
+            query=case["study_query"] if "study_query" in case else query_for(case)
             start = clock()
             if host and host.profile:
                 host.profile.begin()
@@ -131,7 +133,14 @@ def run_lane(task):
             verified = clock()
             stamps = list(client.receipts)
             assert 1+proof["short_verified"]==sum(r["host"]["jobs"] for r in stamps)
-            digest = host.digest(case,proof) if host else validated(case,proof)
+            if refs.get("search_study"):
+                from bench import digest as verified_digest, rank_native
+                assert proof["verified"] is True and not proof["invalid"]
+                keys=tuple(case["source"]) if query.get("tp8_natural") else rank_native.INVENTORY
+                rank_native.equal(case["source"],proof["entry"]["source"],keys)
+                digest = verified_digest(proof)
+            else:
+                digest = host.digest(case,proof) if host else validated(case,proof)
             if phase is not None and case["id"] in baseline and digest != baseline[case["id"]]:
                 save(output()/f"first-difference-{phase}-{case['id']}.json.gz",
                      dict(historical=baseline[case["id"]],actual=digest,proof=proof))
@@ -142,6 +151,11 @@ def run_lane(task):
             record=dict(proof=proof,meters=stamps,digest=digest)
             if "tp71_root_trace" in world:
                 record["search_observation"] = world["tp71_root_trace"]
+            if "tp8_offers" in world:
+                record["search_offers"] = world["tp8_offers"]
+                record["battle_observation"] = {k:world.get(k) for k in ("turns","profile1")}
+                record["battle_observation"]["host_quotes"] = {k:v for k,v in data["host"].items()
+                    if k.startswith(("B_quotes_","C_quotes_","c_host_"))}
             raw = host.do("evidence_serialize",p.orjson.dumps,record) if host else p.orjson.dumps(record)
             serialized = clock()
             body = (host.do("evidence_compress",gzip.compress,raw,compresslevel=1,mtime=0)
@@ -252,11 +266,12 @@ def run_lane(task):
                 client=None
         return phases
     except BaseException:
-        SYNC.abort()
         if client is not None:
             client.err.flush()
             save(output()/f"lane-{number:02}-failure.json",dict(
-                verifier=(client.work/"stderr").read_text(errors="replace")[-12000:]))
+                verifier=(client.work/"stderr").read_text(errors="replace")[-12000:], error=format_exc(),
+                case=case.get("id") if "case" in locals() else None))
+        SYNC.abort()
         raise
     finally:
         if shared_collector:
@@ -273,7 +288,7 @@ def run_lane(task):
 
 def main():
     cli=ArgumentParser(description=__doc__)
-    cli.add_argument("panel",choices=("fixed","inventory","extension","holdout"))
+    cli.add_argument("panel",choices=("fixed","inventory","extension","holdout","study"))
     cli.add_argument("--workers",type=int,default=6)
     cli.add_argument("--arms",default="ASSA")
     cli.add_argument("--arrangement",choices=("dynamic","cohort"),default="dynamic")
@@ -283,6 +298,8 @@ def main():
     cli.add_argument("--menu-cap",type=int,help="Matched supplemental cap, balanced across Acts I and II")
     cli.add_argument("--menu-skip",type=int,default=0,help="Skip this many menus per Act before applying the cap")
     cli.add_argument("--baseline-ledgers",type=Path,help="Certified phase-zero evidence from the same production panel")
+    cli.add_argument("--study-panel",type=Path,help="Frozen experimental roster for intentionally different strategies")
+    cli.add_argument("--study-proof-artifact",type=Path)
     cli.add_argument("--collector-artifact",type=Path,help="Use an isolated collector; leave independent proof unchanged")
     cli.add_argument("--native-profile",action="store_true")
     cli.add_argument("--host-mode",choices=("P","Q","B","C","D","E","F"))
@@ -312,9 +329,22 @@ def main():
     assert not args.unified or (args.pool_mode=="pool" and args.pool_direct and args.pool_blocking_reader
         and args.arrangement=="dynamic" and args.arms=="S" and args.workers<=args.unified==args.pool_slots)
     assert not args.pool_mode or (args.core=="default" and not args.affinity_masks and args.host_mode=="D" and args.pool_slots>=args.workers)
+    assert bool(args.study_panel)==(args.panel=="study")
+    assert not args.study_proof_artifact or args.panel=="study"
+    if args.panel=="study":
+        assert args.study_panel and args.arms=="S" and args.arrangement=="dynamic" and not args.baseline_ledgers
     begin=clock()
     fixed=TP0/"panel/panel.json"
-    if args.panel in ("inventory","extension"):
+    if args.panel=="study":
+        path=args.study_panel
+        plan=read(path)
+        cases=plan["cases"]
+        if args.limit:
+            cases=cases[:args.limit]
+        assert cases and len({case["id"] for case in cases})==len(cases)
+        cohorts=ancestry_groups(cases)
+        baseline={}
+    elif args.panel in ("inventory","extension"):
         path=ROOT/("freeze-v2" if args.panel=="inventory" else "freeze-extension")/"panel.json.gz"
         plan=read(path)
         menus=plan["menus"]
@@ -362,9 +392,13 @@ def main():
         assert {case["id"] for case in cases}<=baseline.keys()
     assert plan["policy"]==sha(POLICY)
     ref={k:plan[k] for k in ("binary","proof")}
+    if args.panel=="study":
+        ref["search_study"]=True
     ref["candidate"]=read(TP1/"frozen-choice/selection.json")["verifier"]
     if "candidate" in plan:
         assert ref["candidate"]==plan["candidate"]
+    if args.study_proof_artifact:
+        ref["candidate"]=read(args.study_proof_artifact)["binary"]
     if args.collector_artifact:
         ref["binary"]=read(args.collector_artifact)["binary"]
     dynamic=args.arrangement=="dynamic"

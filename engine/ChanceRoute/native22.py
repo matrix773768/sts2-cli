@@ -70,6 +70,10 @@ class RouteSession(Session):
         """Own the public B/C policy state across a collection exchange."""
         full = job["task"] == "A"
         prefix = job.get("prefix", [])
+        scoped = job.get("outer_query") or {}
+        natural_offset = len(scoped["prefix"]) if scoped.get("tp8_natural") is True else 0
+        natural_offset += len(scoped.get("tp8_resume") or ())
+        key_offset = len(prefix) + natural_offset
         guarded = arm in {"GB2", "GD40", "GJ", "GB0", "GD2", "NEW"}
         route = arm in {"B2", "B2-NB", "B2-NBC", "GB2"}
         on_all = arm == "JBK2"
@@ -95,7 +99,7 @@ class RouteSession(Session):
             nonlocal offer_state
             if "chance_key_request" in message:
                 step = message["chance_key_request"]
-                keys = first_world_key(job["seed"], len(prefix) + step)
+                keys = first_world_key(job["seed"], key_offset + step)
                 awaiting.append((step, keys))
                 return keys
             if "first_offer" in message:
@@ -103,7 +107,7 @@ class RouteSession(Session):
                 assert full and arm == "B2-NBC" and offer_state is None
                 offer = message["first_offer"]
                 assert offer["room"] in ORDINARY and offer["entry_step"] + len(offer["tape"]) == offer["step"]
-                root = dict(id=f'{job["seed"]}:{offer["step"]}', job=job)
+                root = dict(id=f'{job["seed"]}:{natural_offset + offer["step"]}', job=job)
                 candidates = ordered_candidates(offer)[:4]
                 keys = make_keys(root, "online-C", 2)
                 offer_state = offer, root, candidates, keys

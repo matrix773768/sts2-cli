@@ -18,8 +18,11 @@ def crosscheck_query(launch, requested):
                 "region","act","floor","boss","ascension"):
         assert source[key]==entered[key],key
     want = {"actual":source["hp"],"full":source["max"]}.get(requested["hp"],requested["hp"])
-    assert launch["entry_hp"]==entered["hp"]==want
     initial=launch["initial"]["board"]
+    if requested.get("tp8_natural") is True:
+        assert entered["hp"]==want and launch["entry_hp"]==initial["hp"]>0
+    else:
+        assert launch["entry_hp"]==entered["hp"]==want
     assert initial and initial["max_hp"]==source["max"] and initial["energy"]>=0
     assert launch["encounter"]==requested["enc"]
 
