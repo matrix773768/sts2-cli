@@ -1,0 +1,196 @@
+{
+  "baselines": [
+    0.6,
+    0.3,
+    0.08,
+    0,
+    0
+  ],
+  "estimands": [
+    "act1_centered",
+    "reach2_centered",
+    "win_centered",
+    "win_raw",
+    "constant"
+  ],
+  "policy": {
+    "method": "effects",
+    "rules": {
+      "card": {
+        "acts": [
+          1,
+          2
+        ],
+        "fit": {
+          "bytes": 798780,
+          "path": "experiment-logs/outer-rl-3/20261214-0151/learn/train.json",
+          "sha256": "443631fc8e5fbfe42172baa7cf620f4938f2cf78e49c3dbf1ce066ddb2260321"
+        },
+        "margin": 0.025,
+        "ridge": 240,
+        "target": "path"
+      },
+      "rest": {
+        "acts": [
+          1,
+          2
+        ],
+        "fit": {
+          "bytes": 798780,
+          "path": "experiment-logs/outer-rl-3/20261214-0151/learn/train.json",
+          "sha256": "443631fc8e5fbfe42172baa7cf620f4938f2cf78e49c3dbf1ce066ddb2260321"
+        },
+        "margin": 0.0,
+        "ridge": 240,
+        "target": "path"
+      },
+      "route": {
+        "acts": [
+          1,
+          2
+        ],
+        "fit": {
+          "bytes": 798780,
+          "path": "experiment-logs/outer-rl-3/20261214-0151/learn/train.json",
+          "sha256": "443631fc8e5fbfe42172baa7cf620f4938f2cf78e49c3dbf1ce066ddb2260321"
+        },
+        "margin": 0.012,
+        "ridge": 240,
+        "target": "path"
+      },
+      "smith": {
+        "acts": [
+          1,
+          2
+        ],
+        "fit": {
+          "bytes": 798780,
+          "path": "experiment-logs/outer-rl-3/20261214-0151/learn/train.json",
+          "sha256": "443631fc8e5fbfe42172baa7cf620f4938f2cf78e49c3dbf1ce066ddb2260321"
+        },
+        "margin": 0.012,
+        "ridge": 240,
+        "target": "path"
+      }
+    },
+    "sampling_domain": "det"
+  },
+  "results": {
+    "card": {
+      "base": 6775,
+      "changes": 9152,
+      "cluster_se": [
+        0.003623333032342899,
+        0.0038649867229146755,
+        0.002380587303468781,
+        0.0024764495736261383,
+        0.008281640535105729
+      ],
+      "estimate": [
+        0.0003028352552664129,
+        -0.005094978780690734,
+        0.0001749712139240941,
+        -0.000755221686419024,
+        -0.01162741125428895
+      ],
+      "hit": 752,
+      "menus": 73745,
+      "seeds": 1023
+    },
+    "rest": {
+      "base": 2311,
+      "changes": 2738,
+      "cluster_se": [
+        0.011648618638325088,
+        0.013143080950780095,
+        0.008565466309083806,
+        0.009060960164943909,
+        0.02803788415834241
+      ],
+      "estimate": [
+        0.01269596765319644,
+        0.005504083023764568,
+        0.007135260659893858,
+        0.008670050650628766,
+        0.01918487488418657
+      ],
+      "hit": 427,
+      "menus": 11282,
+      "seeds": 906
+    },
+    "route": {
+      "base": 4593,
+      "changes": 5719,
+      "cluster_se": [
+        0.006755551242529114,
+        0.0069151220201541935,
+        0.003523258160556829,
+        0.003812186743891918,
+        0.015339389557888713
+      ],
+      "estimate": [
+        0.0021010781376669847,
+        0.01103564330702857,
+        -0.00010174663526338836,
+        -0.00012290139016510307,
+        -0.0002644344362714275
+      ],
+      "hit": 715,
+      "menus": 34258,
+      "seeds": 1020
+    },
+    "smith": {
+      "base": 1585,
+      "changes": 2543,
+      "cluster_se": [
+        0.04327593044959783,
+        0.06259008743840258,
+        0.02443265460687244,
+        0.02506528125205249,
+        0.10150402487597587
+      ],
+      "estimate": [
+        0.006658463654854177,
+        0.017490140498265465,
+        -0.014172281408880914,
+        -0.010948828350017668,
+        0.040293163235790415
+      ],
+      "hit": 60,
+      "menus": 6172,
+      "seeds": 766
+    }
+  },
+  "test": [
+    "rep0-A",
+    "rep0-A0",
+    "rep0-B",
+    "rep0-B0",
+    "rep0-C",
+    "rep0-D",
+    "rep0-flatA",
+    "rep0-flatD"
+  ],
+  "test_games": 8190,
+  "test_seeds": 1024,
+  "train": [
+    "train-A1",
+    "train-A2",
+    "train-A3",
+    "train-B1",
+    "train-B2",
+    "train-B3",
+    "train-C2",
+    "train-C3",
+    "train-D2",
+    "train-D3"
+  ],
+  "train_games": 7672,
+  "train_menus": {
+    "card": 67495,
+    "rest": 10074,
+    "route": 31372,
+    "smith": 5649
+  },
+  "train_seeds": 2304
+}
