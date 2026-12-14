@@ -1,0 +1,5310 @@
+{
+  "base": "5e4e85341438b0a4a7427e7fe2268c94e037813a",
+  "closure": "user_ended_after_power_stop",
+  "counts": {
+    "bytes": 1072566837,
+    "effective": 34290,
+    "families": 34304,
+    "fresh_effective": 33761,
+    "fresh_full": 33765,
+    "fresh_worlds": 33775,
+    "full": 34294
+  },
+  "deadline": "2026-12-15T00:57:00+08:00",
+  "index": {
+    "files": 70251,
+    "sha256": "88990750cbba43b649c78aa4abd1a8f36e9fe244b5a7e890e434464a88267442",
+    "size": 1147814560
+  },
+  "job": "experiment-logs/outer-rl-3/20261214-1657",
+  "panels": {
+    "check-a01": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 71.43795620437956,
+        "conversion": 0.20437956204379562,
+        "loss": 5.780060422960725,
+        "skip": 0.020182853199930996
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 2270,
+          "n": 6527
+        },
+        "1/rest": {
+          "changes": 0,
+          "n": 1644
+        },
+        "1/route": {
+          "changes": 650,
+          "n": 2971
+        },
+        "1/smith": {
+          "changes": 498,
+          "n": 1004
+        },
+        "2/card": {
+          "changes": 1291,
+          "n": 2790
+        },
+        "2/rest": {
+          "changes": 0,
+          "n": 663
+        },
+        "2/route": {
+          "changes": 287,
+          "n": 1409
+        },
+        "2/smith": {
+          "changes": 79,
+          "n": 263
+        }
+      },
+      "fingerprint": "2374636cbbd88005e5cd3ba752f0963f9c86a4da01a7c545e70a0dd41681ac44",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.6793743890518084,
+        "bossHP": 28.700879765395893,
+        "changed": 4.9608993157380255,
+        "deck": 26.269794721407624,
+        "elite": 1.9305962854349952,
+        "loss": 46.75464320625611,
+        "picks": 11.333333333333334,
+        "potions": 5.955034213098729,
+        "progress": 2.2430351906158412,
+        "reach2": 0.40175953079178883,
+        "relics": 7.6158357771261,
+        "rest": 3.5640273704789833,
+        "rooms": 8.088954056695993,
+        "skip": 0.2287390029325513,
+        "upgrades": 2.1700879765395893,
+        "win": 0.08211143695014662
+      },
+      "n": 1023,
+      "proof": {
+        "b": 37778,
+        "c": 165480,
+        "fights": 11620,
+        "rejected": 30
+      },
+      "result": {
+        "bytes": 33501763,
+        "effective": 1023,
+        "families": 1024,
+        "full": 1023,
+        "plan": {
+          "bytes": 11515,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-a01/plan.json",
+          "sha256": "3e5bf5cd42a9fb25e4c2bcdf2a8b0eac921cac1608aa86380d90db5d9014b532"
+        },
+        "proof_s": 854.062467000058,
+        "status": {
+          "Boss2Clear": 84,
+          "Death": 939,
+          "NativeCMismatch": 1
+        },
+        "wall_s": 340.63165410000147,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 204,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/a01.json",
+          "sha256": "6410f0ebc0282731c6dc281b023243ec0ac513a45fa26d350458700b1d981564"
+        },
+        "name": "check-a01",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.06681051492435698,
+        0.10053903776905519
+      ],
+      "wins": 84
+    },
+    "check-a03": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 72.97303370786517,
+        "conversion": 0.28314606741573034,
+        "loss": 5.953405017921147,
+        "skip": 0.021237914221965127
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 901,
+          "n": 6663
+        },
+        "1/rest": {
+          "changes": 0,
+          "n": 1407
+        },
+        "1/route": {
+          "changes": 547,
+          "n": 2996
+        },
+        "1/smith": {
+          "changes": 0,
+          "n": 528
+        },
+        "2/card": {
+          "changes": 691,
+          "n": 3052
+        },
+        "2/rest": {
+          "changes": 0,
+          "n": 652
+        },
+        "2/route": {
+          "changes": 257,
+          "n": 1512
+        },
+        "2/smith": {
+          "changes": 0,
+          "n": 190
+        }
+      },
+      "fingerprint": "324fd0f57d36c3789313b4367721626ce7a53f76d4bc6dcb9ebedcff7272f057",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.740234375,
+        "bossHP": 31.7119140625,
+        "changed": 2.33984375,
+        "deck": 26.8447265625,
+        "elite": 1.958984375,
+        "loss": 50.2841796875,
+        "picks": 11.8173828125,
+        "potions": 6.28515625,
+        "progress": 2.4051798502604242,
+        "reach2": 0.4345703125,
+        "relics": 7.8447265625,
+        "rest": 3.716796875,
+        "rooms": 8.4462890625,
+        "skip": 0.2509765625,
+        "upgrades": 2.4833984375,
+        "win": 0.123046875
+      },
+      "n": 1024,
+      "proof": {
+        "b": 40372,
+        "c": 185408,
+        "fights": 12072,
+        "rejected": 30
+      },
+      "result": {
+        "bytes": 33371997,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11515,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-a03/plan.json",
+          "sha256": "a907a7f41f9369f16dfff81e66b33d3a57df744a740a3a127ed3644a6328abf7"
+        },
+        "proof_s": 919.1132334001013,
+        "status": {
+          "Boss2Clear": 126,
+          "Death": 898
+        },
+        "wall_s": 364.1525819999988,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 204,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/a03.json",
+          "sha256": "28844e5c04941cb97fdc09ec50f6c2c79a20d6d25dfc6b9a2fdb984688142960"
+        },
+        "name": "check-a03",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.10432427326603111,
+        0.14458712899851328
+      ],
+      "wins": 126
+    },
+    "check-a10": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 72.83585313174946,
+        "conversion": 0.30669546436285094,
+        "loss": 6.074053389925165,
+        "skip": 0.02122165738723473
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 635,
+          "n": 6778
+        },
+        "1/rest": {
+          "changes": 0,
+          "n": 1408
+        },
+        "1/route": {
+          "changes": 232,
+          "n": 3048
+        },
+        "1/smith": {
+          "changes": 0,
+          "n": 523
+        },
+        "2/card": {
+          "changes": 494,
+          "n": 3234
+        },
+        "2/rest": {
+          "changes": 0,
+          "n": 706
+        },
+        "2/route": {
+          "changes": 135,
+          "n": 1616
+        },
+        "2/smith": {
+          "changes": 0,
+          "n": 212
+        }
+      },
+      "fingerprint": "65b8350320ef0795a93b88015002ec13cb0a6c33e8acbb426bd2d7492e0ffb5a",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.763671875,
+        "bossHP": 32.9326171875,
+        "changed": 1.4609375,
+        "deck": 27.205078125,
+        "elite": 1.896484375,
+        "loss": 53.1064453125,
+        "picks": 12.1025390625,
+        "potions": 6.3984375,
+        "progress": 2.464160156250007,
+        "reach2": 0.4521484375,
+        "relics": 7.7890625,
+        "rest": 3.765625,
+        "rooms": 8.7431640625,
+        "skip": 0.2568359375,
+        "upgrades": 2.7509765625,
+        "win": 0.138671875
+      },
+      "n": 1024,
+      "proof": {
+        "b": 42484,
+        "c": 201740,
+        "fights": 12323,
+        "rejected": 22
+      },
+      "result": {
+        "bytes": 34466178,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11515,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-a10/plan.json",
+          "sha256": "a110a015b5840107a21a06281170037b21bbe627f270e6d05435b84b6929c0c9"
+        },
+        "proof_s": 917.1694097999462,
+        "status": {
+          "Boss2Clear": 142,
+          "Death": 882
+        },
+        "wall_s": 371.5588721000022,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/a10.json",
+          "sha256": "94ee2382505066ae93ff3ed4144bbd0749fe022bdf5a27db85268f605a8edde4"
+        },
+        "name": "check-a10",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.11885094097997487,
+        0.16119366740831897
+      ],
+      "wins": 142
+    },
+    "check-bare": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 72.54154727793696,
+        "conversion": 0.17478510028653294,
+        "loss": 5.869663485685585,
+        "skip": 0.01999819836050806
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 3289,
+          "n": 6452
+        },
+        "1/rest": {
+          "changes": 256,
+          "n": 1387
+        },
+        "1/route": {
+          "changes": 751,
+          "n": 2971
+        },
+        "1/smith": {
+          "changes": 425,
+          "n": 448
+        },
+        "2/card": {
+          "changes": 1510,
+          "n": 2455
+        },
+        "2/rest": {
+          "changes": 75,
+          "n": 545
+        },
+        "2/route": {
+          "changes": 303,
+          "n": 1284
+        },
+        "2/smith": {
+          "changes": 185,
+          "n": 188
+        }
+      },
+      "fingerprint": "fa962308d5de4aa3d49036a9c03dd8e79d96c4015d93db2c98694f3e3afdd7ef",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.62720156555773,
+        "bossHP": 24.7720156555773,
+        "changed": 6.64774951076321,
+        "deck": 25.696673189823876,
+        "elite": 1.8630136986301369,
+        "loss": 45.73972602739726,
+        "picks": 10.862035225048924,
+        "potions": 5.731898238747553,
+        "progress": 2.111623450750168,
+        "reach2": 0.34148727984344424,
+        "relics": 7.333659491193738,
+        "rest": 3.764187866927593,
+        "rooms": 7.7925636007827785,
+        "skip": 0.2172211350293542,
+        "upgrades": 1.7651663405088063,
+        "win": 0.05968688845401174
+      },
+      "n": 1022,
+      "proof": {
+        "b": 36246,
+        "c": 155940,
+        "fights": 11171,
+        "rejected": 24
+      },
+      "result": {
+        "bytes": 30105591,
+        "effective": 1022,
+        "families": 1024,
+        "full": 1022,
+        "plan": {
+          "bytes": 11516,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-bare/plan.json",
+          "sha256": "357b8ce45982d8ca7fe78e368867c8a9a9d0478584920f82fb36a0f51b5e459f"
+        },
+        "proof_s": 2306.122861199994,
+        "status": {
+          "Boss2Clear": 61,
+          "Death": 961,
+          "NativeCMismatch": 2
+        },
+        "wall_s": 1012.6837374999996,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/raw.json",
+          "sha256": "50719a325976ae6ac518b98af485360ac0c0737dc652d9bf4754597b9ab30457"
+        },
+        "name": "check-bare",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.04674507587085656,
+        0.07592637373633818
+      ],
+      "wins": 61
+    },
+    "check-control": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 69.45674740484428,
+        "conversion": 0.21799307958477507,
+        "loss": 6.311166429587483,
+        "skip": 0.13698143377454028
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 2097,
+          "n": 6812,
+          "sample": 6812
+        },
+        "1/rest": {
+          "changes": 219,
+          "n": 1198,
+          "sample": 1198
+        },
+        "1/route": {
+          "changes": 669,
+          "n": 2884,
+          "sample": 2884
+        },
+        "1/smith": {
+          "changes": 257,
+          "n": 543,
+          "sample": 543
+        },
+        "2/card": {
+          "changes": 746,
+          "n": 2445,
+          "sample": 2445
+        },
+        "2/rest": {
+          "changes": 87,
+          "n": 454,
+          "sample": 454
+        },
+        "2/route": {
+          "changes": 220,
+          "n": 1183,
+          "sample": 1183
+        },
+        "2/smith": {
+          "changes": 83,
+          "n": 190,
+          "sample": 190
+        }
+      },
+      "fingerprint": "3200b5bb7443395acf4a7bc91c61ed64ba88d9661952ba462fb8c06b7bb8d87e",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.5962854349951124,
+        "bossHP": 19.621700879765395,
+        "changed": 4.279569892473118,
+        "deck": 24.16520039100684,
+        "elite": 1.7145650048875856,
+        "loss": 52.043988269794724,
+        "picks": 11.003910068426197,
+        "potions": 5.697947214076247,
+        "progress": 2.0007983056370167,
+        "reach2": 0.2825024437927664,
+        "relics": 6.760508308895406,
+        "rest": 2.9882697947214076,
+        "rooms": 8.24633431085044,
+        "skip": 1.5073313782991202,
+        "upgrades": 2.2277614858260018,
+        "win": 0.06158357771260997
+      },
+      "n": 1023,
+      "proof": {
+        "b": 39140,
+        "c": 186732,
+        "fights": 11353,
+        "rejected": 22
+      },
+      "result": {
+        "bytes": 33356259,
+        "effective": 1023,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11518,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-control/plan.json",
+          "sha256": "8ced44e9ad7e78d050fba0be4cfc469772d2eb648faa48a2c01f6cdb47773e20"
+        },
+        "proof_s": 841.3086485000786,
+        "status": {
+          "ActionLimit": 1,
+          "Boss2Clear": 63,
+          "Death": 960
+        },
+        "wall_s": 339.1395300000004,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "sample",
+        "model": {
+          "bytes": 205,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/B3.json",
+          "sha256": "960829e982e7aba8a61a936aed45abff15b8477ce5b353056ee32c087fb8cacc"
+        },
+        "name": "check-control",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.04842881988312836,
+        0.07801860557417072
+      ],
+      "wins": 63
+    },
+    "check-early10": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 73.10109890109891,
+        "conversion": 0.3076923076923077,
+        "loss": 6.0795943115422775,
+        "skip": 0.061330978566267964
+      },
+      "decisions": {
+        "1/card": {
+          "best_changes": 635,
+          "changes": 635,
+          "n": 6778
+        },
+        "1/rest": {
+          "best_changes": 0,
+          "changes": 0,
+          "n": 1408
+        },
+        "1/route": {
+          "best_changes": 232,
+          "changes": 232,
+          "n": 3048
+        },
+        "1/smith": {
+          "best_changes": 0,
+          "changes": 0,
+          "n": 523
+        }
+      },
+      "fingerprint": "057f3ea97e87b391abe377bde87b0f1d9121d189eede7d476a7df49f394261d4",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.763671875,
+        "bossHP": 32.4814453125,
+        "changed": 0.8466796875,
+        "deck": 26.732421875,
+        "elite": 1.8740234375,
+        "loss": 53.85546875,
+        "picks": 12.1650390625,
+        "potions": 6.3984375,
+        "progress": 2.45940755208334,
+        "reach2": 0.4443359375,
+        "relics": 7.7421875,
+        "rest": 3.7373046875,
+        "rooms": 8.8583984375,
+        "skip": 0.74609375,
+        "upgrades": 2.7802734375,
+        "win": 0.13671875
+      },
+      "n": 1024,
+      "proof": {
+        "b": 42502,
+        "c": 204810,
+        "fights": 12410,
+        "rejected": 22
+      },
+      "result": {
+        "bytes": 32896040,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11527,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-early10/plan.json",
+          "sha256": "1015e559124acd9f0b9bfa81ac0c7eedf291d9e21476dd3718fe0885bc8d4fd9"
+        },
+        "proof_s": 947.4786054000651,
+        "status": {
+          "Boss2Clear": 140,
+          "Death": 884
+        },
+        "wall_s": 380.1524156000014,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "eval",
+        "model": {
+          "bytes": 389,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/check-early10.json",
+          "sha256": "aa438c1ee539dd12113522e8f68d685541725d0f45ad9f0ebf8d3b6f932cce09"
+        },
+        "name": "check-early10",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.11702993473028787,
+        0.1591230228925373
+      ],
+      "wins": 140
+    },
+    "check-fill": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 72.02654867256638,
+        "conversion": 0.27654867256637167,
+        "loss": 6.240180781233186,
+        "skip": 0.01901201177312863
+      },
+      "decisions": {
+        "1/card": {
+          "best_changes": 3469,
+          "changes": 629,
+          "n": 6940
+        },
+        "2/card": {
+          "best_changes": 2026,
+          "changes": 505,
+          "n": 3324
+        }
+      },
+      "fingerprint": "6901af4f1f97cdd426ca4cfbcc2097e4fef2610e2a0fa2177d57c55ddf3b6cce",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.7685546875,
+        "bossHP": 31.79296875,
+        "changed": 1.107421875,
+        "deck": 27.326171875,
+        "elite": 1.7939453125,
+        "loss": 56.630859375,
+        "picks": 12.2763671875,
+        "potions": 6.4208984375,
+        "progress": 2.4441162109375054,
+        "reach2": 0.44140625,
+        "relics": 7.595703125,
+        "rest": 3.7275390625,
+        "rooms": 9.0751953125,
+        "skip": 0.2333984375,
+        "upgrades": 2.7900390625,
+        "win": 0.1220703125
+      },
+      "n": 1024,
+      "proof": {
+        "b": 43126,
+        "c": 207920,
+        "fights": 12543,
+        "rejected": 22
+      },
+      "result": {
+        "bytes": 33286991,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11521,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-fill/plan.json",
+          "sha256": "eda0d6513f42b3e0e4eeb808818c42f24bc9757e5afaf209d647f1be2cf4bbd6"
+        },
+        "proof_s": 1033.3241578999514,
+        "status": {
+          "Boss2Clear": 125,
+          "Death": 899
+        },
+        "wall_s": 399.57383800000025,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "eval",
+        "model": {
+          "bytes": 255,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/check-fill.json",
+          "sha256": "ec4e7b1c19b50a5fce5308c667672e52ababa5003e52b2f86f31c0c88051b55a"
+        },
+        "name": "check-fill",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.10341965041764224,
+        0.14354592646416783
+      ],
+      "wins": 125
+    },
+    "check-first": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 72.21120689655173,
+        "conversion": 0.2478448275862069,
+        "loss": 6.2379931389365355,
+        "skip": 0.020044366978291872
+      },
+      "decisions": {
+        "1/card": {
+          "best_changes": 621,
+          "changes": 621,
+          "n": 621
+        },
+        "2/card": {
+          "best_changes": 510,
+          "changes": 510,
+          "n": 510
+        }
+      },
+      "fingerprint": "17b13c67812118d3d50a18a6f0a554c10e5e07e642ea6d59268a3092bc490127",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.775390625,
+        "bossHP": 32.720703125,
+        "changed": 1.1044921875,
+        "deck": 27.3798828125,
+        "elite": 1.78515625,
+        "loss": 56.82421875,
+        "picks": 12.326171875,
+        "potions": 6.4375,
+        "progress": 2.445454915364591,
+        "reach2": 0.453125,
+        "relics": 7.6318359375,
+        "rest": 3.74609375,
+        "rooms": 9.109375,
+        "skip": 0.2470703125,
+        "upgrades": 2.8095703125,
+        "win": 0.1123046875
+      },
+      "n": 1024,
+      "proof": {
+        "b": 43560,
+        "c": 212142,
+        "fights": 12578,
+        "rejected": 22
+      },
+      "result": {
+        "bytes": 32858722,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11522,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-first/plan.json",
+          "sha256": "1bbdbd980fc57b2614f12aae7e7e916569ac33e77cb74ea810150e7250df6e69"
+        },
+        "proof_s": 953.7326808999678,
+        "status": {
+          "Boss2Clear": 115,
+          "Death": 909
+        },
+        "wall_s": 384.1005127000026,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "eval",
+        "model": {
+          "bytes": 77,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/check-first.json",
+          "sha256": "b0d240655a64983bda3525558cc3ae67eeb19809e738968c96cd23fb2c641b20"
+        },
+        "name": "check-first",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.09439674809963973,
+        0.13311057495482692
+      ],
+      "wins": 115
+    },
+    "check-late10": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 73.39872068230277,
+        "conversion": 0.31343283582089554,
+        "loss": 6.13209595137306,
+        "skip": 0.07256398028930218
+      },
+      "decisions": {
+        "2/card": {
+          "best_changes": 531,
+          "changes": 531,
+          "n": 3302
+        },
+        "2/rest": {
+          "best_changes": 0,
+          "changes": 0,
+          "n": 739
+        },
+        "2/route": {
+          "best_changes": 124,
+          "changes": 124,
+          "n": 1629
+        },
+        "2/smith": {
+          "best_changes": 0,
+          "changes": 0,
+          "n": 235
+        }
+      },
+      "fingerprint": "a0195f0cc22702417295946309023359232ff84db7a5230bf1bacc3021736421",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.7783203125,
+        "bossHP": 33.6171875,
+        "changed": 0.6396484375,
+        "deck": 26.77734375,
+        "elite": 1.8115234375,
+        "loss": 55.1708984375,
+        "picks": 12.287109375,
+        "potions": 6.4541015625,
+        "progress": 2.488549804687507,
+        "reach2": 0.4580078125,
+        "relics": 7.6689453125,
+        "rest": 3.7744140625,
+        "rooms": 8.9970703125,
+        "skip": 0.8916015625,
+        "upgrades": 2.7890625,
+        "win": 0.1435546875
+      },
+      "n": 1024,
+      "proof": {
+        "b": 40914,
+        "c": 206576,
+        "fights": 12494,
+        "rejected": 22
+      },
+      "result": {
+        "bytes": 32602431,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11525,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-late10/plan.json",
+          "sha256": "8a54d7d36f0635e445afee465f6934ab5290f8e7f24ba669e95cec7f075614f2"
+        },
+        "proof_s": 926.9710017001016,
+        "status": {
+          "Boss2Clear": 147,
+          "Death": 877
+        },
+        "wall_s": 373.0182992000009,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "eval",
+        "model": {
+          "bytes": 389,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/check-late10.json",
+          "sha256": "55f3cb5d5895b2f64cb525194035c652142f7b906acaf8e3682bc8bed4804e2f"
+        },
+        "name": "check-late10",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.12340952275605495,
+        0.1663642125459106
+      ],
+      "wins": 147
+    },
+    "check-legacy": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 73.0890868596882,
+        "conversion": 0.26948775055679286,
+        "loss": 6.203825077898356,
+        "skip": 0.11460727589759848
+      },
+      "decisions": {},
+      "fingerprint": "c68d30cbcf4dcdf5219b31a1e7411c2a221edea90539539234e12038e8e98213",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.7783203125,
+        "bossHP": 32.0478515625,
+        "changed": 0.0,
+        "deck": 26.212890625,
+        "elite": 1.791015625,
+        "loss": 56.3857421875,
+        "picks": 12.3212890625,
+        "potions": 6.419921875,
+        "progress": 2.4548258463541752,
+        "reach2": 0.4384765625,
+        "relics": 7.609375,
+        "rest": 3.7392578125,
+        "rooms": 9.0888671875,
+        "skip": 1.412109375,
+        "upgrades": 2.7900390625,
+        "win": 0.1181640625
+      },
+      "n": 1024,
+      "proof": {
+        "b": 40904,
+        "c": 208828,
+        "fights": 12547,
+        "rejected": 22
+      },
+      "result": {
+        "bytes": 31502338,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11367,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-legacy/plan.json",
+          "sha256": "ad94e969164a2f1153d5808a8039897764bab6c00f0147ab90a0deeec534698f"
+        },
+        "proof_s": 1732.4957021004157,
+        "status": {
+          "Boss2Clear": 121,
+          "Death": 903
+        },
+        "wall_s": 456.8368338,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "legacy",
+        "model": null,
+        "name": "check-legacy",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.09980531027133227,
+        0.13937696507954042
+      ],
+      "wins": 121
+    },
+    "check-masked": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 73.1685393258427,
+        "conversion": 0.27640449438202247,
+        "loss": 6.192345013477089,
+        "skip": 0.11476974469100454
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 0,
+          "n": 6930
+        },
+        "1/rest": {
+          "changes": 0,
+          "n": 1406
+        },
+        "1/route": {
+          "changes": 9,
+          "n": 3056
+        },
+        "1/smith": {
+          "changes": 0,
+          "n": 533
+        },
+        "2/card": {
+          "changes": 7,
+          "n": 3314
+        },
+        "2/rest": {
+          "changes": 0,
+          "n": 726
+        },
+        "2/route": {
+          "changes": 4,
+          "n": 1638
+        },
+        "2/smith": {
+          "changes": 0,
+          "n": 225
+        }
+      },
+      "fingerprint": "57133699d5ba882ea447fab2663774314880802dfbe16f98904aa8d57860b3d9",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.775390625,
+        "bossHP": 31.796875,
+        "changed": 0.01953125,
+        "deck": 26.1669921875,
+        "elite": 1.7919921875,
+        "loss": 56.087890625,
+        "picks": 12.2783203125,
+        "potions": 6.400390625,
+        "progress": 2.4503458658854247,
+        "reach2": 0.4345703125,
+        "relics": 7.6015625,
+        "rest": 3.7236328125,
+        "rooms": 9.0576171875,
+        "skip": 1.4091796875,
+        "upgrades": 2.783203125,
+        "win": 0.1201171875
+      },
+      "n": 1024,
+      "proof": {
+        "b": 40854,
+        "c": 207906,
+        "fights": 12512,
+        "rejected": 22
+      },
+      "result": {
+        "bytes": 34207748,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11517,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-masked/plan.json",
+          "sha256": "7a02a7c71b00d74cb6f9f98a2f3af518f77153573fd5cbebc72ab89416b1e8ed"
+        },
+        "proof_s": 2566.324001799756,
+        "status": {
+          "Boss2Clear": 123,
+          "Death": 901
+        },
+        "wall_s": 1136.3358243000002,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/M3.json",
+          "sha256": "f05380307dcefca1ef6056627b103f3f67459cfd4a21941fb09b3225a98ade57"
+        },
+        "name": "check-masked",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.10161164146770937,
+        0.141462284648632
+      ],
+      "wins": 123
+    },
+    "check-reorder": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 72.40161725067385,
+        "conversion": 0.19676549865229112,
+        "loss": 6.344626967830254,
+        "skip": 0.10504344862838644
+      },
+      "decisions": {
+        "1/card": {
+          "best_changes": 3444,
+          "changes": 2844,
+          "n": 6788
+        },
+        "2/card": {
+          "best_changes": 1766,
+          "changes": 1338,
+          "n": 2842
+        }
+      },
+      "fingerprint": "b1a4c300ba7467adcf04fe2744d28a5f6a52dbf31297769454fae4e482af0aa1",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.6666666666666666,
+        "bossHP": 26.257086999022484,
+        "changed": 4.087976539589443,
+        "deck": 25.334310850439884,
+        "elite": 1.6373411534701858,
+        "loss": 54.36656891495601,
+        "picks": 11.474095796676442,
+        "potions": 5.881720430107527,
+        "progress": 2.1873941023134646,
+        "reach2": 0.3626588465298143,
+        "relics": 7.125122189638319,
+        "rest": 3.487781036168133,
+        "rooms": 8.56891495601173,
+        "skip": 1.2052785923753666,
+        "upgrades": 2.0527859237536656,
+        "win": 0.07135874877810362
+      },
+      "n": 1023,
+      "proof": {
+        "b": 34598,
+        "c": 175088,
+        "fights": 11760,
+        "rejected": 22
+      },
+      "result": {
+        "bytes": 29561116,
+        "effective": 1023,
+        "families": 1024,
+        "full": 1023,
+        "plan": {
+          "bytes": 11527,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-reorder/plan.json",
+          "sha256": "5160b894d9279bdd1e3ca892270916ee5f2ea42964211f162849f0c49d388849"
+        },
+        "proof_s": 870.2060511999625,
+        "status": {
+          "Boss2Clear": 73,
+          "Death": 950,
+          "NativeCMismatch": 1
+        },
+        "wall_s": 342.2368757999975,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "eval",
+        "model": {
+          "bytes": 255,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/check-reorder.json",
+          "sha256": "5e0db1ba8945387a0f730b1c0d4d2d37d9cf3f7a747b94a6e02a5bf683ab1d3d"
+        },
+        "name": "check-reorder",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.05713581883710773,
+        0.0887888100659595
+      ],
+      "wins": 73
+    },
+    "check-resolve": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 73.00268096514745,
+        "conversion": 0.1903485254691689,
+        "loss": 5.81738050900062,
+        "skip": 0.019733333333333332
+      },
+      "decisions": {
+        "1/card": {
+          "best_changes": 3295,
+          "changes": 3295,
+          "n": 6475
+        },
+        "1/rest": {
+          "best_changes": 524,
+          "changes": 0,
+          "n": 1651
+        },
+        "1/route": {
+          "best_changes": 752,
+          "changes": 752,
+          "n": 2971
+        },
+        "1/smith": {
+          "best_changes": 943,
+          "changes": 943,
+          "n": 986
+        },
+        "2/card": {
+          "best_changes": 1580,
+          "changes": 1580,
+          "n": 2551
+        },
+        "2/rest": {
+          "best_changes": 172,
+          "changes": 0,
+          "n": 664
+        },
+        "2/route": {
+          "best_changes": 308,
+          "changes": 308,
+          "n": 1311
+        },
+        "2/smith": {
+          "best_changes": 376,
+          "changes": 376,
+          "n": 382
+        }
+      },
+      "fingerprint": "77891266f183849f7ca821d0116d4227398e141d44109ee02f08c4eb04fd2ff5",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.6467710371819961,
+        "bossHP": 26.643835616438356,
+        "changed": 7.097847358121331,
+        "deck": 25.904109589041095,
+        "elite": 1.888454011741683,
+        "loss": 45.85029354207436,
+        "picks": 11.007827788649706,
+        "potions": 5.825831702544031,
+        "progress": 2.162989236790611,
+        "reach2": 0.3649706457925636,
+        "relics": 7.426614481409002,
+        "rest": 3.4814090019569472,
+        "rooms": 7.88160469667319,
+        "skip": 0.2172211350293542,
+        "upgrades": 2.1389432485322897,
+        "win": 0.06947162426614481
+      },
+      "n": 1022,
+      "proof": {
+        "b": 36640,
+        "c": 157916,
+        "fights": 11315,
+        "rejected": 108
+      },
+      "result": {
+        "bytes": 31831990,
+        "effective": 1022,
+        "families": 1024,
+        "full": 1022,
+        "plan": {
+          "bytes": 11527,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-resolve/plan.json",
+          "sha256": "858158cd672be53c0474308486a7aa1dc68644df2480b6a9dc3ecae5c332bb74"
+        },
+        "proof_s": 817.1335019999351,
+        "status": {
+          "Boss2Clear": 71,
+          "Death": 951,
+          "NativeCMismatch": 2
+        },
+        "wall_s": 328.1055973000002,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "eval",
+        "model": {
+          "bytes": 361,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/check-resolve.json",
+          "sha256": "ad9ae159b2101b974621938166d976b1523b24136167a86f07fe328492448eab"
+        },
+        "name": "check-resolve",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.05544170086684184,
+        0.08672593874908192
+      ],
+      "wins": 71
+    },
+    "check-road10": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 73.69037656903765,
+        "conversion": 0.301255230125523,
+        "loss": 5.984838350055742,
+        "skip": 0.11794046661303298
+      },
+      "decisions": {
+        "1/route": {
+          "best_changes": 231,
+          "changes": 231,
+          "n": 3053
+        },
+        "2/route": {
+          "best_changes": 136,
+          "changes": 136,
+          "n": 1614
+        }
+      },
+      "fingerprint": "b3662d28f3eeee70e588b2a7459aaea132eac93eb20c6ea51279dacfeb809ebd",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.7734375,
+        "bossHP": 34.3984375,
+        "changed": 0.3583984375,
+        "deck": 26.1103515625,
+        "elite": 1.8935546875,
+        "loss": 52.42578125,
+        "picks": 12.138671875,
+        "potions": 6.42578125,
+        "progress": 2.485319010416677,
+        "reach2": 0.466796875,
+        "relics": 7.8349609375,
+        "rest": 3.7939453125,
+        "rooms": 8.759765625,
+        "skip": 1.431640625,
+        "upgrades": 2.81640625,
+        "win": 0.140625
+      },
+      "n": 1024,
+      "proof": {
+        "b": 40870,
+        "c": 203010,
+        "fights": 12350,
+        "rejected": 22
+      },
+      "result": {
+        "bytes": 32001056,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11525,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-road10/plan.json",
+          "sha256": "5191d6000b2fca64bbb40354e8efb04bdcca1021204f98e948439c579229d162"
+        },
+        "proof_s": 888.3368218001233,
+        "status": {
+          "Boss2Clear": 144,
+          "Death": 880
+        },
+        "wall_s": 367.5934277999986,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "eval",
+        "model": {
+          "bytes": 239,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/check-road10.json",
+          "sha256": "f31c751328d7b62bfb11a301b7663e2193387eded133c92252751d2d6be9d902"
+        },
+        "name": "check-road10",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.1206733458171679,
+        0.16326291333659462
+      ],
+      "wins": 144
+    },
+    "check-sample": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 68.97285067873302,
+        "conversion": 0.19457013574660634,
+        "loss": 6.255140421263792,
+        "skip": 0.11779117979645684
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 3311,
+          "n": 6748,
+          "sample": 6748
+        },
+        "1/rest": {
+          "changes": 272,
+          "n": 1165,
+          "sample": 1165
+        },
+        "1/route": {
+          "changes": 984,
+          "n": 2895,
+          "sample": 2895
+        },
+        "1/smith": {
+          "changes": 340,
+          "n": 526,
+          "sample": 526
+        },
+        "2/card": {
+          "changes": 1011,
+          "n": 2048,
+          "sample": 2048
+        },
+        "2/rest": {
+          "changes": 85,
+          "n": 357,
+          "sample": 357
+        },
+        "2/route": {
+          "changes": 309,
+          "n": 1019,
+          "sample": 1019
+        },
+        "2/smith": {
+          "changes": 106,
+          "n": 154,
+          "sample": 154
+        }
+      },
+      "fingerprint": "aef8575befdc841536bd9c2fd387e99828cd1ada3c2098d759efd9eed466ef8e",
+      "first": 3170100000,
+      "last": 3170101023,
+      "means": {
+        "act1": 0.5166015625,
+        "bossHP": 14.8857421875,
+        "changed": 6.267578125,
+        "deck": 23.578125,
+        "elite": 1.6923828125,
+        "loss": 48.7216796875,
+        "picks": 10.36328125,
+        "potions": 5.3837890625,
+        "progress": 1.811767578125002,
+        "reach2": 0.2158203125,
+        "relics": 6.43359375,
+        "rest": 2.7431640625,
+        "rooms": 7.7890625,
+        "skip": 1.220703125,
+        "upgrades": 2.0146484375,
+        "win": 0.0419921875
+      },
+      "n": 1024,
+      "proof": {
+        "b": 38788,
+        "c": 175432,
+        "fights": 10780,
+        "rejected": 22
+      },
+      "result": {
+        "bytes": 28523881,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11517,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/check-sample/plan.json",
+          "sha256": "2e019d79d67fed0f1266d473686f616f43f2d5fe2e8053fc5d1387ae300ff9ed"
+        },
+        "proof_s": 785.8611719000692,
+        "status": {
+          "Boss2Clear": 43,
+          "Death": 981
+        },
+        "wall_s": 318.6524888000022,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "sample",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/M3.json",
+          "sha256": "f05380307dcefca1ef6056627b103f3f67459cfd4a21941fb09b3225a98ade57"
+        },
+        "name": "check-sample",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.03132325446943139,
+        0.056084641028162734
+      ],
+      "wins": 43
+    },
+    "free1": {
+      "attempts": 768,
+      "conditional": {
+        "bossHP": 64.82894736842105,
+        "conversion": 0.21052631578947367,
+        "loss": 6.317351598173516,
+        "skip": 0.2194653670063506
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 3595,
+          "n": 4817,
+          "sample": 4817
+        },
+        "1/rest": {
+          "changes": 325,
+          "n": 629,
+          "sample": 629
+        },
+        "1/route": {
+          "changes": 1220,
+          "n": 2113,
+          "sample": 2113
+        },
+        "1/smith": {
+          "changes": 390,
+          "n": 419,
+          "sample": 419
+        },
+        "2/card": {
+          "changes": 693,
+          "n": 931,
+          "sample": 931
+        },
+        "2/rest": {
+          "changes": 64,
+          "n": 132,
+          "sample": 132
+        },
+        "2/route": {
+          "changes": 225,
+          "n": 416,
+          "sample": 416
+        },
+        "2/smith": {
+          "changes": 91,
+          "n": 93,
+          "sample": 93
+        }
+      },
+      "fingerprint": "4d31240e790293a80e9572c914a7ed2d790a8d16d955bca306dec6e19cf1ddc8",
+      "first": 4310100000,
+      "last": 4310100767,
+      "means": {
+        "act1": 0.3202614379084967,
+        "bossHP": 6.440522875816994,
+        "changed": 8.631372549019607,
+        "deck": 20.55294117647059,
+        "elite": 1.6104575163398693,
+        "loss": 43.40392156862745,
+        "picks": 8.850980392156863,
+        "potions": 4.349019607843137,
+        "progress": 1.3478485838779937,
+        "reach2": 0.09934640522875816,
+        "relics": 5.368627450980392,
+        "rest": 1.8888888888888888,
+        "rooms": 6.870588235294117,
+        "skip": 1.942483660130719,
+        "upgrades": 1.6183006535947713,
+        "win": 0.02091503267973856
+      },
+      "n": 765,
+      "proof": {
+        "b": 24530,
+        "c": 116144,
+        "fights": 7063,
+        "rejected": 0
+      },
+      "result": {
+        "bytes": 17434579,
+        "effective": 765,
+        "families": 768,
+        "full": 766,
+        "plan": {
+          "bytes": 8694,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/free1/plan.json",
+          "sha256": "e85d848ff04c63171807e2394659bb09b2f889eadf458eb5afde5e783b48655b"
+        },
+        "proof_s": 521.8260048001575,
+        "status": {
+          "ActionLimit": 1,
+          "Boss2Clear": 16,
+          "Death": 749,
+          "NativeCMismatch": 2
+        },
+        "wall_s": 208.99809639999876,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "sample",
+        "model": {
+          "bytes": 192,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/X0.json",
+          "sha256": "e2c7d44e63319a04ecf3a597af32d571e23834692c30da56700a3b7844b67bbd"
+        },
+        "name": "free1",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.012914293241616637,
+        0.03370319650154863
+      ],
+      "wins": 16
+    },
+    "free2": {
+      "attempts": 768,
+      "conditional": {
+        "bossHP": 63.271844660194176,
+        "conversion": 0.17475728155339804,
+        "loss": 6.369755563662896,
+        "skip": 0.19520839240147433
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 3560,
+          "n": 4824,
+          "sample": 4824
+        },
+        "1/rest": {
+          "changes": 330,
+          "n": 689,
+          "sample": 689
+        },
+        "1/route": {
+          "changes": 1154,
+          "n": 2136,
+          "sample": 2136
+        },
+        "1/smith": {
+          "changes": 417,
+          "n": 450,
+          "sample": 450
+        },
+        "2/card": {
+          "changes": 735,
+          "n": 1025,
+          "sample": 1025
+        },
+        "2/rest": {
+          "changes": 63,
+          "n": 160,
+          "sample": 160
+        },
+        "2/route": {
+          "changes": 267,
+          "n": 498,
+          "sample": 498
+        },
+        "2/smith": {
+          "changes": 83,
+          "n": 83,
+          "sample": 83
+        }
+      },
+      "fingerprint": "0ef73e53934616d1227634073195bc294cfdd0f2baf3e2b08700823f11318555",
+      "first": 4310110000,
+      "last": 4310110767,
+      "means": {
+        "act1": 0.3658854166666667,
+        "bossHP": 8.485677083333334,
+        "changed": 8.60546875,
+        "deck": 21.217447916666668,
+        "elite": 1.5598958333333333,
+        "loss": 45.467447916666664,
+        "picks": 9.184895833333334,
+        "potions": 4.701822916666667,
+        "progress": 1.469520399305554,
+        "reach2": 0.13411458333333334,
+        "relics": 5.696614583333333,
+        "rest": 2.1549479166666665,
+        "rooms": 7.138020833333333,
+        "skip": 1.79296875,
+        "upgrades": 1.7447916666666667,
+        "win": 0.0234375
+      },
+      "n": 768,
+      "proof": {
+        "b": 26240,
+        "c": 119946,
+        "fights": 7328,
+        "rejected": 0
+      },
+      "result": {
+        "bytes": 18372613,
+        "effective": 768,
+        "families": 768,
+        "full": 768,
+        "plan": {
+          "bytes": 8694,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/free2/plan.json",
+          "sha256": "f5cea50157f82c7ac2428da5153dc2c315ca7ee0f329dee28296fb24f6182a73"
+        },
+        "proof_s": 518.100900799931,
+        "status": {
+          "Boss2Clear": 18,
+          "Death": 750
+        },
+        "wall_s": 213.44460909999907,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "sample",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/X1.json",
+          "sha256": "ce9d70698c8dfa1ed68113f16308b9616a97f32e4e04f9749f5fb5acc9b0a651"
+        },
+        "name": "free2",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.014875905462587685,
+        0.03674280245389062
+      ],
+      "wins": 18
+    },
+    "free3": {
+      "attempts": 768,
+      "conditional": {
+        "bossHP": 65.53191489361703,
+        "conversion": 0.1702127659574468,
+        "loss": 6.210041538739389,
+        "skip": 0.16482285394202492
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 3562,
+          "n": 4899,
+          "sample": 4899
+        },
+        "1/rest": {
+          "changes": 304,
+          "n": 742,
+          "sample": 742
+        },
+        "1/route": {
+          "changes": 1104,
+          "n": 2176,
+          "sample": 2176
+        },
+        "1/smith": {
+          "changes": 401,
+          "n": 426,
+          "sample": 426
+        },
+        "2/card": {
+          "changes": 814,
+          "n": 1093,
+          "sample": 1093
+        },
+        "2/rest": {
+          "changes": 51,
+          "n": 165,
+          "sample": 165
+        },
+        "2/route": {
+          "changes": 256,
+          "n": 587,
+          "sample": 587
+        },
+        "2/smith": {
+          "changes": 90,
+          "n": 91,
+          "sample": 91
+        }
+      },
+      "fingerprint": "9114dfd787cd2c770f2ab0f380d0e145dd50d70efa59488f3514c0d266563cf8",
+      "first": 4310120000,
+      "last": 4310120767,
+      "means": {
+        "act1": 0.3728813559322034,
+        "bossHP": 8.03129074315515,
+        "changed": 8.58148631029987,
+        "deck": 21.86701434159061,
+        "elite": 1.5528031290743156,
+        "loss": 44.83050847457627,
+        "picks": 9.310299869621904,
+        "potions": 4.7405475880052155,
+        "progress": 1.4909278574532783,
+        "reach2": 0.12255541069100391,
+        "relics": 5.710560625814863,
+        "rest": 2.241199478487614,
+        "rooms": 7.21903520208605,
+        "skip": 1.5345501955671448,
+        "upgrades": 1.6531942633637549,
+        "win": 0.020860495436766623
+      },
+      "n": 767,
+      "proof": {
+        "b": 26420,
+        "c": 126616,
+        "fights": 7387,
+        "rejected": 32
+      },
+      "result": {
+        "bytes": 33162949,
+        "effective": 767,
+        "families": 768,
+        "full": 768,
+        "plan": {
+          "bytes": 8694,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/free3/plan.json",
+          "sha256": "1e6f0bf8ef9bb1aac70e4ce3fcd9499e566ef7d6af468a88ae97a75ed4c722fb"
+        },
+        "proof_s": 644.8916225000321,
+        "status": {
+          "ActionLimit": 1,
+          "Boss2Clear": 16,
+          "Death": 751
+        },
+        "wall_s": 348.0252470999985,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "sample",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/X2.json",
+          "sha256": "eacf392c072e40c42c2678f10ae7a76b5c0fb6ddb77ed56e3bfceb609ca22bd9"
+        },
+        "name": "free3",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.012880514175927282,
+        0.03361602335531496
+      ],
+      "wins": 16
+    },
+    "matrix-M3-a30": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 73.03508771929825,
+        "conversion": 0.28289473684210525,
+        "loss": 6.13324736728992,
+        "skip": 0.11548009930327541
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 0,
+          "n": 6944
+        },
+        "1/rest": {
+          "changes": 0,
+          "n": 1371
+        },
+        "1/route": {
+          "changes": 8,
+          "n": 3167
+        },
+        "1/smith": {
+          "changes": 0,
+          "n": 578
+        },
+        "2/card": {
+          "changes": 13,
+          "n": 3335
+        },
+        "2/rest": {
+          "changes": 0,
+          "n": 688
+        },
+        "2/route": {
+          "changes": 4,
+          "n": 1701
+        },
+        "2/smith": {
+          "changes": 0,
+          "n": 221
+        }
+      },
+      "fingerprint": "116cff94d0052f6bfbf46563565c4ccafaf72d0fd621f6951dd5956b0be18115",
+      "first": 3185000000,
+      "last": 3185001023,
+      "means": {
+        "act1": 0.7890625,
+        "bossHP": 32.5234375,
+        "changed": 0.0244140625,
+        "deck": 26.3076171875,
+        "elite": 1.7548828125,
+        "loss": 55.73828125,
+        "picks": 12.1943359375,
+        "potions": 6.4326171875,
+        "progress": 2.4846313476562565,
+        "reach2": 0.4453125,
+        "relics": 7.6875,
+        "rest": 3.6953125,
+        "rooms": 9.087890625,
+        "skip": 1.408203125,
+        "upgrades": 2.892578125,
+        "win": 0.1259765625
+      },
+      "n": 1024,
+      "proof": {
+        "b": 41152,
+        "c": 212934,
+        "fights": 12535,
+        "rejected": 2
+      },
+      "result": {
+        "bytes": 34290554,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11522,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/matrix-M3-a30/plan.json",
+          "sha256": "b38be43cdc48cafb083f8b9885351509f7717480b66f7368a8df8033df5baf58"
+        },
+        "proof_s": 910.4098290999391,
+        "status": {
+          "Boss2Clear": 129,
+          "Death": 895
+        },
+        "wall_s": 372.2430408,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/M3-a30.json",
+          "sha256": "f05380307dcefca1ef6056627b103f3f67459cfd4a21941fb09b3225a98ade57"
+        },
+        "name": "matrix-M3-a30",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.10704056553775089,
+        0.1477083128749965
+      ],
+      "wins": 129
+    },
+    "matrix-M3-zero": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 71.49570200573066,
+        "conversion": 0.16905444126074498,
+        "loss": 5.798093804865814,
+        "skip": 0.019793926247288502
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 3384,
+          "n": 6538
+        },
+        "1/rest": {
+          "changes": 260,
+          "n": 1328
+        },
+        "1/route": {
+          "changes": 767,
+          "n": 3061
+        },
+        "1/smith": {
+          "changes": 501,
+          "n": 524
+        },
+        "2/card": {
+          "changes": 1583,
+          "n": 2602
+        },
+        "2/rest": {
+          "changes": 87,
+          "n": 525
+        },
+        "2/route": {
+          "changes": 315,
+          "n": 1303
+        },
+        "2/smith": {
+          "changes": 170,
+          "n": 176
+        }
+      },
+      "fingerprint": "fc61448b135c492146646af24b709943390ce79e1e511b8b7cf5588fad1d4ef8",
+      "first": 3185000000,
+      "last": 3185001023,
+      "means": {
+        "act1": 0.6416015625,
+        "bossHP": 24.3671875,
+        "changed": 6.9013671875,
+        "deck": 25.7548828125,
+        "elite": 1.8466796875,
+        "loss": 45.150390625,
+        "picks": 10.8046875,
+        "potions": 5.669921875,
+        "progress": 2.1280192057291707,
+        "reach2": 0.3408203125,
+        "relics": 7.3740234375,
+        "rest": 3.7265625,
+        "rooms": 7.787109375,
+        "skip": 0.2138671875,
+        "upgrades": 1.7119140625,
+        "win": 0.0576171875
+      },
+      "n": 1024,
+      "proof": {
+        "b": 34890,
+        "c": 160598,
+        "fights": 11159,
+        "rejected": 8
+      },
+      "result": {
+        "bytes": 30383045,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11524,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/matrix-M3-zero/plan.json",
+          "sha256": "6ff9a596424dc5f9128c19d3404f0493d8b3537226c983ddd1531755ecec3c54"
+        },
+        "proof_s": 796.4861605995975,
+        "status": {
+          "Boss2Clear": 59,
+          "Death": 965
+        },
+        "wall_s": 316.6624075,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/M3-zero.json",
+          "sha256": "50719a325976ae6ac518b98af485360ac0c0737dc652d9bf4754597b9ab30457"
+        },
+        "name": "matrix-M3-zero",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.0449295219500166,
+        0.07361157967132698
+      ],
+      "wins": 59
+    },
+    "matrix-W3-a30": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 72.78165938864629,
+        "conversion": 0.28602620087336245,
+        "loss": 6.132788120090391,
+        "skip": 0.1131547381047581
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 0,
+          "n": 6940
+        },
+        "1/rest": {
+          "changes": 0,
+          "n": 1371
+        },
+        "1/route": {
+          "changes": 32,
+          "n": 3165
+        },
+        "1/smith": {
+          "changes": 0,
+          "n": 584
+        },
+        "2/card": {
+          "changes": 44,
+          "n": 3337
+        },
+        "2/rest": {
+          "changes": 0,
+          "n": 688
+        },
+        "2/route": {
+          "changes": 16,
+          "n": 1716
+        },
+        "2/smith": {
+          "changes": 0,
+          "n": 221
+        }
+      },
+      "fingerprint": "f235f8097e3e183850e5937bfacefdac77b710ae50154c34414e58e122f43dd1",
+      "first": 3185000000,
+      "last": 3185001023,
+      "means": {
+        "act1": 0.79296875,
+        "bossHP": 32.552734375,
+        "changed": 0.08984375,
+        "deck": 26.3896484375,
+        "elite": 1.765625,
+        "loss": 55.65625,
+        "picks": 12.2119140625,
+        "potions": 6.4443359375,
+        "progress": 2.4954996744791726,
+        "reach2": 0.447265625,
+        "relics": 7.716796875,
+        "rest": 3.708984375,
+        "rooms": 9.0751953125,
+        "skip": 1.3818359375,
+        "upgrades": 2.9580078125,
+        "win": 0.1279296875
+      },
+      "n": 1024,
+      "proof": {
+        "b": 41256,
+        "c": 212130,
+        "fights": 12537,
+        "rejected": 2
+      },
+      "result": {
+        "bytes": 34390665,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11522,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/matrix-W3-a30/plan.json",
+          "sha256": "932f1d5274290e28df5bb4e53e49fe73595da710ec57f0c775ade3f116a87850"
+        },
+        "proof_s": 2603.087000899992,
+        "status": {
+          "Boss2Clear": 131,
+          "Death": 893
+        },
+        "wall_s": 1163.2482391999947,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/W3-a30.json",
+          "sha256": "4f30d9b30eecffd38521748686961c5ac57c1b295e8a5b8eb185d86aad87ad9c"
+        },
+        "name": "matrix-W3-a30",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.10885340692738228,
+        0.1497871222508338
+      ],
+      "wins": 131
+    },
+    "matrix-W3-zero": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 71.75208913649026,
+        "conversion": 0.17548746518105848,
+        "loss": 5.97830399206546,
+        "skip": 0.019814579167424105
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 3552,
+          "n": 6509
+        },
+        "1/rest": {
+          "changes": 293,
+          "n": 1372
+        },
+        "1/route": {
+          "changes": 629,
+          "n": 3119
+        },
+        "1/smith": {
+          "changes": 257,
+          "n": 278
+        },
+        "2/card": {
+          "changes": 1466,
+          "n": 2586
+        },
+        "2/rest": {
+          "changes": 58,
+          "n": 528
+        },
+        "2/route": {
+          "changes": 245,
+          "n": 1312
+        },
+        "2/smith": {
+          "changes": 75,
+          "n": 77
+        }
+      },
+      "fingerprint": "e45bdcb465a470163e1dc8cbfae6e0bf31b2a301465c07d058e040403124ea7e",
+      "first": 3185000000,
+      "last": 3185001023,
+      "means": {
+        "act1": 0.634765625,
+        "bossHP": 25.1552734375,
+        "changed": 6.4208984375,
+        "deck": 25.9287109375,
+        "elite": 1.72265625,
+        "loss": 47.0908203125,
+        "picks": 10.744140625,
+        "potions": 5.7255859375,
+        "progress": 2.127010091145839,
+        "reach2": 0.3505859375,
+        "relics": 7.1591796875,
+        "rest": 3.7607421875,
+        "rooms": 7.876953125,
+        "skip": 0.212890625,
+        "upgrades": 2.5478515625,
+        "win": 0.0615234375
+      },
+      "n": 1024,
+      "proof": {
+        "b": 37968,
+        "c": 163020,
+        "fights": 11140,
+        "rejected": 0
+      },
+      "result": {
+        "bytes": 29431648,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11524,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/matrix-W3-zero/plan.json",
+          "sha256": "c9c42a443ab09a798ca207bd7f90dc32914a30acb9e3e6fdd2973e08621a6511"
+        },
+        "proof_s": 1673.9368594003026,
+        "status": {
+          "Boss2Clear": 63,
+          "Death": 961
+        },
+        "wall_s": 701.254156300005,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/W3-zero.json",
+          "sha256": "a5332a70e4233c087ad2811c36141369c016e3597b22c0d45edac490326d0da6"
+        },
+        "name": "matrix-W3-zero",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.04838123682930971,
+        0.07794316632297121
+      ],
+      "wins": 63
+    },
+    "matrix-X3-a30": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 72.95824175824175,
+        "conversion": 0.2879120879120879,
+        "loss": 6.125565854710067,
+        "skip": 0.11404071165250841
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 0,
+          "n": 6934
+        },
+        "1/rest": {
+          "changes": 0,
+          "n": 1377
+        },
+        "1/route": {
+          "changes": 22,
+          "n": 3172
+        },
+        "1/smith": {
+          "changes": 0,
+          "n": 582
+        },
+        "2/card": {
+          "changes": 37,
+          "n": 3332
+        },
+        "2/rest": {
+          "changes": 0,
+          "n": 691
+        },
+        "2/route": {
+          "changes": 8,
+          "n": 1707
+        },
+        "2/smith": {
+          "changes": 0,
+          "n": 221
+        }
+      },
+      "fingerprint": "06fc177dac1c49133e3db69551a50ceff4a69b71f708efb4f108ca1a6a4e677e",
+      "first": 3185000000,
+      "last": 3185001023,
+      "means": {
+        "act1": 0.791015625,
+        "bossHP": 32.41796875,
+        "changed": 0.0654296875,
+        "deck": 26.3359375,
+        "elite": 1.7646484375,
+        "loss": 55.5009765625,
+        "picks": 12.185546875,
+        "potions": 6.4296875,
+        "progress": 2.4897298177083402,
+        "reach2": 0.4443359375,
+        "relics": 7.7041015625,
+        "rest": 3.705078125,
+        "rooms": 9.060546875,
+        "skip": 1.3896484375,
+        "upgrades": 2.9384765625,
+        "win": 0.1279296875
+      },
+      "n": 1024,
+      "proof": {
+        "b": 41192,
+        "c": 211594,
+        "fights": 12518,
+        "rejected": 2
+      },
+      "result": {
+        "bytes": 34313350,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11522,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/matrix-X3-a30/plan.json",
+          "sha256": "712c1ad32083346051a2b69143a11f0c1916f5011147dd4408c2803a6e1d4123"
+        },
+        "proof_s": 2571.8144576999475,
+        "status": {
+          "Boss2Clear": 131,
+          "Death": 893
+        },
+        "wall_s": 1159.5318821999972,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/X3-a30.json",
+          "sha256": "9e856ba703d237847816828f9b80ad74f38541924bcbcb1dcfcf80c8f4222107"
+        },
+        "name": "matrix-X3-a30",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.10885340692738228,
+        0.1497871222508338
+      ],
+      "wins": 131
+    },
+    "matrix-X3-zero": {
+      "attempts": 1024,
+      "conditional": {
+        "bossHP": 71.01675977653632,
+        "conversion": 0.18156424581005587,
+        "loss": 6.0689098584554255,
+        "skip": 0.020302257829570285
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 3669,
+          "n": 6505
+        },
+        "1/rest": {
+          "changes": 295,
+          "n": 1384
+        },
+        "1/route": {
+          "changes": 651,
+          "n": 3120
+        },
+        "1/smith": {
+          "changes": 250,
+          "n": 270
+        },
+        "2/card": {
+          "changes": 1461,
+          "n": 2580
+        },
+        "2/rest": {
+          "changes": 68,
+          "n": 519
+        },
+        "2/route": {
+          "changes": 264,
+          "n": 1323
+        },
+        "2/smith": {
+          "changes": 72,
+          "n": 75
+        }
+      },
+      "fingerprint": "4ba268165ea2222e5b0cd07e617cbe97ab9761136f59a80317db63178ef1bf85",
+      "first": 3185000000,
+      "last": 3185001023,
+      "means": {
+        "act1": 0.6328125,
+        "bossHP": 24.828125,
+        "changed": 6.572265625,
+        "deck": 25.958984375,
+        "elite": 1.7119140625,
+        "loss": 47.7333984375,
+        "picks": 10.7265625,
+        "potions": 5.6494140625,
+        "progress": 2.1266927083333367,
+        "reach2": 0.349609375,
+        "relics": 7.0830078125,
+        "rest": 3.79296875,
+        "rooms": 7.865234375,
+        "skip": 0.2177734375,
+        "upgrades": 2.51953125,
+        "win": 0.0634765625
+      },
+      "n": 1024,
+      "proof": {
+        "b": 38606,
+        "c": 160996,
+        "fights": 11120,
+        "rejected": 0
+      },
+      "result": {
+        "bytes": 29344755,
+        "effective": 1024,
+        "families": 1024,
+        "full": 1024,
+        "plan": {
+          "bytes": 11524,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/matrix-X3-zero/plan.json",
+          "sha256": "11a04ea4a212c037068af1f3ddc0ccb5b431760ce462e1f333c69fc51f706af5"
+        },
+        "proof_s": 2228.268426000119,
+        "status": {
+          "Boss2Clear": 65,
+          "Death": 959
+        },
+        "wall_s": 975.3720252000057,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/X3-zero.json",
+          "sha256": "9655ef3fc096fa3b50790491d3ffc8b7cc1a300163087c01854a99a5d14484b3"
+        },
+        "name": "matrix-X3-zero",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.05011335415358064,
+        0.08010269976416896
+      ],
+      "wins": 65
+    },
+    "repeat-a10": {
+      "attempts": 2048,
+      "conditional": {
+        "bossHP": 72.35032537960954,
+        "conversion": 0.2613882863340564,
+        "loss": 6.143309272626318,
+        "skip": 0.021049209638750052
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 1355,
+          "n": 13621
+        },
+        "1/rest": {
+          "changes": 0,
+          "n": 2720
+        },
+        "1/route": {
+          "changes": 432,
+          "n": 6235
+        },
+        "1/smith": {
+          "changes": 0,
+          "n": 1158
+        },
+        "2/card": {
+          "changes": 1008,
+          "n": 6608
+        },
+        "2/rest": {
+          "changes": 0,
+          "n": 1384
+        },
+        "2/route": {
+          "changes": 244,
+          "n": 3405
+        },
+        "2/smith": {
+          "changes": 0,
+          "n": 442
+        }
+      },
+      "fingerprint": "48aefa612a14ce5cea85d31de59beb54423ceda7ecee7102ec004133cc2c2b3b",
+      "first": 3185000000,
+      "last": 3185002047,
+      "means": {
+        "act1": 0.791015625,
+        "bossHP": 32.57177734375,
+        "changed": 1.48388671875,
+        "deck": 27.38818359375,
+        "elite": 1.83203125,
+        "loss": 54.02392578125,
+        "picks": 12.01611328125,
+        "potions": 6.3310546875,
+        "progress": 2.48100789388023,
+        "reach2": 0.4501953125,
+        "relics": 7.80419921875,
+        "rest": 3.70849609375,
+        "rooms": 8.7939453125,
+        "skip": 0.2529296875,
+        "upgrades": 2.89794921875,
+        "win": 0.11767578125
+      },
+      "n": 2048,
+      "proof": {
+        "b": 83714,
+        "c": 399138,
+        "fights": 24625,
+        "rejected": 8
+      },
+      "result": {
+        "bytes": 69360882,
+        "effective": 2048,
+        "families": 2048,
+        "full": 2048,
+        "plan": {
+          "bytes": 22780,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/repeat-a10/plan.json",
+          "sha256": "870fdca47da44f390deec59a2f9336df606a6b341c41c5f4f1de2d106a444e47"
+        },
+        "proof_s": 1815.122933300314,
+        "status": {
+          "Boss2Clear": 241,
+          "Death": 1807
+        },
+        "wall_s": 719.8811399999977,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/a10.json",
+          "sha256": "94ee2382505066ae93ff3ed4144bbd0749fe022bdf5a27db85268f605a8edde4"
+        },
+        "name": "repeat-a10",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.10443092579795656,
+        0.13235221196939012
+      ],
+      "wins": 241
+    },
+    "repeat-free": {
+      "attempts": 2048,
+      "conditional": {
+        "bossHP": 72.37582417582418,
+        "conversion": 0.2571428571428571,
+        "loss": 6.164253897550111,
+        "skip": 0.02107240576632499
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 1383,
+          "n": 13557
+        },
+        "1/rest": {
+          "changes": 0,
+          "n": 2738
+        },
+        "1/route": {
+          "changes": 524,
+          "n": 6278
+        },
+        "1/smith": {
+          "changes": 0,
+          "n": 1168
+        },
+        "2/card": {
+          "changes": 1107,
+          "n": 6591
+        },
+        "2/rest": {
+          "changes": 0,
+          "n": 1378
+        },
+        "2/route": {
+          "changes": 279,
+          "n": 3316
+        },
+        "2/smith": {
+          "changes": 0,
+          "n": 434
+        }
+      },
+      "fingerprint": "2607b6ffb74e6a40352daa31e5fabe350ed04074ddee2b0c588fcc9ebd5996ee",
+      "first": 3185000000,
+      "last": 3185002047,
+      "means": {
+        "act1": 0.78662109375,
+        "bossHP": 32.1591796875,
+        "changed": 1.60791015625,
+        "deck": 27.49658203125,
+        "elite": 1.814453125,
+        "loss": 54.0576171875,
+        "picks": 11.95654296875,
+        "potions": 6.30322265625,
+        "progress": 2.474094645182314,
+        "reach2": 0.4443359375,
+        "relics": 7.7470703125,
+        "rest": 3.7216796875,
+        "rooms": 8.76953125,
+        "skip": 0.251953125,
+        "upgrades": 3.0537109375,
+        "win": 0.1142578125
+      },
+      "n": 2048,
+      "proof": {
+        "b": 82154,
+        "c": 396664,
+        "fights": 24538,
+        "rejected": 58
+      },
+      "result": {
+        "bytes": 69266312,
+        "effective": 2048,
+        "families": 2048,
+        "full": 2048,
+        "plan": {
+          "bytes": 22784,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/repeat-free/plan.json",
+          "sha256": "3c8eea63dd15957ad3b2528e9094af2a58895ff80d69a3129f57f4eb97175988"
+        },
+        "proof_s": 1899.234653800013,
+        "status": {
+          "Boss2Clear": 234,
+          "Death": 1814
+        },
+        "wall_s": 740.0714625000037,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/X3-a10.json",
+          "sha256": "a8e41b9de5ab9f41c464c28578a573db1050ac456dd630833d7bd4b0ed7ceb4b"
+        },
+        "name": "repeat-free",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.10119617520064735,
+        0.12876382331302297
+      ],
+      "wins": 234
+    },
+    "repeat-legacy": {
+      "attempts": 2048,
+      "conditional": {
+        "bossHP": 71.68577728776185,
+        "conversion": 0.26350606394707826,
+        "loss": 6.338094473867223,
+        "skip": 0.1197343681241749
+      },
+      "decisions": {},
+      "fingerprint": "42677283690dc7e653e47001a0ba0f1ad644a66cc9eac183b1d1c8642e551ccf",
+      "first": 3185000000,
+      "last": 3185002047,
+      "means": {
+        "act1": 0.79150390625,
+        "bossHP": 31.74755859375,
+        "changed": 0.0,
+        "deck": 26.2275390625,
+        "elite": 1.71630859375,
+        "loss": 57.8505859375,
+        "picks": 12.20556640625,
+        "potions": 6.3896484375,
+        "progress": 2.4739501953125207,
+        "reach2": 0.44287109375,
+        "relics": 7.61865234375,
+        "rest": 3.6865234375,
+        "rooms": 9.12744140625,
+        "skip": 1.46142578125,
+        "upgrades": 2.8447265625,
+        "win": 0.11669921875
+      },
+      "n": 2048,
+      "proof": {
+        "b": 82086,
+        "c": 424454,
+        "fights": 25055,
+        "rejected": 2
+      },
+      "result": {
+        "bytes": 62865246,
+        "effective": 2048,
+        "families": 2048,
+        "full": 2048,
+        "plan": {
+          "bytes": 22632,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/repeat-legacy/plan.json",
+          "sha256": "e4fc954c85f95c0e123d17d7a74de35ac8f606ac991080426ed37d2458269c58"
+        },
+        "proof_s": 1780.0594886993567,
+        "status": {
+          "Boss2Clear": 239,
+          "Death": 1809
+        },
+        "wall_s": 717.4011512000034,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "legacy",
+        "model": null,
+        "name": "repeat-legacy",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.10350632184929835,
+        0.1313273475598551
+      ],
+      "wins": 239
+    },
+    "repeat-weak": {
+      "attempts": 2048,
+      "conditional": {
+        "bossHP": 72.62837837837837,
+        "conversion": 0.25788288288288286,
+        "loss": 6.163143842474135,
+        "skip": 0.02054430120728463
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 1365,
+          "n": 13611
+        },
+        "1/rest": {
+          "changes": 0,
+          "n": 2714
+        },
+        "1/route": {
+          "changes": 423,
+          "n": 6248
+        },
+        "1/smith": {
+          "changes": 0,
+          "n": 1168
+        },
+        "2/card": {
+          "changes": 1069,
+          "n": 6537
+        },
+        "2/rest": {
+          "changes": 0,
+          "n": 1346
+        },
+        "2/route": {
+          "changes": 230,
+          "n": 3297
+        },
+        "2/smith": {
+          "changes": 0,
+          "n": 436
+        }
+      },
+      "fingerprint": "e108ebb393a0134175bbfebcfd5d53b48ad61c066c0af8d596622ecace22b4ff",
+      "first": 3185000000,
+      "last": 3185002047,
+      "means": {
+        "act1": 0.7822265625,
+        "bossHP": 31.4912109375,
+        "changed": 1.50732421875,
+        "deck": 27.38134765625,
+        "elite": 1.802734375,
+        "loss": 54.10205078125,
+        "picks": 11.93115234375,
+        "potions": 6.306640625,
+        "progress": 2.4580322265625236,
+        "reach2": 0.43359375,
+        "relics": 7.72119140625,
+        "rest": 3.67529296875,
+        "rooms": 8.7783203125,
+        "skip": 0.2451171875,
+        "upgrades": 3.01513671875,
+        "win": 0.11181640625
+      },
+      "n": 2048,
+      "proof": {
+        "b": 83026,
+        "c": 398636,
+        "fights": 24506,
+        "rejected": 8
+      },
+      "result": {
+        "bytes": 69047652,
+        "effective": 2048,
+        "families": 2048,
+        "full": 2048,
+        "plan": {
+          "bytes": 22780,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/repeat-weak/plan.json",
+          "sha256": "61456f1648d3f03cf92a34989fedac84b9aff25a6cf415c28274c4f31d926ea5"
+        },
+        "proof_s": 2059.7452612000416,
+        "status": {
+          "Boss2Clear": 229,
+          "Death": 1819
+        },
+        "wall_s": 829.1572496000008,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "greedy",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/W3.json",
+          "sha256": "9aa17574113eec92473a6c23eb17cf1fe20628f3bc1d825487713e10a6ffdd99"
+        },
+        "name": "repeat-weak",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.09888801947660547,
+        0.12619830814158176
+      ],
+      "wins": 229
+    },
+    "weak1": {
+      "attempts": 768,
+      "conditional": {
+        "bossHP": 67.20618556701031,
+        "conversion": 0.21649484536082475,
+        "loss": 6.364324324324325,
+        "skip": 0.21350518352479686
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 3261,
+          "n": 4924,
+          "sample": 4924
+        },
+        "1/rest": {
+          "changes": 286,
+          "n": 661,
+          "sample": 661
+        },
+        "1/route": {
+          "changes": 1058,
+          "n": 2114,
+          "sample": 2114
+        },
+        "1/smith": {
+          "changes": 365,
+          "n": 431,
+          "sample": 431
+        },
+        "2/card": {
+          "changes": 726,
+          "n": 1075,
+          "sample": 1075
+        },
+        "2/rest": {
+          "changes": 67,
+          "n": 164,
+          "sample": 164
+        },
+        "2/route": {
+          "changes": 290,
+          "n": 554,
+          "sample": 554
+        },
+        "2/smith": {
+          "changes": 93,
+          "n": 102,
+          "sample": 102
+        }
+      },
+      "fingerprint": "a8f559af5326445a1efc6989f543ac74593aa1ec7e62f81dfc760bcb54f42ef7",
+      "first": 4310100000,
+      "last": 4310100767,
+      "means": {
+        "act1": 0.38300653594771245,
+        "bossHP": 8.52156862745098,
+        "changed": 8.033986928104575,
+        "deck": 21.149019607843137,
+        "elite": 1.6,
+        "loss": 46.17254901960784,
+        "picks": 9.330718954248367,
+        "potions": 4.529411764705882,
+        "progress": 1.4820152505446607,
+        "reach2": 0.12679738562091503,
+        "relics": 5.677124183006536,
+        "rest": 2.060130718954248,
+        "rooms": 7.254901960784314,
+        "skip": 1.992156862745098,
+        "upgrades": 1.7673202614379084,
+        "win": 0.027450980392156862
+      },
+      "n": 765,
+      "proof": {
+        "b": 25602,
+        "c": 120164,
+        "fights": 7406,
+        "rejected": 0
+      },
+      "result": {
+        "bytes": 18576364,
+        "effective": 765,
+        "families": 768,
+        "full": 766,
+        "plan": {
+          "bytes": 8694,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/weak1/plan.json",
+          "sha256": "701bd172f4fa0c5a7a73fed13973551575dc6359c44631f4e5e5dcc4954f5f99"
+        },
+        "proof_s": 546.8090396000553,
+        "status": {
+          "ActionLimit": 1,
+          "Boss2Clear": 21,
+          "Death": 744,
+          "NativeCMismatch": 2
+        },
+        "wall_s": 216.34517829999822,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "sample",
+        "model": {
+          "bytes": 192,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/W0.json",
+          "sha256": "e83448464aa56970c5eff0040995e8d79e298879ed04fb11f1266694bf4ae953"
+        },
+        "name": "weak1",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.018023640801908332,
+        0.041600431618703526
+      ],
+      "wins": 21
+    },
+    "weak2": {
+      "attempts": 768,
+      "conditional": {
+        "bossHP": 62.707964601769916,
+        "conversion": 0.1415929203539823,
+        "loss": 6.501074498567335,
+        "skip": 0.1811078554485838
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 3248,
+          "n": 4857,
+          "sample": 4857
+        },
+        "1/rest": {
+          "changes": 328,
+          "n": 715,
+          "sample": 715
+        },
+        "1/route": {
+          "changes": 1060,
+          "n": 2127,
+          "sample": 2127
+        },
+        "1/smith": {
+          "changes": 373,
+          "n": 437,
+          "sample": 437
+        },
+        "2/card": {
+          "changes": 729,
+          "n": 1116,
+          "sample": 1116
+        },
+        "2/rest": {
+          "changes": 81,
+          "n": 179,
+          "sample": 179
+        },
+        "2/route": {
+          "changes": 253,
+          "n": 530,
+          "sample": 530
+        },
+        "2/smith": {
+          "changes": 88,
+          "n": 107,
+          "sample": 107
+        }
+      },
+      "fingerprint": "bf81da0a184caf9f588bf27a9496386e525d1de8415fd06c1446c4146e9e57d3",
+      "first": 4310110000,
+      "last": 4310110767,
+      "means": {
+        "act1": 0.3958333333333333,
+        "bossHP": 9.2265625,
+        "changed": 8.020833333333334,
+        "deck": 21.56640625,
+        "elite": 1.56640625,
+        "loss": 47.268229166666664,
+        "picks": 9.33203125,
+        "potions": 4.752604166666667,
+        "progress": 1.5203993055555536,
+        "reach2": 0.14713541666666666,
+        "relics": 5.811197916666667,
+        "rest": 2.2330729166666665,
+        "rooms": 7.270833333333333,
+        "skip": 1.6901041666666667,
+        "upgrades": 1.7825520833333333,
+        "win": 0.020833333333333332
+      },
+      "n": 768,
+      "proof": {
+        "b": 24952,
+        "c": 124848,
+        "fights": 7452,
+        "rejected": 0
+      },
+      "result": {
+        "bytes": 18822871,
+        "effective": 768,
+        "families": 768,
+        "full": 768,
+        "plan": {
+          "bytes": 8694,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/weak2/plan.json",
+          "sha256": "4bec483149735dd93d7d760751e2d4c96970d793ba1f0f102610050d28038708"
+        },
+        "proof_s": 523.4069863000223,
+        "status": {
+          "Boss2Clear": 16,
+          "Death": 752
+        },
+        "wall_s": 214.01372909999918,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "sample",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/W1.json",
+          "sha256": "cf00787ad3f85cf358a9178a08aaa661715c02f99e377d5737855e79b4aed130"
+        },
+        "name": "weak2",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.012863690822808986,
+        0.03357260566151892
+      ],
+      "wins": 16
+    },
+    "weak3": {
+      "attempts": 768,
+      "conditional": {
+        "bossHP": 66.05555555555556,
+        "conversion": 0.1574074074074074,
+        "loss": 6.253976670201484,
+        "skip": 0.14895374449339208
+      },
+      "decisions": {
+        "1/card": {
+          "changes": 3214,
+          "n": 4933,
+          "sample": 4933
+        },
+        "1/rest": {
+          "changes": 298,
+          "n": 785,
+          "sample": 785
+        },
+        "1/route": {
+          "changes": 978,
+          "n": 2181,
+          "sample": 2181
+        },
+        "1/smith": {
+          "changes": 378,
+          "n": 455,
+          "sample": 455
+        },
+        "2/card": {
+          "changes": 747,
+          "n": 1151,
+          "sample": 1151
+        },
+        "2/rest": {
+          "changes": 61,
+          "n": 180,
+          "sample": 180
+        },
+        "2/route": {
+          "changes": 246,
+          "n": 602,
+          "sample": 602
+        },
+        "2/smith": {
+          "changes": 87,
+          "n": 102,
+          "sample": 102
+        }
+      },
+      "fingerprint": "2a60355d143a9521c69de8a38a53e1bd7670573f771d5bde0a1dec4f1be4cc5a",
+      "first": 4310120000,
+      "last": 4310120767,
+      "means": {
+        "act1": 0.4088541666666667,
+        "bossHP": 9.2890625,
+        "changed": 7.82421875,
+        "deck": 22.2109375,
+        "elite": 1.53125,
+        "loss": 46.07421875,
+        "picks": 9.458333333333334,
+        "potions": 4.911458333333333,
+        "progress": 1.5640190972222203,
+        "reach2": 0.140625,
+        "relics": 5.815104166666667,
+        "rest": 2.3372395833333335,
+        "rooms": 7.3671875,
+        "skip": 1.4088541666666667,
+        "upgrades": 1.7513020833333333,
+        "win": 0.022135416666666668
+      },
+      "n": 768,
+      "proof": {
+        "b": 26842,
+        "c": 119136,
+        "fights": 7518,
+        "rejected": 0
+      },
+      "result": {
+        "bytes": 19429251,
+        "effective": 768,
+        "families": 768,
+        "full": 768,
+        "plan": {
+          "bytes": 8694,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/panels/weak3/plan.json",
+          "sha256": "e2bf75f0c9ec900c8e6cd6357541b27c95e2d5e654844ead37f7dd9c23a802f4"
+        },
+        "proof_s": 543.726576899975,
+        "status": {
+          "Boss2Clear": 17,
+          "Death": 751
+        },
+        "wall_s": 219.8300573000015,
+        "workers": 14
+      },
+      "spec": {
+        "depth": 11,
+        "mode": "sample",
+        "model": {
+          "bytes": 203,
+          "path": "experiment-logs/outer-rl-3/20261214-1657/models/W2.json",
+          "sha256": "2c69157deace73d95040983c89a261e727dbdfb44d96802fad88623e101c4a7f"
+        },
+        "name": "weak3",
+        "roots": [],
+        "width": 1
+      },
+      "wilson": [
+        0.013865467747920595,
+        0.03516203445248251
+      ],
+      "wins": 17
+    }
+  },
+  "partial": {
+    "excluded_from_rates": true,
+    "experience": "6651bbd828d80f570ff57437b015aa2b5f58df5efa9304747e411e1365249e9d",
+    "missing": [
+      3185000659,
+      3185000660,
+      3185000661,
+      3185000662,
+      3185000663,
+      3185000664,
+      3185000665,
+      3185000666,
+      3185000667,
+      3185000668,
+      3185000669,
+      3185000670,
+      3185000671,
+      3185000672,
+      3185000673,
+      3185000674,
+      3185000675,
+      3185000676,
+      3185000677,
+      3185000678,
+      3185000679,
+      3185000680,
+      3185000681,
+      3185000682,
+      3185000683,
+      3185000684,
+      3185000685,
+      3185000686,
+      3185000687,
+      3185000688,
+      3185000689,
+      3185000690,
+      3185000691,
+      3185000692,
+      3185000693,
+      3185000694,
+      3185000695,
+      3185000696,
+      3185000697,
+      3185000698,
+      3185000699,
+      3185000700,
+      3185000701,
+      3185000702,
+      3185000703,
+      3185000704,
+      3185000705,
+      3185000706,
+      3185000707,
+      3185000708,
+      3185000709,
+      3185000710,
+      3185000711,
+      3185000712,
+      3185000713,
+      3185000714,
+      3185000715,
+      3185000716,
+      3185000717,
+      3185000718,
+      3185000719,
+      3185000720,
+      3185000721,
+      3185000722,
+      3185000723,
+      3185000724,
+      3185000725,
+      3185000726,
+      3185000727,
+      3185000728,
+      3185000729,
+      3185000730,
+      3185000731,
+      3185000732,
+      3185000733,
+      3185000734,
+      3185000735,
+      3185000736,
+      3185000737,
+      3185000738,
+      3185000739,
+      3185000740,
+      3185000741,
+      3185000742,
+      3185000743,
+      3185000744,
+      3185000745,
+      3185000746,
+      3185000747,
+      3185000748,
+      3185000749,
+      3185000750,
+      3185000751,
+      3185000752,
+      3185000753,
+      3185000754,
+      3185000755,
+      3185000756,
+      3185000757,
+      3185000758,
+      3185000759,
+      3185000760,
+      3185000761,
+      3185000762,
+      3185000763,
+      3185000764,
+      3185000765,
+      3185000766,
+      3185000767,
+      3185000768,
+      3185000769,
+      3185000770,
+      3185000771,
+      3185000772,
+      3185000773,
+      3185000774,
+      3185000775,
+      3185000776,
+      3185000777,
+      3185000778,
+      3185000779,
+      3185000780,
+      3185000781,
+      3185000782,
+      3185000783,
+      3185000784,
+      3185000785,
+      3185000786,
+      3185000787,
+      3185000788,
+      3185000789,
+      3185000790,
+      3185000791,
+      3185000792,
+      3185000793,
+      3185000794,
+      3185000795,
+      3185000796,
+      3185000797,
+      3185000798,
+      3185000799,
+      3185000800,
+      3185000801,
+      3185000802,
+      3185000803,
+      3185000804,
+      3185000805,
+      3185000806,
+      3185000807,
+      3185000808,
+      3185000809,
+      3185000810,
+      3185000811,
+      3185000812,
+      3185000813,
+      3185000814,
+      3185000815,
+      3185000816,
+      3185000817,
+      3185000818,
+      3185000819,
+      3185000820,
+      3185000821,
+      3185000822,
+      3185000823,
+      3185000824,
+      3185000825,
+      3185000826,
+      3185000827,
+      3185000828,
+      3185000829,
+      3185000830,
+      3185000831,
+      3185000832,
+      3185000833,
+      3185000834,
+      3185000835,
+      3185000836,
+      3185000837,
+      3185000838,
+      3185000839,
+      3185000840,
+      3185000841,
+      3185000842,
+      3185000843,
+      3185000844,
+      3185000845,
+      3185000846,
+      3185000847,
+      3185000848,
+      3185000849,
+      3185000850,
+      3185000851,
+      3185000852,
+      3185000853,
+      3185000854,
+      3185000855,
+      3185000856,
+      3185000857,
+      3185000858,
+      3185000859,
+      3185000860,
+      3185000861,
+      3185000862,
+      3185000863,
+      3185000864,
+      3185000865,
+      3185000866,
+      3185000867,
+      3185000868,
+      3185000869,
+      3185000870,
+      3185000871,
+      3185000872,
+      3185000873,
+      3185000874,
+      3185000875,
+      3185000876,
+      3185000877,
+      3185000878,
+      3185000879,
+      3185000880,
+      3185000881,
+      3185000882,
+      3185000883,
+      3185000884,
+      3185000885,
+      3185000886,
+      3185000887,
+      3185000888,
+      3185000889,
+      3185000890,
+      3185000891,
+      3185000892,
+      3185000893,
+      3185000894,
+      3185000895,
+      3185000896,
+      3185000897,
+      3185000898,
+      3185000899,
+      3185000900,
+      3185000901,
+      3185000902,
+      3185000903,
+      3185000904,
+      3185000905,
+      3185000906,
+      3185000907,
+      3185000908,
+      3185000909,
+      3185000910,
+      3185000911,
+      3185000912,
+      3185000913,
+      3185000914,
+      3185000915,
+      3185000916,
+      3185000917,
+      3185000918,
+      3185000919,
+      3185000920,
+      3185000921,
+      3185000922,
+      3185000923,
+      3185000924,
+      3185000925,
+      3185000926,
+      3185000927,
+      3185000928,
+      3185000929,
+      3185000930,
+      3185000931,
+      3185000932,
+      3185000933,
+      3185000934,
+      3185000935,
+      3185000936,
+      3185000937,
+      3185000938,
+      3185000939,
+      3185000940,
+      3185000941,
+      3185000942,
+      3185000943,
+      3185000944,
+      3185000945,
+      3185000946,
+      3185000947,
+      3185000948,
+      3185000949,
+      3185000950,
+      3185000951,
+      3185000952,
+      3185000953,
+      3185000954,
+      3185000955,
+      3185000956,
+      3185000957,
+      3185000958,
+      3185000959,
+      3185000960,
+      3185000961,
+      3185000962,
+      3185000963,
+      3185000964,
+      3185000965,
+      3185000966,
+      3185000967,
+      3185000968,
+      3185000969,
+      3185000970,
+      3185000971,
+      3185000972,
+      3185000973,
+      3185000974,
+      3185000975,
+      3185000976,
+      3185000977,
+      3185000978,
+      3185000979,
+      3185000980,
+      3185000981,
+      3185000982,
+      3185000983,
+      3185000984,
+      3185000985,
+      3185000986,
+      3185000987,
+      3185000988,
+      3185000989,
+      3185000990,
+      3185000991,
+      3185000992,
+      3185000993,
+      3185000994,
+      3185000995,
+      3185000996,
+      3185000997,
+      3185000998,
+      3185000999,
+      3185001000,
+      3185001001,
+      3185001002,
+      3185001003,
+      3185001004,
+      3185001005,
+      3185001006,
+      3185001007,
+      3185001008,
+      3185001009,
+      3185001010,
+      3185001011,
+      3185001012,
+      3185001013,
+      3185001014,
+      3185001015,
+      3185001016,
+      3185001017,
+      3185001018,
+      3185001019,
+      3185001020,
+      3185001021,
+      3185001022,
+      3185001023,
+      3185001024,
+      3185001025,
+      3185001026,
+      3185001027,
+      3185001028,
+      3185001029,
+      3185001030,
+      3185001031,
+      3185001032,
+      3185001033,
+      3185001034,
+      3185001035,
+      3185001036,
+      3185001037,
+      3185001038,
+      3185001039,
+      3185001040,
+      3185001041,
+      3185001042,
+      3185001043,
+      3185001044,
+      3185001045,
+      3185001046,
+      3185001047,
+      3185001048,
+      3185001049,
+      3185001050,
+      3185001051,
+      3185001052,
+      3185001053,
+      3185001054,
+      3185001055,
+      3185001056,
+      3185001057,
+      3185001058,
+      3185001059,
+      3185001060,
+      3185001061,
+      3185001062,
+      3185001063,
+      3185001064,
+      3185001065,
+      3185001066,
+      3185001067,
+      3185001068,
+      3185001069,
+      3185001070,
+      3185001071,
+      3185001072,
+      3185001073,
+      3185001074,
+      3185001075,
+      3185001076,
+      3185001077,
+      3185001078,
+      3185001079,
+      3185001080,
+      3185001081,
+      3185001082,
+      3185001083,
+      3185001084,
+      3185001085,
+      3185001086,
+      3185001087,
+      3185001088,
+      3185001089,
+      3185001090,
+      3185001091,
+      3185001092,
+      3185001093,
+      3185001094,
+      3185001095,
+      3185001096,
+      3185001097,
+      3185001098,
+      3185001099,
+      3185001100,
+      3185001101,
+      3185001102,
+      3185001103,
+      3185001104,
+      3185001105,
+      3185001106,
+      3185001107,
+      3185001108,
+      3185001109,
+      3185001110,
+      3185001111,
+      3185001112,
+      3185001113,
+      3185001114,
+      3185001115,
+      3185001116,
+      3185001117,
+      3185001118,
+      3185001119,
+      3185001120,
+      3185001121,
+      3185001122,
+      3185001123,
+      3185001124,
+      3185001125,
+      3185001126,
+      3185001127,
+      3185001128,
+      3185001129,
+      3185001130,
+      3185001131,
+      3185001132,
+      3185001133,
+      3185001134,
+      3185001135,
+      3185001136,
+      3185001137,
+      3185001138,
+      3185001139,
+      3185001140,
+      3185001141,
+      3185001142,
+      3185001143,
+      3185001144,
+      3185001145,
+      3185001146,
+      3185001147,
+      3185001148,
+      3185001149,
+      3185001150,
+      3185001151,
+      3185001152,
+      3185001153,
+      3185001154,
+      3185001155,
+      3185001156,
+      3185001157,
+      3185001158,
+      3185001159,
+      3185001160,
+      3185001161,
+      3185001162,
+      3185001163,
+      3185001164,
+      3185001165,
+      3185001166,
+      3185001167,
+      3185001168,
+      3185001169,
+      3185001170,
+      3185001171,
+      3185001172,
+      3185001173,
+      3185001174,
+      3185001175,
+      3185001176,
+      3185001177,
+      3185001178,
+      3185001179,
+      3185001180,
+      3185001181,
+      3185001182,
+      3185001183,
+      3185001184,
+      3185001185,
+      3185001186,
+      3185001187,
+      3185001188,
+      3185001189,
+      3185001190,
+      3185001191,
+      3185001192,
+      3185001193,
+      3185001194,
+      3185001195,
+      3185001196,
+      3185001197,
+      3185001198,
+      3185001199,
+      3185001200,
+      3185001201,
+      3185001202,
+      3185001203,
+      3185001204,
+      3185001205,
+      3185001206,
+      3185001207,
+      3185001208,
+      3185001209,
+      3185001210,
+      3185001211,
+      3185001212,
+      3185001213,
+      3185001214,
+      3185001215,
+      3185001216,
+      3185001217,
+      3185001218,
+      3185001219,
+      3185001220,
+      3185001221,
+      3185001222,
+      3185001223,
+      3185001224,
+      3185001225,
+      3185001226,
+      3185001227,
+      3185001228,
+      3185001229,
+      3185001230,
+      3185001231,
+      3185001232,
+      3185001233,
+      3185001234,
+      3185001235,
+      3185001236,
+      3185001237,
+      3185001238,
+      3185001239,
+      3185001240,
+      3185001241,
+      3185001242,
+      3185001243,
+      3185001244,
+      3185001245,
+      3185001246,
+      3185001247,
+      3185001248,
+      3185001249,
+      3185001250,
+      3185001251,
+      3185001252,
+      3185001253,
+      3185001254,
+      3185001255,
+      3185001256,
+      3185001257,
+      3185001258,
+      3185001259,
+      3185001260,
+      3185001261,
+      3185001262,
+      3185001263,
+      3185001264,
+      3185001265,
+      3185001266,
+      3185001267,
+      3185001268,
+      3185001269,
+      3185001270,
+      3185001271,
+      3185001272,
+      3185001273,
+      3185001274,
+      3185001275,
+      3185001276,
+      3185001277,
+      3185001278,
+      3185001279,
+      3185001280,
+      3185001281,
+      3185001282,
+      3185001283,
+      3185001284,
+      3185001285,
+      3185001286,
+      3185001287,
+      3185001288,
+      3185001289,
+      3185001290,
+      3185001291,
+      3185001292,
+      3185001293,
+      3185001294,
+      3185001295,
+      3185001296,
+      3185001297,
+      3185001298,
+      3185001299,
+      3185001300,
+      3185001301,
+      3185001302,
+      3185001303,
+      3185001304,
+      3185001305,
+      3185001306,
+      3185001307,
+      3185001308,
+      3185001309,
+      3185001310,
+      3185001311,
+      3185001312,
+      3185001313,
+      3185001314,
+      3185001315,
+      3185001316,
+      3185001317,
+      3185001318,
+      3185001319,
+      3185001320,
+      3185001321,
+      3185001322,
+      3185001323,
+      3185001324,
+      3185001325,
+      3185001326,
+      3185001327,
+      3185001328,
+      3185001329,
+      3185001330,
+      3185001331,
+      3185001332,
+      3185001333,
+      3185001334,
+      3185001335,
+      3185001336,
+      3185001337,
+      3185001338,
+      3185001339,
+      3185001340,
+      3185001341,
+      3185001342,
+      3185001343,
+      3185001344,
+      3185001345,
+      3185001346,
+      3185001347,
+      3185001348,
+      3185001349,
+      3185001350,
+      3185001351,
+      3185001352,
+      3185001353,
+      3185001354,
+      3185001355,
+      3185001356,
+      3185001357,
+      3185001358,
+      3185001359,
+      3185001360,
+      3185001361,
+      3185001362,
+      3185001363,
+      3185001364,
+      3185001365,
+      3185001366,
+      3185001367,
+      3185001368,
+      3185001369,
+      3185001370,
+      3185001371,
+      3185001372,
+      3185001373,
+      3185001374,
+      3185001375,
+      3185001376,
+      3185001377,
+      3185001378,
+      3185001379,
+      3185001380,
+      3185001381,
+      3185001382,
+      3185001383,
+      3185001384,
+      3185001385,
+      3185001386,
+      3185001387,
+      3185001388,
+      3185001389,
+      3185001390,
+      3185001391,
+      3185001392,
+      3185001393,
+      3185001394,
+      3185001395,
+      3185001396,
+      3185001397,
+      3185001398,
+      3185001399,
+      3185001400,
+      3185001401,
+      3185001402,
+      3185001403,
+      3185001404,
+      3185001405,
+      3185001406,
+      3185001407,
+      3185001408,
+      3185001409,
+      3185001410,
+      3185001411,
+      3185001412,
+      3185001413,
+      3185001414,
+      3185001415,
+      3185001416,
+      3185001417,
+      3185001418,
+      3185001419,
+      3185001420,
+      3185001421,
+      3185001422,
+      3185001423,
+      3185001424,
+      3185001425,
+      3185001426,
+      3185001427,
+      3185001428,
+      3185001429,
+      3185001430,
+      3185001431,
+      3185001432,
+      3185001433,
+      3185001434,
+      3185001435,
+      3185001436,
+      3185001437,
+      3185001438,
+      3185001439,
+      3185001440,
+      3185001441,
+      3185001442,
+      3185001443,
+      3185001444,
+      3185001445,
+      3185001446,
+      3185001447,
+      3185001448,
+      3185001449,
+      3185001450,
+      3185001451,
+      3185001452,
+      3185001453,
+      3185001454,
+      3185001455,
+      3185001456,
+      3185001457,
+      3185001458,
+      3185001459,
+      3185001460,
+      3185001461,
+      3185001462,
+      3185001463,
+      3185001464,
+      3185001465,
+      3185001466,
+      3185001467,
+      3185001468,
+      3185001469,
+      3185001470,
+      3185001471,
+      3185001472,
+      3185001473,
+      3185001474,
+      3185001475,
+      3185001476,
+      3185001477,
+      3185001478,
+      3185001479,
+      3185001480,
+      3185001481,
+      3185001482,
+      3185001483,
+      3185001484,
+      3185001485,
+      3185001486,
+      3185001487,
+      3185001488,
+      3185001489,
+      3185001490,
+      3185001491,
+      3185001492,
+      3185001493,
+      3185001494,
+      3185001495,
+      3185001496,
+      3185001497,
+      3185001498,
+      3185001499,
+      3185001500,
+      3185001501,
+      3185001502,
+      3185001503,
+      3185001504,
+      3185001505,
+      3185001506,
+      3185001507,
+      3185001508,
+      3185001509,
+      3185001510,
+      3185001511,
+      3185001512,
+      3185001513,
+      3185001514,
+      3185001515,
+      3185001516,
+      3185001517,
+      3185001518,
+      3185001519,
+      3185001520,
+      3185001521,
+      3185001522,
+      3185001523,
+      3185001524,
+      3185001525,
+      3185001526,
+      3185001527,
+      3185001528,
+      3185001529,
+      3185001530,
+      3185001531,
+      3185001532,
+      3185001533,
+      3185001534,
+      3185001535,
+      3185001536,
+      3185001537,
+      3185001538,
+      3185001539,
+      3185001540,
+      3185001541,
+      3185001542,
+      3185001543,
+      3185001544,
+      3185001545,
+      3185001546,
+      3185001547,
+      3185001548,
+      3185001549,
+      3185001550,
+      3185001551,
+      3185001552,
+      3185001553,
+      3185001554,
+      3185001555,
+      3185001556,
+      3185001557,
+      3185001558,
+      3185001559,
+      3185001560,
+      3185001561,
+      3185001562,
+      3185001563,
+      3185001564,
+      3185001565,
+      3185001566,
+      3185001567,
+      3185001568,
+      3185001569,
+      3185001570,
+      3185001571,
+      3185001572,
+      3185001573,
+      3185001574,
+      3185001575,
+      3185001576,
+      3185001577,
+      3185001578,
+      3185001579,
+      3185001580,
+      3185001581,
+      3185001582,
+      3185001583,
+      3185001584,
+      3185001585,
+      3185001586,
+      3185001587,
+      3185001588,
+      3185001589,
+      3185001590,
+      3185001591,
+      3185001592,
+      3185001593,
+      3185001594,
+      3185001595,
+      3185001596,
+      3185001597,
+      3185001598,
+      3185001599,
+      3185001600,
+      3185001601,
+      3185001602,
+      3185001603,
+      3185001604,
+      3185001605,
+      3185001606,
+      3185001607,
+      3185001608,
+      3185001609,
+      3185001610,
+      3185001611,
+      3185001612,
+      3185001613,
+      3185001614,
+      3185001615,
+      3185001616,
+      3185001617,
+      3185001618,
+      3185001619,
+      3185001620,
+      3185001621,
+      3185001622,
+      3185001623,
+      3185001624,
+      3185001625,
+      3185001626,
+      3185001627,
+      3185001628,
+      3185001629,
+      3185001630,
+      3185001631,
+      3185001632,
+      3185001633,
+      3185001634,
+      3185001635,
+      3185001636,
+      3185001637,
+      3185001638,
+      3185001639,
+      3185001640,
+      3185001641,
+      3185001642,
+      3185001643,
+      3185001644,
+      3185001645,
+      3185001646,
+      3185001647,
+      3185001648,
+      3185001649,
+      3185001650,
+      3185001651,
+      3185001652,
+      3185001653,
+      3185001654,
+      3185001655,
+      3185001656,
+      3185001657,
+      3185001658,
+      3185001659,
+      3185001660,
+      3185001661,
+      3185001662,
+      3185001663,
+      3185001664,
+      3185001665,
+      3185001666,
+      3185001667,
+      3185001668,
+      3185001669,
+      3185001670,
+      3185001671,
+      3185001672,
+      3185001673,
+      3185001674,
+      3185001675,
+      3185001676,
+      3185001677,
+      3185001678,
+      3185001679,
+      3185001680,
+      3185001681,
+      3185001682,
+      3185001683,
+      3185001684,
+      3185001685,
+      3185001686,
+      3185001687,
+      3185001688,
+      3185001689,
+      3185001690,
+      3185001691,
+      3185001692,
+      3185001693,
+      3185001694,
+      3185001695,
+      3185001696,
+      3185001697,
+      3185001698,
+      3185001699,
+      3185001700,
+      3185001701,
+      3185001702,
+      3185001703,
+      3185001704,
+      3185001705,
+      3185001706,
+      3185001707,
+      3185001708,
+      3185001709,
+      3185001710,
+      3185001711,
+      3185001712,
+      3185001713,
+      3185001714,
+      3185001715,
+      3185001716,
+      3185001717,
+      3185001718,
+      3185001719,
+      3185001720,
+      3185001721,
+      3185001722,
+      3185001723,
+      3185001724,
+      3185001725,
+      3185001726,
+      3185001727,
+      3185001728,
+      3185001729,
+      3185001730,
+      3185001731,
+      3185001732,
+      3185001733,
+      3185001734,
+      3185001735,
+      3185001736,
+      3185001737,
+      3185001738,
+      3185001739,
+      3185001740,
+      3185001741,
+      3185001742,
+      3185001743,
+      3185001744,
+      3185001745,
+      3185001746,
+      3185001747,
+      3185001748,
+      3185001749,
+      3185001750,
+      3185001751,
+      3185001752,
+      3185001753,
+      3185001754,
+      3185001755,
+      3185001756,
+      3185001757,
+      3185001758,
+      3185001759,
+      3185001760,
+      3185001761,
+      3185001762,
+      3185001763,
+      3185001764,
+      3185001765,
+      3185001766,
+      3185001767,
+      3185001768,
+      3185001769,
+      3185001770,
+      3185001771,
+      3185001772,
+      3185001773,
+      3185001774,
+      3185001775,
+      3185001776,
+      3185001777,
+      3185001778,
+      3185001779,
+      3185001780,
+      3185001781,
+      3185001782,
+      3185001783,
+      3185001784,
+      3185001785,
+      3185001786,
+      3185001787,
+      3185001788,
+      3185001789,
+      3185001790,
+      3185001791,
+      3185001792,
+      3185001793,
+      3185001794,
+      3185001795,
+      3185001796,
+      3185001797,
+      3185001798,
+      3185001799,
+      3185001800,
+      3185001801,
+      3185001802,
+      3185001803,
+      3185001804,
+      3185001805,
+      3185001806,
+      3185001807,
+      3185001808,
+      3185001809,
+      3185001810,
+      3185001811,
+      3185001812,
+      3185001813,
+      3185001814,
+      3185001815,
+      3185001816,
+      3185001817,
+      3185001818,
+      3185001819,
+      3185001820,
+      3185001821,
+      3185001822,
+      3185001823,
+      3185001824,
+      3185001825,
+      3185001826,
+      3185001827,
+      3185001828,
+      3185001829,
+      3185001830,
+      3185001831,
+      3185001832,
+      3185001833,
+      3185001834,
+      3185001835,
+      3185001836,
+      3185001837,
+      3185001838,
+      3185001839,
+      3185001840,
+      3185001841,
+      3185001842,
+      3185001843,
+      3185001844,
+      3185001845,
+      3185001846,
+      3185001847,
+      3185001848,
+      3185001849,
+      3185001850,
+      3185001851,
+      3185001852,
+      3185001853,
+      3185001854,
+      3185001855,
+      3185001856,
+      3185001857,
+      3185001858,
+      3185001859,
+      3185001860,
+      3185001861,
+      3185001862,
+      3185001863,
+      3185001864,
+      3185001865,
+      3185001866,
+      3185001867,
+      3185001868,
+      3185001869,
+      3185001870,
+      3185001871,
+      3185001872,
+      3185001873,
+      3185001874,
+      3185001875,
+      3185001876,
+      3185001877,
+      3185001878,
+      3185001879,
+      3185001880,
+      3185001881,
+      3185001882,
+      3185001883,
+      3185001884,
+      3185001885,
+      3185001886,
+      3185001887,
+      3185001888,
+      3185001889,
+      3185001890,
+      3185001891,
+      3185001892,
+      3185001893,
+      3185001894,
+      3185001895,
+      3185001896,
+      3185001897,
+      3185001898,
+      3185001899,
+      3185001900,
+      3185001901,
+      3185001902,
+      3185001903,
+      3185001904,
+      3185001905,
+      3185001906,
+      3185001907,
+      3185001908,
+      3185001909,
+      3185001910,
+      3185001911,
+      3185001912,
+      3185001913,
+      3185001914,
+      3185001915,
+      3185001916,
+      3185001917,
+      3185001918,
+      3185001919,
+      3185001920,
+      3185001921,
+      3185001922,
+      3185001923,
+      3185001924,
+      3185001925,
+      3185001926,
+      3185001927,
+      3185001928,
+      3185001929,
+      3185001930,
+      3185001931,
+      3185001932,
+      3185001933,
+      3185001934,
+      3185001935,
+      3185001936,
+      3185001937,
+      3185001938,
+      3185001939,
+      3185001940,
+      3185001941,
+      3185001942,
+      3185001943,
+      3185001944,
+      3185001945,
+      3185001946,
+      3185001947,
+      3185001948,
+      3185001949,
+      3185001950,
+      3185001951,
+      3185001952,
+      3185001953,
+      3185001954,
+      3185001955,
+      3185001956,
+      3185001957,
+      3185001958,
+      3185001959,
+      3185001960,
+      3185001961,
+      3185001962,
+      3185001963,
+      3185001964,
+      3185001965,
+      3185001966,
+      3185001967,
+      3185001968,
+      3185001969,
+      3185001970,
+      3185001971,
+      3185001972,
+      3185001973,
+      3185001974,
+      3185001975,
+      3185001976,
+      3185001977,
+      3185001978,
+      3185001979,
+      3185001980,
+      3185001981,
+      3185001982,
+      3185001983,
+      3185001984,
+      3185001985,
+      3185001986,
+      3185001987,
+      3185001988,
+      3185001989,
+      3185001990,
+      3185001991,
+      3185001992,
+      3185001993,
+      3185001994,
+      3185001995,
+      3185001996,
+      3185001997,
+      3185001998,
+      3185001999,
+      3185002000,
+      3185002001,
+      3185002002,
+      3185002003,
+      3185002004,
+      3185002005,
+      3185002006,
+      3185002007,
+      3185002008,
+      3185002009,
+      3185002010,
+      3185002011,
+      3185002012,
+      3185002013,
+      3185002014,
+      3185002015,
+      3185002016,
+      3185002017,
+      3185002018,
+      3185002019,
+      3185002020,
+      3185002021,
+      3185002022,
+      3185002023,
+      3185002024,
+      3185002025,
+      3185002026,
+      3185002027,
+      3185002028,
+      3185002029,
+      3185002030,
+      3185002031,
+      3185002032,
+      3185002033,
+      3185002034,
+      3185002035,
+      3185002036,
+      3185002037,
+      3185002038,
+      3185002039,
+      3185002040,
+      3185002041,
+      3185002042,
+      3185002043,
+      3185002044,
+      3185002045,
+      3185002046,
+      3185002047
+    ],
+    "name": "repeat-road",
+    "planned": 2048,
+    "proof": {
+      "b": 26048,
+      "c": 134160,
+      "fights": 8007,
+      "rejected": 4
+    },
+    "retained": [
+      3185000000,
+      3185000001,
+      3185000002,
+      3185000003,
+      3185000004,
+      3185000005,
+      3185000006,
+      3185000007,
+      3185000008,
+      3185000009,
+      3185000010,
+      3185000011,
+      3185000012,
+      3185000013,
+      3185000014,
+      3185000015,
+      3185000016,
+      3185000017,
+      3185000018,
+      3185000019,
+      3185000020,
+      3185000021,
+      3185000022,
+      3185000023,
+      3185000024,
+      3185000025,
+      3185000026,
+      3185000027,
+      3185000028,
+      3185000029,
+      3185000030,
+      3185000031,
+      3185000032,
+      3185000033,
+      3185000034,
+      3185000035,
+      3185000036,
+      3185000037,
+      3185000038,
+      3185000039,
+      3185000040,
+      3185000041,
+      3185000042,
+      3185000043,
+      3185000044,
+      3185000045,
+      3185000046,
+      3185000047,
+      3185000048,
+      3185000049,
+      3185000050,
+      3185000051,
+      3185000052,
+      3185000053,
+      3185000054,
+      3185000055,
+      3185000056,
+      3185000057,
+      3185000058,
+      3185000059,
+      3185000060,
+      3185000061,
+      3185000062,
+      3185000063,
+      3185000064,
+      3185000065,
+      3185000066,
+      3185000067,
+      3185000068,
+      3185000069,
+      3185000070,
+      3185000071,
+      3185000072,
+      3185000073,
+      3185000074,
+      3185000075,
+      3185000076,
+      3185000077,
+      3185000078,
+      3185000079,
+      3185000080,
+      3185000081,
+      3185000082,
+      3185000083,
+      3185000084,
+      3185000085,
+      3185000086,
+      3185000087,
+      3185000088,
+      3185000089,
+      3185000090,
+      3185000091,
+      3185000092,
+      3185000093,
+      3185000094,
+      3185000095,
+      3185000096,
+      3185000097,
+      3185000098,
+      3185000099,
+      3185000100,
+      3185000101,
+      3185000102,
+      3185000103,
+      3185000104,
+      3185000105,
+      3185000106,
+      3185000107,
+      3185000108,
+      3185000109,
+      3185000110,
+      3185000111,
+      3185000112,
+      3185000113,
+      3185000114,
+      3185000115,
+      3185000116,
+      3185000117,
+      3185000118,
+      3185000119,
+      3185000120,
+      3185000121,
+      3185000122,
+      3185000123,
+      3185000124,
+      3185000125,
+      3185000126,
+      3185000127,
+      3185000128,
+      3185000129,
+      3185000130,
+      3185000131,
+      3185000132,
+      3185000133,
+      3185000134,
+      3185000135,
+      3185000136,
+      3185000137,
+      3185000138,
+      3185000139,
+      3185000140,
+      3185000141,
+      3185000142,
+      3185000143,
+      3185000144,
+      3185000145,
+      3185000146,
+      3185000147,
+      3185000148,
+      3185000149,
+      3185000150,
+      3185000151,
+      3185000152,
+      3185000153,
+      3185000154,
+      3185000155,
+      3185000156,
+      3185000157,
+      3185000158,
+      3185000159,
+      3185000160,
+      3185000161,
+      3185000162,
+      3185000163,
+      3185000164,
+      3185000165,
+      3185000166,
+      3185000167,
+      3185000168,
+      3185000169,
+      3185000170,
+      3185000171,
+      3185000172,
+      3185000173,
+      3185000174,
+      3185000175,
+      3185000176,
+      3185000177,
+      3185000178,
+      3185000179,
+      3185000180,
+      3185000181,
+      3185000182,
+      3185000183,
+      3185000184,
+      3185000185,
+      3185000186,
+      3185000187,
+      3185000188,
+      3185000189,
+      3185000190,
+      3185000191,
+      3185000192,
+      3185000193,
+      3185000194,
+      3185000195,
+      3185000196,
+      3185000197,
+      3185000198,
+      3185000199,
+      3185000200,
+      3185000201,
+      3185000202,
+      3185000203,
+      3185000204,
+      3185000205,
+      3185000206,
+      3185000207,
+      3185000208,
+      3185000209,
+      3185000210,
+      3185000211,
+      3185000212,
+      3185000213,
+      3185000214,
+      3185000215,
+      3185000216,
+      3185000217,
+      3185000218,
+      3185000219,
+      3185000220,
+      3185000221,
+      3185000222,
+      3185000223,
+      3185000224,
+      3185000225,
+      3185000226,
+      3185000227,
+      3185000228,
+      3185000229,
+      3185000230,
+      3185000231,
+      3185000232,
+      3185000233,
+      3185000234,
+      3185000235,
+      3185000236,
+      3185000237,
+      3185000238,
+      3185000239,
+      3185000240,
+      3185000241,
+      3185000242,
+      3185000243,
+      3185000244,
+      3185000245,
+      3185000246,
+      3185000247,
+      3185000248,
+      3185000249,
+      3185000250,
+      3185000251,
+      3185000252,
+      3185000253,
+      3185000254,
+      3185000255,
+      3185000256,
+      3185000257,
+      3185000258,
+      3185000259,
+      3185000260,
+      3185000261,
+      3185000262,
+      3185000263,
+      3185000264,
+      3185000265,
+      3185000266,
+      3185000267,
+      3185000268,
+      3185000269,
+      3185000270,
+      3185000271,
+      3185000272,
+      3185000273,
+      3185000274,
+      3185000275,
+      3185000276,
+      3185000277,
+      3185000278,
+      3185000279,
+      3185000280,
+      3185000281,
+      3185000282,
+      3185000283,
+      3185000284,
+      3185000285,
+      3185000286,
+      3185000287,
+      3185000288,
+      3185000289,
+      3185000290,
+      3185000291,
+      3185000292,
+      3185000293,
+      3185000294,
+      3185000295,
+      3185000296,
+      3185000297,
+      3185000298,
+      3185000299,
+      3185000300,
+      3185000301,
+      3185000302,
+      3185000303,
+      3185000304,
+      3185000305,
+      3185000306,
+      3185000307,
+      3185000308,
+      3185000309,
+      3185000310,
+      3185000311,
+      3185000312,
+      3185000313,
+      3185000314,
+      3185000315,
+      3185000316,
+      3185000317,
+      3185000318,
+      3185000319,
+      3185000320,
+      3185000321,
+      3185000322,
+      3185000323,
+      3185000324,
+      3185000325,
+      3185000326,
+      3185000327,
+      3185000328,
+      3185000329,
+      3185000330,
+      3185000331,
+      3185000332,
+      3185000333,
+      3185000334,
+      3185000335,
+      3185000336,
+      3185000337,
+      3185000338,
+      3185000339,
+      3185000340,
+      3185000341,
+      3185000342,
+      3185000343,
+      3185000344,
+      3185000345,
+      3185000346,
+      3185000347,
+      3185000348,
+      3185000349,
+      3185000350,
+      3185000351,
+      3185000352,
+      3185000353,
+      3185000354,
+      3185000355,
+      3185000356,
+      3185000357,
+      3185000358,
+      3185000359,
+      3185000360,
+      3185000361,
+      3185000362,
+      3185000363,
+      3185000364,
+      3185000365,
+      3185000366,
+      3185000367,
+      3185000368,
+      3185000369,
+      3185000370,
+      3185000371,
+      3185000372,
+      3185000373,
+      3185000374,
+      3185000375,
+      3185000376,
+      3185000377,
+      3185000378,
+      3185000379,
+      3185000380,
+      3185000381,
+      3185000382,
+      3185000383,
+      3185000384,
+      3185000385,
+      3185000386,
+      3185000387,
+      3185000388,
+      3185000389,
+      3185000390,
+      3185000391,
+      3185000392,
+      3185000393,
+      3185000394,
+      3185000395,
+      3185000396,
+      3185000397,
+      3185000398,
+      3185000399,
+      3185000400,
+      3185000401,
+      3185000402,
+      3185000403,
+      3185000404,
+      3185000405,
+      3185000406,
+      3185000407,
+      3185000408,
+      3185000409,
+      3185000410,
+      3185000411,
+      3185000412,
+      3185000413,
+      3185000414,
+      3185000415,
+      3185000416,
+      3185000417,
+      3185000418,
+      3185000419,
+      3185000420,
+      3185000421,
+      3185000422,
+      3185000423,
+      3185000424,
+      3185000425,
+      3185000426,
+      3185000427,
+      3185000428,
+      3185000429,
+      3185000430,
+      3185000431,
+      3185000432,
+      3185000433,
+      3185000434,
+      3185000435,
+      3185000436,
+      3185000437,
+      3185000438,
+      3185000439,
+      3185000440,
+      3185000441,
+      3185000442,
+      3185000443,
+      3185000444,
+      3185000445,
+      3185000446,
+      3185000447,
+      3185000448,
+      3185000449,
+      3185000450,
+      3185000451,
+      3185000452,
+      3185000453,
+      3185000454,
+      3185000455,
+      3185000456,
+      3185000457,
+      3185000458,
+      3185000459,
+      3185000460,
+      3185000461,
+      3185000462,
+      3185000463,
+      3185000464,
+      3185000465,
+      3185000466,
+      3185000467,
+      3185000468,
+      3185000469,
+      3185000470,
+      3185000471,
+      3185000472,
+      3185000473,
+      3185000474,
+      3185000475,
+      3185000476,
+      3185000477,
+      3185000478,
+      3185000479,
+      3185000480,
+      3185000481,
+      3185000482,
+      3185000483,
+      3185000484,
+      3185000485,
+      3185000486,
+      3185000487,
+      3185000488,
+      3185000489,
+      3185000490,
+      3185000491,
+      3185000492,
+      3185000493,
+      3185000494,
+      3185000495,
+      3185000496,
+      3185000497,
+      3185000498,
+      3185000499,
+      3185000500,
+      3185000501,
+      3185000502,
+      3185000503,
+      3185000504,
+      3185000505,
+      3185000506,
+      3185000507,
+      3185000508,
+      3185000509,
+      3185000510,
+      3185000511,
+      3185000512,
+      3185000513,
+      3185000514,
+      3185000515,
+      3185000516,
+      3185000517,
+      3185000518,
+      3185000519,
+      3185000520,
+      3185000521,
+      3185000522,
+      3185000523,
+      3185000524,
+      3185000525,
+      3185000526,
+      3185000527,
+      3185000528,
+      3185000529,
+      3185000530,
+      3185000531,
+      3185000532,
+      3185000533,
+      3185000534,
+      3185000535,
+      3185000536,
+      3185000537,
+      3185000538,
+      3185000539,
+      3185000540,
+      3185000541,
+      3185000542,
+      3185000543,
+      3185000544,
+      3185000545,
+      3185000546,
+      3185000547,
+      3185000548,
+      3185000549,
+      3185000550,
+      3185000551,
+      3185000552,
+      3185000553,
+      3185000554,
+      3185000555,
+      3185000556,
+      3185000557,
+      3185000558,
+      3185000559,
+      3185000560,
+      3185000561,
+      3185000562,
+      3185000563,
+      3185000564,
+      3185000565,
+      3185000566,
+      3185000567,
+      3185000568,
+      3185000569,
+      3185000570,
+      3185000571,
+      3185000572,
+      3185000573,
+      3185000574,
+      3185000575,
+      3185000576,
+      3185000577,
+      3185000578,
+      3185000579,
+      3185000580,
+      3185000581,
+      3185000582,
+      3185000583,
+      3185000584,
+      3185000585,
+      3185000586,
+      3185000587,
+      3185000588,
+      3185000589,
+      3185000590,
+      3185000591,
+      3185000592,
+      3185000593,
+      3185000594,
+      3185000595,
+      3185000596,
+      3185000597,
+      3185000598,
+      3185000599,
+      3185000600,
+      3185000601,
+      3185000602,
+      3185000603,
+      3185000604,
+      3185000605,
+      3185000606,
+      3185000607,
+      3185000608,
+      3185000609,
+      3185000610,
+      3185000611,
+      3185000612,
+      3185000613,
+      3185000614,
+      3185000615,
+      3185000616,
+      3185000617,
+      3185000618,
+      3185000619,
+      3185000620,
+      3185000621,
+      3185000622,
+      3185000623,
+      3185000624,
+      3185000625,
+      3185000626,
+      3185000627,
+      3185000628,
+      3185000629,
+      3185000630,
+      3185000631,
+      3185000632,
+      3185000633,
+      3185000634,
+      3185000635,
+      3185000636,
+      3185000637,
+      3185000638,
+      3185000639,
+      3185000640,
+      3185000641,
+      3185000642,
+      3185000643,
+      3185000644,
+      3185000645,
+      3185000646,
+      3185000647,
+      3185000648,
+      3185000649,
+      3185000650,
+      3185000651,
+      3185000652,
+      3185000653,
+      3185000654,
+      3185000655,
+      3185000656,
+      3185000657,
+      3185000658
+    ],
+    "stop": {
+      "free": 185657733120,
+      "power": {
+        "ac": 0,
+        "flags": 1,
+        "percent": 96,
+        "saver": 0
+      },
+      "size": 1093293563
+    },
+    "totals": {
+      "effective": 659,
+      "full": 659,
+      "receipts": 659
+    }
+  },
+  "primary": null,
+  "proof": {
+    "b": 1319406,
+    "c": 6321946,
+    "fights": 393715,
+    "rejected": 556
+  },
+  "retained": 529,
+  "start": "2026-12-14T16:57:18+08:00",
+  "status": {
+    "ActionLimit": 4,
+    "Boss2Clear": 3203,
+    "Death": 31087,
+    "NativeCMismatch": 10
+  },
+  "timings": {
+    "free_min": 185238102016,
+    "last": "2026-12-14T21:45:07.603185+08:00",
+    "max_mem": 75,
+    "peak_bytes": 1581531009,
+    "samples": 351
+  },
+  "unique": {
+    "check": 1024,
+    "ppo": 2304,
+    "repeat": 2048
+  }
+}

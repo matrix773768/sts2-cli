@@ -1,5 +1,9 @@
 # Codex 交接
 
+## OUTER-RL-3 已结题
+
+正式策略未变。三份模型采用 0.10 先验部署，在相同 2,048 个新开局上分别通过 241、229、234 局，原策略 239 局。开发集优势未能复现。路线专项只完成 659 局，第二幕专项和最终候选确认未启动。用户已要求结束，保留停止标志。新实验请区分训练先验、部署先验和同分处理，避免复用已看过的确认种子。[结题报告](outer-rl-3-resume-results.md) · [研究资产与复核](../experiments/outer-rl-3-resume/README.md)
+
 ## research/m1-rep-9d2a 的正式战斗策略
 
 REP-20-OUTER-0 将 v0.113.0 Ironclad A10 NoSL 的正式战斗身份更新为 B2-NBC。普通房沿用 J-B-2048/O96 并启用 B/C 类 P-A/K2。精英与 Boss 使用 B40@98,304/O96 和 B 类 P-A/K2。未知房使用 J-B-2048/O96。Actor 保持 U5313，局外保持 B-XL@32000 与 REP-5。历史终局保障另有独立身份。 [正式配置](../configs/rep-battle-official.json) · [局外研究与复现](m1-rep-20-outer-0-results.md)
