@@ -1,0 +1,674 @@
+{
+ "counts": {
+  "b_samples": 421394,
+  "b_transitions": 2177197,
+  "b_verified": 421394,
+  "c_samples": 1011044,
+  "c_transitions": 3520277,
+  "c_verified": 1011044,
+  "contests": 10289,
+  "fights": 448003,
+  "prefix": 9190738,
+  "proof_cpu": 17943.734375,
+  "run_cpu": 46136.71875,
+  "steps": 11199372,
+  "streamed": 24965,
+  "unresolved": 3,
+  "verified": 25692
+ },
+ "note": "Counters cover all archive attempts and their diagnostic chains incl repeated prefixes. Cold replication and controls have separate source records. Job CPU includes these and process overhead.",
+ "panels": {
+  "main": {
+   "C_blind_run_plus_proof": 810.671875,
+   "H_blind_run_plus_proof": 2500.65625,
+   "H_diagnostic_run_plus_proof": 1662.890625,
+   "R_blind_run_plus_proof": 2444.3125,
+   "R_diagnostic_run_plus_proof": 2498.5,
+   "assay_cpu": 3644.015625,
+   "blind_run_plus_proof": 5755.640625,
+   "confirm_run_plus_proof": 2699.046875,
+   "diagnostic_run_plus_proof": 6215.390625,
+   "overrun": 51.71875,
+   "owner_cpu": 47146.0625,
+   "qualify_run_plus_proof": 1272.390625,
+   "screen_run_plus_proof": 1784.203125,
+   "stages_run_plus_proof": 2107.390625,
+   "tree_cpu": 43479.984375
+  },
+  "neighbors": {
+   "H_blind_run_plus_proof": 564.5625,
+   "H_diagnostic_run_plus_proof": 1936.59375,
+   "R_blind_run_plus_proof": 524.75,
+   "R_diagnostic_run_plus_proof": 277.484375,
+   "assay_cpu": 306.140625,
+   "blind_run_plus_proof": 1089.3125,
+   "confirm_run_plus_proof": 506.4375,
+   "contrast_run_plus_proof": 1353.078125,
+   "diagnostic_run_plus_proof": 2214.078125,
+   "overrun": 4.71875,
+   "owner_cpu": 2404.71875,
+   "qualify_run_plus_proof": 247.359375,
+   "screen_run_plus_proof": 335.515625,
+   "stages_run_plus_proof": 437.140625,
+   "tree_cpu": 2097.703125,
+   "witness_run_plus_proof": 423.859375
+  },
+  "pilotA": {
+   "H_blind_run_plus_proof": 527.5625,
+   "H_diagnostic_run_plus_proof": 443.34375,
+   "R_blind_run_plus_proof": 519.4375,
+   "R_diagnostic_run_plus_proof": 1132.515625,
+   "assay_cpu": 156.078125,
+   "blind_run_plus_proof": 1047.0,
+   "branch_run_plus_proof": 1127.515625,
+   "confirm_run_plus_proof": 493.828125,
+   "diagnostic_run_plus_proof": 1575.859375,
+   "overrun": 8.5625,
+   "owner_cpu": 1148.5625,
+   "qualify_run_plus_proof": 236.15625,
+   "screen_run_plus_proof": 317.015625,
+   "stages_run_plus_proof": 448.34375,
+   "tree_cpu": 991.484375
+  }
+ },
+ "proof": {
+  "main/confirm": {
+   "b_samples": 9960,
+   "b_transitions": 56471,
+   "b_verified": 9960,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 1326,
+   "fights": 26574,
+   "prefix": 628416,
+   "proof_cpu": 921.40625,
+   "run_cpu": 1777.640625,
+   "steps": 665907,
+   "streamed": 1248,
+   "verified": 1248
+  },
+  "main/diagnostic": {
+   "b_samples": 9562,
+   "b_transitions": 51840,
+   "b_verified": 9562,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 1036,
+   "fights": 21604,
+   "prefix": 527224,
+   "proof_cpu": 722.515625,
+   "run_cpu": 1331.484375,
+   "steps": 555417,
+   "streamed": 1004,
+   "verified": 1004
+  },
+  "main/owner-A": {
+   "b_samples": 554,
+   "b_transitions": 2529,
+   "b_verified": 554,
+   "c_samples": 2270,
+   "c_transitions": 7633,
+   "c_verified": 2270,
+   "fights": 142,
+   "prefix": 0,
+   "proof_cpu": 11.0625,
+   "run_cpu": 41.9375,
+   "steps": 3404,
+   "streamed": 12,
+   "verified": 12
+  },
+  "main/owner-C": {
+   "b_samples": 42394,
+   "b_transitions": 197665,
+   "b_verified": 42394,
+   "c_samples": 204352,
+   "c_transitions": 651125,
+   "c_verified": 204352,
+   "fights": 39384,
+   "prefix": 694423,
+   "proof_cpu": 1638.953125,
+   "run_cpu": 4786.984375,
+   "steps": 925609,
+   "streamed": 2614,
+   "unresolved": 1,
+   "verified": 2652
+  },
+  "main/owner-H": {
+   "b_samples": 145822,
+   "b_transitions": 747326,
+   "b_verified": 145822,
+   "c_samples": 390358,
+   "c_transitions": 1410291,
+   "c_verified": 390358,
+   "fights": 114295,
+   "prefix": 2115120,
+   "proof_cpu": 4956.859375,
+   "run_cpu": 14334.671875,
+   "steps": 2824871,
+   "streamed": 7213,
+   "unresolved": 1,
+   "verified": 7237
+  },
+  "main/owner-R": {
+   "b_samples": 133446,
+   "b_transitions": 678459,
+   "b_verified": 133446,
+   "c_samples": 347274,
+   "c_transitions": 1213803,
+   "c_verified": 347274,
+   "contests": 1512,
+   "fights": 124546,
+   "prefix": 2458077,
+   "proof_cpu": 5189.4375,
+   "run_cpu": 13897.046875,
+   "steps": 3115758,
+   "streamed": 7674,
+   "unresolved": 1,
+   "verified": 7737
+  },
+  "main/qualify": {
+   "b_samples": 4686,
+   "b_transitions": 25888,
+   "b_verified": 4686,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 618,
+   "fights": 12622,
+   "prefix": 301436,
+   "proof_cpu": 450.15625,
+   "run_cpu": 822.234375,
+   "steps": 316901,
+   "streamed": 592,
+   "verified": 592
+  },
+  "main/screen": {
+   "b_samples": 6336,
+   "b_transitions": 34746,
+   "b_verified": 6336,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 873,
+   "fights": 17689,
+   "prefix": 417456,
+   "proof_cpu": 619.859375,
+   "run_cpu": 1164.34375,
+   "steps": 441233,
+   "streamed": 832,
+   "verified": 832
+  },
+  "main/stages": {
+   "b_samples": 7862,
+   "b_transitions": 44875,
+   "b_verified": 7862,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 1036,
+   "fights": 21472,
+   "prefix": 515064,
+   "proof_cpu": 738.671875,
+   "run_cpu": 1368.71875,
+   "steps": 542060,
+   "streamed": 1008,
+   "verified": 1008
+  },
+  "neighbors/confirm": {
+   "b_samples": 2722,
+   "b_transitions": 14295,
+   "b_verified": 2722,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 325,
+   "fights": 4165,
+   "prefix": 103824,
+   "proof_cpu": 150.53125,
+   "run_cpu": 355.90625,
+   "steps": 115376,
+   "streamed": 192,
+   "verified": 192
+  },
+  "neighbors/contrast": {
+   "b_samples": 9916,
+   "b_transitions": 56324,
+   "b_verified": 9916,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 876,
+   "fights": 10476,
+   "prefix": 259104,
+   "proof_cpu": 380.4375,
+   "run_cpu": 972.640625,
+   "steps": 293448,
+   "streamed": 480,
+   "verified": 480
+  },
+  "neighbors/owner-H": {
+   "b_samples": 8460,
+   "b_transitions": 43020,
+   "b_verified": 8460,
+   "c_samples": 24394,
+   "c_transitions": 90217,
+   "c_verified": 24394,
+   "fights": 5416,
+   "prefix": 98400,
+   "proof_cpu": 265.765625,
+   "run_cpu": 890.359375,
+   "steps": 145933,
+   "streamed": 274,
+   "verified": 286
+  },
+  "neighbors/owner-R": {
+   "b_samples": 7362,
+   "b_transitions": 37397,
+   "b_verified": 7362,
+   "c_samples": 17120,
+   "c_transitions": 62255,
+   "c_verified": 17120,
+   "contests": 161,
+   "fights": 6332,
+   "prefix": 129502,
+   "proof_cpu": 277.640625,
+   "run_cpu": 851.015625,
+   "steps": 171352,
+   "streamed": 314,
+   "verified": 320
+  },
+  "neighbors/qualify": {
+   "b_samples": 1166,
+   "b_transitions": 6175,
+   "b_verified": 1166,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 145,
+   "fights": 2053,
+   "prefix": 51436,
+   "proof_cpu": 77.859375,
+   "run_cpu": 169.5,
+   "steps": 56591,
+   "streamed": 96,
+   "verified": 96
+  },
+  "neighbors/screen": {
+   "b_samples": 1616,
+   "b_transitions": 8382,
+   "b_verified": 1616,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 223,
+   "fights": 2783,
+   "prefix": 68768,
+   "proof_cpu": 105.140625,
+   "run_cpu": 230.375,
+   "steps": 76591,
+   "streamed": 128,
+   "verified": 128
+  },
+  "neighbors/stages": {
+   "b_samples": 2342,
+   "b_transitions": 12356,
+   "b_verified": 2342,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 284,
+   "fights": 3632,
+   "prefix": 90144,
+   "proof_cpu": 133.375,
+   "run_cpu": 303.765625,
+   "steps": 100049,
+   "streamed": 168,
+   "verified": 168
+  },
+  "neighbors/witness": {
+   "b_samples": 2852,
+   "b_transitions": 16038,
+   "b_verified": 2852,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 297,
+   "fights": 3497,
+   "prefix": 86288,
+   "proof_cpu": 123.34375,
+   "run_cpu": 300.515625,
+   "steps": 97532,
+   "streamed": 160,
+   "verified": 160
+  },
+  "pilotA/branch": {
+   "b_samples": 6008,
+   "b_transitions": 35479,
+   "b_verified": 6008,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 662,
+   "fights": 7958,
+   "prefix": 175008,
+   "proof_cpu": 378.1875,
+   "run_cpu": 749.328125,
+   "steps": 191939,
+   "streamed": 384,
+   "verified": 384
+  },
+  "pilotA/confirm": {
+   "b_samples": 2588,
+   "b_transitions": 16535,
+   "b_verified": 2588,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 277,
+   "fights": 3973,
+   "prefix": 87648,
+   "proof_cpu": 159.84375,
+   "run_cpu": 333.984375,
+   "steps": 95390,
+   "streamed": 192,
+   "verified": 192
+  },
+  "pilotA/owner-H": {
+   "b_samples": 6384,
+   "b_transitions": 35394,
+   "b_verified": 6384,
+   "c_samples": 13876,
+   "c_transitions": 46839,
+   "c_verified": 13876,
+   "fights": 5289,
+   "prefix": 91070,
+   "proof_cpu": 151.609375,
+   "run_cpu": 400.90625,
+   "steps": 126251,
+   "verified": 276
+  },
+  "pilotA/owner-R": {
+   "b_samples": 4878,
+   "b_transitions": 25959,
+   "b_verified": 4878,
+   "c_samples": 11400,
+   "c_transitions": 38114,
+   "c_verified": 11400,
+   "contests": 126,
+   "fights": 5949,
+   "prefix": 110554,
+   "proof_cpu": 160.09375,
+   "run_cpu": 382.828125,
+   "steps": 142049,
+   "verified": 308
+  },
+  "pilotA/qualify": {
+   "b_samples": 864,
+   "b_transitions": 5692,
+   "b_verified": 864,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 120,
+   "fights": 2056,
+   "prefix": 47436,
+   "proof_cpu": 78.375,
+   "run_cpu": 157.78125,
+   "steps": 50775,
+   "streamed": 96,
+   "verified": 96
+  },
+  "pilotA/screen": {
+   "b_samples": 1536,
+   "b_transitions": 9929,
+   "b_verified": 1536,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 188,
+   "fights": 2604,
+   "prefix": 58224,
+   "proof_cpu": 108.359375,
+   "run_cpu": 208.65625,
+   "steps": 63300,
+   "streamed": 128,
+   "verified": 128
+  },
+  "pilotA/stages": {
+   "b_samples": 2078,
+   "b_transitions": 14423,
+   "b_verified": 2078,
+   "c_samples": 0,
+   "c_transitions": 0,
+   "c_verified": 0,
+   "contests": 204,
+   "fights": 3492,
+   "prefix": 76116,
+   "proof_cpu": 144.25,
+   "run_cpu": 304.09375,
+   "steps": 81636,
+   "streamed": 156,
+   "verified": 156
+  }
+ },
+ "tasks": {
+  "rp_assess3 main first 3": {
+   "calls": 1,
+   "cpu": 3461.421875,
+   "elapsed": 2087.792455434799,
+   "failed": 0
+  },
+  "rp_assess3 main second 9": {
+   "calls": 1,
+   "cpu": 3083.453125,
+   "elapsed": 513.7912633419037,
+   "failed": 0
+  },
+  "rp_assess3 neighbors all 2": {
+   "calls": 1,
+   "cpu": 1255.25,
+   "elapsed": 1247.3290832042694,
+   "failed": 0
+  },
+  "rp_assess3 pilotA all 2": {
+   "calls": 1,
+   "cpu": 1176.015625,
+   "elapsed": 810.9647996425629,
+   "failed": 0
+  },
+  "rp_audit3 study pilotA": {
+   "calls": 1,
+   "cpu": 183.609375,
+   "elapsed": 341.42818546295166,
+   "failed": 0
+  },
+  "rp_branch3 ": {
+   "calls": 1,
+   "cpu": 1275.1875,
+   "elapsed": 1986.8368322849274,
+   "failed": 0
+  },
+  "rp_candidate3 7": {
+   "calls": 1,
+   "cpu": 759.453125,
+   "elapsed": 148.55551290512085,
+   "failed": 0
+  },
+  "rp_check3 pilot": {
+   "calls": 1,
+   "cpu": 29.15625,
+   "elapsed": 31.44408655166626,
+   "failed": 0
+  },
+  "rp_cold3 main": {
+   "calls": 1,
+   "cpu": 8.546875,
+   "elapsed": 10.690616846084595,
+   "failed": 0
+  },
+  "rp_cold3 neighbors": {
+   "calls": 1,
+   "cpu": 62.765625,
+   "elapsed": 148.66634392738342,
+   "failed": 0
+  },
+  "rp_cold3 pilotA": {
+   "calls": 1,
+   "cpu": 49.734375,
+   "elapsed": 65.24090194702148,
+   "failed": 0
+  },
+  "rp_cycle3 main 14": {
+   "calls": 1,
+   "cpu": 47304.90625,
+   "elapsed": 4834.500299215317,
+   "failed": 0
+  },
+  "rp_cycle3 pilotA 4 285": {
+   "calls": 1,
+   "cpu": 1176.640625,
+   "elapsed": 323.25569128990173,
+   "failed": 0
+  },
+  "rp_descent3 first 1": {
+   "calls": 1,
+   "cpu": 832.671875,
+   "elapsed": 1529.5740916728973,
+   "failed": 0
+  },
+  "rp_descent3 second 3": {
+   "calls": 1,
+   "cpu": 848.671875,
+   "elapsed": 423.37858057022095,
+   "failed": 0
+  },
+  "rp_extension3 3": {
+   "calls": 1,
+   "cpu": 888.9375,
+   "elapsed": 448.8084261417389,
+   "failed": 0
+  },
+  "rp_inputs3 ": {
+   "calls": 2,
+   "cpu": 12.15625,
+   "elapsed": 14.514931678771973,
+   "failed": 1
+  },
+  "rp_lock3 ": {
+   "calls": 1,
+   "cpu": 5.890625,
+   "elapsed": 7.4487364292144775,
+   "failed": 0
+  },
+  "rp_neighbors3 ": {
+   "calls": 2,
+   "cpu": 2451.796875,
+   "elapsed": 1771.4374766349792,
+   "failed": 1
+  },
+  "rp_readback3 chain pilotA-all": {
+   "calls": 1,
+   "cpu": 14.03125,
+   "elapsed": 40.6701021194458,
+   "failed": 0
+  },
+  "rp_review3 contrast-neighbors witness-neighbors": {
+   "calls": 1,
+   "cpu": 9.125,
+   "elapsed": 10.365473508834839,
+   "failed": 0
+  },
+  "rp_review3 history-neighbors candidate-main": {
+   "calls": 1,
+   "cpu": 9.984375,
+   "elapsed": 11.339784383773804,
+   "failed": 0
+  },
+  "rp_review3 main-first descent-main-first": {
+   "calls": 1,
+   "cpu": 26.140625,
+   "elapsed": 60.8940749168396,
+   "failed": 0
+  },
+  "rp_review3 main-second": {
+   "calls": 1,
+   "cpu": 17.515625,
+   "elapsed": 19.337373733520508,
+   "failed": 0
+  },
+  "rp_review3 neighbors-all stages-neighbors-all": {
+   "calls": 1,
+   "cpu": 17.0,
+   "elapsed": 64.19621396064758,
+   "failed": 0
+  },
+  "rp_review3 stages-main-first stages-main-second descent-main-second": {
+   "calls": 1,
+   "cpu": 21.859375,
+   "elapsed": 39.93051314353943,
+   "failed": 0
+  },
+  "rp_review3 stages-pilotA-all": {
+   "calls": 1,
+   "cpu": 11.203125,
+   "elapsed": 34.51221799850464,
+   "failed": 0
+  },
+  "rp_review3 study/main/first": {
+   "calls": 1,
+   "cpu": 271.921875,
+   "elapsed": 524.1419162750244,
+   "failed": 0
+  },
+  "rp_review3 study/main/second": {
+   "calls": 1,
+   "cpu": 265.640625,
+   "elapsed": 418.33209776878357,
+   "failed": 0
+  },
+  "rp_review3 study/neighbors branch-pilotA": {
+   "calls": 1,
+   "cpu": 42.40625,
+   "elapsed": 105.18498873710632,
+   "failed": 0
+  },
+  "rp_stages3 main first 1": {
+   "calls": 1,
+   "cpu": 1309.296875,
+   "elapsed": 2137.49973154068,
+   "failed": 0
+  },
+  "rp_stages3 main second 4": {
+   "calls": 1,
+   "cpu": 1128.28125,
+   "elapsed": 426.9082887172699,
+   "failed": 0
+  },
+  "rp_stages3 neighbors all 1": {
+   "calls": 1,
+   "cpu": 516.015625,
+   "elapsed": 1043.2740874290466,
+   "failed": 0
+  },
+  "rp_stages3 pilotA all 1": {
+   "calls": 1,
+   "cpu": 523.40625,
+   "elapsed": 813.0940804481506,
+   "failed": 0
+  },
+  "rp_wins3 neighbors 1 contrast": {
+   "calls": 1,
+   "cpu": 666.390625,
+   "elapsed": 1176.4402921199799,
+   "failed": 0
+  },
+  "rp_wins3 neighbors 1 witness": {
+   "calls": 1,
+   "cpu": 493.390625,
+   "elapsed": 798.8921012878418,
+   "failed": 0
+  }
+ }
+}

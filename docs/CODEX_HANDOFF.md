@@ -1,5 +1,14 @@
 # Codex 交接
 
+## OUTER-REPLAY-3 已封存，历史失败后代首次达到稳健门槛
+
+[结果与谱系](outer-replay-3-results.md) · [架构](outer-replay-3-architecture.md) · [合同](outer-replay-3-contract.md) · [复算](../experiments/outer-replay-3/README.md) · [长期设计](outer-replay-design-notes.md)
+
+- 基点 `92d066acbd0e1def0192e6b4102f73983ee965b4`。沿用 O96-SF8 原生 FULL，正式策略冻结。H/R 都支持早期回退、退步保留、动态构筑分组和首胜后继续。R 付费测量会实际改变父代，原局结果与条件连战严格分域。
+- 12 个空档案新世界，H/R 各 1,680 核秒，真实求解 0/12 对 0/12。两者均有 11 个世界抵达首战，末战原局入口 241 对 5。统一盲选的 48 键确认首战 54/528 对 15/528，连胜 0 对 1，均无稳健代表。R 的 1,496 条预算内发现测量只有 14 次首战胜、完整零胜，却改选父代 1,099 次。新世界证据支持继续以 H 为基线，先研究换键后再改选。
+- 历史失败起点 1813772708 的 H #113 原局败，筛选 5/16，独立确认 14/48。96 个事后共同条件复测 #73 → #88 → #113 的连胜为 1 → 23 → 21。从退步后代回退第 33 层商店，随后两场精英带来 Pocketwatch、Cloak Clasp 等多处变化。不要把收益归给少拿一张 Anger。见[实际路径](../experiments/outer-replay-3/results/learning/shop-branch.json)和[同条件对照](../experiments/outer-replay-3/results/learning/failed-child.json.gz)。固定世界复盘结果不能外推公平 NoSL。
+- 已封存 `../sts2-assets/experiment-logs/outer-replay-3/main`，全部工作器回收，勿重启。新增约 6.85 GB，封存余 150.63 GB。100 GB 是本轮临时底线，后续任务重新核实。未清理历史资产，未晋级或推送。
+
 ## OUTER-REPLAY-2 已封存，首次在等预算新世界找到完整胜路
 
 [结果与逐世界表](outer-replay-2-results.md) · [架构](outer-replay-2-architecture.md) · [合同](outer-replay-2-contract.md) · [复算](../experiments/outer-replay-2/README.md) · [长期设计](outer-replay-design-notes.md)
