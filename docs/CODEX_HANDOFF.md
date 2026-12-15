@@ -1,5 +1,14 @@
 # Codex 交接
 
+## OUTER-REPLAY-4 已封存，保留 H 和完整连战门槛
+
+[主结果](outer-replay-4-results.md) · [架构](outer-replay-4-architecture.md) · [合同](outer-replay-4-contract.md) · [只读复核](../experiments/outer-replay-4/README.md) · [长期设计](outer-replay-design-notes.md)
+
+- RP3 基点 `ac00d0cb3bbfe9b22493f7ea555673fad2098944`。8 个新世界 H/M 每臂 1,680 核秒。M 以冻结 V 有限改选 225 次，首战入口从 1,361 增至 1,498，确认首战 H/M 分别 113/336 和 105/336，完整连胜均为 0/336，稳健交付均为 0/8。保留 H。独立原生核验、冷复演和封存复核完成，监督最低可用 142.90 GB，封存时 143.43 GB。
+- 旧档案的原筛选、资源网络和完整网络均 0/528。旧发现标签只有 14/1,496 次过首战，无完整连胜。V 主要学首战血条进度，P 和 Q 只做留世界影子评分。暂不授予淘汰权。
+- 已知世界 1813772708 从 #73 商店重新生长，买药 X #35、买牌 Y #16 分别筛选 8/16 和 2/16，确认 10/48 和 8/48。两者都达标。Y #16 的第一组刷新 0/24。注意复活可用性、精英与恢复组合。下一步优先在更多独立世界收集能传到第二战的配对后代数据。
+- 本轮 `../sts2-assets/experiment-logs/outer-replay-4/main` 只读。旧任务勿重启。附属端到端对照只有资格折。保持正式策略和原生后端冻结。100 GB 为本轮临时底线，后续另核。未清理或推送。
+
 ## OUTER-REPLAY-3 已封存，历史失败后代首次达到稳健门槛
 
 [结果与谱系](outer-replay-3-results.md) · [架构](outer-replay-3-architecture.md) · [合同](outer-replay-3-contract.md) · [复算](../experiments/outer-replay-3/README.md) · [长期设计](outer-replay-design-notes.md)
