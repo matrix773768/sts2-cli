@@ -1,0 +1,503 @@
+{
+ "ref": {
+  "bytes": 6140,
+  "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/result.json",
+  "sha256": "1158f337d12a75f80c90a51c9542da2004ff8b5b5dfd8842e7000ad8189c9f29"
+ },
+ "settings": {
+  "code": "50c8587d3f3fe6bb6249ec8930b88ded464b900abc8cd7120e9ff10486815b88",
+  "limit": [
+   96,
+   384
+  ],
+  "parent": {
+   "bytes": 158220,
+   "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/hp1/result.json",
+   "sha256": "6d9f9e8333aa6c772aaf337b13c56fa6f400156e3b678df83ea8029e963e2ebc"
+  },
+  "rule": "first live Act 3 boss failures in hp1, top entrance HP / map max by enemy, up to 3 distinct worlds",
+  "selection": [
+   {
+    "arm": "D",
+    "enemy": "AEONGLASS_BOSS",
+    "index": 9,
+    "live_entry": 87,
+    "max": 87,
+    "ref": {
+     "bytes": 3307,
+     "path": "experiment-logs/outer-replay-0/pilot01/panels/development4/D/1726755889/0009.receipt.json",
+     "sha256": "c0ccb7899b57212296cbee5a3c5623a859d7003bee59fb9e9cbd901d84695b38"
+    },
+    "seed": 1726755889
+   },
+   {
+    "arm": "D",
+    "enemy": "AEONGLASS_BOSS",
+    "index": 102,
+    "live_entry": 103,
+    "max": 103,
+    "ref": {
+     "bytes": 3756,
+     "path": "experiment-logs/outer-replay-0/pilot01/panels/development4/D/1727467053/0102.receipt.json",
+     "sha256": "c273f567dea8a2c4637e649d35cc08e3bc77505c28e7e0082782172beeb3e311"
+    },
+    "seed": 1727467053
+   },
+   {
+    "arm": "D",
+    "enemy": "AEONGLASS_BOSS",
+    "index": 5,
+    "live_entry": 79,
+    "max": 81,
+    "ref": {
+     "bytes": 1012,
+     "path": "experiment-logs/outer-replay-0/pilot01/panels/development4/D/1728788726/0005.receipt.json",
+     "sha256": "246a11e9af8dd83c9cb1da1b9da834269d586b2a1e1578f74ef383f44095f565"
+    },
+    "seed": 1728788726
+   },
+   {
+    "arm": "E",
+    "enemy": "QUEEN_BOSS",
+    "index": 152,
+    "live_entry": 81,
+    "max": 81,
+    "ref": {
+     "bytes": 1228,
+     "path": "experiment-logs/outer-replay-0/pilot01/panels/development4/E/1725436060/0152.receipt.json",
+     "sha256": "27155c0b6e2c483981e9bee35b5aaf09fb94aa688becfe42a3b91a39b9a7dbab"
+    },
+    "seed": 1725436060
+   },
+   {
+    "arm": "C",
+    "enemy": "QUEEN_BOSS",
+    "index": 41,
+    "live_entry": 97,
+    "max": 97,
+    "ref": {
+     "bytes": 1070,
+     "path": "experiment-logs/outer-replay-0/pilot01/panels/development4/C/1726076761/0041.receipt.json",
+     "sha256": "76a2b26204f0e8ad294d70d63d66ddc5e6f2fbae68a2a26f1d97cc85c45c0b78"
+    },
+    "seed": 1726076761
+   },
+   {
+    "arm": "D",
+    "enemy": "QUEEN_BOSS",
+    "index": 65,
+    "live_entry": 87,
+    "max": 87,
+    "ref": {
+     "bytes": 1037,
+     "path": "experiment-logs/outer-replay-0/pilot01/panels/development4/D/1726966914/0065.receipt.json",
+     "sha256": "b32d0ac9edebdda816ce33ff67aa042cf88915601a6c687c8122b08d3ee78110"
+    },
+    "seed": 1726966914
+   },
+   {
+    "arm": "D",
+    "enemy": "TEST_SUBJECT_BOSS",
+    "index": 45,
+    "live_entry": 83,
+    "max": 83,
+    "ref": {
+     "bytes": 3826,
+     "path": "experiment-logs/outer-replay-0/pilot01/panels/development4/D/1726302912/0045.receipt.json",
+     "sha256": "021ca88d6a768300c2c488e6c2f61ed250a78444f464766af27a3b5c757bdbbf"
+    },
+    "seed": 1726302912
+   },
+   {
+    "arm": "C",
+    "enemy": "TEST_SUBJECT_BOSS",
+    "index": 64,
+    "live_entry": 89,
+    "max": 100,
+    "ref": {
+     "bytes": 1064,
+     "path": "experiment-logs/outer-replay-0/pilot01/panels/development4/C/1725794258/0064.receipt.json",
+     "sha256": "62d687c88a482fa759df9fbec7bf232ba0f27b4540f1dd87a2df295ca10919b0"
+    },
+    "seed": 1725794258
+   }
+  ]
+ },
+ "summary": {
+  "plan": {
+   "bytes": 2684,
+   "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/plan.json",
+   "sha256": "0aaa0ad48fea2ec8073d837b8a83cce44d51b69d5a3b3a6bf636b4a1f6187faf"
+  },
+  "rows": [
+   {
+    "arm": "D",
+    "cpu": 2.703125,
+    "enemy": "AEONGLASS_BOSS",
+    "entry": 87,
+    "exit": 0,
+    "index": 9,
+    "limit": 96,
+    "moves": 14,
+    "payload": {
+     "bytes": 301505,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1726755889-96.json.gz",
+     "sha256": "fb32ad372ad4a5d932cdebc784f16ae3e949856c83e5ca6adda2f35cde5dce05"
+    },
+    "searches": 488,
+    "seed": 1726755889,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "D",
+    "cpu": 2.171875,
+    "enemy": "AEONGLASS_BOSS",
+    "entry": 87,
+    "exit": 0,
+    "index": 9,
+    "limit": 384,
+    "moves": 14,
+    "payload": {
+     "bytes": 319393,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1726755889-384.json.gz",
+     "sha256": "d71d0eeb79829003bf806b509f7cd23cfe87a8bf4658ce67c1fe2298933a4689"
+    },
+    "searches": 752,
+    "seed": 1726755889,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "D",
+    "cpu": 1.890625,
+    "enemy": "AEONGLASS_BOSS",
+    "entry": 103,
+    "exit": 0,
+    "index": 102,
+    "limit": 96,
+    "moves": 39,
+    "payload": {
+     "bytes": 248699,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1727467053-96.json.gz",
+     "sha256": "0f61a4320d7035a756e631b6e26bcc075bfa2153b3402bc6220f0fe8656cf1bc"
+    },
+    "searches": 978,
+    "seed": 1727467053,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "D",
+    "cpu": 1.90625,
+    "enemy": "AEONGLASS_BOSS",
+    "entry": 103,
+    "exit": 0,
+    "index": 102,
+    "limit": 384,
+    "moves": 39,
+    "payload": {
+     "bytes": 301642,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1727467053-384.json.gz",
+     "sha256": "4e07b5cb1c7de8be71b64d30e960e44a7dc0ac95d81d53ab32890badfd476ff5"
+    },
+    "searches": 1860,
+    "seed": 1727467053,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "D",
+    "cpu": 1.546875,
+    "enemy": "AEONGLASS_BOSS",
+    "entry": 79,
+    "exit": 0,
+    "index": 5,
+    "limit": 96,
+    "moves": 33,
+    "payload": {
+     "bytes": 205010,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1728788726-96.json.gz",
+     "sha256": "db521786efcd447378e7c4c311662def1ebf9e2af4e12258a541cd3679936ed4"
+    },
+    "searches": 1109,
+    "seed": 1728788726,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "D",
+    "cpu": 1.890625,
+    "enemy": "AEONGLASS_BOSS",
+    "entry": 79,
+    "exit": 0,
+    "index": 5,
+    "limit": 384,
+    "moves": 32,
+    "payload": {
+     "bytes": 248231,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1728788726-384.json.gz",
+     "sha256": "b4114a2da4a0385ad6fac3d56208d1a3ad57fe29694c026f18995999b754672d"
+    },
+    "searches": 2207,
+    "seed": 1728788726,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "E",
+    "cpu": 2.25,
+    "enemy": "QUEEN_BOSS",
+    "entry": 81,
+    "exit": 0,
+    "index": 152,
+    "limit": 96,
+    "moves": 26,
+    "payload": {
+     "bytes": 364957,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1725436060-96.json.gz",
+     "sha256": "e20c75da12be3d6b0e87d6dad46161d03979af28c77e64c855c62f788f394f6a"
+    },
+    "searches": 637,
+    "seed": 1725436060,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "E",
+    "cpu": 2.671875,
+    "enemy": "QUEEN_BOSS",
+    "entry": 81,
+    "exit": 0,
+    "index": 152,
+    "limit": 384,
+    "moves": 26,
+    "payload": {
+     "bytes": 454174,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1725436060-384.json.gz",
+     "sha256": "db50a4af89d31f077f7fc1391bc0536852e55de667b4474f1594a1af2bd09812"
+    },
+    "searches": 1222,
+    "seed": 1725436060,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "C",
+    "cpu": 1.984375,
+    "enemy": "QUEEN_BOSS",
+    "entry": 97,
+    "exit": 0,
+    "index": 41,
+    "limit": 96,
+    "moves": 26,
+    "payload": {
+     "bytes": 275505,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1726076761-96.json.gz",
+     "sha256": "12d76d5988a77ab19dbb84f7c489ec88fb7c7dc3184913bada6af4974df7ecb7"
+    },
+    "searches": 1060,
+    "seed": 1726076761,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "C",
+    "cpu": 2.28125,
+    "enemy": "QUEEN_BOSS",
+    "entry": 97,
+    "exit": 0,
+    "index": 41,
+    "limit": 384,
+    "moves": 26,
+    "payload": {
+     "bytes": 331764,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1726076761-384.json.gz",
+     "sha256": "af7e5dece232c423f07708251d27785f89ae3a1542ae50d1d6545de65bb15203"
+    },
+    "searches": 3121,
+    "seed": 1726076761,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "D",
+    "cpu": 1.8125,
+    "enemy": "QUEEN_BOSS",
+    "entry": 87,
+    "exit": 0,
+    "index": 65,
+    "limit": 96,
+    "moves": 34,
+    "payload": {
+     "bytes": 280531,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1726966914-96.json.gz",
+     "sha256": "a4a0f89ba200d048f55262b633edfe2d4c1f091acc0a3619950df721b231ba9d"
+    },
+    "searches": 827,
+    "seed": 1726966914,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "D",
+    "cpu": 2.515625,
+    "enemy": "QUEEN_BOSS",
+    "entry": 87,
+    "exit": 0,
+    "index": 65,
+    "limit": 384,
+    "moves": 35,
+    "payload": {
+     "bytes": 472639,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1726966914-384.json.gz",
+     "sha256": "083731f90cfc059e12aad614f77ab7b6c44401243f30e3e42c3a6a7ca9b73d9b"
+    },
+    "searches": 3183,
+    "seed": 1726966914,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "D",
+    "cpu": 1.53125,
+    "enemy": "TEST_SUBJECT_BOSS",
+    "entry": 83,
+    "exit": 0,
+    "index": 45,
+    "limit": 96,
+    "moves": 27,
+    "payload": {
+     "bytes": 246689,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1726302912-96.json.gz",
+     "sha256": "34fb4fe186a46594bca36395698c0dd88b632d8007bdf8cd23ae8994e1bd89aa"
+    },
+    "searches": 754,
+    "seed": 1726302912,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "D",
+    "cpu": 1.8125,
+    "enemy": "TEST_SUBJECT_BOSS",
+    "entry": 83,
+    "exit": 0,
+    "index": 45,
+    "limit": 384,
+    "moves": 28,
+    "payload": {
+     "bytes": 314540,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1726302912-384.json.gz",
+     "sha256": "f7eb80c77b6819191de217b1222f646ec93e5d596a261e1b82ed739a901c6b45"
+    },
+    "searches": 1577,
+    "seed": 1726302912,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "C",
+    "cpu": 1.921875,
+    "enemy": "TEST_SUBJECT_BOSS",
+    "entry": 89,
+    "exit": 0,
+    "index": 64,
+    "limit": 96,
+    "moves": 46,
+    "payload": {
+     "bytes": 274222,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1725794258-96.json.gz",
+     "sha256": "b4da6c974ff5e0617a4a4ee4da2a755ea4856606b74d2da50011e3bcf364c317"
+    },
+    "searches": 1076,
+    "seed": 1725794258,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   },
+   {
+    "arm": "C",
+    "cpu": 2.359375,
+    "enemy": "TEST_SUBJECT_BOSS",
+    "entry": 89,
+    "exit": 0,
+    "index": 64,
+    "limit": 384,
+    "moves": 44,
+    "payload": {
+     "bytes": 527935,
+     "path": "experiment-logs/outer-replay-0/pilot01/diagnostic/gate1/1725794258-384.json.gz",
+     "sha256": "04be48c04d49cd2bc54a2afbcce13d92ea487bd97ce959e0ccce7200cfd0306c"
+    },
+    "searches": 3237,
+    "seed": 1725794258,
+    "stages": [
+     1,
+     2
+    ],
+    "status": "Death",
+    "win": false
+   }
+  ]
+ }
+}

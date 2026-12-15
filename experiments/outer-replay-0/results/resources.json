@@ -1,0 +1,1640 @@
+{
+ "ac": true,
+ "active_after": 0,
+ "assets_before_close": {
+  ".": 6652,
+  "audit": 4243483,
+  "build1": 18250050,
+  "build2": 17850115,
+  "build3": 34571159,
+  "diagnostic": 17842576,
+  "dose": 5875190,
+  "failures": 274023,
+  "mismatch": 134436,
+  "models": 493972,
+  "panels": 2984869583,
+  "plans": 16457,
+  "query": 387598,
+  "query-rejections": 13656,
+  "reproduction": 1976149,
+  "smoke": 6465152,
+  "target": 211533070,
+  "target-live": 199209877,
+  "target-proof": 194562027,
+  "tasks": 11789831,
+  "witness": 12456063
+ },
+ "backend_unchanged": true,
+ "counts_before_close": {
+  ".": 3,
+  "audit": 6,
+  "build1": 103,
+  "build2": 193,
+  "build3": 195,
+  "diagnostic": 206,
+  "dose": 146,
+  "failures": 7,
+  "mismatch": 1,
+  "models": 4,
+  "panels": 22072,
+  "plans": 10,
+  "query": 9,
+  "query-rejections": 5,
+  "reproduction": 9,
+  "smoke": 12,
+  "target": 437,
+  "target-live": 429,
+  "target-proof": 429,
+  "tasks": 135,
+  "witness": 19
+ },
+ "cpu": 36596.078125,
+ "deadline": "2026-12-15T14:54:25+08:00",
+ "final_free": 170661208064,
+ "forced": 0,
+ "jobs": [
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 1,
+   "args": [
+    "build1"
+   ],
+   "code": {
+    "bytes": 161,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_build-1797310695800586700/code.json",
+    "sha256": "8b554d1f0bf0ffd95acb0b6974f644e0b4a4873da83533e2aa8dbe7f1fe2fdf8"
+   },
+   "cpu": 790.6875,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 177140539392,
+   "load": 51,
+   "log": {
+    "bytes": 7170,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_build-1797310695800586700/rp_build-1797310695846459300.log",
+    "sha256": "ceb0812657f3d8b0a21e79b7279484b8bcd60ae8fdcb8bb59fcac1bce57c2a38"
+   },
+   "module": "rp_build",
+   "peak_mb": 1872.55078125,
+   "ref": {
+    "bytes": 182081,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_build-1797310695800586700/jobs/rp_build-1797310695846459300.json",
+    "sha256": "5a7dc460a50a5b38c15e89fcafd943a41ffd4f7dabf3604974777e307fbb6e7c"
+   },
+   "start": 1797310695.8464594,
+   "stop": 1797310959.1486652,
+   "task": "rp_build-1797310695800586700"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 1,
+   "args": [
+    "build2"
+   ],
+   "code": {
+    "bytes": 402,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_build-1797311132403164100/code.json",
+    "sha256": "122a654b28f28a3fc11e177f01dc5b23e8066ccd275f71859493b02015946310"
+   },
+   "cpu": 83.203125,
+   "deadline_fired": false,
+   "exit": 1,
+   "forced": false,
+   "free": 177083744256,
+   "load": 48,
+   "log": {
+    "bytes": 20439,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_build-1797311132403164100/rp_build-1797311132436514200.log",
+    "sha256": "cd15646a3eac30080d38e8932a1ff0ccbb1eca32f6b31b93085ccd0aa2032ed5"
+   },
+   "module": "rp_build",
+   "peak_mb": 464.4140625,
+   "ref": {
+    "bytes": 26777,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_build-1797311132403164100/jobs/rp_build-1797311132436514200.json",
+    "sha256": "4e980134ad1bcdf53affd8773c7635a1d0e73ce9714a9531aa451292d5759911"
+   },
+   "start": 1797311132.4365144,
+   "stop": 1797311170.3793008,
+   "task": "rp_build-1797311132403164100"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 1,
+   "args": [
+    "build3"
+   ],
+   "code": {
+    "bytes": 402,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_build-1797311196456368200/code.json",
+    "sha256": "1fea725ef81f02bc8748d634ead87fcfa376b8e59caa7525a624084cefb809cc"
+   },
+   "cpu": 681.796875,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 176429887488,
+   "load": 52,
+   "log": {
+    "bytes": 12948,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_build-1797311196456368200/rp_build-1797311196522800100.log",
+    "sha256": "0d2bcd8ddc6da56d7ef34d87aac1036c05550420c311040ffba0f7cdb54cf82e"
+   },
+   "module": "rp_build",
+   "peak_mb": 1849.1484375,
+   "ref": {
+    "bytes": 147583,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_build-1797311196456368200/jobs/rp_build-1797311196522800100.json",
+    "sha256": "033d9d94ca75fbc05438c57f9c6a32a24a7f68a6aff2967c5623594b52c731cd"
+   },
+   "start": 1797311196.5228002,
+   "stop": 1797311407.7830849,
+   "task": "rp_build-1797311196456368200"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "menus1"
+   ],
+   "code": {
+    "bytes": 2559,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_channels-1797316625340219800/code.json",
+    "sha256": "f9bdeb27588c62ae1bda112c854fceaeb41e6bd8dd9f9523e0d0ee9dd517ed6d"
+   },
+   "cpu": 547.390625,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 170083627008,
+   "load": 51,
+   "log": {
+    "bytes": 435,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_channels-1797316625340219800/rp_channels-1797316625397727900.log",
+    "sha256": "d0a927666c7cfb7c600083f8748068e36f0be126fe907335b98fefd932419bf8"
+   },
+   "module": "rp_channels",
+   "peak_mb": 665.59765625,
+   "ref": {
+    "bytes": 373810,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_channels-1797316625340219800/jobs/rp_channels-1797316625397727900.json",
+    "sha256": "7def76f6d37a4ef1e86425d1df502373502aad574e6cf3ae3863daf8ca158c88"
+   },
+   "start": 1797316625.397728,
+   "stop": 1797317185.6852708,
+   "task": "rp_channels-1797316625340219800"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "holdout",
+    "probe",
+    "1726665628"
+   ],
+   "code": {
+    "bytes": 2309,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_cutoff_review-1797315839643070000/code.json",
+    "sha256": "5e6bb9be78660fbed3da99a89701e271ad81ccf6cb90ca14f9257e8e3ef18de7"
+   },
+   "cpu": 18.84375,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173022375936,
+   "load": 62,
+   "log": {
+    "bytes": 25,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_cutoff_review-1797315839643070000/rp_cutoff_review-1797315839681333800.log",
+    "sha256": "c59eb456f59d6b82a96ead7692f57219ae163407a787b0a6777f2daadee77cc2"
+   },
+   "module": "rp_cutoff_review",
+   "peak_mb": 1228.26171875,
+   "ref": {
+    "bytes": 13944,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_cutoff_review-1797315839643070000/jobs/rp_cutoff_review-1797315839681333800.json",
+    "sha256": "8f4a5dfd78d6a87fc4e9394bd087ac15e722b586f0481c3073e82e6657882939"
+   },
+   "start": 1797315839.6813338,
+   "stop": 1797315860.0335715,
+   "task": "rp_cutoff_review-1797315839643070000"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "holdout"
+   ],
+   "code": {
+    "bytes": 2389,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_cutoff_review-1797316307882608700/code.json",
+    "sha256": "e0095e2e90bc326fe15b61e6bb90c95ee97e9dde7f8198a5eb09fbb50e9ad0e8"
+   },
+   "cpu": 492.671875,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173004992512,
+   "load": 51,
+   "log": {
+    "bytes": 340,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_cutoff_review-1797316307882608700/rp_cutoff_review-1797316307896917000.log",
+    "sha256": "00deb173efa86238dc8776a25f5cb7411e98b92a66a9572fcd19504a6a01a98d"
+   },
+   "module": "rp_cutoff_review",
+   "peak_mb": 2502.82421875,
+   "ref": {
+    "bytes": 102886,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_cutoff_review-1797316307882608700/jobs/rp_cutoff_review-1797316307896917000.json",
+    "sha256": "33e9f54c73072d929ff3fff9e7c40e254cc63644dc276dd6deade84bc97b2442"
+   },
+   "start": 1797316307.896917,
+   "stop": 1797316454.7978423,
+   "task": "rp_cutoff_review-1797316307882608700"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "build1",
+    "dose1",
+    "smoke/s01/A.json.gz",
+    "1",
+    "2"
+   ],
+   "code": {
+    "bytes": 482,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_dose-1797311222807562200/code.json",
+    "sha256": "2ecaf06819f6a7a6ec2f5fbe93606b8bb3b1cacad6632e8e7feb51491ffe61e9"
+   },
+   "cpu": 31.046875,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 176936005632,
+   "load": 52,
+   "log": {
+    "bytes": 365,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_dose-1797311222807562200/rp_dose-1797311222842995800.log",
+    "sha256": "693a725450ca27acfbc6b19e138bc527983fe59f468a67604882e692b7e28e3d"
+   },
+   "module": "rp_dose",
+   "peak_mb": 365.953125,
+   "ref": {
+    "bytes": 27407,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_dose-1797311222807562200/jobs/rp_dose-1797311222842995800.json",
+    "sha256": "befc91371662270eab195c765d8517159e7670d4e2210f6c53eeaec2e29ea9f6"
+   },
+   "start": 1797311222.8429956,
+   "stop": 1797311259.2940245,
+   "task": "rp_dose-1797311222807562200"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "build3",
+    "dose3",
+    "smoke/s01/A.json.gz",
+    "3"
+   ],
+   "code": {
+    "bytes": 724,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_dose-1797311428519966800/code.json",
+    "sha256": "f2f536aee7f10202c2aea1ff43a87f9f962bd8c9f4c24d2e3b2b8ebc5c408c64"
+   },
+   "cpu": 24.6875,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 176170610688,
+   "load": 55,
+   "log": {
+    "bytes": 157,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_dose-1797311428519966800/rp_dose-1797311428539504100.log",
+    "sha256": "093390bbb20d8e9f8b0c5acb73d0de9524cb9efd75224d1bccdadcdb32d2f36c"
+   },
+   "module": "rp_dose",
+   "peak_mb": 357.70703125,
+   "ref": {
+    "bytes": 21269,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_dose-1797311428519966800/jobs/rp_dose-1797311428539504100.json",
+    "sha256": "142d8129eabfbdd1bc075b7a2effd3c569b18299b0fd8c43b8492ba161c936d9"
+   },
+   "start": 1797311428.539504,
+   "stop": 1797311458.6217265,
+   "task": "rp_dose-1797311428519966800"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "train",
+    "development4",
+    "eval1"
+   ],
+   "code": {
+    "bytes": 2140,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_fit-1797315420619094900/code.json",
+    "sha256": "efb73534864741259e53422b67147d10dc367e480decf20e46ecc703b939ae0f"
+   },
+   "cpu": 4.953125,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173946503168,
+   "load": 49,
+   "log": {
+    "bytes": 189,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_fit-1797315420619094900/rp_fit-1797315420629838100.log",
+    "sha256": "b85a1169f3ad518d3c37dd0e56819b2d45bf642d658dca892c547b1f79020d6c"
+   },
+   "module": "rp_fit",
+   "peak_mb": 268.41015625,
+   "ref": {
+    "bytes": 4082,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_fit-1797315420619094900/jobs/rp_fit-1797315420629838100.json",
+    "sha256": "cf7689755f5ca284b9e78de3e24e96bedede4a802ce380dba5968768a1ad578a"
+   },
+   "start": 1797315420.629838,
+   "stop": 1797315426.4332676,
+   "task": "rp_fit-1797315420619094900"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "test",
+    "holdout",
+    "D",
+    "eval1"
+   ],
+   "code": {
+    "bytes": 2389,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_fit-1797316463458087700/code.json",
+    "sha256": "e0095e2e90bc326fe15b61e6bb90c95ee97e9dde7f8198a5eb09fbb50e9ad0e8"
+   },
+   "cpu": 5.21875,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173048475648,
+   "load": 45,
+   "log": {
+    "bytes": 174,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_fit-1797316463458087700/rp_fit-1797316463470254700.log",
+    "sha256": "5d1557a1a4195e17e55a74c812805cba4c68b06bd1c17ea19ad222d69dcb390e"
+   },
+   "module": "rp_fit",
+   "peak_mb": 204.91015625,
+   "ref": {
+    "bytes": 5936,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_fit-1797316463458087700/jobs/rp_fit-1797316463470254700.json",
+    "sha256": "da9611b737149f5ef2c54a9cb63b32cd72198bd635709b1a3e6819bf806750a9"
+   },
+   "start": 1797316463.4702547,
+   "stop": 1797316469.7493424,
+   "task": "rp_fit-1797316463458087700"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "frontier"
+   ],
+   "code": {
+    "bytes": 1802,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_frontier-1797312785935355100/code.json",
+    "sha256": "fb909021e66f623995e1dd8a2c51e04dd88e7f81e350ce15f42c8e2b8b442161"
+   },
+   "cpu": 703.625,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 174799925248,
+   "load": 66,
+   "log": {
+    "bytes": 5175,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_frontier-1797312785935355100/rp_frontier-1797312785969629800.log",
+    "sha256": "5c54078fcc581ad0b4df827c6bc6aa92b58841f15ffda32d319d074b102487eb"
+   },
+   "module": "rp_frontier",
+   "peak_mb": 825.453125,
+   "ref": {
+    "bytes": 705070,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_frontier-1797312785935355100/jobs/rp_frontier-1797312785969629800.json",
+    "sha256": "c3fd272d5e65eee7356a0fcf13f08077b762896756dfa9ead1d367c98a43861a"
+   },
+   "start": 1797312785.9696298,
+   "stop": 1797313698.8214436,
+   "task": "rp_frontier-1797312785935355100"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "gate1"
+   ],
+   "code": {
+    "bytes": 2389,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_gate-1797316034281154200/code.json",
+    "sha256": "d47eb5a064333cd86951a29a26520e9497277ad6bde049a209ad54fa1587b7cf"
+   },
+   "cpu": 50.3125,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 172822110208,
+   "load": 60,
+   "log": {
+    "bytes": 828,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_gate-1797316034281154200/rp_gate-1797316034338259800.log",
+    "sha256": "36f1a72a8215dca74fd96c34266f96af511d120189e55826a1870f440f5c4170"
+   },
+   "module": "rp_gate",
+   "peak_mb": 715.79296875,
+   "ref": {
+    "bytes": 40611,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_gate-1797316034281154200/jobs/rp_gate-1797316034338259800.json",
+    "sha256": "a93d055be2ab235a5aa63555e3c8a33fd75c120976687090ca6fc33da6dc1ba0"
+   },
+   "start": 1797316034.3382597,
+   "stop": 1797316088.0281537,
+   "task": "rp_gate-1797316034281154200"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "hp1"
+   ],
+   "code": {
+    "bytes": 2220,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_late-1797315626837051900/code.json",
+    "sha256": "c416e7bcaf4e83c9f976a8181eb5f48f16f091874b25946bfa682fe9b628558f"
+   },
+   "cpu": 223.328125,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173014290432,
+   "load": 63,
+   "log": {
+    "bytes": 1539,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_late-1797315626837051900/rp_late-1797315626855076400.log",
+    "sha256": "3e725c5868b8112592dcdcc63794b110f629d3be794fbe3a32afd7ea8411fc6a"
+   },
+   "module": "rp_late",
+   "peak_mb": 779.296875,
+   "ref": {
+    "bytes": 174101,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_late-1797315626837051900/jobs/rp_late-1797315626855076400.json",
+    "sha256": "88014f73be9b14032fed0b0f391151cbd9180ef3e84645cde1fd81d7c6a2292f"
+   },
+   "start": 1797315626.8550763,
+   "stop": 1797315869.6911,
+   "task": "rp_late-1797315626837051900"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "c1"
+   ],
+   "code": {
+    "bytes": 1467,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_native_reject-1797312416674627300/code.json",
+    "sha256": "dcfb8fe6945d7f6176b535e06db8e3ea9a9db7f9fb72f831ad41910394682825"
+   },
+   "cpu": 5.859375,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 175949156352,
+   "load": 47,
+   "log": {
+    "bytes": 184,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_native_reject-1797312416674627300/rp_native_reject-1797312416727439600.log",
+    "sha256": "2446c4befb11135f0ef7d3d095cb7d85aeffebdbc8cf2f7723085db8d75575d7"
+   },
+   "module": "rp_native_reject",
+   "peak_mb": 249.3203125,
+   "ref": {
+    "bytes": 5928,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_native_reject-1797312416674627300/jobs/rp_native_reject-1797312416727439600.json",
+    "sha256": "3130d9dfdb00b9b57dc8dc2c5e6b577ac9df7f7e0922ebe6084d9f23d0d6c07a"
+   },
+   "start": 1797312416.7274396,
+   "stop": 1797312423.6034138,
+   "task": "rp_native_reject-1797312416674627300"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "progress",
+    "run"
+   ],
+   "code": {
+    "bytes": 2140,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_progress-1797314680236574100/code.json",
+    "sha256": "efb73534864741259e53422b67147d10dc367e480decf20e46ecc703b939ae0f"
+   },
+   "cpu": 1728.59375,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173190643712,
+   "load": 66,
+   "log": {
+    "bytes": 35348,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_progress-1797314680236574100/rp_progress-1797314680255369100.log",
+    "sha256": "fe1ea6a2159d38a3d127c0061c9e5581a069371ecca60b68ea3c61298efc89cf"
+   },
+   "module": "rp_progress",
+   "peak_mb": 1312.48828125,
+   "ref": {
+    "bytes": 824260,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_progress-1797314680236574100/jobs/rp_progress-1797314680255369100.json",
+    "sha256": "3fefcbba4ef4e0a5ae72a50accc8a4b9b831e15a23c5ac8ba3362a6f3f205d59"
+   },
+   "start": 1797314680.2553692,
+   "stop": 1797315611.5977237,
+   "task": "rp_progress-1797314680236574100"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "progress",
+    "audit"
+   ],
+   "code": {
+    "bytes": 2220,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_progress-1797315626757202000/code.json",
+    "sha256": "c416e7bcaf4e83c9f976a8181eb5f48f16f091874b25946bfa682fe9b628558f"
+   },
+   "cpu": 268.359375,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173095821312,
+   "load": 64,
+   "log": {
+    "bytes": 170,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_progress-1797315626757202000/rp_progress-1797315626785050300.log",
+    "sha256": "22a952c088b8de255a3a082b79009ef1d34fc49adf1bba04bf6a83394dbe210a"
+   },
+   "module": "rp_progress",
+   "peak_mb": 1161.65625,
+   "ref": {
+    "bytes": 108776,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_progress-1797315626757202000/jobs/rp_progress-1797315626785050300.json",
+    "sha256": "9041b9ca77123be75fab232f008b017eb9574466c3eee613e75272871915c6a4"
+   },
+   "start": 1797315626.7850504,
+   "stop": 1797315784.2040687,
+   "task": "rp_progress-1797315626757202000"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "build1",
+    "q01",
+    "smoke/s01/A.json.gz"
+   ],
+   "code": {
+    "bytes": 402,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_query-1797311056245840100/code.json",
+    "sha256": "0d4174e43661d02e9138ce6d17be6cc5f0514113718da73d6c1a1e255006e342"
+   },
+   "cpu": 10.671875,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 177102000128,
+   "load": 48,
+   "log": {
+    "bytes": 393,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_query-1797311056245840100/rp_query-1797311056300085900.log",
+    "sha256": "d77c1e83a0244c88c176e7ae96dcc85e3ee59ac03873ec817193cf66153267b3"
+   },
+   "module": "rp_query",
+   "peak_mb": 358.70703125,
+   "ref": {
+    "bytes": 10833,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_query-1797311056245840100/jobs/rp_query-1797311056300085900.json",
+    "sha256": "4eb0da3fd085d9fc6b2d47b89414014ad2d29c798d41e05ec3a99f06357b4813"
+   },
+   "start": 1797311056.300086,
+   "stop": 1797311070.9872963,
+   "task": "rp_query-1797311056245840100"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "stress2",
+    "stress2",
+    "2"
+   ],
+   "code": {
+    "bytes": 971,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_readback-1797311930180606800/code.json",
+    "sha256": "59c4e05bc6422379087b355fad73a511434e3a523d8bbd84fc2ea41ce76fd99f"
+   },
+   "cpu": 23.953125,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 176238657536,
+   "load": 49,
+   "log": {
+    "bytes": 168,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_readback-1797311930180606800/rp_readback-1797311930192789400.log",
+    "sha256": "e8c5548ac7aefcd3689e077302c9e1d2fed09d133755cc63987e1331d89fcf00"
+   },
+   "module": "rp_readback",
+   "peak_mb": 1195.421875,
+   "ref": {
+    "bytes": 12271,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_readback-1797311930180606800/jobs/rp_readback-1797311930192789400.json",
+    "sha256": "8e5e6ff5562d1fdf7c5ac640009d07c80a3069349898b346016ba6753e48712d"
+   },
+   "start": 1797311930.1927896,
+   "stop": 1797311946.802546,
+   "task": "rp_readback-1797311930180606800"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "development4",
+    "development4",
+    "8"
+   ],
+   "code": {
+    "bytes": 2140,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_readback-1797315166690177800/code.json",
+    "sha256": "efb73534864741259e53422b67147d10dc367e480decf20e46ecc703b939ae0f"
+   },
+   "cpu": 1762.890625,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173947170816,
+   "load": 58,
+   "log": {
+    "bytes": 175,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_readback-1797315166690177800/rp_readback-1797315166709982700.log",
+    "sha256": "5131a8391908cd6fe38414e116156964e728e598b78f28a21e754127b970960b"
+   },
+   "module": "rp_readback",
+   "peak_mb": 3852.0546875,
+   "ref": {
+    "bytes": 181055,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_readback-1797315166690177800/jobs/rp_readback-1797315166709982700.json",
+    "sha256": "445c8b82207c0a28f9b07e538e83ac035916c1fedb1abc796269b31dba78773b"
+   },
+   "start": 1797315166.7109816,
+   "stop": 1797315411.8847795,
+   "task": "rp_readback-1797315166690177800"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "crystal1"
+   ],
+   "code": {
+    "bytes": 1054,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_refusal-1797312115906075300/code.json",
+    "sha256": "8d34b801d93f627b23048e2b5fd9124c410f52023118a9e583cdd4ba281485ca"
+   },
+   "cpu": 8.40625,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 176154587136,
+   "load": 47,
+   "log": {
+    "bytes": 185,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_refusal-1797312115906075300/rp_refusal-1797312115976284200.log",
+    "sha256": "3139921134cbd89b1d12215a63f9b027cf3fb00452b772f578a4f22a03aa44ad"
+   },
+   "module": "rp_refusal",
+   "peak_mb": 369.27734375,
+   "ref": {
+    "bytes": 7775,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_refusal-1797312115906075300/jobs/rp_refusal-1797312115976284200.json",
+    "sha256": "d7a01550b07d4ca315aae22241de861390ed4bc73c5815f921cdc5c27d4b5108"
+   },
+   "start": 1797312115.9762843,
+   "stop": 1797312126.0682313,
+   "task": "rp_refusal-1797312115906075300"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "c2"
+   ],
+   "code": {
+    "bytes": 1553,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_regression-1797312479102423500/code.json",
+    "sha256": "608d795a24ff41de23a1da51f0fe97f410d54f62886ad085e5eddd5fba65d42e"
+   },
+   "cpu": 27.828125,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 175546527744,
+   "load": 59,
+   "log": {
+    "bytes": 178,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_regression-1797312479102423500/rp_regression-1797312479132879800.log",
+    "sha256": "d0d85fda2e2f600717262317c954454f5234744c3d56f71e20b336f417faf319"
+   },
+   "module": "rp_regression",
+   "peak_mb": 552.94140625,
+   "ref": {
+    "bytes": 21898,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_regression-1797312479102423500/jobs/rp_regression-1797312479132879800.json",
+    "sha256": "bbe83e6964d5cfc95a845e2122ae05b5e813199b8c50deab1303eb08cf076984"
+   },
+   "start": 1797312479.13288,
+   "stop": 1797312510.0775313,
+   "task": "rp_regression-1797312479102423500"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "stress1",
+    "1692417284",
+    "E",
+    "err1"
+   ],
+   "code": {
+    "bytes": 971,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_repro-1797311797438935100/code.json",
+    "sha256": "43cf5e93626853d491b989d0a45de1d4f82d30b23b443e08aaff4d62aee6c048"
+   },
+   "cpu": 18.875,
+   "deadline_fired": false,
+   "exit": 1,
+   "forced": false,
+   "free": 176218927104,
+   "load": 48,
+   "log": {
+    "bytes": 1176,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_repro-1797311797438935100/rp_repro-1797311797527943000.log",
+    "sha256": "240d628c88a384ecb37927c2d873237bc97f6a5d5c8c6d2ef4e9847e99111f1c"
+   },
+   "module": "rp_repro",
+   "peak_mb": 518.7421875,
+   "ref": {
+    "bytes": 13918,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_repro-1797311797438935100/jobs/rp_repro-1797311797527943000.json",
+    "sha256": "dafaf271b2cf08fb9f62aa9c5b224d42a9a90df8bd4db1e463aa646a06e690c4"
+   },
+   "start": 1797311797.5323489,
+   "stop": 1797311818.111823,
+   "task": "rp_repro-1797311797438935100"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "stress1",
+    "1692417284",
+    "E",
+    "repaired1"
+   ],
+   "code": {
+    "bytes": 971,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_repro-1797311853437966200/code.json",
+    "sha256": "3fa0517c55e54a853dc17bfd4c3f975770e76e85dfbb65496954b62688bb5342"
+   },
+   "cpu": 18.78125,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 176214437888,
+   "load": 48,
+   "log": {
+    "bytes": 265,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_repro-1797311853437966200/rp_repro-1797311853503591400.log",
+    "sha256": "854827adebbe24ed1bc7348dd0f5d5354418b9687320d714a56c076559d1ef26"
+   },
+   "module": "rp_repro",
+   "peak_mb": 519.82421875,
+   "ref": {
+    "bytes": 13921,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_repro-1797311853437966200/jobs/rp_repro-1797311853503591400.json",
+    "sha256": "9ed1025da099b435278c7e9cf8787150b11c9ec7ea8a3987a3ec018cc10960cb"
+   },
+   "start": 1797311853.5035915,
+   "stop": 1797311874.085519,
+   "task": "rp_repro-1797311853437966200"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "development3",
+    "1726755889",
+    "E",
+    "qreject"
+   ],
+   "code": {
+    "bytes": 1802,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_repro-1797312881994776600/code.json",
+    "sha256": "b5dc11ff6a3af992be230bc0d5516e03049480b48542b6f768590351665c5c51"
+   },
+   "cpu": 29.734375,
+   "deadline_fired": false,
+   "exit": 1,
+   "forced": false,
+   "free": 175547629568,
+   "load": 49,
+   "log": {
+    "bytes": 4377,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_repro-1797312881994776600/rp_repro-1797312882047426300.log",
+    "sha256": "20dfd9dff76ce4ab05e7f56e8dac7bedfdd4f76460d2ad3758f9c6d6e5525e70"
+   },
+   "module": "rp_repro",
+   "peak_mb": 606.9453125,
+   "ref": {
+    "bytes": 21926,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_repro-1797312881994776600/jobs/rp_repro-1797312882047426300.json",
+    "sha256": "b5f737cd0a42c707cdd456ea273ba0b82d40eb7da5cc810558acea1a929b6e01"
+   },
+   "start": 1797312882.0474262,
+   "stop": 1797312913.8242302,
+   "task": "rp_repro-1797312881994776600"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "development3",
+    "1726755889",
+    "E",
+    "qrepaired"
+   ],
+   "code": {
+    "bytes": 1802,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_repro-1797312948612192300/code.json",
+    "sha256": "169e0cba60bee470c4de72fc1c746861881e00b13bd1b9092377b2eb4494b37c"
+   },
+   "cpu": 31.203125,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 175535493120,
+   "load": 49,
+   "log": {
+    "bytes": 166,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_repro-1797312948612192300/rp_repro-1797312948682083000.log",
+    "sha256": "78699c33e1b0fee55f3a5a95773cfd93e65f6a725b48f0f17858fe0365e092d0"
+   },
+   "module": "rp_repro",
+   "peak_mb": 605.1796875,
+   "ref": {
+    "bytes": 21904,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_repro-1797312948612192300/jobs/rp_repro-1797312948682083000.json",
+    "sha256": "40cb8318d5c48604ce37d151cdd8037046385b263c037b2cf377da3dc22f9b23"
+   },
+   "start": 1797312948.6820831,
+   "stop": 1797312981.7294254,
+   "task": "rp_repro-1797312948612192300"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "pilot1"
+   ],
+   "code": {
+    "bytes": 724,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797311408812337700/code.json",
+    "sha256": "f2f536aee7f10202c2aea1ff43a87f9f962bd8c9f4c24d2e3b2b8ebc5c408c64"
+   },
+   "cpu": 190.765625,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 176172335104,
+   "load": 55,
+   "log": {
+    "bytes": 1829,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797311408812337700/rp_run-1797311408820971800.log",
+    "sha256": "568067116fe53642e7170688f09574385022ddd3a345295384446311dde558dd"
+   },
+   "module": "rp_run",
+   "peak_mb": 2410.640625,
+   "ref": {
+    "bytes": 62780,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797311408812337700/jobs/rp_run-1797311408820971800.json",
+    "sha256": "164b9e642bad49508e1d71b4132b798ccc146e1d1f4c77a44231b8caf955758f"
+   },
+   "start": 1797311408.8209717,
+   "stop": 1797311461.3509853,
+   "task": "rp_run-1797311408812337700"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "stress1"
+   ],
+   "code": {
+    "bytes": 724,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797311530585743400/code.json",
+    "sha256": "9d977ac92f49fae7c4d7717f9fd3a444c64da115d10546db613b262cb93a0b22"
+   },
+   "cpu": 1339.765625,
+   "deadline_fired": false,
+   "exit": 1,
+   "forced": false,
+   "free": 175960379392,
+   "load": 57,
+   "log": {
+    "bytes": 17305,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797311530585743400/rp_run-1797311530601593000.log",
+    "sha256": "06b44bc766059e51ad5cc3b1c8ace87d2b21240df19526868429047680ed9417"
+   },
+   "module": "rp_run",
+   "peak_mb": 3676.1875,
+   "ref": {
+    "bytes": 379460,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797311530585743400/jobs/rp_run-1797311530601593000.json",
+    "sha256": "7203d20c08c1add589d3582da4d6776ae81f8e4df4e88474e8277e2d6d4e47e9"
+   },
+   "start": 1797311530.601593,
+   "stop": 1797311763.6807857,
+   "task": "rp_run-1797311530585743400"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "stress2"
+   ],
+   "code": {
+    "bytes": 971,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797311891035182300/code.json",
+    "sha256": "59c4e05bc6422379087b355fad73a511434e3a523d8bbd84fc2ea41ce76fd99f"
+   },
+   "cpu": 179.4375,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 175935299584,
+   "load": 56,
+   "log": {
+    "bytes": 1387,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797311891035182300/rp_run-1797311891045608800.log",
+    "sha256": "355f64dcf387ef4da10e9097d434cc45efbc38a96544729256f5b8f0e1f726a3"
+   },
+   "module": "rp_run",
+   "peak_mb": 3049.84375,
+   "ref": {
+    "bytes": 49918,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797311891035182300/jobs/rp_run-1797311891045608800.json",
+    "sha256": "11594170cbe2f27ccdd4d62f0d41f75e7e0a5d96c4c466e27d8719af2036f612"
+   },
+   "start": 1797311891.0456088,
+   "stop": 1797311929.6808655,
+   "task": "rp_run-1797311891035182300"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "development"
+   ],
+   "code": {
+    "bytes": 971,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797311978901166900/code.json",
+    "sha256": "59c4e05bc6422379087b355fad73a511434e3a523d8bbd84fc2ea41ce76fd99f"
+   },
+   "cpu": 539.625,
+   "deadline_fired": false,
+   "exit": 1,
+   "forced": false,
+   "free": 175807238144,
+   "load": 58,
+   "log": {
+    "bytes": 7563,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797311978901166900/rp_run-1797311978911261900.log",
+    "sha256": "11e05e6bdf540c5aa53bc95f308f27a3b4c07c9e327ae6bb58c2865d9ab5e89a"
+   },
+   "module": "rp_run",
+   "peak_mb": 4256.0078125,
+   "ref": {
+    "bytes": 106728,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797311978901166900/jobs/rp_run-1797311978911261900.json",
+    "sha256": "8cc98a94d75b63fc6ef962458acfab67889e8e3457b6e17240963d84a8012ee2"
+   },
+   "start": 1797311978.9123528,
+   "stop": 1797312049.8783958,
+   "task": "rp_run-1797311978901166900"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "development2"
+   ],
+   "code": {
+    "bytes": 1054,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797312151489158400/code.json",
+    "sha256": "557d0359ab0d9b67c35ecf8570a35a83bb90f967c04e79e2ac9c5a0bc6c105f4"
+   },
+   "cpu": 1954.453125,
+   "deadline_fired": false,
+   "exit": 1,
+   "forced": false,
+   "free": 175591292928,
+   "load": 61,
+   "log": {
+    "bytes": 28754,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797312151489158400/rp_run-1797312151518638100.log",
+    "sha256": "d0c3b06864ba410b6e238eadb0ee4eb09ca5838bc0719ebedb741b39c6cc766d"
+   },
+   "module": "rp_run",
+   "peak_mb": 4918.71484375,
+   "ref": {
+    "bytes": 408230,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797312151489158400/jobs/rp_run-1797312151518638100.json",
+    "sha256": "e909cef34e3fcaf910740597fbf8491056c27b70ea18e7334d0266d68f93f538"
+   },
+   "start": 1797312151.5186381,
+   "stop": 1797312371.0584278,
+   "task": "rp_run-1797312151489158400"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "development3"
+   ],
+   "code": {
+    "bytes": 1467,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797312473651049200/code.json",
+    "sha256": "04695cfcb7813b8016e2757ae4e7e89c0a58f43bce7025d4ba302e78c4e00c8e"
+   },
+   "cpu": 3367.84375,
+   "deadline_fired": false,
+   "exit": 1,
+   "forced": false,
+   "free": 175204806656,
+   "load": 63,
+   "log": {
+    "bytes": 52956,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797312473651049200/rp_run-1797312473691598800.log",
+    "sha256": "4093b5775eafff14b391d75ca6eb011e84839c9a3f3ea7dab5aba95a422740d6"
+   },
+   "module": "rp_run",
+   "peak_mb": 5290.96484375,
+   "ref": {
+    "bytes": 709911,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797312473651049200/jobs/rp_run-1797312473691598800.json",
+    "sha256": "84f6fc2d49e00024c07180e7249952c1008b7252baba142fa40d7ebb3f04e9ca"
+   },
+   "start": 1797312473.691599,
+   "stop": 1797312843.1416125,
+   "task": "rp_run-1797312473651049200"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "development4"
+   ],
+   "code": {
+    "bytes": 1802,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797312993396607000/code.json",
+    "sha256": "5ea96c228ddba242f62e303483ee35614b114baecb9cf84725af74e588206109"
+   },
+   "cpu": 15028.3125,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173614551040,
+   "load": 66,
+   "log": {
+    "bytes": 186491,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797312993396607000/rp_run-1797312993433401300.log",
+    "sha256": "288a063898089ffb88083d648b3f98aee3de761593c465510f6ba1ba8866d730"
+   },
+   "module": "rp_run",
+   "peak_mb": 6134.79296875,
+   "ref": {
+    "bytes": 4479177,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_run-1797312993396607000/jobs/rp_run-1797312993433401300.json",
+    "sha256": "3bbdbeb60c88109d00eb91ef97ea6a3a7d3b7793166272092ceed935fe527671"
+   },
+   "start": 1797312993.4334013,
+   "stop": 1797315160.9276018,
+   "task": "rp_run-1797312993396607000"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "build1",
+    "s01",
+    "1692417281"
+   ],
+   "code": {
+    "bytes": 321,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_smoke-1797310962762831500/code.json",
+    "sha256": "3ff487ad14bc85315d28e4009cb0afb22aaeb6054d8b78d6c6dd4e2293a028bb"
+   },
+   "cpu": 50.84375,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 177099849728,
+   "load": 48,
+   "log": {
+    "bytes": 312,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_smoke-1797310962762831500/rp_smoke-1797310962808785000.log",
+    "sha256": "6bf58d48e5b07511bce10da02c0d195e887f7561b9740508206184c73c693b99"
+   },
+   "module": "rp_smoke",
+   "peak_mb": 501.79296875,
+   "ref": {
+    "bytes": 54680,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_smoke-1797310962762831500/jobs/rp_smoke-1797310962808785000.json",
+    "sha256": "27ebd947f620677fb929dad215d14d51a7fd837e63291b29d1e53df580a4ac59"
+   },
+   "start": 1797310962.808785,
+   "stop": 1797311037.5501015,
+   "task": "rp_smoke-1797310962762831500"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "build3",
+    "s03",
+    "1692417281"
+   ],
+   "code": {
+    "bytes": 724,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_smoke-1797311458986118300/code.json",
+    "sha256": "f2f536aee7f10202c2aea1ff43a87f9f962bd8c9f4c24d2e3b2b8ebc5c408c64"
+   },
+   "cpu": 29.9375,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 176207343616,
+   "load": 53,
+   "log": {
+    "bytes": 311,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_smoke-1797311458986118300/rp_smoke-1797311458994563000.log",
+    "sha256": "b124a514befdc92afd0ff67e8a631f6f6049c1889beea5672d824ccfbb67809d"
+   },
+   "module": "rp_smoke",
+   "peak_mb": 508.1328125,
+   "ref": {
+    "bytes": 24121,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_smoke-1797311458986118300/jobs/rp_smoke-1797311458994563000.json",
+    "sha256": "65bdbf7fe539221410ec54faf2195ccd61ac5039f0efd28c2282b86d041ddb9d"
+   },
+   "start": 1797311458.994563,
+   "stop": 1797311491.6225216,
+   "task": "rp_smoke-1797311458986118300"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "diagnostic1"
+   ],
+   "code": {
+    "bytes": 1969,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_tactical-1797313241858470800/code.json",
+    "sha256": "83fe250ffe3adc2d185ec1440fc07ad4a74f82f71ae2b634b76558f592d970d4"
+   },
+   "cpu": 27.1875,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 174915526656,
+   "load": 64,
+   "log": {
+    "bytes": 111,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_tactical-1797313241858470800/rp_tactical-1797313241914643900.log",
+    "sha256": "b9d92dc18255f1539f3210f7b460ce80bbd78b21c5f58d0a4b9a3779a083a357"
+   },
+   "module": "rp_tactical",
+   "peak_mb": 561.765625,
+   "ref": {
+    "bytes": 23117,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_tactical-1797313241858470800/jobs/rp_tactical-1797313241914643900.json",
+    "sha256": "053d6469e0fa9a94f8d27cebf932dc714b3e33cec738c27317a4d61ad1304946"
+   },
+   "start": 1797313241.914644,
+   "stop": 1797313272.6009076,
+   "task": "rp_tactical-1797313241858470800"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "readback"
+   ],
+   "code": {
+    "bytes": 2140,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_test-1797314269750923900/code.json",
+    "sha256": "553324b3783e8e4fb97216d15cf0cd6e1ddb7613acd7f06b83e2c12e7ea418a1"
+   },
+   "cpu": 9.9375,
+   "deadline_fired": false,
+   "exit": 1,
+   "forced": false,
+   "free": 174405001216,
+   "load": 64,
+   "log": {
+    "bytes": 693,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_test-1797314269750923900/rp_test-1797314269870862800.log",
+    "sha256": "53701a23be0c78c98c4c46c0c35c4ef92409d54bdd60424fe5a50a2ce755e498"
+   },
+   "module": "rp_test",
+   "peak_mb": 406.6796875,
+   "ref": {
+    "bytes": 7764,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_test-1797314269750923900/jobs/rp_test-1797314269870862800.json",
+    "sha256": "275e56b44e7b4498281d2c86f1a47139fd2a07e7b55480133d76bc0480d73a08"
+   },
+   "start": 1797314269.870863,
+   "stop": 1797314281.7083907,
+   "task": "rp_test-1797314269750923900"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "readback"
+   ],
+   "code": {
+    "bytes": 2140,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_test-1797314290820131400/code.json",
+    "sha256": "3a9a4d9c261e2f7f250ff14e5cf8589349dff5d581e6e01908eefe4975cb4321"
+   },
+   "cpu": 59.421875,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 174349250560,
+   "load": 64,
+   "log": {
+    "bytes": 107,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_test-1797314290820131400/rp_test-1797314290861264900.log",
+    "sha256": "a55643fcf7fa971f99fcc3dc4e47ae3ebbb9818765de48b3f3a133f0e3abb696"
+   },
+   "module": "rp_test",
+   "peak_mb": 497.3671875,
+   "ref": {
+    "bytes": 42154,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_test-1797314290820131400/jobs/rp_test-1797314290861264900.json",
+    "sha256": "88d7de4adf19cb72df7b1ea5d66be7ee91d8f3d925e642720162c4a6ff14f75c"
+   },
+   "start": 1797314290.861265,
+   "stop": 1797314352.9179983,
+   "task": "rp_test-1797314290820131400"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [],
+   "code": {
+    "bytes": 2389,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_test-1797316379802779000/code.json",
+    "sha256": "e0095e2e90bc326fe15b61e6bb90c95ee97e9dde7f8198a5eb09fbb50e9ad0e8"
+   },
+   "cpu": 7.390625,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173049692160,
+   "load": 49,
+   "log": {
+    "bytes": 62,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_test-1797316379802779000/rp_test-1797316379818562900.log",
+    "sha256": "383679e110da6fd01e576d8a9cfac6e8728a8a485edb0709e9bbf389ed7c73a3"
+   },
+   "module": "rp_test",
+   "peak_mb": 406.49609375,
+   "ref": {
+    "bytes": 5912,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_test-1797316379802779000/jobs/rp_test-1797316379818562900.json",
+    "sha256": "b307d847571a880542be2b7fea5a2f26c68057ebb13d485c6007f4d5a305e3b7"
+   },
+   "start": 1797316379.8185627,
+   "stop": 1797316388.5362477,
+   "task": "rp_test-1797316379802779000"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "freeze",
+    "development4",
+    "holdout",
+    "eval1",
+    "384",
+    "9"
+   ],
+   "code": {
+    "bytes": 2140,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_transfer-1797315433606470900/code.json",
+    "sha256": "efb73534864741259e53422b67147d10dc367e480decf20e46ecc703b939ae0f"
+   },
+   "cpu": 3.984375,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173940441088,
+   "load": 49,
+   "log": {
+    "bytes": 199,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_transfer-1797315433606470900/rp_transfer-1797315433616852100.log",
+    "sha256": "ce7e75f10eac67032b95820e6faa03dc808c02e92565114b390fcf4cc6c5aec5"
+   },
+   "module": "rp_transfer",
+   "peak_mb": 177.60546875,
+   "ref": {
+    "bytes": 4115,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_transfer-1797315433606470900/jobs/rp_transfer-1797315433616852100.json",
+    "sha256": "4d9d8f798874a2434ddf85666b80a069e04b0517604e47f324438d9d99a48b4e"
+   },
+   "start": 1797315433.6168523,
+   "stop": 1797315438.4916682,
+   "task": "rp_transfer-1797315433606470900"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "run",
+    "holdout"
+   ],
+   "code": {
+    "bytes": 2140,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_transfer-1797315438857510000/code.json",
+    "sha256": "efb73534864741259e53422b67147d10dc367e480decf20e46ecc703b939ae0f"
+   },
+   "cpu": 6039.359375,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 172705095680,
+   "load": 63,
+   "log": {
+    "bytes": 88611,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_transfer-1797315438857510000/rp_transfer-1797315438869709600.log",
+    "sha256": "de5a7cefe264f65494ca54a7479545a8b3fd86307c85d592aa30bd4ee99dc285"
+   },
+   "module": "rp_transfer",
+   "peak_mb": 5122.359375,
+   "ref": {
+    "bytes": 1654285,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_transfer-1797315438857510000/jobs/rp_transfer-1797315438869709600.json",
+    "sha256": "9347c575c6079628fa0b47f5aec73d94314b9cb1c4bbf840afcd9ad7c0502557"
+   },
+   "start": 1797315438.8708885,
+   "stop": 1797316301.6131375,
+   "task": "rp_transfer-1797315438857510000"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "stress2",
+    "test"
+   ],
+   "code": {
+    "bytes": 1718,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797312645930597300/code.json",
+    "sha256": "2e89efe080e28835ed3f803cebcd471358b23cb14172848215e845ad3e2a1d00"
+   },
+   "cpu": 37.796875,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 175359606784,
+   "load": 62,
+   "log": {
+    "bytes": 273,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797312645930597300/rp_witness-1797312645973111200.log",
+    "sha256": "ccabde052b8b24e3a329009814cb388469f20fc24e60eef3e189d5c84c1c30db"
+   },
+   "module": "rp_witness",
+   "peak_mb": 750.2109375,
+   "ref": {
+    "bytes": 30679,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797312645930597300/jobs/rp_witness-1797312645973111200.json",
+    "sha256": "a651c551c7823a4a9377bec6d39ca450c70e101147493e97d50f2c9adeff0b5b"
+   },
+   "start": 1797312645.9731114,
+   "stop": 1797312686.4373496,
+   "task": "rp_witness-1797312645930597300"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "frontier",
+    "focused"
+   ],
+   "code": {
+    "bytes": 2056,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797313565765512900/code.json",
+    "sha256": "6ac95b799d2ff0d9834c35952317accc008a2cfa88c3501ac12f4d9e371f87b9"
+   },
+   "cpu": 33.203125,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 174801891328,
+   "load": 66,
+   "log": {
+    "bytes": 201,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797313565765512900/rp_witness-1797313565877213100.log",
+    "sha256": "68f0945af300250ec21bc12560c7847876b36fdeda7d85712e215106cc385a61"
+   },
+   "module": "rp_witness",
+   "peak_mb": 445.67578125,
+   "ref": {
+    "bytes": 42618,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797313565765512900/jobs/rp_witness-1797313565877213100.json",
+    "sha256": "a12ea442a639fce070e348c027e18b95d48b8b8dd311da2694383e5c007256cf"
+   },
+   "start": 1797313565.8772132,
+   "stop": 1797313627.661532,
+   "task": "rp_witness-1797313565765512900"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "development4",
+    "dev"
+   ],
+   "code": {
+    "bytes": 2140,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797315166677654200/code.json",
+    "sha256": "efb73534864741259e53422b67147d10dc367e480decf20e46ecc703b939ae0f"
+   },
+   "cpu": 46.71875,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173947170816,
+   "load": 58,
+   "log": {
+    "bytes": 276,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797315166677654200/rp_witness-1797315166688168600.log",
+    "sha256": "51589add0ae6ec7fcfb9cbaec61337ceb0501b6f2fb40287b1c1784ba479eb2d"
+   },
+   "module": "rp_witness",
+   "peak_mb": 578.40625,
+   "ref": {
+    "bytes": 38760,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797315166677654200/jobs/rp_witness-1797315166688168600.json",
+    "sha256": "f81650861b9f86d32425dfc1a13507c80b4552c64ae9fe1f44fb3fd7466411ee"
+   },
+   "start": 1797315166.6881688,
+   "stop": 1797315215.5985985,
+   "task": "rp_witness-1797315166677654200"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "progress",
+    "upstream"
+   ],
+   "code": {
+    "bytes": 2309,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797315782501790400/code.json",
+    "sha256": "e4aef6a8a244f902d38e50ebbd022ee5d32363521c3a59b12350d26338734edb"
+   },
+   "cpu": 20.015625,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173027934208,
+   "load": 62,
+   "log": {
+    "bytes": 203,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797315782501790400/rp_witness-1797315782558892600.log",
+    "sha256": "130a7b72fd0ecd1c35ddf523e7a4f5ae779a1501d3a2b3c0cf8a70348a47f8db"
+   },
+   "module": "rp_witness",
+   "peak_mb": 446.79296875,
+   "ref": {
+    "bytes": 15964,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797315782501790400/jobs/rp_witness-1797315782558892600.json",
+    "sha256": "c492ff295c7f5774a5857ebbe49eef23cb4ff0fa8a915770c9fcb7cf4ef4901f"
+   },
+   "start": 1797315782.5588925,
+   "stop": 1797315804.5414414,
+   "task": "rp_witness-1797315782501790400"
+  },
+  {
+   "ac": true,
+   "active_after": 0,
+   "active_before_drain": 0,
+   "args": [
+    "holdout",
+    "testnew"
+   ],
+   "code": {
+    "bytes": 2389,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797316307861203200/code.json",
+    "sha256": "e0095e2e90bc326fe15b61e6bb90c95ee97e9dde7f8198a5eb09fbb50e9ad0e8"
+   },
+   "cpu": 37.15625,
+   "deadline_fired": false,
+   "exit": 0,
+   "forced": false,
+   "free": 173004992512,
+   "load": 51,
+   "log": {
+    "bytes": 282,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797316307861203200/rp_witness-1797316307896917000.log",
+    "sha256": "1f31002d9c4bbe0db0d24af89b2de324c71ceffc395d6be949b61568bd14c1c7"
+   },
+   "module": "rp_witness",
+   "peak_mb": 1206.40625,
+   "ref": {
+    "bytes": 28792,
+    "path": "experiment-logs/outer-replay-0/pilot01/tasks/rp_witness-1797316307861203200/jobs/rp_witness-1797316307896917000.json",
+    "sha256": "68cec61b7c24a86ef00fcea4595f9b1478d1774053858d670f175a55e0fd0da8"
+   },
+   "start": 1797316307.896917,
+   "stop": 1797316346.9385843,
+   "task": "rp_witness-1797316307861203200"
+  }
+ ],
+ "minimum_free": 170083627008,
+ "peak_load": 66,
+ "peak_single_job_mb": 6134.79296875,
+ "root": "experiment-logs/outer-replay-0/pilot01",
+ "start": "2026-12-15T12:54:25+08:00",
+ "stop": "2026-12-15T14:46:47.257174+08:00"
+}
