@@ -1,0 +1,508 @@
+{
+ "base": {
+  "plan": {
+   "cap": 840,
+   "code": {
+    "rp_marks.py": "0b6ef900735e6c13dce49a86848da1b94621ced003a177dacd2f992895d1d349",
+    "rp_panel.py": "cfc53764078a2c64c775045fee33013d00d114a9e88ffce650b003d300e8ef51"
+   },
+   "family": "rp1-v1",
+   "roster": {
+    "bytes": 1658,
+    "path": "experiment-logs/outer-replay-1/first/roster.json",
+    "sha256": "ac70347259759e4a0079bcaf25cd9b08d6461380c1b1c4515b631469395a6a3c"
+   },
+   "tasks": [
+    [
+     "base",
+     1811076351,
+     "A"
+    ],
+    [
+     "base",
+     1811076351,
+     "C"
+    ],
+    [
+     "base",
+     1810660227,
+     "A"
+    ],
+    [
+     "base",
+     1810660227,
+     "C"
+    ],
+    [
+     "base",
+     1813547907,
+     "A"
+    ],
+    [
+     "base",
+     1813547907,
+     "C"
+    ],
+    [
+     "base",
+     1813977527,
+     "A"
+    ],
+    [
+     "base",
+     1813977527,
+     "C"
+    ],
+    [
+     "base",
+     1812314901,
+     "A"
+    ],
+    [
+     "base",
+     1812314901,
+     "C"
+    ],
+    [
+     "base",
+     1813772708,
+     "A"
+    ],
+    [
+     "base",
+     1813772708,
+     "C"
+    ],
+    [
+     "base",
+     1812128435,
+     "A"
+    ],
+    [
+     "base",
+     1812128435,
+     "C"
+    ],
+    [
+     "base",
+     1812570638,
+     "A"
+    ],
+    [
+     "base",
+     1812570638,
+     "C"
+    ],
+    [
+     "base",
+     1813446130,
+     "A"
+    ],
+    [
+     "base",
+     1813446130,
+     "C"
+    ],
+    [
+     "base",
+     1814665947,
+     "A"
+    ],
+    [
+     "base",
+     1814665947,
+     "C"
+    ],
+    [
+     "base",
+     1814451841,
+     "A"
+    ],
+    [
+     "base",
+     1814451841,
+     "C"
+    ],
+    [
+     "base",
+     1811708550,
+     "A"
+    ],
+    [
+     "base",
+     1811708550,
+     "C"
+    ]
+   ],
+   "time": "2026-12-15T15:23:02.812951+08:00",
+   "until": 1797324062.8129518,
+   "workers": 4
+  },
+  "ref": {
+   "bytes": 1025,
+   "path": "experiment-logs/outer-replay-1/first/seek/base/plan.json",
+   "sha256": "e486a028558aa11ea6d5a8c837546970548aac72f5cd723006b834f4e318e91a"
+  }
+ },
+ "base_end": {
+  "plan": {
+   "cap": 840,
+   "code": "f532f82a7a28e84369bef9b709b42d8ab42e707f90fc1106810a457b6b58edc7",
+   "family": "rp1-v1",
+   "tasks": [
+    [
+     "base_end",
+     "A",
+     1813446130
+    ],
+    [
+     "base_end",
+     "C",
+     1813446130
+    ],
+    [
+     "base_end",
+     "A",
+     1814665947
+    ],
+    [
+     "base_end",
+     "C",
+     1814665947
+    ],
+    [
+     "base_end",
+     "A",
+     1814451841
+    ],
+    [
+     "base_end",
+     "C",
+     1814451841
+    ],
+    [
+     "base_end",
+     "A",
+     1811708550
+    ],
+    [
+     "base_end",
+     "C",
+     1811708550
+    ]
+   ],
+   "time": "2026-12-15T15:55:02.833507+08:00",
+   "until": 1797324480.0,
+   "workers": 4
+  },
+  "ref": {
+   "bytes": 412,
+   "path": "experiment-logs/outer-replay-1/first/seek/base_end/plan.json",
+   "sha256": "5c3235e6e661fd21ac76a56b911042fd0c817fd184130c2d82c2f754eaf86430"
+  }
+ },
+ "bridge": {
+  "plan": {
+   "cap": 840,
+   "code": "267d9161d654df9e505bbb4010db3c40b9db7da13cdf1fe8e1d589feae320ad5",
+   "family": "rp1-v1",
+   "tasks": [
+    [
+     "bridge",
+     "C",
+     1812128435
+    ],
+    [
+     "bridge",
+     "G",
+     1812128435
+    ]
+   ],
+   "time": "2026-12-15T15:47:49.377481+08:00",
+   "until": 1797324480.0,
+   "weights": null,
+   "workers": 2
+  },
+  "ref": {
+   "bytes": 255,
+   "path": "experiment-logs/outer-replay-1/first/seek/bridge/plan.json",
+   "sha256": "1b1c4d5ce31a426eb0c6f0275f08dbb71fd46af514248b05310602048b73767d"
+  }
+ },
+ "dig": {
+  "plan": {
+   "cap": 840,
+   "code": "cd2ce52d458c6af69d69137ad41caec8c636d6e04a1ee2c8b2a8d8e962775c66",
+   "failure": {
+    "bytes": 1151,
+    "path": "experiment-logs/outer-replay-1/first/failures/22756-1797321404497132400.json.gz",
+    "sha256": "87b029c8b93f3f7b8d403b8c7b52bef1516c1d4a65205bd5a6170275f96d684b"
+   },
+   "parent": {
+    "bytes": 255,
+    "path": "experiment-logs/outer-replay-1/first/seek/bridge/plan.json",
+    "sha256": "1b1c4d5ce31a426eb0c6f0275f08dbb71fd46af514248b05310602048b73767d"
+   },
+   "time": "2026-12-15T16:00:54.842403+08:00"
+  },
+  "ref": {
+   "bytes": 484,
+   "path": "experiment-logs/outer-replay-1/first/seek/dig/plan.json",
+   "sha256": "173771f4d753c4b0bd8784b0e874f452382e18e369de6d4d79349524d28de3a4"
+  }
+ },
+ "foresight": {
+  "plan": {
+   "cap": 840,
+   "code": {
+    "rp_guide.py": "0224fe4552c786af2cca9c1abc16ed61ee9153f4a77d101336da45d695d650c7",
+    "rp_marks.py": "0b6ef900735e6c13dce49a86848da1b94621ced003a177dacd2f992895d1d349",
+    "rp_opportunity.py": "4241796a3b1aec118adde1970c7a1abffa27e20b6fefdff3dbb78a973f260c7d",
+    "rp_panel.py": "cfc53764078a2c64c775045fee33013d00d114a9e88ffce650b003d300e8ef51"
+   },
+   "family": "rp1-v1",
+   "roster": {
+    "bytes": 1658,
+    "path": "experiment-logs/outer-replay-1/first/roster.json",
+    "sha256": "ac70347259759e4a0079bcaf25cd9b08d6461380c1b1c4515b631469395a6a3c"
+   },
+   "tasks": [
+    [
+     "foresight",
+     1811076351,
+     "O"
+    ],
+    [
+     "foresight",
+     1810660227,
+     "O"
+    ],
+    [
+     "foresight",
+     1813547907,
+     "O"
+    ],
+    [
+     "foresight",
+     1813977527,
+     "O"
+    ]
+   ],
+   "time": "2026-12-15T15:27:00.842960+08:00",
+   "until": 1797323520.8439596,
+   "workers": 2
+  },
+  "ref": {
+   "bytes": 733,
+   "path": "experiment-logs/outer-replay-1/first/seek/foresight/plan.json",
+   "sha256": "809f91fbfc4a8f2a9fe0652b61ca99e464e505232677838119cdb40ba857b6b2"
+  }
+ },
+ "guide": {
+  "plan": {
+   "cap": 840,
+   "code": {
+    "rp_guide.py": "0224fe4552c786af2cca9c1abc16ed61ee9153f4a77d101336da45d695d650c7",
+    "rp_marks.py": "0b6ef900735e6c13dce49a86848da1b94621ced003a177dacd2f992895d1d349",
+    "rp_panel.py": "cfc53764078a2c64c775045fee33013d00d114a9e88ffce650b003d300e8ef51"
+   },
+   "family": "rp1-v1",
+   "roster": {
+    "bytes": 1658,
+    "path": "experiment-logs/outer-replay-1/first/roster.json",
+    "sha256": "ac70347259759e4a0079bcaf25cd9b08d6461380c1b1c4515b631469395a6a3c"
+   },
+   "tasks": [
+    [
+     "guide",
+     1811076351,
+     "G"
+    ],
+    [
+     "guide",
+     1810660227,
+     "G"
+    ],
+    [
+     "guide",
+     1813547907,
+     "G"
+    ],
+    [
+     "guide",
+     1813977527,
+     "G"
+    ],
+    [
+     "guide",
+     1812314901,
+     "G"
+    ],
+    [
+     "guide",
+     1813772708,
+     "G"
+    ],
+    [
+     "guide",
+     1812128435,
+     "G"
+    ],
+    [
+     "guide",
+     1812570638,
+     "G"
+    ],
+    [
+     "guide",
+     1813446130,
+     "G"
+    ],
+    [
+     "guide",
+     1814665947,
+     "G"
+    ],
+    [
+     "guide",
+     1814451841,
+     "G"
+    ],
+    [
+     "guide",
+     1811708550,
+     "G"
+    ]
+   ],
+   "time": "2026-12-15T15:24:59.891029+08:00",
+   "until": 1797324059.8910296,
+   "workers": 4
+  },
+  "ref": {
+   "bytes": 830,
+   "path": "experiment-logs/outer-replay-1/first/seek/guide/plan.json",
+   "sha256": "d69bab33e7f4a5428078a7d57e674c17438284bc316f45ff4d61f7228d656bc6"
+  }
+ },
+ "guide_end": {
+  "plan": {
+   "cap": 840,
+   "code": "f532f82a7a28e84369bef9b709b42d8ab42e707f90fc1106810a457b6b58edc7",
+   "family": "rp1-v1",
+   "tasks": [
+    [
+     "guide_end",
+     "G",
+     1813446130
+    ],
+    [
+     "guide_end",
+     "G",
+     1814665947
+    ],
+    [
+     "guide_end",
+     "G",
+     1814451841
+    ],
+    [
+     "guide_end",
+     "G",
+     1811708550
+    ]
+   ],
+   "time": "2026-12-15T15:57:57.135495+08:00",
+   "until": 1797324480.0,
+   "workers": 4
+  },
+  "ref": {
+   "bytes": 304,
+   "path": "experiment-logs/outer-replay-1/first/seek/guide_end/plan.json",
+   "sha256": "c6997098200944ade71d6291a99fe3cda68b83ecd2a2edcd291d1a6817633515"
+  }
+ },
+ "learn": {
+  "plan": {
+   "cap": 480,
+   "code": "fb4a103b9e48919d0f1bd2ccf5a6c7f479ad1ae45dc8e942f12bf80e53afc3a8",
+   "family": "rp1-v1",
+   "tasks": [
+    [
+     "learn",
+     "L",
+     1812314901
+    ],
+    [
+     "learn",
+     "L",
+     1813772708
+    ],
+    [
+     "learn",
+     "L",
+     1812128435
+    ],
+    [
+     "learn",
+     "L",
+     1812570638
+    ],
+    [
+     "learn",
+     "L",
+     1813446130
+    ],
+    [
+     "learn",
+     "L",
+     1814665947
+    ],
+    [
+     "learn",
+     "L",
+     1814451841
+    ],
+    [
+     "learn",
+     "L",
+     1811708550
+    ]
+   ],
+   "time": "2026-12-15T15:49:23.901192+08:00",
+   "until": 1797324480.0,
+   "weights": {
+    "bytes": 643498,
+    "path": "experiment-logs/outer-replay-1/first/model/old1/weights.json.gz",
+    "sha256": "e96c706f4fcf2c59ea966df8874550cc1382719247c10b565b978531b350ba6c"
+   },
+   "workers": 3
+  },
+  "ref": {
+   "bytes": 564,
+   "path": "experiment-logs/outer-replay-1/first/seek/learn/plan.json",
+   "sha256": "cc9455e77ccbe87b0d458f243d4102a556192b8674dc21dcca64d2d574493be3"
+  }
+ },
+ "trash": {
+  "plan": {
+   "cap": 840,
+   "code": "fb4a103b9e48919d0f1bd2ccf5a6c7f479ad1ae45dc8e942f12bf80e53afc3a8",
+   "family": "rp1-v1",
+   "tasks": [
+    [
+     "trash",
+     "G",
+     1812314901
+    ]
+   ],
+   "time": "2026-12-15T15:49:50.806256+08:00",
+   "until": 1797324480.0,
+   "workers": 1
+  },
+  "ref": {
+   "bytes": 213,
+   "path": "experiment-logs/outer-replay-1/first/seek/trash/plan.json",
+   "sha256": "362da21cbabb27252692dafd3dc6b3e299f319223bea11688de337295d792165"
+  }
+ }
+}

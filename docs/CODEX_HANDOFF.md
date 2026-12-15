@@ -1,5 +1,15 @@
 # Codex 交接
 
+## OUTER-REPLAY-1 已封存，四条事后发现的完整胜路
+
+[结果与逐种子对照](outer-replay-1-results.md) · [架构](outer-replay-1-architecture.md) · [合同](outer-replay-1-contract.md) · [复算](../experiments/outer-replay-1/README.md) · [逐段成长](../experiments/outer-replay-1/results/diagnostics/segments.csv) · [长期设计](outer-replay-design-notes.md)
+
+以 `385ea67` 为起点。冻结战斗身份。1692417282、1813772708、1729382901、1813446130 的完整三幕 Victory 均从原始开局独立重算通过。后两条来自允许失败后代继续变异的多代搜索。四条都是已观察失败后追踪出来的，实际首战后资源下重抽末战合计 0/32。预分配 12 个新世界没有预算内完整通关。840 核秒时 C 和 G 各 10 个世界到终幕首战，分别 5 和 3 个击破。保留简单档案基线。当前结果没有证明学习提高了公开 NoSL 或新世界求解能力。
+
+后续优先探索更广泛的失败父代和多种成长机制。双 Uppercut、复活保留、能力循环、牌表不变而资源剧变均有案例。两批阶段对照覆盖 11 个种子，另外有一条 8 键实测的商店胜路。建议区分首战能力、胜后资源和继承后的末战能力。两次 2,500 步截断已有分数压过满血终局的原生反例，尚未改动战斗评分。挖掘菜单、第三幕 C 计划、Decimillipede 及牌表投影未决仍隔离。
+
+`outer-replay-1/first` 已关闭。57 个受监护作业回收后无存活进程，封存时余 164.75 GB，低于 180 GB 预警，高于 150 GB 停止线。未删除资产，未晋级或推送。原预算已结束，历史任务不重启。
+
 ## OUTER-REPLAY-0 已完成，固定世界尚无完整胜路
 
 [先导结果](outer-replay-0-results.md) · [真实实现与验收](outer-replay-0-architecture.md) · [合同](outer-replay-0-contract.md) · [执行补充](outer-replay-0-execution.md) · [研究代码与复算](../experiments/outer-replay-0/README.md) · [长期设计](outer-replay-design-notes.md)

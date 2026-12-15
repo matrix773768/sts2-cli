@@ -1,0 +1,82 @@
+{
+ "faults": [
+  {
+   "bytes": 4822,
+   "path": "experiment-logs/outer-replay-1/first/seek/base/C-1812128435-fault.json",
+   "sha256": "566a255eaf38c8e5e790f28c24cb7b9586bde40936dbb9d1207d182b9748eed2"
+  },
+  {
+   "bytes": 4812,
+   "path": "experiment-logs/outer-replay-1/first/seek/bridge/G-1812128435-fault.json",
+   "sha256": "a256e96f3c66d6ab1c08b5970f6302da6ce953daf2768d237b1018b19dbe02b5"
+  },
+  {
+   "bytes": 4822,
+   "path": "experiment-logs/outer-replay-1/first/seek/guide/G-1812128435-fault.json",
+   "sha256": "566a255eaf38c8e5e790f28c24cb7b9586bde40936dbb9d1207d182b9748eed2"
+  },
+  {
+   "bytes": 837,
+   "path": "experiment-logs/outer-replay-1/first/seek/guide/G-1812314901-fault.json",
+   "sha256": "01d3cfe8695f8a37a21c49b17b95a910a02bfb9993bb25254fd787a51563c404"
+  }
+ ],
+ "initial": {
+  "bytes": 3262,
+  "path": "experiment-logs/outer-replay-1/first/diagnose/edge1/record.json.gz",
+  "sha256": "bfba14a1b0a0093f57f1f756bc34c027aa67026a25a0111a27b656d74e805ae7"
+ },
+ "recovery": [
+  {
+   "path": {
+    "bytes": 232,
+    "path": "experiment-logs/outer-replay-1/first/seek/bridge/C/1812128435/restored.json",
+    "sha256": "05f467210e1aba8b69c8934bf67849ea9a82526c0de851f471f1f4bf11ce8e7c"
+   },
+   "record": {
+    "before": 305.953125,
+    "fault": {
+     "bytes": 4822,
+     "path": "experiment-logs/outer-replay-1/first/seek/base/C-1812128435-fault.json",
+     "sha256": "566a255eaf38c8e5e790f28c24cb7b9586bde40936dbb9d1207d182b9748eed2"
+    },
+    "recovery": 28.265625,
+    "rows": 140
+   }
+  },
+  {
+   "path": {
+    "bytes": 227,
+    "path": "experiment-logs/outer-replay-1/first/seek/bridge/G/1812128435/restored.json",
+    "sha256": "9637362d24b419f912135a7be2cd542f1a3bdc526795f3c7034734b4ca0518e7"
+   },
+   "record": {
+    "before": 300.09375,
+    "fault": {
+     "bytes": 4822,
+     "path": "experiment-logs/outer-replay-1/first/seek/guide/G-1812128435-fault.json",
+     "sha256": "566a255eaf38c8e5e790f28c24cb7b9586bde40936dbb9d1207d182b9748eed2"
+    },
+    "recovery": 28.5,
+    "rows": 140
+   }
+  },
+  {
+   "path": {
+    "bytes": 232,
+    "path": "experiment-logs/outer-replay-1/first/seek/trash/G/1812314901/restored.json",
+    "sha256": "e990a264825de04294dde119a8b4368a8b1a66e58bb3dda5ac27b522714601b2"
+   },
+   "record": {
+    "before": 367.015625,
+    "fault": {
+     "bytes": 837,
+     "path": "experiment-logs/outer-replay-1/first/seek/guide/G-1812314901-fault.json",
+     "sha256": "01d3cfe8695f8a37a21c49b17b95a910a02bfb9993bb25254fd787a51563c404"
+    },
+    "recovery": 42.859375,
+    "rows": 234
+   }
+  }
+ ]
+}
