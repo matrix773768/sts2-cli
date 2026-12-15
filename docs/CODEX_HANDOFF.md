@@ -1,5 +1,15 @@
 # Codex 交接
 
+## OUTER-REPLAY-2 已封存，首次在等预算新世界找到完整胜路
+
+[结果与逐世界表](outer-replay-2-results.md) · [架构](outer-replay-2-architecture.md) · [合同](outer-replay-2-contract.md) · [复算](../experiments/outer-replay-2/README.md) · [长期设计](outer-replay-design-notes.md)
+
+- 基点 `0e08b2b75e3da244fdb6ef9b039480c796e2672c`。原 O96 未改，独立研究版 O96-SF8 合法解决两处长期停滞。38 对其余回归一致。新面板均用 SF8，旧胜路仍用 O96。无自动晋级。
+- 新 12 世界每臂每世界上限 1,440 核秒。A 自然 0/12，C 简单档案 0/12，H 多父代 1/12。H 的 1926197246 第 404 号尝试经原生 FULL 与开局冷复演。H 末战覆盖 5/12 对 C 3/12。115 次中 83 次集中在一个世界。两臂均有水晶球菜单未决，不能宣布算法普胜。
+- 全部 118 条末战轨迹换洗牌 0/472。从首战前各换 8 条运行流，只再过首战 16/944，完整胜 0。各世界再取一条高 HP 失败者，22/384 过首战，完整胜 0。后续重点是首战多种结局和资源继承。实战入口 HP 用 `mark.hp`，参考 [HP 两列](../experiments/outer-replay-2/results/chains/combat-hp.csv)。
+- 旧世界 1813446130 从原失败父代追加两条真实胜路。24 条末战路线中，确认时 14 条完整赢过，其中 13 条原局失败、8 条初筛洗牌 0/4。没有达到事前稳健标准的构筑。保留退步谱系，避免早期零胜硬淘汰。新读出相邻方向 36/47，同阶段排序 12/27，未部署。
+- 受监管作业全部回收，关闭目录 `../sts2-assets/experiment-logs/outer-replay-2/main`，不得重启。封存时剩余 157.86 GB。30 GB 新增和 130 GB 底线是本轮授权。下一轮重新核实资源。
+
 ## OUTER-REPLAY-1 已封存，四条事后发现的完整胜路
 
 [结果与逐种子对照](outer-replay-1-results.md) · [架构](outer-replay-1-architecture.md) · [合同](outer-replay-1-contract.md) · [复算](../experiments/outer-replay-1/README.md) · [逐段成长](../experiments/outer-replay-1/results/diagnostics/segments.csv) · [长期设计](outer-replay-design-notes.md)

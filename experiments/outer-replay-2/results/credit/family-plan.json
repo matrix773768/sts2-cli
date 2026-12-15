@@ -1,0 +1,531 @@
+{
+ "code": "84ebde8a194065d100814f10d4a7bb507e7220deb73b2c5b52835a82f6c520b2",
+ "created": "2026-12-15T18:32:56.347327+08:00",
+ "identity": "O96",
+ "objective": "every reached last gets 4 shuffle runs. Pick among new wins if any, else all other reached. Order by shuffle wins, shuffle mean progress, actual z then lower index. Independent 24 and 16+48.",
+ "options": [
+  [
+   [
+    "TrueGrit",
+    false
+   ],
+   [
+    "Armaments",
+    false
+   ],
+   [
+    "MoltenFist",
+    false
+   ]
+  ],
+  [
+   [
+    "ForgottenRitual",
+    false
+   ],
+   [
+    "Unrelenting",
+    false
+   ],
+   [
+    "SwordBoomerang",
+    false
+   ]
+  ],
+  [
+   [
+    "CrueltyCard",
+    false
+   ],
+   [
+    "Headbutt",
+    false
+   ],
+   [
+    "MoltenFist",
+    false
+   ]
+  ]
+ ],
+ "rule": "fixed physical prefix; final 3 Act3 card rewards; pairwise coverage plus all one-site changes",
+ "source": {
+  "basic": 0.03824685534591195,
+  "bonus": 0.1946187106918239,
+  "chain": 0,
+  "cut": 438,
+  "first": 8,
+  "group": "1eea2036d92600f38a629141fcc6e0870a3d1acf88a87d3d367f92c0b2ecc0c5",
+  "hp": 102,
+  "id": "O96",
+  "key": "1813446130-4",
+  "origin": "deep15",
+  "rank": 4,
+  "ref": {
+   "bytes": 538226,
+   "path": "experiment-logs/outer-replay-1/first/pursuit/deep15/00079.json.gz",
+   "sha256": "c57e1574bf7253ff524a379f121ae1358b748ba5db744ccab76d8c4d077ebada"
+  },
+  "resources": 102,
+  "seed": 1813446130,
+  "shuffle": 3,
+  "state": "82bd3d4afdde2a20d435dcd5801372370f822f5dee29be733e4a0ac97ed31f10",
+  "trace": "4a4c73b19f4bf532ea0db51c4bce590ad18325cfb719f76e17571f2da32656a0",
+  "trial": 79,
+  "victory": false,
+  "z": 0.5204402515723271,
+  "z_conditional": 0.38246855345911945,
+  "z_shuffle": 0.7177672955974843
+ },
+ "variants": [
+  {
+   "actions": [
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(2) }"
+   ],
+   "code": [
+    0,
+    0,
+    0
+   ],
+   "key": "v00",
+   "picks": [
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(0) }"
+   ],
+   "code": [
+    0,
+    0,
+    1
+   ],
+   "key": "v01",
+   "picks": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(1) }"
+   ],
+   "code": [
+    0,
+    0,
+    2
+   ],
+   "key": "v02",
+   "picks": [
+    3,
+    3,
+    1
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: None }"
+   ],
+   "code": [
+    0,
+    0,
+    3
+   ],
+   "key": "v03",
+   "picks": [
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(0) }",
+    "PickCardReward { idx: Some(2) }"
+   ],
+   "code": [
+    0,
+    1,
+    0
+   ],
+   "key": "v04",
+   "picks": [
+    3,
+    0,
+    2
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(0) }",
+    "PickCardReward { idx: Some(0) }"
+   ],
+   "code": [
+    0,
+    1,
+    1
+   ],
+   "key": "v05",
+   "picks": [
+    3,
+    0,
+    0
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(1) }",
+    "PickCardReward { idx: Some(2) }"
+   ],
+   "code": [
+    0,
+    2,
+    0
+   ],
+   "key": "v06",
+   "picks": [
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(1) }",
+    "PickCardReward { idx: Some(1) }"
+   ],
+   "code": [
+    0,
+    2,
+    2
+   ],
+   "key": "v07",
+   "picks": [
+    3,
+    1,
+    1
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(2) }",
+    "PickCardReward { idx: Some(2) }"
+   ],
+   "code": [
+    0,
+    3,
+    0
+   ],
+   "key": "v08",
+   "picks": [
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(2) }",
+    "PickCardReward { idx: None }"
+   ],
+   "code": [
+    0,
+    3,
+    3
+   ],
+   "key": "v09",
+   "picks": [
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(0) }",
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(2) }"
+   ],
+   "code": [
+    1,
+    0,
+    0
+   ],
+   "key": "v10",
+   "picks": [
+    0,
+    3,
+    2
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(0) }",
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(0) }"
+   ],
+   "code": [
+    1,
+    0,
+    1
+   ],
+   "key": "v11",
+   "picks": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(0) }",
+    "PickCardReward { idx: Some(0) }",
+    "PickCardReward { idx: Some(1) }"
+   ],
+   "code": [
+    1,
+    1,
+    2
+   ],
+   "key": "v12",
+   "picks": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(0) }",
+    "PickCardReward { idx: Some(1) }",
+    "PickCardReward { idx: None }"
+   ],
+   "code": [
+    1,
+    2,
+    3
+   ],
+   "key": "v13",
+   "picks": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(0) }",
+    "PickCardReward { idx: Some(2) }",
+    "PickCardReward { idx: Some(2) }"
+   ],
+   "code": [
+    1,
+    3,
+    0
+   ],
+   "key": "v14",
+   "picks": [
+    0,
+    2,
+    2
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(1) }",
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(2) }"
+   ],
+   "code": [
+    2,
+    0,
+    0
+   ],
+   "key": "v15",
+   "picks": [
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(1) }",
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(1) }"
+   ],
+   "code": [
+    2,
+    0,
+    2
+   ],
+   "key": "v16",
+   "picks": [
+    1,
+    3,
+    1
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(1) }",
+    "PickCardReward { idx: Some(0) }",
+    "PickCardReward { idx: None }"
+   ],
+   "code": [
+    2,
+    1,
+    3
+   ],
+   "key": "v17",
+   "picks": [
+    1,
+    0,
+    3
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(1) }",
+    "PickCardReward { idx: Some(1) }",
+    "PickCardReward { idx: Some(2) }"
+   ],
+   "code": [
+    2,
+    2,
+    0
+   ],
+   "key": "v18",
+   "picks": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(1) }",
+    "PickCardReward { idx: Some(2) }",
+    "PickCardReward { idx: Some(0) }"
+   ],
+   "code": [
+    2,
+    3,
+    1
+   ],
+   "key": "v19",
+   "picks": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(2) }",
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: Some(2) }"
+   ],
+   "code": [
+    3,
+    0,
+    0
+   ],
+   "key": "v20",
+   "picks": [
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(2) }",
+    "PickCardReward { idx: None }",
+    "PickCardReward { idx: None }"
+   ],
+   "code": [
+    3,
+    0,
+    3
+   ],
+   "key": "v21",
+   "picks": [
+    2,
+    3,
+    3
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(2) }",
+    "PickCardReward { idx: Some(0) }",
+    "PickCardReward { idx: Some(2) }"
+   ],
+   "code": [
+    3,
+    1,
+    0
+   ],
+   "key": "v22",
+   "picks": [
+    2,
+    0,
+    2
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(2) }",
+    "PickCardReward { idx: Some(1) }",
+    "PickCardReward { idx: Some(0) }"
+   ],
+   "code": [
+    3,
+    2,
+    1
+   ],
+   "key": "v23",
+   "picks": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "actions": [
+    "PickCardReward { idx: Some(2) }",
+    "PickCardReward { idx: Some(2) }",
+    "PickCardReward { idx: Some(1) }"
+   ],
+   "code": [
+    3,
+    3,
+    2
+   ],
+   "key": "v24",
+   "picks": [
+    2,
+    2,
+    1
+   ]
+  }
+ ]
+}

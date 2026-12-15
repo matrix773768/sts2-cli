@@ -1,0 +1,140 @@
+{
+ "cpu": 1.21875,
+ "development": [
+  1725794258,
+  1726966914,
+  1727467053,
+  1727878897,
+  1811076351,
+  1811708550,
+  1812314901
+ ],
+ "means": {
+  "AEONGLASS_BOSS": 0.5275395483782298,
+  "QUEEN_BOSS": 0.22109046482554834,
+  "TEST_SUBJECT_BOSS": 0.4658673920859539
+ },
+ "models": {
+  "absolute": {
+   "bytes": 109187,
+   "path": "experiment-logs/outer-replay-2/main/learn/absolute.json.gz",
+   "sha256": "4bd1b3de9e17244bb93614cf06ebd9d207dd11f06a698205d813fb2cc302bd2c"
+  },
+  "paired": {
+   "bytes": 109252,
+   "path": "experiment-logs/outer-replay-2/main/learn/paired.json.gz",
+   "sha256": "bc24c52b641205ce2bafc2da0bb9e0a64324b4d6a2e260cac6739465333384db"
+  },
+  "resources": {
+   "bytes": 3632,
+   "path": "experiment-logs/outer-replay-2/main/learn/resources.json.gz",
+   "sha256": "8b4d01546168185238809af147b91236d84f96c197a275a79807e7657fa0a071"
+  }
+ },
+ "n": 212,
+ "old": {
+  "bytes": 643498,
+  "path": "experiment-logs/outer-replay-1/first/model/old1/weights.json.gz",
+  "sha256": "e96c706f4fcf2c59ea966df8874550cc1382719247c10b565b978531b350ba6c"
+ },
+ "references": {
+  "bytes": 28434,
+  "path": "experiment-logs/outer-replay-2/main/segments/train/complete.json",
+  "sha256": "cf7e7b48a876f109d3d3a4a77b7abbb76bccd47562fc9c436317c31944b2a10f"
+ },
+ "rule": "min macro MAE + macro adjacent MAE on dev, refit train+dev per kind",
+ "source": "d0538ac268506bc06a8e242a8bc299214f5dfbe32a8692c652793b92766bf902",
+ "tests": {
+  "absolute": [
+   {
+    "growth": 0.11288896354783359,
+    "lam": 0.025,
+    "mae": 0.11289421052004876,
+    "selection": 0.22578317406788234
+   },
+   {
+    "growth": 0.10471121995676505,
+    "lam": 0.15,
+    "mae": 0.1237478312879136,
+    "selection": 0.22845905124467863
+   },
+   {
+    "growth": 0.09994107730594104,
+    "lam": 0.9,
+    "mae": 0.1374676135077317,
+    "selection": 0.23740869081367275
+   }
+  ],
+  "paired": [
+   {
+    "growth": 0.12243095598769811,
+    "lam": 0.025,
+    "mae": 0.10625144856548138,
+    "selection": 0.2286824045531795
+   },
+   {
+    "growth": 0.11257437261198591,
+    "lam": 0.15,
+    "mae": 0.11764009301797274,
+    "selection": 0.23021446562995865
+   },
+   {
+    "growth": 0.10654066183743827,
+    "lam": 0.9,
+    "mae": 0.12910288984940615,
+    "selection": 0.23564355168684442
+   }
+  ],
+  "resources": [
+   {
+    "growth": 0.11238113805471377,
+    "lam": 0.025,
+    "mae": 0.16251295389302053,
+    "selection": 0.2748940919477343
+   },
+   {
+    "growth": 0.11240906673607907,
+    "lam": 0.15,
+    "mae": 0.16247940826195179,
+    "selection": 0.2748884749980309
+   },
+   {
+    "growth": 0.11251964401625245,
+    "lam": 0.9,
+    "mae": 0.16231210858674913,
+    "selection": 0.2748317526030016
+   }
+  ]
+ },
+ "time": "2026-12-15T17:53:21.851572+08:00",
+ "train": [
+  1692417281,
+  1692417282,
+  1725199324,
+  1725436060,
+  1725745994,
+  1725936000,
+  1726076761,
+  1726302912,
+  1726408154,
+  1726416113,
+  1726665628,
+  1726755889,
+  1727214190,
+  1727745297,
+  1728182254,
+  1728291942,
+  1728788726,
+  1728831118,
+  1728838969,
+  1729382901,
+  1729666637,
+  1810660227,
+  1812128435,
+  1812570638,
+  1813446130,
+  1813547907,
+  1813772708,
+  1814451841
+ ]
+}
