@@ -1,5 +1,13 @@
 # Codex 交接
 
+## STORAGE-1A 与 OUTER-REPLAY-12 v3 已封存，单菜单主检验通过
+
+[联合任务书](outer-replay-12-contract-v3.md) · [清理结果](storage-1a-results.md) · [实验架构](outer-replay-12-architecture.md) · [完整结果](outer-replay-12-results.md) · [只读复核](../experiments/outer-replay-12/README.md)
+
+- 起点 `4af78131ea818f15a4a6d87201b07133112e4d85`。方案 A 共 37 个批次，按九份锁定清单实删 1,730 项，分配量 25.129 GB、项目净释放 24.956 GB。保留 918 项，含整个 S6。F1/F2 与保护项未处置。缺失的 644 份旧输出和 1,086 份中间状态不能精确恢复。旧 CAPACITY 全量校验预期缺件，使用独立精简核验。事务目录 `../storage-1a` 的关闭摘要 `72ed7febf4def64f8c2469caba8ceef39b83006bd42179e917798ee4af51b625`。不重复处置。
+- L 档，1,742 个训练世界，两池各 11,996 题。预锁 192 个新世界，163 个有效、288 题。Mix-Card 对 V7 省 0.262 HP [0.129, 0.411]，两折 +0.295 / +0.230。收益主要在第一幕早段精英。主候选对纯自然 −0.041、对纯绝对损失 −0.004、对四键 +0.025，三项区间均跨零。16 个独立三菜单世界同向。不能换算为 NoSL 跑局胜率。建议先检验第二幕及晚段的监督可分辨性，保留自然微调对照。
+- 186,428 场完整条件战斗含工程。两组 Entomancer 原生盘面分歧隔离。45 个受管作业 35.914 核时，工作器归零。联合最低 115.703 GB，封印时 129.250 GB，未放宽磁盘底线。独立复算、权重冷载、替换输入和 72,261 个文件深验通过。`../sts2-assets/experiment-logs/outer-replay-12/night-v3` 关闭摘要 `57d19c65a8782b5ea6fd7bab11d07b73f765a8a78e518bd92e81ee8b7bff424f`。保持策略和既有资产冻结，不重开、不晋级，用户手动推送。
+
 ## OUTER-REPLAY-11 已封存，M8 对 X8 主检验未通过
 
 [任务书原文](outer-replay-11-contract.md) · [架构](outer-replay-11-architecture.md) · [结果](outer-replay-11-results.md) · [数据与只读复核](../experiments/outer-replay-11/README.md)
