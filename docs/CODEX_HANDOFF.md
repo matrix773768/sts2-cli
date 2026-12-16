@@ -1,5 +1,13 @@
 # Codex 交接
 
+## OUTER-REPLAY-11 已封存，M8 对 X8 主检验未通过
+
+[任务书原文](outer-replay-11-contract.md) · [架构](outer-replay-11-architecture.md) · [结果](outer-replay-11-results.md) · [数据与只读复核](../experiments/outer-replay-11/README.md)
+
+- 基点 `d13e83484f6a07e6cd6e05fee5d7ae8f9bea3b80`。36 个新世界，第一幕 23、第二幕 13。各一组三个已知菜单，一精英一 Boss，正常生命双折各 8 键。M8 对实测 X8 省 0.485 HP [−0.154, 1.102]，两个方向都正，第一项区间跨零，后续均为描述性。M8 对历史省 2.532，两敌共选省 2.492。分选精英省 4.896、Boss 省 0.168，15/36 道 Boss 题全路径双折全死。128 场下 L8 和 R8 对 M2 分别省 0.282 和 0.351。不能换算自然胜率。
+- 牌数对局部残差的负关联在控制楼层后不确定，五例反转只同向复现一例。V7-M 比实测 M8 多损 1.923 HP。事后拆分的加法差中，双方都拿牌却拿了不同牌贡献 1.996 HP，跳过分歧贡献 0.014。RP10 旧世界配对仅微调读出层，AbsQ-M 对 Abs-M 为 +0.090 [−0.008, 0.278]。1,728 个 q 标签已归档，可在下一轮作为历史开发集。建议优先复验同菜单牌间排序，另划未见世界，未知未来只作合法条件采样。
+- 78,336 场 FULL 含 2,048 工程和 2,560 真实前缀，技术未决 0。受管 9.615 核时，最低 114.864 GB，关闭余量 115.263 GB，工作器归零。5,399 份本机文件重哈希通过。`../sts2-assets/experiment-logs/outer-replay-11/main` 关闭，收据 SHA-256 `3278292486e8885dbc7b7b4801e380ac7bcac92a0044fef65c205e21cd90ce29`。沿用 100 GB 硬底线与 110 GB 提前停产，保留在途及收尾余量。历史资产、正式策略、旧权重只读，不重开、不清理、不晋级，用户手动推送。
+
 ## OUTER-REPLAY-10 已封存，建议在新世界复验按搭配均值选牌
 
 [合同](outer-replay-10-contract.md) · [架构](outer-replay-10-architecture.md) · [结果](outer-replay-10-results.md) · [数据与只读复核](../experiments/outer-replay-10/README.md)
