@@ -1,5 +1,13 @@
 # Codex 交接
 
+## OUTER-REPLAY-7 已封存，下一步优先检验原策略分歧和资源继承
+
+[长期研究设计原文](outer-replay-7-design.md) · [结果](outer-replay-7-results.md) · [实现](outer-replay-7-architecture.md) · [实验合同](outer-replay-7-contract.md) · [只读复核与数据重用](../experiments/outer-replay-7/README.md)
+
+- 基点 `90df155f16a8a55882d5cdaa4f606f25054d08f3`。三幕 24 个精英与 Boss 入口，53,200 场新增单战另计连战。四臂 BV64 使用 227 个训练、30 个开发世界。40 个新世界满血单卡选择，主模型相对资源基线节省 1.21 HP [0.52, 2.00]，死亡差 −1.07 个百分点 [−3.70, 0.91]。收益集中于精英。相对原轨迹实际选择仅 +0.03 HP，未确认两步后代或深搜收益，未验证自然部署。原策略冻结。
+- #92 与四个参照共用一个世界，Queen 首胜 64/160，真实末战 0/64，只补玩家 16/64，只恢复 Wuppy 2/64，两者都恢复 30/64。资源干预属于机制诊断。下一轮另开世界，跟踪跳过、原策略分歧、低血校准和真实资源。世界 2131379440 第二幕 Entomancer 一组原生断言未决。
+- `../sts2-assets/experiment-logs/outer-replay-7/main` 已关闭，61 个 Job 用 9.42 核时，工作器归零。最低余量 128.17 GB，封存 128.44 GB。关闭收据 SHA-256 `e6ec47bd3495f96ec3b81c92af2fcf0139f7078ec566766e5ec9b7095af530a7`。留出已读出。保留 100 GB 底线，历史资产只读，不清理、不重启、不晋级，推送由用户执行。
+
 ## OUTER-REPLAY-6 已封存，保留固定菜单环境与配对训练数据
 
 [结果与建议](outer-replay-6-results.md) · [架构](outer-replay-6-architecture.md) · [合同](outer-replay-6-contract.md) · [离线使用与复拟合](../experiments/outer-replay-6/README.md)
