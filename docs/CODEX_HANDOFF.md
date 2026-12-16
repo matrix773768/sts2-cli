@@ -1,5 +1,13 @@
 # Codex 交接
 
+## OUTER-REPLAY-9 已封存，下一步建议检验同预算下增加独立键能否改善构筑学习
+
+[合同](outer-replay-9-contract.md) · [架构](outer-replay-9-architecture.md) · [结果](outer-replay-9-results.md) · [数据与只读复核](../experiments/outer-replay-9/README.md)
+
+- 基点 `f5e8286c4a58e08417283f1ec03111228cccf25f`。原 RP8 的 14,932 对 N/H 按四动作成组，六臂与资源基线各重训三种子。48 个未见来源、82 个菜单、164 道逐敌题。M999-P 对 V7 首批省 0.025 HP [−0.296, +0.343]，换键多损 0.116。对原动作两批均多损。主假设未通过。无自然跑局部署结论。
+- M999-N 对 M999 两批分别省 0.244、0.284 HP，三种子都同向，单批区间跨零。配对项再多损 0.066、0.168 HP。直接 H8 两敌极差归一化对原动作多损 0.383 HP。首批全死 43 题全为 Boss，换键 41 题仍全死，H 排序不能替代正常验收。后续优先比较多根单键与少根多键，保留正常目标。
+- 新增 20,960 场有效 FULL。`1758263047-2-one` 首批 H 的 Entomancer 盘面断言未决，隔离整组，不回填。受管 3.425 核时，最低可用 121.98 GB，工作器归零，1,568 文件重哈希通过。`../sts2-assets/experiment-logs/outer-replay-9/main` 已关闭，收据 SHA-256 `cee4212e229f55eeae38abaa68cbf46fe715969fdc6fa071c9cd7ce2352007e0`。留出全部已读。保留 100 GB 硬底线与历史资产，不重启、不清理、不晋级，推送由用户执行。
+
 ## OUTER-REPLAY-8 已封存，下一步建议保留正常满血主目标，单测 Boss 辅助排序
 
 [合同](outer-replay-8-contract.md) · [架构](outer-replay-8-architecture.md) · [结果](outer-replay-8-results.md) · [数据与只读复核](../experiments/outer-replay-8/README.md)
