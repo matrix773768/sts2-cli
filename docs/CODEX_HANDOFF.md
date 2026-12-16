@@ -1,5 +1,13 @@
 # Codex 交接
 
+## OUTER-REPLAY-10 已封存，建议在新世界复验按搭配均值选牌
+
+[合同](outer-replay-10-contract.md) · [架构](outer-replay-10-architecture.md) · [结果](outer-replay-10-results.md) · [数据与只读复核](../experiments/outer-replay-10/README.md)
+
+- 基点 `3ba1d925984639c62e0588412b5a48faede33b61`。24 个新世界各一组三菜单、各一精英一 Boss，正常生命双折各 8 键，全 84 节点实测。冻结 RP9 三种子。M999-N 三步比一步多损 0.105 HP [−0.383, +0.117]，比原动作多损 0.183。实测穷举 X 比实测贪心 G 省 1.682 [0.853, 2.508]，比原动作省 0.859 [−0.066, +1.910]。三组未来奖励已知，不能外推自然通关率。
+- 主读出后另看 M。每个动作平均其余两组 16 种搭配的战损，三个菜单各取最低再组合。K=8 时交叉验收对原选牌省 1.719 HP [0.578, 2.822]，对 X 省 0.859 [0.066, 1.639]。建议**新世界事前冻结** M / X / G / 原动作并检验，分精英、Boss。先确认平均化的效果，再考虑低剂量与学习。没有新训练。四步仅两个新窗口，五步为历史工程。
+- 共 69,472 场有效 FULL，含工程与扩展，技术未决 0。受管 8.326 核时，最低剩余 118.657 GB，工作器归零，4,965 份文件重哈希通过。`../sts2-assets/experiment-logs/outer-replay-10/main` 关闭，收据 SHA-256 `59b2babd599436a75419a9c2b41891e4b88540c812312077832b4c6eba835f5f`。已读来源全部转历史。保留 100 GB 硬底线、110 GB 提前停产。旧模型和资产不变，不重开、不清理、不晋级，推送由用户执行。
+
 ## OUTER-REPLAY-9 已封存，下一步建议检验同预算下增加独立键能否改善构筑学习
 
 [合同](outer-replay-9-contract.md) · [架构](outer-replay-9-architecture.md) · [结果](outer-replay-9-results.md) · [数据与只读复核](../experiments/outer-replay-9/README.md)
