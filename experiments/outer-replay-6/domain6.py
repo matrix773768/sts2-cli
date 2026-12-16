@@ -1,0 +1,126 @@
+"""One closed set of jobs. Rebind the old runtime before importing any clients."""
+from pathlib import Path
+from datetime import datetime,timedelta
+import sys,os,ctypes,shutil
+BASE=Path(__file__).resolve().parent
+PREV,ONE,TWO,THREE,FOUR=[BASE.with_name("outer-replay-"+str(k)) for k in range(5)]
+sys.path[:0]=list(map(str,(FOUR,THREE,TWO,ONE,PREV)))
+import rp_env as base
+PRIOR=base.JOB
+OLD=PRIOR.parents[1]/"outer-replay-1/first"
+SECOND,THIRD,FOURTH=[PRIOR.parents[1]/f"outer-replay-{k}/main" for k in range(2,5)]
+FIVE=BASE.with_name("outer-replay-5")
+FIFTH=PRIOR.parents[1]/"outer-replay-5/night"
+sys.path.insert(0,str(FIVE))
+base.HEAD="3bdcde51960e7e8341d83202a3f66b41df3d440b"
+base.START=base.env.START=base.infra.START=datetime.fromisoformat("2026-12-16T11:40:00+08:00")
+base.END=base.env.END=base.infra.END=base.START+timedelta(minutes=90)
+base.JOB=base.env.JOB=base.infra.JOB=PRIOR.parents[1]/"outer-replay-6/main"
+base.HERE=base.infra.HERE=BASE
+base.CONTRACT=base.REPO/"docs/outer-replay-6-contract.md"
+base.FLOOR=110_000_000_000
+for k in ("OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","OMP_NUM_THREADS","NUMEXPR_NUM_THREADS"):
+    os.environ[k]="1"
+from rp_env import *
+sys.path.insert(0,str(BASE))
+for k in ("domain6","domain5","domain4","domain3","cradle"):
+    sys.modules[k]=sys.modules[__name__]
+HIST=THREE/"results"
+VERSION="stage2"
+CUTOFF=END-timedelta(minutes=10)
+DRAIN=END-timedelta(minutes=6)
+CAP=5_000_000_000
+SAFE=2_000_000_000
+def sealed():
+    assert sha(FIFTH/"closed.json")=="0726ae6bfcba7d76fed4ff25bf276eb08df3e3dd9cba68c83b4b9706ef5e9b5f"
+    assert sha(FIVE/"results/manifest.json")==read(FIFTH/"closed.json")["manifest"]
+    for src,code,ref in [(FOURTH,FOUR,"adfdf0aa45d142c9fbf5dabc50ab136711ebd3bb31ee45dcc6f8ae6d1f2b6091"),
+                         (THIRD,THREE,"4487e0e6ed33ab4eaa44892a12780a269eb969c41b2eac7c6f2fe1c165db2141"),
+                         (SECOND,TWO,"e65ca398d58952ee959f5572f20abac6365616ec7c83830ca4247d7470d004b6")]:
+        assert sha(src/"closed.json")==ref
+        assert sha(code/"results/manifest.json")==read(src/"closed.json")["manifest"]
+    spec=read(SECOND/VERSION/"backend.json")
+    assert spec==read(HIST/"engineering/stage2/backend.json")
+    for k in ("collector","proof3"):
+        open_pin(spec[k])
+    return spec
+
+
+def old(name,repo=THREE):
+    f=repo/"results"/name
+    assert sha(f)==read(repo/"results/manifest.json")[name]
+    return read(f)
+
+
+def power():
+    buf=ctypes.create_string_buffer(12)
+    return bool(ctypes.windll.kernel32.GetSystemPowerStatus(buf)) and buf.raw[0]==1
+
+
+def gate(reserve=0,production=True):
+    check()
+    if production:
+        assert now()<CUTOFF
+    assert power()
+    space=shutil.disk_usage(ASSET).free
+    assert space>FLOOR+SAFE+reserve
+    if (JOB/"meter.json").exists():
+        # Windows can deny a new reader briefly while the atomic replacement
+        # closes its last handle. Retry the identical path, never use a stale fallback.
+        for attempt in range(16):
+            try:
+                m=read(JOB/"meter.json")
+                break
+            except (PermissionError,FileNotFoundError):
+                if attempt==15:
+                    raise
+                time.sleep(.025*(attempt+1))
+        assert power() and shutil.disk_usage(ASSET).free>FLOOR+SAFE+reserve
+        assert m["ac"]
+        if time.time()-m["epoch"]>=90:
+            # A busy compiler can starve an Idle-priority scan. Close the gate
+            # until a synchronous resample; the supervising Job samples AC and disk too.
+            from rp_watch5 import measure
+            used=measure(JOB.parent)[0]+measure(BASE)[0]
+            assert used+reserve<CAP and power() and shutil.disk_usage(ASSET).free>FLOOR+SAFE+reserve
+        assert m["logical"]+reserve<CAP
+    return space
+
+
+def idle():
+    k=ctypes.windll.kernel32
+    assert k.SetPriorityClass(ctypes.c_void_p(-1),0x40)
+
+
+if __name__=="__main__":
+    spec=sealed()
+    module=sys.argv[1]
+    if module=="init":
+        assert power() and not JOB.exists() and sha(CONTRACT)=="c46ce3ce47d1d76ff9b1ae14149551566b4a86e82ea59226e7053909fa5c9009"
+        main("init")
+        check()
+        save(JOB/VERSION/"backend.json",spec)
+        save(JOB/"limits.json",dict(dispatch=CUTOFF.isoformat(),workers=DRAIN.isoformat(),end=END.isoformat(),
+            planning_cpu_h=7,first_free=shutil.disk_usage(ASSET).free,target=CAP,soft=FLOOR,floor=100000000000,
+            reserve=SAFE,warning=180000000000,protected=[p.name for p in (PREV,ONE,TWO,THREE,FOUR,FIVE)]))
+    else:
+        assert spec==read(JOB/VERSION/"backend.json")
+        assert module.startswith("rp_") and (HERE/(module+".py")).is_file()
+        gate(0,False)
+        # rp_env.main deducts another three minutes for teardown.
+        base.END=DRAIN+timedelta(minutes=3)
+        original_sample=base.sample
+        prev=[]
+        def rate(m,name):
+            s=original_sample(m,name)
+            t=time.time()
+            if prev:
+                s["volume_net_write_per_s"]=round((prev[1]-s["free_bytes"])/max(.001,t-prev[0]))
+            prev[:]=[t,s["free_bytes"]]
+            s["reserved_tail_bytes"]=SAFE
+            s["until_drain_s"]=round(DRAIN.timestamp()-t)
+            if s["free_bytes"]<=FLOOR+SAFE and not (JOB/"stop.json").exists():
+                save(JOB/"stop.json",dict(time=now().isoformat(),stage=name,sample=s))
+            return s
+        base.sample=rate
+        main(*sys.argv[1:])

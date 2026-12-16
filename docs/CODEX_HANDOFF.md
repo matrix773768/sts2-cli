@@ -1,5 +1,13 @@
 # Codex 交接
 
+## OUTER-REPLAY-6 已封存，保留固定菜单环境与配对训练数据
+
+[结果与建议](outer-replay-6-results.md) · [架构](outer-replay-6-architecture.md) · [合同](outer-replay-6-contract.md) · [离线使用与复拟合](../experiments/outer-replay-6/README.md)
+
+- 基点 `3bdcde51960e7e8341d83202a3f66b41df3d440b`。第三幕四菜单学习器 Q 用 12 个训练世界、48 菜单、288 对动作拟合，24 对有非零击破差。8 个留出世界每敌 16 键，三敌独立单战 Q 21/384，V 20/384，规则 21/384。Q 的 19 胜来自 2067541212。三搜索器确认各 21 胜，模型没有节约核时。4 个真实前缀三组都死于首战。无公平 NoSL 胜率或晋级结论。
+- 五例 48 键中 93/240 进入末战，全部空药栏且未连胜。#92 满血 Test Subject 31/48，真实连战抵达后 0/27。父代保护未见净收益。下一步优先增加可区分选牌的训练来源，分开测标准化能力和真实资源继承。留出已读，后续改动另取世界。
+- `../sts2-assets/experiment-logs/outer-replay-6/main` 已关闭，独立 FULL 和指纹通过，工作器归零。44 个 Job 用 6.74 核时，最低可用 130.24 GB，封存 132.19 GB。保留 100 GB 底线。旧目录只读，不重启、不清理、不晋级。复拟合用 `python -B experiments/outer-replay-6/refit6.py`。推送由用户执行。
+
 ## OUTER-REPLAY-5 已封存，保留 H，先研究如何避免淘汰强路线
 
 [结果与建议](outer-replay-5-results.md) · [架构](outer-replay-5-architecture.md) · [合同](outer-replay-5-contract.md) · [只读复核](../experiments/outer-replay-5/README.md) · [存储盘点](outer-replay-5-storage.md)
