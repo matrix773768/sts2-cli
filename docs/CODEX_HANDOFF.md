@@ -1,5 +1,13 @@
 # Codex 交接
 
+## OUTER-REPLAY-8 已封存，下一步建议保留正常满血主目标，单测 Boss 辅助排序
+
+[合同](outer-replay-8-contract.md) · [架构](outer-replay-8-architecture.md) · [结果](outer-replay-8-results.md) · [数据与只读复核](../experiments/outer-replay-8/README.md)
+
+- 基点 `617938643e524803b1baa61d7432a026adf35765`。原全死 Boss 36 组中有 15 组两批唯一首选相同，换键交叉选优比四项均值少损 41.74 HP（H999）。共 227 个世界、5,962 个公开构筑输入，拟合 14,932 个 H 和等量旧 N。新增有效条件单战 50,420 场。
+- 47 个未见世界，主确认 171 个完整菜单与敌人组合。正常满血下 V999 相对同量 V7 多损 0.748 HP [0.318, 1.212]，换键仍多损 0.629。相对原选牌首批多损 0.547，复测持平。V999-T 没有稳定迁移收益，方差分档失准。直接用每项 8 个 H 键选牌，两批 N 平均比原选牌省 0.790 HP，对同剂量 N 仅 +0.164 [−0.314, +0.596]。Boss 子组值得另开世界。这里没有自然跑局增益结论。留出全部已读，原策略冻结。
+- 2085208713 第二幕 Entomancer 和 1825459728 第二幕 The Insatiable 共三组原生状态断言未决。`../sts2-assets/experiment-logs/outer-replay-8/main` 已关闭。49 个 Job 合计 10.03 核时，最低可用 123.76 GB，封存 124.06 GB。工作器归零，9,612 个文件重哈希通过。关闭收据 SHA-256 `c22cd94ffe6cd5e541593ca5f94f9574010c534784599a8714f63c02ca0ded10`。100 GB 硬底线，历史资产只读，不清理、不重启、不晋级，推送由用户执行。
+
 ## OUTER-REPLAY-7 已封存，下一步优先检验原策略分歧和资源继承
 
 [长期研究设计原文](outer-replay-7-design.md) · [结果](outer-replay-7-results.md) · [实现](outer-replay-7-architecture.md) · [实验合同](outer-replay-7-contract.md) · [只读复核与数据重用](../experiments/outer-replay-7/README.md)
