@@ -1,5 +1,13 @@
 # Codex 交接
 
+## OUTER-REPLAY-5 已封存，保留 H，先研究如何避免淘汰强路线
+
+[结果与建议](outer-replay-5-results.md) · [架构](outer-replay-5-architecture.md) · [合同](outer-replay-5-contract.md) · [只读复核](../experiments/outer-replay-5/README.md) · [存储盘点](outer-replay-5-storage.md)
+
+- 基点 `53ad1f277be9f3bb9d84a9e120ccf79d49c107b3`。正式策略、O96-SF8 和原生 FULL 保持冻结。24 个旧世界 H / 联合首胜 162 / 122，连胜 1 / 2，每臂 1,152 条，z12 为 0.03554 / 0.02870。联合未过接入门槛。12 个全新世界仅 H 搜索，10 个有入口。建档后 H / 资源 / 联合独立确认分别连胜 2 / 1 / 0，每法 480 条，均无稳健交付。未进行在线 H/M 测试。
+- 2067541212 #246 在联合评分排第 28/80，H 用历史发现第一席保留它，首胜 35/48，连胜 2/48。成长 node-38 中，四键淘汰的直接续跑复验首胜 24/48，选中后代仅 7/48。下一步优先保留旧父代与直接续跑对照，单列提名遗漏和短筛选误伤。P/Q 保持影子运行。RP4 报告中的末战入场 HP 已在 RP5 单列勘误。
+- 本机 `../sts2-assets/experiment-logs/outer-replay-5/night` 保持只读，旧任务勿重启。实付 48.83 核时，计算期最低可用 131.45 GB，封存时 130.67 GB。存量 301.376 GB，无需外迁的候选 18.329 GB，归档验证后累计 129.695 GB。未清理、未迁移、未压缩历史资产，未推送。后续清理须另行授权。
+
 ## OUTER-REPLAY-4 已封存，保留 H 和完整连战门槛
 
 [主结果](outer-replay-4-results.md) · [架构](outer-replay-4-architecture.md) · [合同](outer-replay-4-contract.md) · [只读复核](../experiments/outer-replay-4/README.md) · [长期设计](outer-replay-design-notes.md)
