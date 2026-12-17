@@ -1,5 +1,13 @@
 # Codex 交接
 
+## OUTER-REPLAY-13B 已封存
+
+2026-12-17，基于 54f9bbe。见 [13B 报告](outer-replay-13b-results.md) 和 [复核入口](../experiments/outer-replay-13b/README.md)。用户在确认前允许至多追加 45 分钟，仅用于跑完两组预登记验证。L 档四档三初始化，每次 4,499 步。正式策略、局内策略均冻结。
+
+117 个新世界的校正 RMSE 为 8.07、6.98、6.55、6.84 HP。47,984 到 95,968 的主差为 −3.85 HP²，95% 区间 [−9.99, 2.36]。23 个另置世界的 64 路全枚举多省 0.36 HP [−0.32, 1.07]。当前预算未确认额外收益。需区分新增世界与同世界更多菜单，重点留意二幕精英共同偏移和 Boss 全死根。未开展自然接管。
+
+私有资产位于同级资产库的 `experiment-logs/outer-replay-13b/main`。已完成逐文件深验。保留磁盘保护暂停与恢复证据，不重启旧任务。未清理历史、未推送、未晋级、未启动后续轮次。
+
 ## OUTER-REPLAY-13A 已封存，未启动 13B
 
 [任务书](outer-replay-13a-contract.md) · [完整诊断与案例](outer-replay-13a-results.md) · [复核命令与表索引](../experiments/outer-replay-13a/README.md)
