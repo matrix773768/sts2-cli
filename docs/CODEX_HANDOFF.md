@@ -1,5 +1,13 @@
 # Codex 交接
 
+## OUTER-REPLAY-13A 已封存，未启动 13B
+
+[任务书](outer-replay-13a-contract.md) · [完整诊断与案例](outer-replay-13a-results.md) · [复核命令与表索引](../experiments/outer-replay-13a/README.md)
+
+- 基点 `d5fc47ad203738fa66c356e9119cd47923a5e0e0`。零新战斗、零训练。RP12 单菜单 163 世界复现，V7 → Mix-Card 期望战损 RMSE 为 8.62 → 7.35 HP。
+- RP12 三菜单 16 世界，去均值 MSE 22.71 → 13.46 HP²，排序 60.14% → 63.45%。同规则全枚举省 1.23 [0.04, 2.68] HP，其中第一幕 +2.75，第二幕 +0.05。固定 Mix-Card 全枚举相对逐步贪心 +0.26 [−0.03, 0.64]。分敌选择、标准化满血条件。未证明自然跑局迁移。
+- 面板均已用于事后分析，只作后续开发资料。RP10/11 回看单列。封存收据 `55fc630627d95d68aea2381d7b80807234f75a6f267ce562b7e48f27013e9642`。保留 100 GB 底线，正式策略不变。13B 尚待另行决定。
+
 ## STORAGE-1A 与 OUTER-REPLAY-12 v3 已封存，单菜单主检验通过
 
 [联合任务书](outer-replay-12-contract-v3.md) · [清理结果](storage-1a-results.md) · [实验架构](outer-replay-12-architecture.md) · [完整结果](outer-replay-12-results.md) · [只读复核](../experiments/outer-replay-12/README.md)
