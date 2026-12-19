@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="452" viewBox="0 0 1060 452">
+<title>两房等权的终局 HP、获胜率和单场策略 CPU</title>
+<rect width="1060" height="452" fill="#fafafa"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#24344c">
+<text x="32" y="37" font-size="22" fill="#24344c" text-anchor="start">开放转移预算与单战表现</text>
+<path d="M730.00 31.00 L751.00 31.00" stroke="#2e526f" stroke-width="3" fill="none"/>
+<text x="759" y="36" font-size="15" fill="#2e526f" text-anchor="start">W</text>
+<path d="M829.00 31.00 L850.00 31.00" stroke="#d87c14" stroke-width="3" fill="none"/>
+<text x="858" y="36" font-size="15" fill="#d87c14" text-anchor="start">A</text>
+<path d="M928.00 31.00 L949.00 31.00" stroke="#007f68" stroke-width="3" fill="none"/>
+<text x="957" y="36" font-size="15" fill="#007f68" text-anchor="start">ALL</text>
+<text x="73" y="85" font-size="17" fill="#24344c" text-anchor="start">终局 HP</text>
+<path d="M73.00 349.00 L333.00 349.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="64" y="354" font-size="13" fill="#24344c" text-anchor="end">18</text>
+<path d="M73.00 303.00 L333.00 303.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="64" y="308" font-size="13" fill="#24344c" text-anchor="end">19</text>
+<path d="M73.00 257.00 L333.00 257.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="64" y="262" font-size="13" fill="#24344c" text-anchor="end">20</text>
+<path d="M73.00 211.00 L333.00 211.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="64" y="216" font-size="13" fill="#24344c" text-anchor="end">21</text>
+<path d="M73.00 165.00 L333.00 165.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="64" y="170" font-size="13" fill="#24344c" text-anchor="end">22</text>
+<path d="M73.00 119.00 L333.00 119.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="64" y="124" font-size="13" fill="#24344c" text-anchor="end">23</text>
+<text x="73.0" y="374" font-size="13" fill="#24344c" text-anchor="middle">16</text>
+<text x="125.0" y="374" font-size="13" fill="#24344c" text-anchor="middle">32</text>
+<text x="229.0" y="374" font-size="13" fill="#24344c" text-anchor="middle">64</text>
+<text x="333.0" y="374" font-size="13" fill="#24344c" text-anchor="middle">96</text>
+<circle cx="73.00" cy="317.80" r="4" stroke="#2e526f" fill="#fafafa" stroke-width="2.2"/>
+<path d="M73.00 317.80 L125.00 288.64" stroke="#2e526f" stroke-width="2" fill="none"/>
+<circle cx="125.00" cy="288.64" r="4" stroke="#2e526f" fill="#fafafa" stroke-width="2.2"/>
+<path d="M125.00 288.64 L229.00 247.82" stroke="#2e526f" stroke-width="2" fill="none"/>
+<circle cx="229.00" cy="247.82" r="4" stroke="#2e526f" fill="#fafafa" stroke-width="2.2"/>
+<path d="M229.00 247.82 L333.00 238.99" stroke="#2e526f" stroke-width="2" fill="none"/>
+<circle cx="333.00" cy="238.99" r="4" stroke="#2e526f" fill="#fafafa" stroke-width="2.2"/>
+<circle cx="73.00" cy="317.80" r="4" stroke="#d87c14" fill="#fafafa" stroke-width="2.2"/>
+<path d="M73.00 317.80 L125.00 288.64" stroke="#d87c14" stroke-width="2" fill="none"/>
+<circle cx="125.00" cy="288.64" r="4" stroke="#d87c14" fill="#fafafa" stroke-width="2.2"/>
+<path d="M125.00 288.64 L229.00 247.82" stroke="#d87c14" stroke-width="2" fill="none"/>
+<circle cx="229.00" cy="247.82" r="4" stroke="#d87c14" fill="#fafafa" stroke-width="2.2"/>
+<path d="M229.00 247.82 L333.00 238.99" stroke="#d87c14" stroke-width="2" fill="none"/>
+<circle cx="333.00" cy="238.99" r="4" stroke="#d87c14" fill="#fafafa" stroke-width="2.2"/>
+<circle cx="73.00" cy="312.74" r="4" stroke="#007f68" fill="#fafafa" stroke-width="2.2"/>
+<path d="M73.00 312.74 L125.00 278.44" stroke="#007f68" stroke-width="2" fill="none"/>
+<circle cx="125.00" cy="278.44" r="4" stroke="#007f68" fill="#fafafa" stroke-width="2.2"/>
+<path d="M125.00 278.44 L229.00 231.59" stroke="#007f68" stroke-width="2" fill="none"/>
+<circle cx="229.00" cy="231.59" r="4" stroke="#007f68" fill="#fafafa" stroke-width="2.2"/>
+<path d="M229.00 231.59 L333.00 226.79" stroke="#007f68" stroke-width="2" fill="none"/>
+<circle cx="333.00" cy="226.79" r="4" stroke="#007f68" fill="#fafafa" stroke-width="2.2"/>
+<text x="416" y="85" font-size="17" fill="#24344c" text-anchor="start">胜率（%）</text>
+<path d="M416.00 349.00 L676.00 349.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="407" y="354" font-size="13" fill="#24344c" text-anchor="end">52</text>
+<path d="M416.00 303.00 L676.00 303.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="407" y="308" font-size="13" fill="#24344c" text-anchor="end">54</text>
+<path d="M416.00 257.00 L676.00 257.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="407" y="262" font-size="13" fill="#24344c" text-anchor="end">56</text>
+<path d="M416.00 211.00 L676.00 211.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="407" y="216" font-size="13" fill="#24344c" text-anchor="end">58</text>
+<path d="M416.00 165.00 L676.00 165.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="407" y="170" font-size="13" fill="#24344c" text-anchor="end">60</text>
+<path d="M416.00 119.00 L676.00 119.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="407" y="124" font-size="13" fill="#24344c" text-anchor="end">62</text>
+<text x="416.0" y="374" font-size="13" fill="#24344c" text-anchor="middle">16</text>
+<text x="468.0" y="374" font-size="13" fill="#24344c" text-anchor="middle">32</text>
+<text x="572.0" y="374" font-size="13" fill="#24344c" text-anchor="middle">64</text>
+<text x="676.0" y="374" font-size="13" fill="#24344c" text-anchor="middle">96</text>
+<circle cx="416.00" cy="339.56" r="4" stroke="#2e526f" fill="#fafafa" stroke-width="2.2"/>
+<path d="M416.00 339.56 L468.00 338.37" stroke="#2e526f" stroke-width="2" fill="none"/>
+<circle cx="468.00" cy="338.37" r="4" stroke="#2e526f" fill="#fafafa" stroke-width="2.2"/>
+<path d="M468.00 338.37 L572.00 308.06" stroke="#2e526f" stroke-width="2" fill="none"/>
+<circle cx="572.00" cy="308.06" r="4" stroke="#2e526f" fill="#fafafa" stroke-width="2.2"/>
+<path d="M572.00 308.06 L676.00 292.30" stroke="#2e526f" stroke-width="2" fill="none"/>
+<circle cx="676.00" cy="292.30" r="4" stroke="#2e526f" fill="#fafafa" stroke-width="2.2"/>
+<circle cx="416.00" cy="339.56" r="4" stroke="#d87c14" fill="#fafafa" stroke-width="2.2"/>
+<path d="M416.00 339.56 L468.00 338.37" stroke="#d87c14" stroke-width="2" fill="none"/>
+<circle cx="468.00" cy="338.37" r="4" stroke="#d87c14" fill="#fafafa" stroke-width="2.2"/>
+<path d="M468.00 338.37 L572.00 308.06" stroke="#d87c14" stroke-width="2" fill="none"/>
+<circle cx="572.00" cy="308.06" r="4" stroke="#d87c14" fill="#fafafa" stroke-width="2.2"/>
+<path d="M572.00 308.06 L676.00 292.30" stroke="#d87c14" stroke-width="2" fill="none"/>
+<circle cx="676.00" cy="292.30" r="4" stroke="#d87c14" fill="#fafafa" stroke-width="2.2"/>
+<circle cx="416.00" cy="339.56" r="4" stroke="#007f68" fill="#fafafa" stroke-width="2.2"/>
+<path d="M416.00 339.56 L468.00 322.61" stroke="#007f68" stroke-width="2" fill="none"/>
+<circle cx="468.00" cy="322.61" r="4" stroke="#007f68" fill="#fafafa" stroke-width="2.2"/>
+<path d="M468.00 322.61 L572.00 261.99" stroke="#007f68" stroke-width="2" fill="none"/>
+<circle cx="572.00" cy="261.99" r="4" stroke="#007f68" fill="#fafafa" stroke-width="2.2"/>
+<path d="M572.00 261.99 L676.00 261.99" stroke="#007f68" stroke-width="2" fill="none"/>
+<circle cx="676.00" cy="261.99" r="4" stroke="#007f68" fill="#fafafa" stroke-width="2.2"/>
+<text x="759" y="85" font-size="17" fill="#24344c" text-anchor="start">策略 CPU（毫秒）</text>
+<path d="M759.00 349.00 L1019.00 349.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="750" y="354" font-size="13" fill="#24344c" text-anchor="end">160</text>
+<path d="M759.00 303.00 L1019.00 303.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="750" y="308" font-size="13" fill="#24344c" text-anchor="end">240</text>
+<path d="M759.00 257.00 L1019.00 257.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="750" y="262" font-size="13" fill="#24344c" text-anchor="end">320</text>
+<path d="M759.00 211.00 L1019.00 211.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="750" y="216" font-size="13" fill="#24344c" text-anchor="end">400</text>
+<path d="M759.00 165.00 L1019.00 165.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="750" y="170" font-size="13" fill="#24344c" text-anchor="end">480</text>
+<path d="M759.00 119.00 L1019.00 119.00" stroke="#d5dfe5" stroke-width="1" fill="none"/>
+<text x="750" y="124" font-size="13" fill="#24344c" text-anchor="end">560</text>
+<text x="759.0" y="374" font-size="13" fill="#24344c" text-anchor="middle">16</text>
+<text x="811.0" y="374" font-size="13" fill="#24344c" text-anchor="middle">32</text>
+<text x="915.0" y="374" font-size="13" fill="#24344c" text-anchor="middle">64</text>
+<text x="1019.0" y="374" font-size="13" fill="#24344c" text-anchor="middle">96</text>
+<circle cx="759.00" cy="325.42" r="4" stroke="#2e526f" fill="#fafafa" stroke-width="2.2"/>
+<path d="M759.00 325.42 L811.00 273.11" stroke="#2e526f" stroke-width="2" fill="none"/>
+<circle cx="811.00" cy="273.11" r="4" stroke="#2e526f" fill="#fafafa" stroke-width="2.2"/>
+<path d="M811.00 273.11 L915.00 202.86" stroke="#2e526f" stroke-width="2" fill="none"/>
+<circle cx="915.00" cy="202.86" r="4" stroke="#2e526f" fill="#fafafa" stroke-width="2.2"/>
+<path d="M915.00 202.86 L1019.00 148.66" stroke="#2e526f" stroke-width="2" fill="none"/>
+<circle cx="1019.00" cy="148.66" r="4" stroke="#2e526f" fill="#fafafa" stroke-width="2.2"/>
+<circle cx="759.00" cy="320.62" r="4" stroke="#d87c14" fill="#fafafa" stroke-width="2.2"/>
+<path d="M759.00 320.62 L811.00 273.36" stroke="#d87c14" stroke-width="2" fill="none"/>
+<circle cx="811.00" cy="273.36" r="4" stroke="#d87c14" fill="#fafafa" stroke-width="2.2"/>
+<path d="M811.00 273.36 L915.00 202.93" stroke="#d87c14" stroke-width="2" fill="none"/>
+<circle cx="915.00" cy="202.93" r="4" stroke="#d87c14" fill="#fafafa" stroke-width="2.2"/>
+<path d="M915.00 202.93 L1019.00 149.92" stroke="#d87c14" stroke-width="2" fill="none"/>
+<circle cx="1019.00" cy="149.92" r="4" stroke="#d87c14" fill="#fafafa" stroke-width="2.2"/>
+<circle cx="759.00" cy="319.20" r="4" stroke="#007f68" fill="#fafafa" stroke-width="2.2"/>
+<path d="M759.00 319.20 L811.00 270.58" stroke="#007f68" stroke-width="2" fill="none"/>
+<circle cx="811.00" cy="270.58" r="4" stroke="#007f68" fill="#fafafa" stroke-width="2.2"/>
+<path d="M811.00 270.58 L915.00 202.07" stroke="#007f68" stroke-width="2" fill="none"/>
+<circle cx="915.00" cy="202.07" r="4" stroke="#007f68" fill="#fafafa" stroke-width="2.2"/>
+<path d="M915.00 202.07 L1019.00 148.82" stroke="#007f68" stroke-width="2" fill="none"/>
+<circle cx="1019.00" cy="148.82" r="4" stroke="#007f68" fill="#fafafa" stroke-width="2.2"/>
+<text x="32" y="420" font-size="14" fill="#24344c" text-anchor="start">横轴为每次外层开放搜索的转移上限。精英与 Boss 各占一半，死亡记 0 HP。图中为点估计，配对区间见正文。</text>
+</g></svg>
