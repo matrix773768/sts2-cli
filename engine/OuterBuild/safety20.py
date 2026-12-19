@@ -3,13 +3,13 @@ from time import perf_counter
 import traceback
 
 from paths20 import OUT, RAW, ROUTE, pin, save, sha
-from official20 import Official
+from official20 import BattleKernel
 import safety22 as legacy
 
 
 def run():
     start=perf_counter()
-    session=Official()
+    session=BattleKernel()
     # The historical tools rerun B2/GB2 under their own identities.
     # Redirect all new receipts, retaining the prior evidence byte for byte.
     legacy.RAW_BOOT=RAW/"safety"

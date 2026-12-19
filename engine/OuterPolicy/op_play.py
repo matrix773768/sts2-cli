@@ -9,7 +9,7 @@ import traceback
 
 from op_paths import DOMAINS, OUT, OV, POLICY, RAW, deadline, open_pin, pin, play_plan, read, save, sha
 from native22 import Native, Proof, p
-from official20 import ARM, Official
+from official20 import ARM, BattleKernel
 from ov_features import CONSTRUCTION_KEYS, root_floor
 
 LAB=None
@@ -63,7 +63,7 @@ class Interactive(Native):
         return super().run(job,score,query,clock,capture=capture)
 
 
-class Lab(Official):
+class Lab(BattleKernel):
     def __init__(self):
         import official20
         import torch

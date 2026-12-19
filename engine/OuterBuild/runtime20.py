@@ -5,7 +5,7 @@ from statistics import fmean
 from time import perf_counter
 
 from paths20 import OUT, RAW, open_pin, read
-from official20 import ARM, Official
+from official20 import ARM, BattleKernel
 from chance_runtime import Proof
 from live_runtime import proof_job
 from native21 import ACT_TERMINAL, certified_quotes
@@ -27,7 +27,7 @@ def crosscheck_query(launch, requested):
     assert launch["encounter"]==requested["enc"]
 
 
-class Lab(Official):
+class Lab(BattleKernel):
     def __init__(self):
         super().__init__()
         self.lab_exe=open_pin(read(OUT/"native-collector.json")["binary"])

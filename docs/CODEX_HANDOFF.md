@@ -1,5 +1,11 @@
 # Codex 交接
 
+## P2 已正式接管前两幕路线与普通营火
+
+2026-12-19，基于 8017673。用户授权单独确认 P2 后接管。1,024 个独立自然开局中 281 个通过两幕（27.44%），742 个死亡，1 个第二幕战斗触及上限。未决状态须单列。见 [确认报告](outer-route-p2-results.md)、[运行和复核](../experiments/outer-route-p2/README.md)与[正式配置](../configs/rep-outer-official.json)。
+
+默认入口为 `python engine/OuterBuild/official20.py SEED`。保留配置引用的权重、`engine-builds/official-outer-p2-v1`、原生桥、上轮规划表与标签及本轮确认证据。战斗核、选牌与升级对象沿用既有配置。后续抽样须纳入[本批排除表](../experiments/outer-route-p2/results/exclude.csv)。OUTER-LEARN-1 保持停止。
+
 ## OUTER-REPLAY-14 已封存
 
 2026-12-17，基于 4c3b7fd。见 [14 报告](outer-replay-14-results.md) 和 [只读复核](../experiments/outer-replay-14/README.md)。L 档 24 条 BV64 轨迹全部完成，原有 95,968 条标签、原半量与两套宽密采样，未新增战斗。216 个检查点的 432 份原权重及 EMA 读数已独立冷载，全量私有清单复核通过。

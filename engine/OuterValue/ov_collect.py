@@ -7,7 +7,7 @@ from time import perf_counter, time
 import traceback
 
 from ov_paths import DOMAINS, OUT, RAW, deadline, lineage, open_pin, pin, read, save, sha
-from official20 import ARM, Official
+from official20 import ARM, BattleKernel
 from runtime20 import Lab, natural
 from native22 import Native, Proof, digest, p
 from native21 import ACT_TERMINAL
@@ -138,7 +138,7 @@ class Research(Lab):
 
 
 def parity(seed, actual):
-    standard = Official()
+    standard = BattleKernel()
     try:
         prior = natural(standard, seed)
     finally:

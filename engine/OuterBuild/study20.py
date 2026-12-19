@@ -6,7 +6,7 @@ from time import perf_counter, time
 from traceback import format_exc
 
 from paths20 import OUT, RAW, deadline, open_pin, pin, read, save, sha
-from official20 import Official
+from official20 import BattleKernel
 from runtime20 import natural
 from sources20 import assign_roots, collect_source, source_range, source_summary
 
@@ -15,7 +15,7 @@ SESSION=None
 
 def initialize():
     global SESSION
-    SESSION=Official()
+    SESSION=BattleKernel()
     Finalize(None,SESSION.close,exitpriority=20)
 
 

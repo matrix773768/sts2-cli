@@ -1,11 +1,15 @@
-"""Run the promoted research policy on the pinned CHANCE-2.2 engine."""
+"""Official two-act P2 runner and the versioned B2-NBC battle kernel."""
 from argparse import ArgumentParser
+import sys
 from time import perf_counter
 
 from paths20 import BASE, OUT, POLICY, REPO, ROUTE, RAW, open_pin, read, save, sha, sources
 from chance_archive import references
 from native22 import RouteSession, digest
 from act22 import parity
+
+sys.path.insert(0, str(REPO / "engine"))
+from OuterRoute import Official
 
 ARM = "B2-NBC"
 ROUTES = {"ordinary": {"value": "J-B-2048", "search": 96, "chance": ["B", "C"]},
@@ -42,7 +46,8 @@ def freeze():
          documents={d:sha(REPO/"docs"/(d+".md")) for d in DOCS}, policy_sha256=sha(POLICY)))
 
 
-class Official(RouteSession):
+class BattleKernel(RouteSession):
+    """Frozen Act I session used by the original battle proof and its subclasses."""
     def __init__(self):
         self.identity=read(POLICY)
         lineage=read(ROUTE/"provenance.json")["route"]
@@ -61,7 +66,7 @@ class Official(RouteSession):
 
 def confirm():
     begin=perf_counter()
-    session=Official()
+    session=BattleKernel()
     rows=[]
     try:
         for record in read(ROUTE/"engineering.json")["rows"]:
@@ -89,15 +94,17 @@ def confirm():
 
 if __name__=="__main__":
     cli=ArgumentParser()
-    cli.add_argument("action",help="Act I seed, freeze, or confirm")
+    cli.add_argument("action",help="A10 NoSL world seed, or historical kernel command freeze/confirm")
+    cli.add_argument("--legacy",action="store_true",help="run the original Act I battle kernel")
     args=cli.parse_args()
     if args.action in {"freeze","confirm"}:
         {"freeze":freeze,"confirm":confirm}[args.action]()
     else:
-        route=Official()
+        route=BattleKernel() if args.legacy else Official()
         try:
             _,result=route.actual(int(args.action))
-            print({k:result.get(k) for k in ("arm","status","verified","wall_s","run_end","failure")})
+            print({k:result.get(k) for k in ("arm","outer","combat","seed","status","verified","verification",
+                                             "clear1","clear2","signature","wall_s","failure")})
             if not result["verified"]:
                 raise SystemExit(1)
         finally:

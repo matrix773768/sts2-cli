@@ -31,7 +31,7 @@ def acceptance():
     assert set(counts)=={"route","card","rest","smith"}
     official20.RAW=RAW/"official-parity-runtime"
     official20.RAW.mkdir(parents=True,exist_ok=True)
-    lab=official20.Official()
+    lab=official20.BattleKernel()
     normalized=[]
     try:
         for row in rows[:4]:
