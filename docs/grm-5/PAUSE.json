@@ -1,0 +1,35 @@
+{
+  "task": "GRM-5",
+  "reason": "User requested pause for moving computer. No automatic resume.",
+  "verified_at": "2026-12-21T22:04:10+08:00",
+  "suspended": [
+    {
+      "job": "cold-DV",
+      "pid": 5676,
+      "startTicks": "639334872415768872"
+    },
+    {
+      "job": "cold-DH",
+      "pid": 13988,
+      "startTicks": "639334872415911787"
+    },
+    {
+      "job": "cold-CV",
+      "pid": 17664,
+      "startTicks": "639334872415784672"
+    }
+  ],
+  "finished": [
+    "training",
+    "blind predictions",
+    "cold-NV",
+    "cold-NH",
+    "cold-CH",
+    "all six kit checks"
+  ],
+  "pending": [
+    "Only on request, verify process identity and suspension before resuming. If processes lost, redo incomplete cold checks from saved weights only.",
+    "Check L6 reference tie arithmetic offline. Keep raw certify trace out of light archive.",
+    "Finish independent statistics, report, sealing and local commit."
+  ]
+}

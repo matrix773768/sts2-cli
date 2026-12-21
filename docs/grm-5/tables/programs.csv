@@ -1,0 +1,33 @@
+﻿arm,category,family,distinct,mode_share,mode
+DV,number,max,116,0.18108258928571427,act amount * respond level * + max return
+DV,ACT,max,25,0.28208705357142855,respond level * act * max return
+DV,RESPOND,max,23,0.43722098214285715,respond level * max return
+DV,mixed,max,89,0.21986607142857142,act amount * respond level * + max return
+DV,number,min,138,0.244140625,amount act * respond level * + min return
+DV,ACT,min,82,0.138671875,respond level * act * min return
+DV,RESPOND,min,45,0.14285714285714285,amount act * min return
+DV,mixed,min,120,0.25223214285714285,amount act * respond level * + min return
+DH,number,max,38,0.18470982142857142,act amount * sumSubset respond level * +
+DH,ACT,max,11,0.18136160714285715,respond level * act * sumSubset cost sumSubset <=energy where maxGroup return
+DH,RESPOND,max,9,0.48939732142857145,respond level * max return
+DH,mixed,max,38,0.18136160714285715,act amount * sumSubset respond level * +
+DH,number,min,22,0.14285714285714285,amount act * respond level * + min return
+DH,ACT,min,18,0.2857142857142857,level respond * act * min return
+DH,RESPOND,min,5,0.5373883928571429,respond level * min return
+DH,mixed,min,22,0.14285714285714285,amount act * respond level * + min return
+CV,number,max,72,0.20758928571428573,act amount * sumSubset respond level * act precede + cost sumSubset <=energy where maxGroup return
+CV,ACT,max,49,0.14285714285714285,act amount * max return
+CV,RESPOND,max,33,0.23214285714285715,respond level * max return
+CV,mixed,max,46,0.224609375,act amount * sumSubset respond level * act precede + cost sumSubset <=energy where maxGroup return
+CV,number,min,135,0.14285714285714285,amount act * level * max return
+CV,ACT,min,27,0.28208705357142855,respond level * act * min return
+CV,RESPOND,min,41,0.17689732142857142,limit return
+CV,mixed,min,102,0.14285714285714285,amount act * level * max return
+CH,number,max,5,0.43973214285714285,act amount * sumSubset respond level * act precede + cost sumSubset <=energy where maxGroup return
+CH,ACT,max,13,0.14285714285714285,level respond act * sumSubset respond level * act precede * sumSubset <=energy where
+CH,RESPOND,max,8,0.2857142857142857,respond level * max return
+CH,mixed,max,6,0.44029017857142855,act amount * sumSubset respond level * act precede + cost sumSubset <=energy where maxGroup return
+CH,number,min,15,0.14285714285714285,amount act * respond level * + min return
+CH,ACT,min,12,0.20926339285714285,respond level * act * min return
+CH,RESPOND,min,5,0.35714285714285715,limit return
+CH,mixed,min,15,0.14285714285714285,amount act * respond level * + min return
