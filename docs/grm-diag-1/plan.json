@@ -1,0 +1,61 @@
+{
+  "created": "2026-12-21T14:22:01.819809+08:00",
+  "start": "2026-12-21T14:20:42+08:00",
+  "base": "c14f18b238f9114cf52a560620158c0b4cdb1955",
+  "parent": "b36a15f55d6c492389775146cfe6b43638499335cd36748e9c882c305da78c68",
+  "task": "2b86037946fc450aaa84f76df57d556eaeac705ee4555aa16e6a429b20d35712",
+  "checker": "9db8df8712bfd85781ab143019cfccc01ecba2fe143f4b53c5c17f35fef49a14",
+  "panel": "pair",
+  "blocks": [
+    66,
+    67,
+    68,
+    69
+  ],
+  "seeds": [
+    7739,
+    21833,
+    39079,
+    50147,
+    62819
+  ],
+  "primary": [
+    "Small",
+    8
+  ],
+  "stability": {
+    "Small": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "Fixed": [
+      4
+    ],
+    "Tiny": [
+      16
+    ],
+    "Medium": [
+      4
+    ]
+  },
+  "rules": {
+    "A": "decoded active Q4 b8 >= .5",
+    "B": "active Q3 M >=8 raw",
+    "C": "any legal Q8 including END >=.5",
+    "D": "A or C",
+    "rank": "largest value among predicted feasible else p then V then lower instance. root conditions never change ranking",
+    "E0": "single F source Q1 on first net block >=8",
+    "E1": "Q1 off block + active effective count (off by definition zero) * public layers >=8. Only active primary FNP source, no secondary. Single legal uid1 within verified domain. No rounding or clipping.",
+    "insertion": "A or proof for root. Change choice only when C false and proof passes. Measure immediate evidence false vs continuation false separately. Include nonapplicable unchanged. Compare both to old and E1 vs E0."
+  },
+  "independence": "bind query and outputs without truth. write selection hashes, perturb labels and order. derive truth via old trees only after. independent second reader from scratch.",
+  "missing": "exact common complete keys only per contrast. inventory missing, illegal, collisions. quarantine unverifiable. -1 numeric sentinel not zero",
+  "aggregation": "per seed root equally, equal mean, counts summed. paired within root delta pp C errors minus A. F group vs rest, each pair, pair then family equal. 5000 global multiset hand templates ignore upgrade + instances, draw whole template and all seeds, root equally within draw. PCG64 391647. leave each pair out.",
+  "analysis": "I/II/III per task incl B, explicit optimal, unique and unanimous. signed error mean, sign & Pearson on common and executable hybrid. All feasible, zero/positive, primary, positive primary and 485. Q2 split source upgrade, energy, hand length and canonical hand, fatal, real triggers. Endpoint crossing and feasible selection. Stability report A/C agreement and joint false among all and among agreement. All compared arms kept.",
+  "extras": "Q4 monotonicity adjacent available + all ordered pairs at same state, prefix and ban. Q5 direct vs joint Q4. Q7 ban subset b0/8. Q10 b0/8 ordinary & optimal, true feasible root, first failure, max ties, numeric >.5, endpoint alternative (D,B only), by length, multiple positive steps <=.5 with sum>.5. L3 curves only. No additional panels beyond pair.",
+  "cases": "seed 7739 anchors. min uid then seed per event. A to C fix, regression. E1 recovery, regression vs original action, fallback lucky feasible A FN III, unanimous A FN (both joint as extra). No test tuning."
+}
