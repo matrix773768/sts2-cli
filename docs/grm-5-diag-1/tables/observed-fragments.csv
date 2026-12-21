@@ -1,0 +1,32 @@
+﻿arm,stage,mode,goal,threshold,target,offset,fragment,matches,wrong
+DV,L3/u00256,pre,6,0,min,3,ceil amount - clamp0,1037,366
+DV,L3/u00256,pre,6,0,min,3,<=energy,428,180
+DV,L3/u00256,pre,7,0,max,4,max act amount * max - return,1085,1085
+DV,L3/u00256,pre,8,0,min,7,dup,514,514
+DV,L3/u00256,pre,18,0,min,5,ceil amount - clamp0,1,0
+DV,L3/u00256,pre,18,0,min,5,<=energy,512,146
+DV,L3/u00256,pre,18,0,min,5,dup,6,3
+DV,L3/u00256,pre,18,0,min,5,cost,355,58
+DV,L3/u00256,submit,6,0,max,4,cost,1,1
+DV,L3/u00256,submit,7,0,max,4,max act amount * max - return,1122,1122
+DH,L2/u01024,pre,7,0,max,4,max act amount * max - return,716,716
+DH,L2/u01024,submit,7,0,max,4,max act amount * max - return,716,716
+DH,L3/u00256,pre,7,0,max,4,max act amount * max - return,781,781
+DH,L3/u00256,pre,8,0,min,7,dup,458,458
+DH,L3/u00256,pre,18,0,min,5,ceil amount - clamp0,297,124
+DH,L3/u00256,submit,6,0,max,4,cost,130,130
+DH,L3/u00256,submit,7,0,max,4,max act amount * max - return,1436,1436
+CV,L2/u01024,pre,7,0,max,4,max act amount * max - return,64,64
+CV,L2/u01024,submit,7,0,max,4,max act amount * max - return,563,563
+CV,L3/u00256,pre,6,0,min,3,ceil amount - clamp0,201,90
+CV,L3/u00256,pre,6,0,min,3,dup,2,0
+CV,L3/u00256,pre,7,0,max,4,max act amount * max - return,76,76
+CV,L3/u00256,pre,8,0,min,7,ceil amount - clamp0,614,573
+CV,L3/u00256,pre,8,0,min,7,dup,375,88
+CV,L3/u00256,pre,18,0,min,5,dup,388,81
+CV,L3/u00256,submit,7,0,max,4,max act amount * max - return,1705,1705
+CH,L2/u01024,pre,7,0,max,4,max act amount * max - return,503,503
+CH,L2/u01024,submit,7,0,max,4,max act amount * max - return,983,983
+CH,L3/u00256,pre,7,0,max,4,max act amount * max - return,1187,1187
+CH,L3/u00256,pre,8,0,min,7,<=energy,388,368
+CH,L3/u00256,submit,7,0,max,4,max act amount * max - return,2974,2974

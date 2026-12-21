@@ -1,0 +1,126 @@
+﻿arm,stage,mode,goal,threshold,target,total_errors,n,length,head,truncated
+DV,L2/u01024,pre,6,0,min,1,1,5,level respond * some return,False
+DV,L2/u01024,pre,18,0,max,238,238,7,level respond * act * some return,False
+DV,L3/u00256,pre,6,0,max,11,10,8,level respond * max respond - max return,False
+DV,L3/u00256,pre,6,0,max,11,1,8,level respond * max cost - max return,False
+DV,L3/u00256,pre,6,0,min,754,366,15,level respond * ceil amount - clamp0 dup <=15 where cost <=energy where min return,False
+DV,L3/u00256,pre,6,0,min,754,180,6,level respond * <=energy min return,False
+DV,L3/u00256,pre,6,0,min,754,95,46,level respond * ceil level where cost min where cost min where cost min where cost min where cost min where cost min where,True
+DV,L3/u00256,pre,7,0,max,1620,1085,11,amount +power act * max act amount * max - return,False
+DV,L3/u00256,pre,7,0,max,1620,407,9,amount +power act * max act - max return,False
+DV,L3/u00256,pre,7,0,max,1620,126,10,amount +power act * amount act * - max return,False
+DV,L3/u00256,pre,7,0,min,9,9,9,amount +power act * min act * min return,False
+DV,L3/u00256,pre,8,0,min,514,191,33,amount act * level respond * + dup act / / amount act * / level amount + / level amount + / level,True
+DV,L3/u00256,pre,8,0,min,514,174,33,amount act * level respond * + dup act / / amount act * / amount act * / amount act * / amount,True
+DV,L3/u00256,pre,8,0,min,514,90,33,amount act * level respond * + dup act / / amount amount act / / amount act / / amount act / /,True
+DV,L3/u00256,pre,18,0,min,393,146,8,level respond * act * <=energy min return,False
+DV,L3/u00256,pre,18,0,min,393,104,15,level respond * act * act / ceil amount - cost <=energy where min return,False
+DV,L3/u00256,pre,18,0,min,393,58,10,level respond * act * cost <=energy where min return,False
+DV,L3/u00256,submit,6,0,max,11,10,8,level respond * max respond - max return,False
+DV,L3/u00256,submit,6,0,max,11,1,8,level respond * max cost - max return,False
+DV,L3/u00256,submit,7,0,max,1533,1122,11,amount +power act * max act amount * max - return,False
+DV,L3/u00256,submit,7,0,max,1533,407,9,amount +power act * max act - max return,False
+DV,L3/u00256,submit,7,0,max,1533,3,12,amount +power act * max act / amount +power - max return,False
+DV,L3/u00256,submit,7,0,min,9,9,9,amount +power act * min act * min return,False
+DH,L2/u01024,pre,5,0,max,496,496,4,amount act * neural,False
+DH,L2/u01024,pre,6,0,max,320,320,5,level respond * some return,False
+DH,L2/u01024,pre,7,0,max,1228,716,11,amount +power act * max act amount * max - return,False
+DH,L2/u01024,pre,7,0,max,1228,512,8,amount +power act * amount * max return,False
+DH,L2/u01024,pre,18,0,max,1014,507,10,level respond * act * max act * max return,False
+DH,L2/u01024,pre,18,0,max,1014,471,8,level respond * act * some some return,False
+DH,L2/u01024,pre,18,0,max,1014,36,7,level respond * act * some return,False
+DH,L2/u01024,submit,7,0,max,716,716,11,amount +power act * max act amount * max - return,False
+DH,L2/u01024,submit,18,0,max,507,507,10,level respond * act * max act * max return,False
+DH,L3/u00256,pre,6,0,max,137,130,8,level respond * max cost max - return,False
+DH,L3/u00256,pre,6,0,max,137,7,11,level respond * max ceil amount act * max - return,False
+DH,L3/u00256,pre,6,0,min,95,65,8,level respond * ceil level * min return,False
+DH,L3/u00256,pre,6,0,min,95,15,88,level respond * clamp0 dup / ceil amount / clamp0 dup level * / <=15 amount / clamp0 dup / <=15 amount / clamp0,True
+DH,L3/u00256,pre,6,0,min,95,7,88,level respond * clamp0 dup / ceil amount / clamp0 dup level * / ceil amount / clamp0 dup / <=15 amount / clamp0,True
+DH,L3/u00256,pre,7,0,max,2317,1024,10,amount +power act * amount act * - max return,False
+DH,L3/u00256,pre,7,0,max,2317,781,11,amount +power act * max act amount * max - return,False
+DH,L3/u00256,pre,7,0,max,2317,512,10,amount +power act * max act max - max return,False
+DH,L3/u00256,pre,8,0,max,509,273,31,amount act * level respond * + amount * amount respond * level * + amount * amount act * - amount act *,True
+DH,L3/u00256,pre,8,0,max,509,116,31,amount act * level respond * + amount * amount respond * level * + amount * amount act * - act amount *,True
+DH,L3/u00256,pre,8,0,max,509,108,31,amount act * level respond * + amount * amount respond * level * + amount * amount act * - act amount *,True
+DH,L3/u00256,pre,8,0,min,458,458,34,amount act * level respond * + dup / level amount * where amount act * where amount act * where amount act *,True
+DH,L3/u00256,pre,18,0,max,275,275,10,level respond * act * max act * max return,False
+DH,L3/u00256,pre,18,0,min,718,512,10,level respond * act * ceil amount - min return,False
+DH,L3/u00256,pre,18,0,min,718,79,23,level respond * act * ceil amount - clamp0 dup ceil / ceil amount - clamp0 dup <=15 where cost where min return,False
+DH,L3/u00256,pre,18,0,min,718,45,24,level respond * act * ceil amount - clamp0 dup ceil / ceil amount - clamp0 dup <=15 where cost <=energy where min return,False
+DH,L3/u00256,submit,6,0,max,137,130,8,level respond * max cost max - return,False
+DH,L3/u00256,submit,6,0,max,137,7,11,level respond * max ceil amount act * max - return,False
+DH,L3/u00256,submit,7,0,max,1948,1436,11,amount +power act * max act amount * max - return,False
+DH,L3/u00256,submit,7,0,max,1948,512,10,amount +power act * max act max - max return,False
+DH,L3/u00256,submit,18,0,max,275,275,10,level respond * act * max act * max return,False
+CV,L2/u01024,pre,7,0,max,2513,1039,10,amount +power act * amount act * - max return,False
+CV,L2/u01024,pre,7,0,max,2513,644,8,amount +power act * amount * max return,False
+CV,L2/u01024,pre,7,0,max,2513,325,10,amount +power act * amount act * * max return,False
+CV,L2/u01024,pre,8,0,min,225,224,32,amount act * level respond * + amount act * + amount act * + amount act * + amount act * + amount,True
+CV,L2/u01024,pre,8,0,min,225,1,128,amount act * level respond * + min min min min min min min min min min min min min min min min min,True
+CV,L2/u01024,pre,18,0,max,1004,876,9,level respond * act * act * max return,False
+CV,L2/u01024,pre,18,0,max,1004,50,11,level respond * act * respond level * - max return,False
+CV,L2/u01024,pre,18,0,max,1004,23,32,level respond * act * act * level * act * respond * act * respond * act * respond * act * respond,True
+CV,L2/u01024,submit,7,0,max,576,563,11,amount +power act * max act amount * max - return,False
+CV,L2/u01024,submit,7,0,max,576,11,11,amount +power act * max act * amount * max return,False
+CV,L2/u01024,submit,7,0,max,576,2,9,amount +power act * max act * max return,False
+CV,L2/u01024,submit,8,0,min,1,1,128,amount act * level respond * + min min min min min min min min min min min min min min min min min,True
+CV,L3/u00256,pre,6,0,min,90,90,15,level respond * ceil amount - clamp0 dup <=15 where cost <=energy where min return,False
+CV,L3/u00256,pre,7,0,max,3451,2564,10,amount +power act * amount act * - max return,False
+CV,L3/u00256,pre,7,0,max,3451,512,10,amount +power act * amount act * * max return,False
+CV,L3/u00256,pre,7,0,max,3451,299,8,amount +power act * amount * max return,False
+CV,L3/u00256,pre,7,0,min,845,429,17,amount +power act * amount act * - clamp0 dup <=15 where cost <=energy where min return,False
+CV,L3/u00256,pre,7,0,min,845,416,15,amount +power act * amount - clamp0 dup <=15 where cost <=energy where min return,False
+CV,L3/u00256,pre,8,0,max,195,59,34,amount act * level respond * + max act amount * respond level * act * * + max act amount * respond level,True
+CV,L3/u00256,pre,8,0,max,195,53,33,amount act * level respond * + max act amount * respond level * * + max act amount * respond level * act,True
+CV,L3/u00256,pre,8,0,max,195,23,36,amount act * level respond * + max act amount * respond * act * + max act amount * respond * act *,True
+CV,L3/u00256,pre,8,0,min,703,170,15,amount act * level respond * + ceil amount - clamp0 <=energy <=energy min return,False
+CV,L3/u00256,pre,8,0,min,703,146,16,amount act * level respond * + ceil amount - clamp0 dup <=energy where min return,False
+CV,L3/u00256,pre,8,0,min,703,128,19,amount act * level respond * + ceil amount - clamp0 dup <=15 where cost <=energy where min return,False
+CV,L3/u00256,pre,18,0,max,1292,470,9,level respond * act * act * max return,False
+CV,L3/u00256,pre,18,0,max,1292,313,8,level respond * act * >=threshold some return,False
+CV,L3/u00256,pre,18,0,max,1292,292,10,level respond * act * max act * max return,False
+CV,L3/u00256,pre,18,0,min,306,220,10,level respond * act * act + >=threshold some return,False
+CV,L3/u00256,pre,18,0,min,306,56,13,level respond * act * dup <=15 where cost <=energy where min return,False
+CV,L3/u00256,pre,18,0,min,306,22,16,level respond * act * dup <=15 where cost <=15 where cost <=energy where min return,False
+CV,L3/u00256,submit,7,0,max,1714,1705,11,amount +power act * max act amount * max - return,False
+CV,L3/u00256,submit,7,0,max,1714,6,10,amount +power act * max act amount * max return,False
+CV,L3/u00256,submit,7,0,max,1714,3,11,amount +power act * max act amount * max * return,False
+CV,L3/u00256,submit,8,0,max,195,59,34,amount act * level respond * + max act amount * respond level * act * * + max act amount * respond level,True
+CV,L3/u00256,submit,8,0,max,195,53,33,amount act * level respond * + max act amount * respond level * * + max act amount * respond level * act,True
+CV,L3/u00256,submit,8,0,max,195,23,36,amount act * level respond * + max act amount * respond * act * + max act amount * respond * act *,True
+CV,L3/u00256,submit,8,0,min,17,8,20,amount act * level respond * + min ceil amount act * min <=energy min min <=energy + min return,False
+CV,L3/u00256,submit,8,0,min,17,4,32,amount act * level respond * + min ceil amount act * min <=energy where min act amount * + min ceil amount act,True
+CV,L3/u00256,submit,8,0,min,17,3,40,amount act * level respond * + min ceil amount act * min * level act * min * level act * min *,True
+CV,L3/u00256,submit,18,0,max,521,496,10,level respond * act * max act * max return,False
+CV,L3/u00256,submit,18,0,max,521,24,46,level respond * act * max act * max act * max act * max act * max act * max act * max,True
+CV,L3/u00256,submit,18,0,max,521,1,34,level respond * act * max act * max act * respond * act * respond * act * respond * act * respond,True
+CV,L3/u00256,submit,18,0,min,1,1,15,level respond * act * min act / ceil amount * act * min return,False
+CH,L2/u01024,pre,5,0,max,393,393,9,amount act * amount act * - max return,False
+CH,L2/u01024,pre,7,0,max,3063,1517,10,amount +power act * amount act * - max return,False
+CH,L2/u01024,pre,7,0,max,3063,512,8,amount +power act * amount * max return,False
+CH,L2/u01024,pre,7,0,max,3063,503,11,amount +power act * max act amount * max - return,False
+CH,L2/u01024,pre,18,0,max,1464,381,9,level respond * act * act * max return,False
+CH,L2/u01024,pre,18,0,max,1464,346,8,level respond * act * >=threshold sum return,False
+CH,L2/u01024,pre,18,0,max,1464,169,32,level respond * act * level * act * level * act * level * act * level * act * level * act,True
+CH,L2/u01024,submit,7,0,max,1006,983,11,amount +power act * max act amount * max - return,False
+CH,L2/u01024,submit,7,0,max,1006,23,10,amount +power act * max act amount * max return,False
+CH,L2/u01024,submit,18,0,max,892,370,34,level respond * act * max act * max act * level * act * level * act * level * act * level,True
+CH,L2/u01024,submit,18,0,max,892,295,10,level respond * act * max act * max return,False
+CH,L2/u01024,submit,18,0,max,892,97,33,level respond * act * max act * level * act * level * act * level * act * level * act *,True
+CH,L3/u00256,pre,7,0,max,3575,1862,10,amount +power act * amount act * - max return,False
+CH,L3/u00256,pre,7,0,max,3575,1187,11,amount +power act * max act amount * max - return,False
+CH,L3/u00256,pre,7,0,max,3575,512,8,amount +power act * amount * max return,False
+CH,L3/u00256,pre,7,0,min,433,433,15,amount +power act * amount - clamp0 dup <=15 where cost <=energy where min return,False
+CH,L3/u00256,pre,8,0,min,464,368,14,amount act * level respond * + <=energy min act / <=energy min return,False
+CH,L3/u00256,pre,8,0,min,464,95,13,amount act * level respond * + amount act * where min return,False
+CH,L3/u00256,pre,8,0,min,464,1,128,amount act * level respond * + min clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0,True
+CH,L3/u00256,pre,18,0,max,1084,395,34,level respond * act * act * max act * max act * act * act * act * act * act * act,True
+CH,L3/u00256,pre,18,0,max,1084,263,10,level respond * act * max act * max return,False
+CH,L3/u00256,pre,18,0,max,1084,257,7,level respond * act * sum return,False
+CH,L3/u00256,submit,7,0,max,3034,2974,11,amount +power act * max act amount * max - return,False
+CH,L3/u00256,submit,7,0,max,3034,46,10,amount +power act * max act amount * max return,False
+CH,L3/u00256,submit,7,0,max,3034,14,11,amount +power act * max act amount * max max return,False
+CH,L3/u00256,submit,8,0,min,1,1,128,amount act * level respond * + min clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0 clamp0,True
+CH,L3/u00256,submit,18,0,max,1080,538,10,level respond * act * max act * max return,False
+CH,L3/u00256,submit,18,0,max,1080,510,36,level respond * act * max act * max act * max act * max act * act * act * act * act,True
+CH,L3/u00256,submit,18,0,max,1080,30,12,level respond * act * max respond level * + max return,False
