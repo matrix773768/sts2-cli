@@ -1,0 +1,178 @@
+﻿method,key,word_seen,exact,proposal,teacher
+near,"(0, 0, 1, 0, 0)",1,0,@act return,@amount return
+near,"(0, 1, 0, 0, 0)",1,0,amount min return,amount max return
+near,"(0, 2, 0, 0, 0)",1,0,amount max return,amount min return
+near,"(0, 3, 0, 0, 0)",1,0,amount max return,amount sum return
+near,"(0, 4, 0, 0, 0)",1,0,amount max return,amount >=threshold sum return
+near,"(0, 5, 0, 0, 0)",1,0,amount max return,amount >=threshold some return
+near,"(1, 0, 1, 0, 0)",1,0,@amount return,@act return
+near,"(1, 1, 0, 0, 0)",1,0,amount max return,act max return
+near,"(1, 2, 0, 0, 0)",1,0,amount min return,act min return
+near,"(1, 3, 0, 0, 0)",1,0,amount sum return,act sum return
+near,"(1, 4, 0, 0, 0)",1,0,amount >=threshold sum return,act >=threshold sum return
+near,"(1, 5, 0, 0, 0)",1,0,amount >=threshold some return,act >=threshold some return
+near,"(2, 0, 1, 0, 0)",1,0,@amount return,@respond return
+near,"(2, 1, 0, 0, 0)",1,0,amount max return,respond max return
+near,"(2, 2, 0, 0, 0)",1,0,amount min return,respond min return
+near,"(2, 3, 0, 0, 0)",1,0,amount sum return,respond sum return
+near,"(2, 4, 0, 0, 0)",1,0,amount >=threshold sum return,respond >=threshold sum return
+near,"(2, 5, 0, 0, 0)",1,0,amount >=threshold some return,respond >=threshold some return
+near,"(3, 0, 1, 0, 0)",1,0,@amount return,@cost return
+near,"(3, 1, 0, 0, 0)",1,0,amount max return,cost max return
+near,"(3, 2, 0, 0, 0)",1,0,amount min return,cost min return
+near,"(3, 3, 0, 0, 0)",1,0,amount sum return,cost sum return
+near,"(3, 4, 0, 0, 0)",1,0,amount >=threshold sum return,cost >=threshold sum return
+near,"(3, 5, 0, 0, 0)",1,0,amount >=threshold some return,cost >=threshold some return
+near,"(4, 0, 1, 0, 0)",1,0,@amount return,@level return
+near,"(4, 1, 0, 0, 0)",1,0,amount max return,level max return
+near,"(4, 2, 0, 0, 0)",1,0,amount min return,level min return
+near,"(4, 3, 0, 0, 0)",1,0,amount sum return,level sum return
+near,"(4, 4, 0, 0, 0)",1,0,amount >=threshold sum return,level >=threshold sum return
+near,"(4, 5, 0, 0, 0)",1,0,amount >=threshold some return,level >=threshold some return
+near,"(5, 0, 1, 0, 0)",1,0,@amount return,@amount @act * return
+near,"(5, 1, 0, 0, 0)",1,0,amount max return,amount act * max return
+near,"(5, 2, 0, 0, 0)",1,0,amount min return,amount act * min return
+near,"(5, 3, 0, 0, 0)",1,0,amount sum return,amount act * sum return
+near,"(5, 4, 0, 0, 0)",1,0,amount >=threshold sum return,amount act * >=threshold sum return
+near,"(5, 5, 0, 0, 0)",1,0,amount >=threshold some return,amount act * >=threshold some return
+near,"(6, 0, 1, 0, 0)",1,0,@amount return,@respond @level * return
+near,"(6, 3, 0, 0, 0)",1,0,amount sum return,respond level * sum return
+near,"(6, 4, 0, 0, 0)",1,0,amount >=threshold sum return,respond level * >=threshold sum return
+near,"(6, 5, 0, 0, 0)",1,0,amount >=threshold some return,respond level * >=threshold some return
+near,"(7, 0, 1, 0, 0)",1,0,@amount return,@amount +power @act * return
+near,"(7, 3, 0, 0, 0)",1,0,amount sum return,amount +power act * sum return
+near,"(7, 4, 0, 0, 0)",1,0,amount >=threshold sum return,amount +power act * >=threshold sum return
+near,"(7, 5, 0, 0, 0)",1,0,amount >=threshold some return,amount +power act * >=threshold some return
+near,"(8, 0, 1, 0, 0)",1,0,@amount return,@amount @act * @respond @level * + return
+near,"(8, 3, 0, 0, 0)",1,0,amount sum return,amount act * respond level * + sum return
+near,"(8, 4, 0, 0, 0)",1,0,amount >=threshold sum return,amount act * respond level * + >=threshold sum return
+near,"(8, 5, 0, 0, 0)",1,0,amount >=threshold some return,amount act * respond level * + >=threshold some return
+near,"(9, 1, 0, 0, 0)",1,0,amount max return,amount +power act * amount act * - max return
+near,"(9, 1, 0, 1, 0)",1,0,amount +power act * amount act * - max return,amount +power act * max amount act * max - return
+near,"(10, 2, 0, 0, 0)",0,0,amount min return,limit act / ceil amount - clamp0 dup <=15 where cost <=energy where min return
+near,"(11, 1, 0, 0, 0)",0,0,amount max return,amount act * sumSubset cost sumSubset <=energy where maxGroup return
+near,"(12, 1, 0, 0, 0)",0,0,amount max return,amount act * sumSubset respond level * act precede + cost sumSubset <=energy where maxGroup return
+near,"(13, 6, 0, 0, 2)",0,0,amount act * sumSubset cost sumSubset <=energy where maxGroup dup >=threshold where mean return,amount act * sumSubset cost sumSubset <=energy where maxGroup >=threshold mean return
+near,"(14, 6, 0, 0, 2)",0,0,amount act * sumSubset cost sumSubset <=energy where maxGroup >=threshold mean return,amount act * sumSubset cost sumSubset <=energy where maxGroup dup >=threshold where mean return
+near,"(18, 0, 1, 0, 0)",1,0,@amount return,@respond @level * @act * return
+near,"(18, 3, 0, 0, 0)",1,0,amount sum return,respond level * act * sum return
+near,"(18, 4, 0, 0, 0)",1,0,amount >=threshold sum return,respond level * act * >=threshold sum return
+near,"(18, 5, 0, 0, 0)",1,0,amount >=threshold some return,respond level * act * >=threshold some return
+corner,"(0, 0, 1, 0, 0)",1,0,@act return,@amount return
+corner,"(0, 1, 0, 0, 0)",1,1,amount max return,amount max return
+corner,"(0, 2, 0, 0, 0)",1,1,amount min return,amount min return
+corner,"(0, 3, 0, 0, 0)",1,1,amount sum return,amount sum return
+corner,"(0, 4, 0, 0, 0)",1,1,amount >=threshold sum return,amount >=threshold sum return
+corner,"(0, 5, 0, 0, 0)",1,1,amount >=threshold some return,amount >=threshold some return
+corner,"(1, 0, 1, 0, 0)",1,0,@amount return,@act return
+corner,"(1, 1, 0, 0, 0)",1,1,act max return,act max return
+corner,"(1, 2, 0, 0, 0)",1,1,act min return,act min return
+corner,"(1, 3, 0, 0, 0)",1,1,act sum return,act sum return
+corner,"(1, 4, 0, 0, 0)",1,1,act >=threshold sum return,act >=threshold sum return
+corner,"(1, 5, 0, 0, 0)",1,1,act >=threshold some return,act >=threshold some return
+corner,"(2, 0, 1, 0, 0)",1,0,@amount return,@respond return
+corner,"(2, 1, 0, 0, 0)",1,1,respond max return,respond max return
+corner,"(2, 2, 0, 0, 0)",1,1,respond min return,respond min return
+corner,"(2, 3, 0, 0, 0)",1,1,respond sum return,respond sum return
+corner,"(2, 4, 0, 0, 0)",1,1,respond >=threshold sum return,respond >=threshold sum return
+corner,"(2, 5, 0, 0, 0)",1,1,respond >=threshold some return,respond >=threshold some return
+corner,"(3, 0, 1, 0, 0)",1,0,@amount return,@cost return
+corner,"(3, 1, 0, 0, 0)",1,1,cost max return,cost max return
+corner,"(3, 2, 0, 0, 0)",1,1,cost min return,cost min return
+corner,"(3, 3, 0, 0, 0)",1,1,cost sum return,cost sum return
+corner,"(3, 4, 0, 0, 0)",1,1,cost >=threshold sum return,cost >=threshold sum return
+corner,"(3, 5, 0, 0, 0)",1,1,cost >=threshold some return,cost >=threshold some return
+corner,"(4, 0, 1, 0, 0)",1,0,@amount return,@level return
+corner,"(4, 1, 0, 0, 0)",1,1,level max return,level max return
+corner,"(4, 2, 0, 0, 0)",1,1,level min return,level min return
+corner,"(4, 3, 0, 0, 0)",1,1,level sum return,level sum return
+corner,"(4, 4, 0, 0, 0)",1,1,level >=threshold sum return,level >=threshold sum return
+corner,"(4, 5, 0, 0, 0)",1,1,level >=threshold some return,level >=threshold some return
+corner,"(5, 0, 1, 0, 0)",1,1,@amount @act * return,@amount @act * return
+corner,"(5, 1, 0, 0, 0)",1,1,amount act * max return,amount act * max return
+corner,"(5, 2, 0, 0, 0)",1,1,amount act * min return,amount act * min return
+corner,"(5, 3, 0, 0, 0)",1,1,amount act * sum return,amount act * sum return
+corner,"(5, 4, 0, 0, 0)",1,1,amount act * >=threshold sum return,amount act * >=threshold sum return
+corner,"(5, 5, 0, 0, 0)",1,1,amount act * >=threshold some return,amount act * >=threshold some return
+corner,"(6, 0, 1, 0, 0)",1,0,@amount return,@respond @level * return
+corner,"(6, 3, 0, 0, 0)",1,1,respond level * sum return,respond level * sum return
+corner,"(6, 4, 0, 0, 0)",1,1,respond level * >=threshold sum return,respond level * >=threshold sum return
+corner,"(6, 5, 0, 0, 0)",1,1,respond level * >=threshold some return,respond level * >=threshold some return
+corner,"(7, 0, 1, 0, 0)",1,0,@amount return,@amount +power @act * return
+corner,"(7, 3, 0, 0, 0)",1,1,amount +power act * sum return,amount +power act * sum return
+corner,"(7, 4, 0, 0, 0)",1,1,amount +power act * >=threshold sum return,amount +power act * >=threshold sum return
+corner,"(7, 5, 0, 0, 0)",1,1,amount +power act * >=threshold some return,amount +power act * >=threshold some return
+corner,"(8, 0, 1, 0, 0)",1,0,@amount return,@amount @act * @respond @level * + return
+corner,"(8, 3, 0, 0, 0)",1,1,amount act * respond level * + sum return,amount act * respond level * + sum return
+corner,"(8, 4, 0, 0, 0)",1,1,amount act * respond level * + >=threshold sum return,amount act * respond level * + >=threshold sum return
+corner,"(8, 5, 0, 0, 0)",1,1,amount act * respond level * + >=threshold some return,amount act * respond level * + >=threshold some return
+corner,"(9, 1, 0, 0, 0)",1,0,amount max return,amount +power act * amount act * - max return
+corner,"(9, 1, 0, 1, 0)",1,0,amount +power act * amount act * - max return,amount +power act * max amount act * max - return
+corner,"(10, 2, 0, 0, 0)",0,0,amount min return,limit act / ceil amount - clamp0 dup <=15 where cost <=energy where min return
+corner,"(11, 1, 0, 0, 0)",0,0,amount max return,amount act * sumSubset cost sumSubset <=energy where maxGroup return
+corner,"(12, 1, 0, 0, 0)",0,0,amount max return,amount act * sumSubset respond level * act precede + cost sumSubset <=energy where maxGroup return
+corner,"(13, 6, 0, 0, 2)",0,0,amount act * sumSubset cost sumSubset <=energy where maxGroup dup >=threshold where mean return,amount act * sumSubset cost sumSubset <=energy where maxGroup >=threshold mean return
+corner,"(14, 6, 0, 0, 2)",0,0,amount act * sumSubset cost sumSubset <=energy where maxGroup >=threshold mean return,amount act * sumSubset cost sumSubset <=energy where maxGroup dup >=threshold where mean return
+corner,"(18, 0, 1, 0, 0)",1,0,@amount return,@respond @level * @act * return
+corner,"(18, 3, 0, 0, 0)",1,1,respond level * act * sum return,respond level * act * sum return
+corner,"(18, 4, 0, 0, 0)",1,1,respond level * act * >=threshold sum return,respond level * act * >=threshold sum return
+corner,"(18, 5, 0, 0, 0)",1,1,respond level * act * >=threshold some return,respond level * act * >=threshold some return
+flex,"(0, 0, 1, 0, 0)",1,0,@amount @act * return,@amount return
+flex,"(0, 1, 0, 0, 0)",1,1,amount max return,amount max return
+flex,"(0, 2, 0, 0, 0)",1,1,amount min return,amount min return
+flex,"(0, 3, 0, 0, 0)",1,1,amount sum return,amount sum return
+flex,"(0, 4, 0, 0, 0)",1,1,amount >=threshold sum return,amount >=threshold sum return
+flex,"(0, 5, 0, 0, 0)",1,1,amount >=threshold some return,amount >=threshold some return
+flex,"(1, 0, 1, 0, 0)",1,0,@amount @act * return,@act return
+flex,"(1, 1, 0, 0, 0)",1,1,act max return,act max return
+flex,"(1, 2, 0, 0, 0)",1,1,act min return,act min return
+flex,"(1, 3, 0, 0, 0)",1,1,act sum return,act sum return
+flex,"(1, 4, 0, 0, 0)",1,1,act >=threshold sum return,act >=threshold sum return
+flex,"(1, 5, 0, 0, 0)",1,1,act >=threshold some return,act >=threshold some return
+flex,"(2, 0, 1, 0, 0)",1,0,@amount @act * return,@respond return
+flex,"(2, 1, 0, 0, 0)",1,1,respond max return,respond max return
+flex,"(2, 2, 0, 0, 0)",1,1,respond min return,respond min return
+flex,"(2, 3, 0, 0, 0)",1,1,respond sum return,respond sum return
+flex,"(2, 4, 0, 0, 0)",1,1,respond >=threshold sum return,respond >=threshold sum return
+flex,"(2, 5, 0, 0, 0)",1,1,respond >=threshold some return,respond >=threshold some return
+flex,"(3, 0, 1, 0, 0)",1,0,@amount @act * return,@cost return
+flex,"(3, 1, 0, 0, 0)",1,1,cost max return,cost max return
+flex,"(3, 2, 0, 0, 0)",1,1,cost min return,cost min return
+flex,"(3, 3, 0, 0, 0)",1,1,cost sum return,cost sum return
+flex,"(3, 4, 0, 0, 0)",1,1,cost >=threshold sum return,cost >=threshold sum return
+flex,"(3, 5, 0, 0, 0)",1,1,cost >=threshold some return,cost >=threshold some return
+flex,"(4, 0, 1, 0, 0)",1,0,@amount @act * return,@level return
+flex,"(4, 1, 0, 0, 0)",1,1,level max return,level max return
+flex,"(4, 2, 0, 0, 0)",1,1,level min return,level min return
+flex,"(4, 3, 0, 0, 0)",1,1,level sum return,level sum return
+flex,"(4, 4, 0, 0, 0)",1,1,level >=threshold sum return,level >=threshold sum return
+flex,"(4, 5, 0, 0, 0)",1,1,level >=threshold some return,level >=threshold some return
+flex,"(5, 0, 1, 0, 0)",1,1,@amount @act * return,@amount @act * return
+flex,"(5, 1, 0, 0, 0)",1,1,amount act * max return,amount act * max return
+flex,"(5, 2, 0, 0, 0)",1,1,amount act * min return,amount act * min return
+flex,"(5, 3, 0, 0, 0)",1,1,amount act * sum return,amount act * sum return
+flex,"(5, 4, 0, 0, 0)",1,1,amount act * >=threshold sum return,amount act * >=threshold sum return
+flex,"(5, 5, 0, 0, 0)",1,1,amount act * >=threshold some return,amount act * >=threshold some return
+flex,"(6, 0, 1, 0, 0)",1,0,@amount @act * return,@respond @level * return
+flex,"(6, 3, 0, 0, 0)",1,1,respond level * sum return,respond level * sum return
+flex,"(6, 4, 0, 0, 0)",1,1,respond level * >=threshold sum return,respond level * >=threshold sum return
+flex,"(6, 5, 0, 0, 0)",1,1,respond level * >=threshold some return,respond level * >=threshold some return
+flex,"(7, 0, 1, 0, 0)",1,0,@amount return,@amount +power @act * return
+flex,"(7, 3, 0, 0, 0)",1,1,amount +power act * sum return,amount +power act * sum return
+flex,"(7, 4, 0, 0, 0)",1,1,amount +power act * >=threshold sum return,amount +power act * >=threshold sum return
+flex,"(7, 5, 0, 0, 0)",1,1,amount +power act * >=threshold some return,amount +power act * >=threshold some return
+flex,"(8, 0, 1, 0, 0)",1,0,@amount @act * return,@amount @act * @respond @level * + return
+flex,"(8, 3, 0, 0, 0)",1,1,amount act * respond level * + sum return,amount act * respond level * + sum return
+flex,"(8, 4, 0, 0, 0)",1,1,amount act * respond level * + >=threshold sum return,amount act * respond level * + >=threshold sum return
+flex,"(8, 5, 0, 0, 0)",1,1,amount act * respond level * + >=threshold some return,amount act * respond level * + >=threshold some return
+flex,"(9, 1, 0, 0, 0)",1,0,amount max return,amount +power act * amount act * - max return
+flex,"(9, 1, 0, 1, 0)",1,0,amount +power act * amount act * - max return,amount +power act * max amount act * max - return
+flex,"(10, 2, 0, 0, 0)",0,0,amount min return,limit act / ceil amount - clamp0 dup <=15 where cost <=energy where min return
+flex,"(11, 1, 0, 0, 0)",0,0,amount max return,amount act * sumSubset cost sumSubset <=energy where maxGroup return
+flex,"(12, 1, 0, 0, 0)",0,0,amount max return,amount act * sumSubset respond level * act precede + cost sumSubset <=energy where maxGroup return
+flex,"(13, 6, 0, 0, 2)",0,0,amount act * sumSubset cost sumSubset <=energy where maxGroup dup >=threshold where mean return,amount act * sumSubset cost sumSubset <=energy where maxGroup >=threshold mean return
+flex,"(14, 6, 0, 0, 2)",0,0,amount act * sumSubset cost sumSubset <=energy where maxGroup >=threshold mean return,amount act * sumSubset cost sumSubset <=energy where maxGroup dup >=threshold where mean return
+flex,"(18, 0, 1, 0, 0)",1,0,@amount @act * return,@respond @level * @act * return
+flex,"(18, 3, 0, 0, 0)",1,1,respond level * act * sum return,respond level * act * sum return
+flex,"(18, 4, 0, 0, 0)",1,1,respond level * act * >=threshold sum return,respond level * act * >=threshold sum return
+flex,"(18, 5, 0, 0, 0)",1,1,respond level * act * >=threshold some return,respond level * act * >=threshold some return
