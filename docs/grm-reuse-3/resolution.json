@@ -1,0 +1,35 @@
+{
+  "failed_stages": [
+    "diagnostics-pilot"
+  ],
+  "log": "events.jsonl",
+  "notes": [
+    {
+      "when": "开工核查",
+      "symptom": "默认 Python 3.10 的 torch 仅支持 CPU。",
+      "action": "选择项目既有 rep3e-build 虚拟环境运行 CUDA。参考教学和统计独立使用 Python 3.12。没有联网或改动原环境。"
+    },
+    {
+      "when": "先导统计，16:35:54",
+      "stage": "diagnostics-pilot",
+      "symptom": "UnboundLocalError: cannot access local variable 'path' where it is not associated with a value",
+      "action": "trace_table.py 中可达来源数的局部变量与路径函数重名。将局部计数更名为 reachable，重读已封口的先导轨迹。保留失败事件及随后成功记录。"
+    },
+    {
+      "when": "终验计分后绘图，约 17:02",
+      "stage": "figures3.py（不属于实验阶段作业）",
+      "symptom": "TypeError: average() got multiple values for argument 'k'",
+      "action": "绘图取值形参 k 与 K 预算过滤字段同名。只将取值形参改为 field。前三图复算逐字节相同，补齐其余三图。所有分数和模型保持原封存。"
+    },
+    {
+      "when": "打包前复核",
+      "action": "对称性检查按 6 模型、3 种长度、5 种观测和 5 族计 450 组。全长度遮蔽检查另计 225 组。已按实际生成的维度核对。"
+    },
+    {
+      "when": "汇总成本时的只读查询",
+      "symptom": "查询 measure 的 max_allocated 字段遇到空集合。",
+      "action": "该日志的列名是 allocated。使用逐阶段原始表的 max_allocated 交叉核验，峰值为 814621696 字节，训练和结果没有变动。"
+    }
+  ],
+  "model_or_rule_changed_after_freeze": false
+}
