@@ -1,0 +1,96 @@
+"""Interim seal. A continuation must open another run and reuse this prefix read-only."""
+from brbase import *
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+docs='docs/grm-bridge-1';scripts='experiments/grm-bridge-1'
+ZIP=X/'GRM-BRIDGE-1-256.zip'
+def inventory():
+ assert not ARC and not (U/'closed.json').exists()
+ t=time.perf_counter();base=guard();assert snap()==read(X/'baseline.json')
+ for name in ['protocol','combat','natural-runtime','confirm','interim','streams','history','spares','allocation','repair','helper']:lock(name)
+ a=Counter(z['start']['pid']for z in log('jobs')if 'start'in z)
+ b=Counter(z['end']['pid']for z in log('jobs')if 'end'in z)
+ assert a==b
+ for line in (H/'SHA256SUMS').read_text('utf8').splitlines():
+  h,k=line.split();assert fh(H/k)==h
+ paths=sorted(p for p in U.rglob('*')if p.is_file())
+ assert all(p.suffix!='.partial'and not p.is_symlink()for p in paths)
+ def check(p):
+  assert p.stat().st_size<350000000
+  return [rel(p),p.stat().st_size,fh(p)]
+ with ThreadPoolExecutor(6)as pp:rows=list(pp.map(check,paths))
+ m=U/'inventory.json.gz';put(m,rows)
+ assert rows==read(m)
+ # second pass over all receipts & files using a separate streaming digest
+ def again(r):
+  k,n,h=r;a=hashlib.sha256()
+  with (U/k).open('rb')as f:
+   for part in iter(lambda:f.read(1048576),b''):a.update(part)
+  assert (U/k).stat().st_size==n and a.hexdigest()==h
+ with ThreadPoolExecutor(5)as pp:list(pp.map(again,rows))
+ counts=Counter();sizes=Counter()
+ for k,n,h in rows:counts[k.split('/')[0]]+=1;sizes[k.split('/')[0]]+=n
+ assert counts['natural']==1024 and counts['menuIn']==480 and counts['secondary']==2
+ stop=dict(base=HEAD,status='USER_PREFIX_256_SEALED',started=CLOCK['t0'],ended=now(),inventory=bind(m),files=len(rows),bytes=sum(sizes.values()),count=counts,parts=sizes,checked_seconds=time.perf_counter()-t,at=guard(),elapsed=elapsed(),jobs=sum(a.values()),stopped=True,confirmation=fh(X/'confirm.json'),runtime=fh(X/'natural-runtime.json'),interim=fh(X/'interim.json'),native=read(X/'natural-runtime.json')['main'],assets=U.relative_to(A).as_posix())
+ put(U/'closed.json',stop)
+ put(X/'closed.json',(U/'closed.json').read_bytes())
+ print('sealed external',len(rows),stop['bytes'],stop['ended'],elapsed())
+def members():
+ data={}
+ for q in sorted(X.iterdir()):
+  if not q.is_file()or q.name in ['MANIFEST.json','SEAL.json',ZIP.name,ZIP.name+'.sha256']:continue
+  if q.suffix not in ('.rs','.py','.md','.csv','.json','.jsonl','.sha256','.gitattributes'):continue
+  parent=scripts if q.suffix in ('.rs','.py')or q.name=='README.md'else docs
+  data[parent+'/'+q.name]=q.read_bytes()
+ for folder in ('handoff','tables','interim'):
+  for p in sorted((X/folder).rglob('*')):
+   if p.is_file():
+    assert p.suffix not in ('.pyc','.bin')
+    data[docs+'/'+p.relative_to(X).as_posix()]=p.read_bytes()
+ for folder in (docs,scripts):data[folder+'/.gitattributes']=b'* -text whitespace=-blank-at-eol,-blank-at-eof\n'
+ return data
+def zipcheck(paths):
+ with zipfile.ZipFile(ZIP)as z:
+  assert sorted(z.namelist())==sorted(paths)
+  for k,b in paths.items():assert z.read(k)==b
+ return fh(ZIP)
+def allfiles():
+ return {**members(),docs+'/MANIFEST.json':(X/'MANIFEST.json').read_bytes(),docs+'/SEAL.json':(X/'SEAL.json').read_bytes()}
+def publish():
+ assert snap()==read(X/'baseline.json')and not (R/docs).exists()and not (R/scripts).exists()
+ assert fh(X/'closed.json')==fh(U/'closed.json')
+ m=members()
+ assert 'REPORT.md'in {p.name for p in X.glob('*.md')}and all(len(x)<650000 for x in m.values())
+ inventory={q:sha(v)for q,v in m.items()}
+ put(X/'MANIFEST.json',inventory);put(X/'SEAL.json',dict(manifest=fh(X/'MANIFEST.json'),closed=fh(U/'closed.json'),head=HEAD,at=now(),status='INTERIM_256',files=len(m),input_zip='5ad5432fcdc3183d90ed528f1384fa1e459ff693c2aea01c22ec4b089fb09626'))
+ paths=allfiles()
+ with zipfile.ZipFile(ZIP,'x',zipfile.ZIP_DEFLATED,compresslevel=8)as z:
+  for k,b in paths.items():z.writestr(k,b)
+ with Path(str(ZIP)+'.sha256').open('x',encoding='ascii')as f:f.write(zipcheck(paths)+'  '+ZIP.name+'\n')
+ for folder in [docs,scripts]:
+  target=R/folder;tmp=target.with_name(target.name+'.assembling')
+  assert target.parent.resolve()in [R/'docs',R/'experiments']and not target.exists()and not tmp.exists()
+  tmp.mkdir()
+  for k,b in paths.items():
+   if not k.startswith(folder+'/'):continue
+   q=tmp/Path(k).relative_to(folder);assert tmp in q.resolve().parents;q.parent.mkdir(parents=True,exist_ok=True)
+   with q.open('xb')as f:f.write(b)
+   assert q.read_bytes()==b
+  tmp.rename(target)
+ print(len(paths),sum(map(len,paths.values())),ZIP.stat().st_size,fh(ZIP))
+def staged():
+ spec=read(X/'baseline.json');new=snap()
+ assert new['head']==HEAD and new['pins']==spec['pins']
+ assert sorted(v for v in new['dirty'].splitlines()if v.startswith('??'))==sorted(spec['dirty'].splitlines())
+ files0=allfiles()
+ assert sorted(files0)==sorted(git('diff','--cached','--name-only','-z').rstrip('\0').split('\0'))
+ assert zipcheck(files0)==Path(str(ZIP)+'.sha256').read_text().split()[0]
+ objs=git('ls-files','--stage','-z','--',docs,scripts).rstrip('\0').split('\0')
+ assert len(objs)==len(files0)
+ for m in objs:
+  meta,k=m.split('\t',1);mode,h,n=meta.split()
+  v=files0[k];assert mode=='100644'and n=='0'and (R/k).read_bytes()==v
+  assert hashlib.new('sha1',b'blob '+str(len(v)).encode()+b'\0'+v).hexdigest()==h,k
+ assert git('diff','--cached','--check')==''
+ print(len(files0),'files verified',health()['free']/1e9,now())
+if __name__=='__main__':dict(inventory=inventory,publish=publish,staged=staged)[sys.argv[1]]()
