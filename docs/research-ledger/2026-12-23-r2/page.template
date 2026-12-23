@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@title@@</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f6f6f1;color:#213639}a{color:#106666;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#a0431e}main,.head{max-width:1100px;margin:auto;padding:24px 34px}.hero{background:#13393c;color:white;border-top:5px solid #c98549}.head{padding-top:31px;padding-bottom:28px}.kicker{color:#acd8ce;letter-spacing:.15em;font:bold 13px monospace}h1{font:700 clamp(25px,4vw,37px)/1.45 "Noto Serif CJK SC",serif;margin:8px 0}.hero small{color:#cee3dd;font-size:14px}details{border-bottom:1px solid #cfd8d2;padding:10px 3px}summary{cursor:pointer;font-weight:650}details p{font-size:15px;margin:9px auto}nav{display:flex;flex-wrap:wrap;gap:7px}button,input,select{padding:8px 12px;border-radius:6px;font:inherit;font-size:14px;border:1px solid #bccbc6;color:inherit;background:#fff;min-width:0;cursor:pointer}button[aria-pressed=true]{background:#135d59;color:white;border-color:#135d59}button:hover{border-color:#135d59}input{flex:1;cursor:text}#filter{display:flex;gap:8px;margin-top:11px}.toolbar{padding:16px 0 10px;position:sticky;top:0;background:#f6f6f1;z-index:1;border-bottom:1px solid #bccbc6}.status{font-size:14px;color:#48605d;margin-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap}section h2{font-size:22px;margin:25px 0 10px;color:#15504e}article{padding:21px 24px;margin:0 0 12px;background:white;border-radius:9px;border:1px solid #d9dfdb;scroll-margin-top:175px}article:target{border:2px solid #bd733e}header{display:flex;align-items:baseline;gap:12px}h3{font-size:18px;line-height:1.5;flex:1;margin:0}p{margin:.6em 0;overflow-wrap:anywhere}.id{font:bold 16px monospace}.tag{border-radius:4px;padding:1px 9px;font-size:13px;background:#eaece9;color:#414e51;white-space:nowrap}.s0,.s1{background:#def0e7;color:#215c45}.s2,.s3{background:#fbe8d8;color:#883d16}.s4,.s7{background:#e1edf8;color:#244d7d}.next{border-left:3px solid #8cb7af;padding-left:12px;color:#395353}footer{font:13px/1.9 monospace;color:#5f7069;overflow-wrap:anywhere}footer a{display:inline-block;max-width:100%}.end{margin:25px auto;color:#425857;font-size:14px}
+@media(max-width:760px){main,.head{padding:15px}.toolbar{position:static}article{padding:15px;scroll-margin-top:10px}header{gap:9px}h3{font-size:17px}button,select,input{padding:7px}nav button{font-size:13px}body{font-size:15px}}
+@media print{.toolbar{display:none}article{break-inside:avoid}.hero,.hero small{color:black;background:white}body{font-size:11pt}summary{list-style:none}}
+</style>
+<div class="hero" id="top"><div class="head"><div class="kicker">SLAY THE SPIRE 2　/　研究档案</div><h1>@@title@@</h1><small>@@subtitle@@</small></div></div>
+<main><p aria-label="本次更新">本次更新　<a href="#B14">B14 经验生产</a>　<a href="#B15">B15 XL 暂停</a>　<a href="#B16">B16 原版复核</a>　<a href="#P09">P09 实测速度</a>　<a href="../README.md">版本索引</a></p>@@overview@@
+<div class="toolbar" id="tools"><nav aria-label="研究线"><button data-code="" aria-pressed="true">全部</button>@@buttons@@</nav>
+<div id="filter"><input id="q" aria-label="检索研究问题或来源" placeholder="搜编号、关键词或任务名，例如 GB2、跳过、药水"><select aria-label="状态" id="state"><option value="">所有状态</option>@@opt@@</select><button id="clear">重置</button></div>
+<div class="status"><span id="count" role="status"></span><a href="#top">回到总览 ↑</a></div></div>
+@@main@@
+<p class="end">编号可定位单条记录。筛选仅在本机执行，来源名指向固定版本的 GitHub 原文，“本地”打开当前工作树的文件。〔〕内为项目讨论、任务书、回报或本机回执。<a href="#top">回到总览 ↑</a></p>
+</main>
+<script>
+const el=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),items=all('article'),q=el('#q'),state=el('#state'),buttons=all('nav button');
+let g='';
+function update(){
+const words=q.value.trim().toLowerCase().split(/\s+/),st=state.value;
+let n=0;
+for(let x of items){
+const index=(x.textContent+' '+x.dataset.sources).toLowerCase();
+x.hidden=!!((g&&g!==x.dataset.group)||(st&&st!==x.dataset.state)||!words.every(w=>index.includes(w)));
+if(!x.hidden)n++;
+}
+all('section').forEach(s=>s.hidden=!s.querySelector('article:not([hidden])'));
+buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.code===g));
+el('#count').textContent=n?'显示 '+n+' / '+items.length+' 条研究记录':'没有匹配项，请重置筛选或减少关键词';
+}
+function jump(){el('#tools').scrollIntoView({block:'start'})}
+for(let b of buttons)b.onclick=()=>{g=b.dataset.code;update();jump()};
+q.oninput=()=>{update();if(el('#tools').getBoundingClientRect().top<=1)jump()};state.onchange=()=>{update();jump()};
+function clearAll(){g='';q.value='';state.value='';update()}
+el('#clear').onclick=()=>{clearAll();jump()};
+function reveal(id){
+ const x=document.getElementById(id);
+ if(x && x.hidden){clearAll();x.scrollIntoView()}
+}
+window.onhashchange=()=>reveal(location.hash.slice(1));
+for(let a of all('a[href^="#"]'))a.addEventListener('click',()=>reveal(a.hash.slice(1)));
+update();
+</script></html>
