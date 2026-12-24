@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>单目标搜索复盘 · COMBAT-TRACE-1</title>
+<style>
+:root{--paper:#f4f4ee;--ink:#152f32;--soft:#576d70;--line:#d9dfda;--sea:#08665f;--pale:#e5f2eb;--amber:#9c480a;--white:#fffefa;--mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+button,input,select{font:inherit;color:inherit;cursor:pointer;accent-color:var(--sea)}
+button,select,input[type=number]{background:var(--white);border:1px solid #cfd8d4;border-radius:7px;padding:6px 10px;line-height:1.4;max-width:100%}
+button:hover,summary:hover{background:#eaf1ea;color:#0b504d}
+button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e8a14d;outline-offset:2px}
+button.on,.primary{color:white;background:var(--sea);border-color:var(--sea)}button.on:hover,.primary:hover{background:#174847;color:white}
+strong,b,h1,h2,h3{font-weight:650}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.4vw,34px);line-height:1.25;letter-spacing:-.6px}h2{font-size:17px}h3{font-size:14px}
+code,.num,.metric{font-family:var(--mono);font-variant-numeric:tabular-nums}code{font-size:.95em;overflow-wrap:anywhere}.hint,small{color:var(--soft);font-size:12px}small{display:block}.muted{color:var(--soft)}.green{color:var(--sea)}.warm{color:var(--amber)}
+.wrap{width:min(1400px,95%);margin:auto}header{background:#122e32;color:#f7faf5}header .wrap,.row,.tabs,.spread,.title,.law{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spread,header .wrap,.title{justify-content:space-between}header .wrap{min-height:68px;padding:9px 0}.brand{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:650}.brand code{display:block;font-size:11px;color:#abd3c9;letter-spacing:1.8px}.tabs{gap:5px}.tabs button{color:#dbe7e5;border-color:transparent;background:transparent;font-size:14px;padding:8px 13px}.tabs button.on{background:#e6bb76;color:#122e32}.tabs button:hover{background:#2f5558;color:white}
+.title{padding:20px 1px 14px}.title .hint{margin-top:5px}.badge{background:#e6e9e2;color:#45605e;display:inline-block;padding:3px 8px;border-radius:4px;font-size:12px}.badge.win{color:var(--sea);background:var(--pale)}.badge.warn{background:#fbeacb;color:#824812}
+.panel{border:1px solid var(--line);background:var(--white);border-radius:12px;padding:17px 19px;min-width:0;margin-bottom:14px}.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(316px,1fr);gap:14px}.grid.two{grid-template-columns:1fr 1fr}
+#transport{padding:13px 18px}.track{display:flex;align-items:stretch;width:100%;margin:12px 0 0;height:16px;background:#eef0e7;border-radius:5px;overflow:hidden;gap:0}
+.track i{flex:1;min-width:0;cursor:pointer}.track i.dim{opacity:.12}.track i.cursor{background:#13191c!important;outline:2px solid #fff;z-index:1}.scrub{display:block;width:100%;margin:2px 0 6px}.smallbtn,.markers button,.path button{font-size:12px;padding:4px 8px}.markers{gap:5px}.meters{display:flex;gap:15px;flex-wrap:wrap;color:var(--soft);font-size:12px}.meters b{font:600 16px var(--mono);color:var(--ink)}
+#pos{width:77px;text-align:center;font:600 17px var(--mono);cursor:text}.call{background:#e9f1eb;border-radius:7px;padding:10px 12px;margin:12px 0;color:#17433e;line-height:1.65}.heading{margin-bottom:10px}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:12px 0}.status>div{border-top:2px solid #62958b;padding:8px 0 0}.status>div+div{border-color:#c68452}.metric{font-size:19px;font-weight:650;letter-spacing:-.4px}.delta{font-size:13px;color:var(--sea)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:9px 0 12px}.card{padding:9px 10px 8px;border:1px solid #e4d5bf;border-top:3px solid #b76836;background:#fcf4e6;border-radius:8px;min-width:0;position:relative}
+.card.skill{background:#eaf1f5;border-color:#c6d9df;border-top-color:#568399}
+.card.picked{outline:2px solid var(--sea);outline-offset:1px}.card b{display:block;font-size:16px;margin:10px 0 1px;word-break:break-all}.card code{display:block;font-size:11px;color:#475861;overflow-wrap:anywhere;line-height:1.3;min-height:26px}.cost{border-radius:50%;background:#203d42;color:#fff;display:inline-grid;place-items:center;width:24px;height:24px;font:600 14px var(--mono)}.card .spread{gap:2px}.card small{font-size:11px}.card .slot{font:12px var(--mono);color:var(--soft)}
+.legend{margin-top:11px;display:grid;gap:5px}.branch{display:grid;grid-template-columns:5px minmax(91px,37%) minmax(38px,1fr) 32px;align-items:center;gap:8px;background:transparent;border:1px solid transparent;padding:4px 5px;font-size:13px;text-align:left;width:100%}.branch.on{background:#e5efea;color:var(--sea);border-color:#b4cec8}.branch>i,.dot{width:6px;height:13px;border-radius:2px;display:inline-block}.bar{position:relative;height:11px;background:#f0f0eb;border-radius:2px}.bar i{position:absolute;inset:0 auto 0 0;border-radius:2px}.bar i:first-child{opacity:.38}.branch .num{text-align:right;font-weight:650}.rule{border:0;border-top:1px solid var(--line);margin:13px 0}
+.path{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:6px 0}.path button{max-width:100%}
+.scroll{overflow:auto;max-height:370px;margin:9px 0 4px}.scroll.full{max-height:none}
+table{border-collapse:separate;border-spacing:0;font-size:13px;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:7px 8px;border-bottom:1px solid #e7ece5;vertical-align:middle}th{font-size:12px;font-weight:550;color:var(--soft);background:#f1f4ee;position:sticky;top:0;z-index:1;white-space:nowrap}tr:last-child td{border-bottom:0}tr.focus{background:#e1f1e7}tr.past{background:#f6f8f4}tr.next{background:#fff1da}tr.jump{cursor:pointer}tr.jump:hover{background:#e9f2ec}.nowrap{white-space:nowrap}
+details summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sea);padding:6px 0}details.panel>summary{font-size:17px;padding:0}
+details+details{margin-top:6px}.thin{margin-top:6px}pre{font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;background:#f0f4ed;padding:10px;border-radius:6px}
+aside{border-left:3px solid #cd9042;margin:10px 0 0;padding-left:10px;color:#604420;font-size:13px}footer{padding:10px 0 30px;text-align:center}.timing{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:8px}.timing b{font-size:21px}
+@media(max-width:1020px){.grid,.grid.two{grid-template-columns:minmax(0,1fr);gap:0}.legend{grid-template-columns:repeat(2,1fr)}.wrap{width:94%}.panel{padding:14px}.title{padding:14px 0}header .wrap{justify-content:flex-start}.brand{margin-right:auto}.tabs button{font-size:13px;padding:6px 8px}}
+@media(max-width:660px){body{font-size:13px}.wrap{width:94%}.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.tabs button{border-color:#426061;text-align:left}.meters{gap:6px 12px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:7px}.card b{font-size:14px}.panel,#transport{padding:12px}.legend{grid-template-columns:1fr}.metric{font-size:16px}h2{font-size:16px}.status{gap:9px}.title .row{gap:5px}td,th{font-size:12px;padding:6px}.row{gap:6px}.timing{gap:8px}.timing b{font-size:18px}.tabs button{padding:5px 8px}.smallbtn{padding:5px 7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 20H18V7H33M18 20H33M18 20V33H33" stroke="#8abcb0" stroke-width="2.6"/><g fill="#f0f4ec"><circle cx="6" cy="20" r="4"/><circle cx="33" cy="7" r="3.5"/><circle cx="33" cy="33" r="3.5"/></g><circle cx="33" cy="20" r="5" fill="#e6bb76"/></svg><div>单目标搜索复盘<code>COMBAT-TRACE-1</code></div></div>
+<nav id="tabs" class="tabs" aria-label="案例"></nav></div></header>
+<main class="wrap">
+<div id="heading" class="title"></div>
+<section id="transport" class="panel">
+<div class="spread">
+<div class="row"><button id="prev" aria-label="上一次转移">←</button><input id="pos" type="number" min="0" aria-label="跳至转移编号"><span id="total" class="num"></span><button id="next" aria-label="下一次转移">→</button><select id="filter" aria-label="按首动筛选"></select></div>
+<div id="meters" class="meters"></div></div>
+<div id="track" class="track"></div>
+<input class="scrub" type="range" id="slider" min="0" step="1" aria-label="转移时间轴">
+<div id="marks" class="spread"></div>
+</section>
+<div class="grid">
+<section class="panel" id="board" aria-live="polite"></section>
+<section class="panel" id="budget"></section>
+</div>
+<section class="panel" id="tree"></section>
+<div class="grid two">
+<section class="panel" id="offers"></section>
+<section class="panel" id="pending"></section>
+</div>
+<section class="panel" id="verdict"></section>
+<details class="panel" open id="ledger"><summary>全部尝试与候选表</summary><div id="tries"></div></details>
+<details class="panel" id="compare" open><summary>剂量与转移截面</summary><div id="cross"></div></details>
+<details class="panel"><summary>事件与读数说明</summary>
+<p class="thin">0 是搜索前。第 t 步显示该动作之前的手牌，箭头右侧是这条边的公开结果。主轴以转移计费，队列按当前步完成其入队后、下一尝试出队前取截面。时间表和提交标记供事后复盘，搜索途中没有拿到批量得分。C 是原生结算后、下一次未知揭露前的评价边界。条件报价另行计数。</p>
+<p class="thin">牌名下方为内部 ID。手牌槽、菜单码、候选号从 0 起，转移、尝试、实例标签从 1 起。实例只在同一条分支内追踪，变牌后可能出现新标签。前沿相同的公开字段、分数或资源都不足以证明可合并。</p>
+<div id="raw"></div>
+</details>
+<footer class="hint">离线复盘 · 七组固定入口 FULL 复核 · 不包含随机键、隐藏牌序或模型权重</footer>
+<noscript>请在允许本地脚本的浏览器中打开此文件。</noscript>
+</main>
+<script type="application/json" id="data">__TRACE_DATA__</script>
+<script>
+__TRACE_JS__
+</script>
+</body>
+</html>
