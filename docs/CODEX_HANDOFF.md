@@ -1,5 +1,9 @@
 # Codex 交接
 
+## 固定战研究验证入口
+
+[VERIFY-FAST-1 结果](verify-fast-1/REPORT.md) · [使用说明](verify-fast-1/USAGE.md) · [后续任务模板](verify-fast-1/TEMPLATE.md)。POR-3 W-safe@192 固定战按用途选择 DEV、TRAIN 或 FULL。TRAIN 只开放逐条独立重放的实走标签。独立确认保留 FULL。自然跑局未纳入本次资格，正式库和策略不变。
+
 ## 研究总账与当前停点
 
 2026-12-23 修订 2。按问题编号查阅 [历史研究总账](research-ledger/2026-12-23-r2/STS2-Research-Ledger-2026-12-23-r2.md) 或 [离线检索页](research-ledger/2026-12-23-r2/STS2-Research-Ledger-2026-12-23-r2.html)。[版本索引](research-ledger/README.md)保留原始交接包、旧版总账和更新记录。
