@@ -1,0 +1,23 @@
+"""Machine-readable freeze annex. No acceptance outcomes are used here."""
+def describe(out,g,exe):
+    return dict(experiment='COMBAT-DEEP-LETHAL-1',status='locked',
+        base_commit_and_dirty_state=[g['head'],g['branch'],g['status'],g['prior']],
+        engine_binary_models_rules_and_receipts=[exe,g['reference'],g['verifier'],g['fixed']],
+        pilot_costs_storage_tier_and_precision=out['stages'],
+        development_specialty_reference_and_battle_donor_lists=[g['groups'],out['filename'],out['roots'],out['ref']],
+        history_overlap_and_eligibility='b2 historical reuse. KERNEL panels excluded from tuning and specialty. Whole reserve independent of specialty and dev; may include prior KERNEL engineering entries.',
+        public_trigger_and_first_eligible_root_rule='earliest P, one alive, no pending choice, legal >=2, no known P terminal win, hp+block<=max(14,1.35*(visible hand knapsack plus next projected 1/3 quantile)+6)',
+        horizon_and_conditional_plan_protocol=out['trial'],
+        arms=dict(P='P192 original choice',W='N2816m28, switch '+str(g['kernel']),
+            Eval='P protected plus top ordinary P shortlist; two C boundary samples under P',
+            Plan='Eval plus public damage constraint in sparse DP 768/24/3072; budget-matched extra slots',
+            Blind='Eval plus identical DP caps and slots without future target',
+            Ref='union of all finalists plus W runners-up; independent scoring with expanded planning sample'),
+        proposal_budget_and_isocost_criterion=[out['param'],out['costs']],
+        training_eligibility_if_any='N/A; no training',
+        planning_validation_and_bootstrap_domains=['night/D2/planning/v1 + DL1/quote','DL1/full/v1/confirm','root 20261225','battle 25122026'],
+        proof_checks_risk_tolerance_and_fallback=[out['risk'],out['limits'],'invalid estimate => retain P; do not assert zero risk, death or potion non-inferiority'],
+        specialty_comparisons=['Plan-P','Plan-Eval'],specialty_cluster='original_run',specialty_ci_each=.975,bootstrap_repeats_min=5000,
+        practical_target_hp=1.,reference_capture_target=.5,full_battle_targets_hp=[.25,.375,.5],
+        full_battle_gate_and_stop_rules=out['stop'],missingness_and_bounds='complete pairs only; no refill. Missing HP bounded below by zero. No finite upper assumed for unknown effects increasing max HP; no positive claim with any missing condition.',
+        immutable_code_and_manifest_digests=[out['sources'],out['prelock'],out['inputs'],out['eligible']])
