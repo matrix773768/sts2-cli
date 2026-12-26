@@ -1,0 +1,176 @@
+use crate::*;
+pub(crate) fn shockwave(g: &Game, z: &mut State, n: u8) {
+    for j in 0..4 {
+        if z.x[loc(HP, j)] == 0 {
+            continue;
+        }
+        for idx in [WEAK, VUL] {
+            if matches!(g.enemy, 0 | 18) && z.x[GATE] > 0 {
+                z.x[GATE] -= 1
+            } else {
+                z.x[loc(idx, j)] += n
+            }
+        }
+    }
+}
+
+// Typed consumables, player effects and card-local pricing. Turning a physical
+// entity free is a tag, not a global discount for the equivalence class.
+pub(crate) const THORNS: usize = 31;
+pub(crate) const DEX: usize = 32;
+pub(crate) const SPEED: usize = 33;
+pub(crate) const RITUAL: usize = 34;
+pub(crate) const RAGE: usize = 35;
+pub(crate) const SETUP: usize = 36;
+pub(crate) const STOMP: usize = 37;
+pub(crate) const CHEAP: usize = 38;
+pub(crate) const VIGOR: usize = 39;
+pub(crate) const LETTER: usize = 40;
+pub(crate) const DUMMY: usize = 41;
+pub(crate) const STRIKE_MASK: usize = 42;
+pub(crate) const MEMORY_CHOICE: u8 = 10;
+pub(crate) const ASH_CHOICE: u8 = 11;
+pub(crate) const FIRE: u8 = 2;
+pub(crate) fn has_strike(s: State, k: usize) -> bool {
+    (s.x[STRIKE_MASK + k / 8] >> (k % 8)) & 1 != 0
+}
+pub(crate) fn price(c: Card, s: State, k: usize) -> u8 {
+    if s.x[SKILL_GRANT] == k as u8 + 1 || s.x[POWER_GRANT] == k as u8 + 1 {
+        return 0;
+    }
+    if matches!(c.kind, WIND | CASCADE) {
+        return s.x[E];
+    }
+    if s.x[NEXT_FREE] > 0 && c.hit != 0 {
+        return 0;
+    }
+    let base = if c.kind == 27 {
+        c.energy.saturating_sub(s.x[STOMP].saturating_sub(1))
+    } else {
+        c.energy
+    };
+    base.saturating_sub(s.x[MARK + k]) + if c.hit != 0 { s.x[TANGLED] } else { 0 }
+}
+pub(crate) fn memory(z: &mut State, k: usize) {
+    if size(z.h) < 10 {
+        take(&mut z.r, k);
+        add(&mut z.h, k);
+        z.x[CHEAP] = 1 + k as u8;
+    }
+    z.x[CHOICE] = 0
+}
+pub(crate) fn consume(g: &Game, z: &mut Move, a: u8) {
+    let s = &mut z.state;
+    let mut kind = s.x[POT];
+    assert!(kind > 0);
+    s.x[POT] = 0;
+    if let Some((a0, a1)) = pair(kind) {
+        if a == 87 || a == 91 {
+            kind = a1;
+            s.x[POT] = a0
+        } else {
+            kind = a0;
+            s.x[POT] = a1
+        }
+    }
+    if s.x[BUCKLE] > 0 && s.x[POT] == 0 {
+        s.x[DEX] += 2;
+        s.x[BUCKLE] = 0
+    }
+    if a == 83 || a == 91 {
+        return;
+    }
+    match kind {
+        1 => {
+            for k in 0..4 {
+                s.hit(k, 10)
+            }
+        }
+        25 | 26 => {
+            let j = if a == 92 { 3 } else { (a - 84) as usize };
+            assert!(s.x[loc(HP, j)] > 0);
+            if matches!(g.enemy, 0 | 18) && s.x[GATE] != 0 {
+                s.x[GATE] -= 1
+            } else {
+                s.x[loc(if kind == 25 { WEAK } else { VUL }, j)] += 3
+            }
+        }
+        2 => s.hit(if a == 92 { 3 } else { (a - 84) as usize }, 20),
+        3 => s.x[D] += 12,
+        4 => s.x[THORNS] += 3,
+        5 => s.x[RITUAL] += 1,
+        6 => s.x[DEX] += 2,
+        7 => {
+            s.x[SPEED] += 5;
+            s.x[DEX] += 5
+        }
+        8 => {
+            if s.x[NO_DRAW] == 0 {
+                z.draw = 3
+            }
+        }
+        9 => match size(s.r) {
+            0 => (),
+            1 => memory(s, s.r.trailing_zeros() as usize / 8),
+            _ => s.x[CHOICE] = MEMORY_CHOICE,
+        },
+        10 => {
+            if s.h != 0 {
+                s.x[CHOICE] = ASH_CHOICE
+            }
+        }
+        11 => s.x[STR] += 2,
+        24 => s.x[E] += 2,
+        14 => s.x[STEW] = 1,
+        21 => s.x[DUPLICATE] += 1,
+        17 => {
+            s.x[D] += 10;
+            s.x[BANK] += 10
+        }
+        18 => match size(s.b) {
+            0 => (),
+            1 => extract(s, s.b.trailing_zeros() as usize / 8),
+            _ => s.x[CHOICE] = FORESEE,
+        },
+        19 => {
+            s.x[E] += 1;
+            s.x[RADIANCE] += 3
+        }
+        16 => {
+            s.x[CLARITY] = 3;
+            if s.x[NO_DRAW] == 0 {
+                z.draw = 1
+            }
+        }
+        15 => {
+            s.x[E] += 1;
+            if s.x[NO_DRAW] == 0 {
+                z.draw = 2
+            }
+        }
+        _ => unreachable!(),
+    }
+}
+pub(crate) fn drink_menu(s: State, v: &mut [u8; 96], mut n: usize) -> usize {
+    if s.x[POT] != 0 {
+        if matches!(s.x[POT], FIRE | 25 | 26) {
+            for j in 0..4 {
+                if s.x[loc(HP, j)] > 0 {
+                    v[n] = if j == 3 { 92 } else { 84 + j as u8 };
+                    n += 1
+                }
+            }
+        } else if s.x[POT] != FAIRY {
+            v[n] = 82;
+            n += 1
+        }
+        v[n] = 83;
+        n += 1;
+        if pair(s.x[POT]).is_some() {
+            v[n] = 87;
+            v[n + 1] = 91;
+            n += 2
+        }
+    }
+    n
+}
