@@ -98,7 +98,7 @@ pub fn auditor_menu(g: &Game, s: State, v: &mut [u8; 96]) -> usize {
         return 1;
     }
     let mut n = 0;
-    for a in (0u8..=93).rev() {
+    for a in (0u8..=97).rev() {
         if s.x[STAMPEDE] == 2 && a != 0 {
             continue;
         }
@@ -120,7 +120,17 @@ pub fn auditor_menu(g: &Game, s: State, v: &mut [u8; 96]) -> usize {
                     && s.x[57] != 0
                     && g.cards[s.x[CHEAP] as usize - 1].target == 1
             }
-            87 | 91 => s.x[CHOICE] == 0 && pair(s.x[POT]).is_some(),
+            87 | 91 => {
+                s.x[CHOICE] == 0
+                    && (pair(s.x[POT]).is_some()
+                        || s.x[SECOND_POTION] != 0
+                            && (a == 91 || !matches!(s.x[SECOND_POTION], 2 | 25 | 26)))
+            }
+            94..=97 => {
+                s.x[CHOICE] == 0
+                    && matches!(s.x[SECOND_POTION], 2 | 25 | 26)
+                    && s.x[loc(HP, (a - 94) as usize)] != 0
+            }
             88..=90 => {
                 s.x[CHOICE] == 0 && s.x[CHEAP] > 0 && {
                     let card = g.cards[s.x[CHEAP] as usize - 1];

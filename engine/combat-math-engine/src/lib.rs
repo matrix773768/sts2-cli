@@ -19,6 +19,7 @@ mod effects;
 pub(crate) use effects::*;
 mod items;
 pub(crate) use items::*;
+pub use items::{bind_potions, SECOND_POTION};
 mod listeners;
 pub(crate) use listeners::*;
 mod dealing;

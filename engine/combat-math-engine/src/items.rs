@@ -59,12 +59,39 @@ pub(crate) fn memory(z: &mut State, k: usize) {
     }
     z.x[CHOICE] = 0
 }
+/// The auxiliary slot is part of State equality. Legacy pair codes stay
+/// decodable. A live auxiliary slot only contains a primitive item code.
+pub const SECOND_POTION: usize = 158;
+fn targeted(k: u8) -> bool {
+    matches!(k, FIRE | 25 | 26)
+}
+pub fn bind_potions(s: &mut State, first: u8, second: u8) -> Result<(), Fault> {
+    let active = |k| matches!(k,1..=11|14..=19|21|24..=26);
+    if !active(first) || !active(second) || s.x[SECOND_POTION] != 0 {
+        return Err(Fault::Unsupported);
+    }
+    s.x[POT] = first;
+    s.x[SECOND_POTION] = second;
+    Ok(())
+}
 pub(crate) fn consume(g: &Game, z: &mut Move, a: u8) {
     let s = &mut z.state;
     let mut kind = s.x[POT];
     assert!(kind > 0);
     s.x[POT] = 0;
-    if let Some((a0, a1)) = pair(kind) {
+    let mut a = a;
+    if s.x[SECOND_POTION] != 0 {
+        let second = core::mem::take(&mut s.x[SECOND_POTION]);
+        if a == 87 || a == 91 || (94..=97).contains(&a) {
+            s.x[POT] = kind;
+            kind = second;
+            if a >= 94 {
+                a = if a == 97 { 92 } else { a - 10 };
+            }
+        } else {
+            s.x[POT] = second;
+        }
+    } else if let Some((a0, a1)) = pair(kind) {
         if a == 87 || a == 91 {
             kind = a1;
             s.x[POT] = a0
@@ -166,7 +193,21 @@ pub(crate) fn drink_menu(s: State, v: &mut [u8; 96], mut n: usize) -> usize {
         }
         v[n] = 83;
         n += 1;
-        if pair(s.x[POT]).is_some() {
+        if s.x[SECOND_POTION] != 0 {
+            if targeted(s.x[SECOND_POTION]) {
+                for j in 0..4 {
+                    if s.x[loc(HP, j)] > 0 {
+                        v[n] = 94 + j as u8;
+                        n += 1;
+                    }
+                }
+            } else {
+                v[n] = 87;
+                n += 1;
+            }
+            v[n] = 91;
+            n += 1;
+        } else if pair(s.x[POT]).is_some() {
             v[n] = 87;
             v[n + 1] = 91;
             n += 2

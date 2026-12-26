@@ -51,11 +51,9 @@ pub(crate) fn intent_damage(i: u8, s: State, j: usize) -> (u8, u8) {
         120..=123 => elite_intent(i, s),
         _ => unreachable!(),
     };
-    let pair = if pair.0 != 0
-        && matches!(
-            i,
-            107 | 101 | 4 | 7 | 100 | 0 | 105 | 106 | 111 | 114 | 124 | 117 | 129
-        ) {
+    // A positive attack reads its target-local Strength once per hit before
+    // Weak, Vulnerable and temporary reductions. Zero denotes a non-attack.
+    let pair = if pair.0 != 0 {
         (pair.0 + s.x[FOE_STR + j], pair.1)
     } else {
         pair
@@ -881,6 +879,7 @@ pub(crate) fn mist(g: &Game, s: &mut State, m: u8) -> u8 {
         }
     }
     if y[1] == 0 {
+        y[FOE_STR + 1] = 0;
         y[1] = 6
     }
     if m == 1 || m == 2 {

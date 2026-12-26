@@ -190,3 +190,58 @@ fn dying_aura_owner_changes_next_hit() {
     let (_, v) = toss(s, sample().cards[0], 110, false);
     assert!(v.iter().any(|(s, _)| s.x[1] == 16 && s.x[SLIME] == 0));
 }
+
+#[test]
+fn strength_is_per_attacker_and_not_a_new_intent() {
+    let mut s = State::default();
+    s.x[0] = 30;
+    s.x[1] = 30;
+    s.x[FOE_STR] = 1;
+    assert_eq!(intent_damage(125, s, 0), (15, 1));
+    assert_eq!(intent_damage(18, s, 0), (0, 0));
+    s.x[PH] = 2;
+    assert_eq!(intent_damage(108, s, 0), (6, 3));
+    s.x[WEAK] = 1;
+    assert_eq!(intent_damage(108, s, 0), (4, 3));
+    assert_eq!(intent_damage(7, s, 1), (7, 1));
+}
+#[test]
+fn unlisted_pair_and_fourth_target_roundtrip() {
+    let g = sample();
+    let mut s = State::default();
+    s.x[0] = 32;
+    s.x[57] = 35;
+    s.x[BUCKLE] = 1;
+    bind_potions(&mut s, 25, 2).unwrap();
+    let mut buf = [0; 96];
+    let n = legal(&g, s, &mut buf);
+    assert_eq!(&buf[..n], &[84, 92, 83, 94, 97, 91, 0]);
+    let mut alt = [0; 96];
+    let m = auditor_menu(&g, s, &mut alt);
+    alt[..m].sort();
+    buf[..n].sort();
+    assert_eq!(&buf[..n], &alt[..m]);
+    let t = play(&g, s, 97).state;
+    assert_eq!(
+        (t.x[57], t.x[POT], t.x[SECOND_POTION], t.x[DEX]),
+        (15, 25, 0, 0)
+    );
+    let v = play(&g, t, 84).state;
+    assert_eq!((v.x[WEAK], v.x[DEX]), (3, 2));
+    assert_eq!(play(&g, s, 83).state.x[POT], 2);
+    assert_eq!(play(&g, s, 91).state.x[POT], 25);
+    assert_ne!(s, t);
+}
+#[test]
+fn only_primitive_items_can_share_the_two_lanes() {
+    let mut s = State::default();
+    for k in [0, 12, 13, 20, 22, 23, 27, 255] {
+        assert_eq!(bind_potions(&mut s, 2, k), Err(Fault::Unsupported));
+        assert_eq!(s, State::default());
+    }
+    bind_potions(&mut s, 6, 6).unwrap();
+    let t = play(&sample(), s, 87).state;
+    assert_eq!(t, play(&sample(), s, 82).state);
+    assert_eq!(t.x[DEX], 2);
+    assert_eq!(t.x[POT], 6);
+}

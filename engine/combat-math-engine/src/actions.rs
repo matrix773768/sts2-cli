@@ -67,7 +67,7 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     }
     let mut o = Move::new(s);
     let z = &mut o.state;
-    if (82..88).contains(&act) || act == 91 || act == 92 {
+    if (82..88).contains(&act) || act == 91 || act == 92 || (94..=97).contains(&act) {
         consume(g, &mut o, act);
         collapse(g, &mut o.state);
         return o;
