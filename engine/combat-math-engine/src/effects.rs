@@ -224,7 +224,6 @@ pub(crate) fn lose_card(g: &Game, z: &mut State, k: usize) -> u8 {
         z.x[CHEAP] = 0
     }
     z.x[USED] = 1;
-    z.x[D] += z.x[PAIN];
     exhaust_draw(z)
 }
 pub(crate) fn sweep(g: &Game, z: &mut State, c: Card) {
@@ -438,32 +437,7 @@ pub(crate) fn set_guard(x: &mut [u8; KEYS], a: u16) {
     x[BANK_HIGH] = (v >> 8) as u8;
 }
 pub(crate) fn card_gain(z: &mut State, value: u8, times: u8) {
-    if value == 0 {
-        return;
-    }
-    let d = if z.x[DOUBLE_FIRST] != 0 && z.x[ATTEMPT] == 1 {
-        2
-    } else {
-        1
-    };
-    if z.x[ATTEMPT] != 0 {
-        z.x[ATTEMPT] = 2
-    }
-    for _ in 0..times {
-        let mut pay = value as u16 * d;
-        if z.x[BRACE] > 0 {
-            pay *= 2;
-            z.x[BRACE] = 0
-        }
-        let n = armor(&z.x) + pay;
-        set_guard(&mut z.x, n);
-        if z.x[BLOCK_HIT] != 0 {
-            z.hit(0, z.x[BLOCK_HIT]);
-            if z.won() {
-                break;
-            }
-        }
-    }
+    grant_block(z, value, true, times)
 }
 pub(crate) fn start_guard(y: &mut [u8; KEYS], incoming: u16) {
     if y[ATTEMPT] != 0 {

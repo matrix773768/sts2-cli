@@ -1,6 +1,6 @@
 //! Checked small-scenario API. Bulk adapters validate their larger profiles separately.
 use crate::*;
-pub const SCHEMA: &str = "combat-math/1/v0.113.0";
+pub const SCHEMA: &str = "combat-math/2/v0.113.0";
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Fault {
     Illegal,
@@ -46,7 +46,7 @@ impl Game {
             return Err(Fault::Limit);
         }
         for (j, &c) in self.cards[..self.n].iter().enumerate() {
-            if c.kind > 122
+            if c.kind > 126
                 || c.up > 1
                 || c.target > 3
                 || self.cards[..j]

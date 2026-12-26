@@ -432,3 +432,210 @@ fn local_zero_does_not_override_tangled() {
     v.x[NEXT_FREE] = 1;
     assert!(legal(&view, v, &mut moves) > 1);
 }
+#[test]
+fn power_law_and_recovery() {
+    let g = sample();
+    let mut s = State {
+        h: 0,
+        b: 0,
+        r: 0,
+        x: [0; KEYS],
+    };
+    s.x[0] = 40;
+    s.x[POT] = POWER_POTION;
+    let m = play(&g, s, 82);
+    assert_eq!(generation_mass(&m), Some(4896));
+    let mut weights = [0; 18];
+    for i in 0..4896 {
+        let ids = power_at(i).unwrap();
+        assert_eq!(power_rank(ids), Ok(i));
+        assert!(offer_rank(ids).is_err());
+        let y = reveal_generation(&g, m, i).unwrap();
+        assert_eq!(y.x[POT], 0);
+        assert_eq!(y.h, 0);
+        assert_eq!(y.x[CHOICE], 18);
+        let mut menu = [0; 96];
+        assert_eq!(legal(&g, y, &mut menu), 4);
+        let skip = choose_offer(&g, y, 101).unwrap().state;
+        assert_eq!(skip.x[EDGE], 0);
+        assert_eq!(skip.h, 0);
+        for j in 0..3 {
+            let id = ids[j];
+            weights[(id - 65) as usize] += 1;
+            let pick = choose_offer(&g, y, 98 + j as u8).unwrap().state;
+            let view = generation_view(&g, &pick).unwrap().unwrap();
+            assert_eq!(pick.h, one(g.n));
+            assert_eq!(pick.x[CHEAP], 1 + g.n as u8);
+            assert_eq!(view.cards[g.n], POWERS[(id - 65) as usize]);
+            assert_eq!(pick.x[EDGE], id);
+        }
+        assert_eq!(choose_offer(&g, y, 101).unwrap().state, skip);
+    }
+    assert_eq!(weights, [816; 18]);
+    for ids in [[65, 65, 66], [64, 65, 66], [65, 66, 83]] {
+        assert_eq!(power_rank(ids), Err(Fault::Illegal));
+    }
+    assert!(power_at(4896).is_err());
+    assert!(choose_offer(&g, s, 98).is_err());
+    let mut b = s;
+    b.x[EDGE] = 65;
+    assert_eq!(reveal_generation(&g, play(&g, b, 82), 0), Err(Fault::Limit));
+    assert_eq!(core::mem::size_of::<State>(), 224)
+}
+#[test]
+fn physical_grant_and_block_history() {
+    let mut g = sample();
+    g.cards[1] = POWERS[16];
+    let mut s = State {
+        h: one(1),
+        b: 0,
+        r: 0,
+        x: [0; KEYS],
+    };
+    s.x[0] = 40;
+    s.x[POT] = POWER_POTION;
+    s.x[E] = 3;
+    s.x[ATTEMPT] = 1;
+    let m = play(&g, s, 82);
+    let reveal = reveal_generation(&g, m, power_rank([81, 82, 65]).unwrap()).unwrap();
+    let pick = choose_offer(&g, reveal, 98).unwrap().state;
+    let mut paid = play(&g, pick, 5).state;
+    assert_eq!((paid.x[E], paid.x[CHEAP], paid.x[DOUBLE_FIRST]), (1, 2, 1));
+    card_gain(&mut paid, 5, 1);
+    grant_block(&mut paid, 4, false, 1);
+    let mut both = play(&g, paid, 88).state;
+    assert_eq!(both.x[DOUBLE_FIRST], 2);
+    assert_eq!(both.x[EDGE], 0);
+    card_gain(&mut both, 5, 1);
+    card_gain(&mut both, 5, 1);
+    assert_eq!(armor(&both.x), 29);
+    let mut free = play(&g, pick, 88).state;
+    assert_eq!(free.x[E], 3);
+    assert_eq!(free.x[CHEAP], 0);
+    card_gain(&mut free, 5, 2);
+    assert_eq!(armor(&free.x), 20);
+    let mut bank = both;
+    bank.x[HOLD_BLOCK] = 1;
+    grant_block(&mut bank, 200, false, 6);
+    assert_eq!(armor(&bank.x), 999);
+    start_guard(&mut bank.x, 12);
+    assert_eq!(armor(&bank.x), 987);
+}
+#[test]
+fn suspended_block_retort_and_event_keys() {
+    let g = sample();
+    let mut s = State {
+        h: 0,
+        b: 0,
+        r: 0,
+        x: [0; KEYS],
+    };
+    s.x[0] = 6;
+    s.x[1] = 10;
+    s.x[BLOCK_HIT] = 6;
+    s.x[POT] = 3;
+    let m = play(&g, s, 82);
+    assert_eq!(m.state.x[POT], 0);
+    let (d, r) = branches(&g, m, false);
+    assert_eq!(d, 2);
+    assert_eq!(r.len(), 2);
+    assert!(r
+        .iter()
+        .all(|(z, w)| z.x[D] == 12 && z.x[FORK] == 0 && *w == 1));
+    assert_ne!(r[0].0, r[1].0);
+    assert_eq!(branches(&g, m, false), (d, r));
+    let mut alt = m;
+    alt.state.x[165] += 1;
+    assert_ne!(m, alt);
+    alt = m;
+    alt.state.x[EMBRACE] += 1;
+    assert_ne!(m, alt);
+    alt = m;
+    alt.state.x[CHEAP] += 1;
+    assert_ne!(m, alt);
+    let mut z = s;
+    z.x[1] = 0;
+    z.x[PAIN] = 3;
+    z.x[EMBRACE] = 1;
+    grant_block(&mut z, 0, false, 1);
+    assert_eq!(z, s_with_pain(s));
+    assert_eq!(exhaust_draw(&mut z), 1);
+    assert!(z.won());
+    fn s_with_pain(mut s: State) -> State {
+        s.x[1] = 0;
+        s.x[PAIN] = 3;
+        s.x[EMBRACE] = 1;
+        s
+    }
+}
+#[test]
+fn late_installation_and_no_draw_cleanup() {
+    let mut g = sample();
+    g.cards[0] = Card {
+        kind: 0,
+        energy: 1,
+        hit: 6,
+        target: 1,
+        ..Default::default()
+    };
+    g.cards[1] = POWERS[11];
+    g.cards[2] = ATTACKS[18];
+    g.strikes = 4;
+    let mut s = State {
+        h: one(0) * 3 + one(1) + one(2),
+        b: 0,
+        r: 0,
+        x: [0; KEYS],
+    };
+    s.x[E] = 6;
+    s.x[0] = 100;
+    s.x[STRIKE_MASK] = 5;
+    s.x[164] = 1;
+    for a in [1, 5, 1, 1] {
+        s = play(&g, s, a).state
+    }
+    assert_eq!(s.h, one(0) + one(2));
+    assert_eq!(s.x[COPIED_STRIKES], 1);
+    assert_eq!(play(&g, s, 9).state.x[0], 66);
+    s.x[NO_DRAW] = 1;
+    s.x[EMBRACE] = 1;
+    assert_eq!(at_cleanup(&mut s), 0);
+}
+#[test]
+fn fast_path_reentry_and_full_hand() {
+    let mut g = sample();
+    g.cards[0] = Card {
+        kind: 0,
+        energy: 1,
+        hit: 6,
+        target: 1,
+        ..Default::default()
+    };
+    let mut s = State {
+        h: one(0) * 10,
+        b: 0,
+        r: 0,
+        x: [0; KEYS],
+    };
+    s.x[0] = 40;
+    s.x[POT] = POWER_POTION;
+    s.x[ATTEMPT] = 1;
+    s.x[164] = 1;
+    s.x[E] = 3;
+    assert!(!simple2(&g, &s));
+    let ticket = power_rank([81, 75, 76]).unwrap();
+    let m = reveal_generation(&g, play(&g, s, 82), ticket).unwrap();
+    let y = choose_offer(&g, m, 98).unwrap().state;
+    assert_eq!(y.x[CHEAP], 0);
+    assert_eq!(y.h, s.h);
+    assert_eq!(y.r, one(3));
+    let z = choose_offer(&g, m, 101).unwrap().state;
+    assert!(simple2(&g, &z));
+    same_move(hot(&g, z, 1), play(&g, z, 1));
+    let mut x = z;
+    x.x[EMBRACE] = 1;
+    assert!(!simple2(&g, &x));
+    let mut table = g;
+    table.n = TYPES;
+    assert_eq!(power_capacity(&table), Err(Fault::Limit));
+}

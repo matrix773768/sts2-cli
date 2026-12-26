@@ -77,7 +77,7 @@ pub(crate) const RAMP: usize = 25;
 pub(crate) const POT: usize = 26;
 pub(crate) const WAIT: usize = 27;
 pub(crate) const SLIME: usize = 28;
-pub const KEYS: usize = 160;
+pub const KEYS: usize = 176;
 pub(crate) const PUZZLE: usize = 139;
 pub(crate) const PAPER_PHROG: usize = 140;
 pub(crate) const DARK: usize = 68;
@@ -90,15 +90,16 @@ pub(crate) fn exhaust_draw(z: &mut State) -> u8 {
     if z.x[ASH] > 0 {
         z.x[ASH] += 1
     }
+    let extra = on_exhaust(z);
     if z.x[PAPER] == 0 {
-        return 0;
+        return extra;
     }
     z.x[PAPER] += 1;
     if z.x[PAPER] > 5 {
         z.x[PAPER] = 1;
-        return 1;
+        return extra + 1;
     }
-    0
+    extra
 }
 pub(crate) const THROW: u8 = 13;
 pub(crate) fn dark(z: &mut State) {

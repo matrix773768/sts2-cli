@@ -22,3 +22,12 @@
 SOLVE-6 的单源实验约束见 [DESIGN](../docs/combat-solve-6/DESIGN.md) 与 [DOMAIN](../docs/combat-solve-6/DOMAIN.json)。按整个潜在池校验 generation_capacity，另行验证活实例上限、已知位置取牌、强制链和字段冲突。该函数仅判定类型容量。预知水滴与可达的 Headbutt 置顶不能并用，包含动态生成途径。当前按类型选牌的映射无法区分同名已知顶与其余副本。低层 extract 要求置顶队列为空。
 
 保持基表只读。用 generation_mass 识别揭晓，按需调用 reveal_generation。菜单使用 offer_rank / offer_at 映射顺序，揭晓后才调用 choose_offer。生成牌实际加入后，每步从基表及当前 State 取得 generation_view，按活动表重算合法动作、路由和结算。不要把上次派生表再次当基表。x[136..139] 与 RazorTooth 互斥。分支键保留挂起菜单、票号和费用期限。单独测试同名不同费用、弃牌溢出、再抽、跳过、代表外恢复和正反遍历。后继不全时拒绝整个来源上下文。
+
+## SOLVE-7 持续能力
+
+协议名为 `combat-math/2/v0.113.0`。State 的三个 u128 分区与 176 个状态字节一起参与相等和散列，共 224 B。外置服务按 179 个整数读写。旧服务请搭配父版本的 163 字段编码器。完整约束见 [接入说明](../docs/combat-solve-7/DESIGN.md) 和 [最终裁定](../docs/combat-solve-7/DOMAIN.json)。
+
+- 对签名入口使用 `release7.final_admit`。合成 start 接口仍只接受小型示例。check_table 和 power_capacity 只查各自的编码或槽限制，均无法证明整场的可达交互。不要直接把任意牌表传给底层 play。
+- 闭合的单源能力药水使用码 29。先准备可检索攻击的升级类和打击标记，再预留动态类。预先打开 x[155] 和 x[164] 的历史计数，值 1 表示本回合尚无相应事件。给出菜单后再决定有无必要保留计数。对自带不动如山和杂耍也要分别预开。若同时存在第二个独立生成源或 RazorTooth 位图，按适用域拒绝。
+- 依次用 generation_mass、power_rank 或 power_at、reveal_generation、choose_offer 和 generation_view。能力候选值 65 至 82，三选一或跳过动作 98 至 101。生成实例和已安装能力独立存活。随机反击、回收和抽牌通过 branches 展开，未完成的 Move 不能充当可决策 State。
+- 添加另一种“消耗后抽牌”的同构层时，在 powers.rs 的 persistent 和 install 登记牌种与普通、升级的层数。仅在原生证明其与 EMBRACE 在禁抽、延迟抽、层数读取和清除上完全相同时才共享累计值。若公开名称或移除时机不同，应分配独立键，在同一个 on_exhaust 汇合。新增原语例如第三次攻击复制，还要维护触发前历史、实际副本与回合复位。不要仅向 POWERS 加行，池的顺序与支持数由原生注册决定。每次同步更新外层绑定、投影、能力判定与差分例。

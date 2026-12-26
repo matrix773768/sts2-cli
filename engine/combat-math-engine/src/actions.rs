@@ -34,6 +34,7 @@ pub fn play(g: &Game, s: State, act: u8) -> Move {
         }
     }
     let mut o = play_inner(g, s, act);
+    complete_event(g, s, act, &mut o);
     if (g.enemy == 115 && o.state.x[2] == 0) || (g.enemy == 116 && o.state.x[1] == 0) {
         o.state.x[GRIP] = 0
     }
@@ -211,9 +212,9 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     if after_thorns {
         z.x[D] -= z.x[RAGE]
     }
-    if z.x[FROST] > 0 && matches!(id, 8 | 37 | 49 | SHAWL) {
+    if z.x[FROST] > 0 && (persistent(c.kind) || matches!(id, 8 | 37 | 49 | SHAWL)) {
         z.x[FROST] = 0;
-        z.x[D] += 7
+        grant_block(z, 7, false, 1)
     }
     if z.x[RIPPLE] == 1 && c.hit != 0 {
         z.x[RIPPLE] = 2
@@ -224,7 +225,7 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     if g.enemy == 114 && skill(c) && z.x[30] > 0 {
         z.x[30] += 1;
         if z.x[30] == 11 {
-            z.x[D] += 7;
+            grant_block(z, 7, false, 1);
             z.x[30] = 1
         }
     }
@@ -248,7 +249,8 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         shield
     };
     let times = if id == 15 && s.x[USED] > 0 { 2 } else { 1 };
-    if z.x[HOLD_BLOCK] != 0 || z.x[ATTEMPT] != 0 || z.x[BLOCK_HIT] != 0 {
+    if id == WALL && z.x[BLOCK_HIT] > 0 { /* ordered after HP loss */
+    } else if z.x[HOLD_BLOCK] != 0 || z.x[ATTEMPT] != 0 || z.x[BLOCK_HIT] != 0 {
         card_gain(z, shield, times);
         if z.won() {
             return o;
@@ -291,6 +293,12 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         // Pay deferred Rupture only after the source resolves. Its own hits read s.
         if id != BRAND || z.h == 0 {
             z.x[STR] += s.x[BLOOD]
+        }
+    }
+    if id == WALL && z.x[BLOCK_HIT] > 0 {
+        card_gain(z, shield, times);
+        if z.won() {
+            return o;
         }
     }
     if let Some(r) = rule {
@@ -365,7 +373,7 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             raw += 3
         }
         if id == 13 {
-            raw += (2 + c.up as u16) * g.strikes as u16
+            raw += (2 + c.up as u16) * (g.strikes as u16 + s.x[COPIED_STRIKES] as u16)
         }
         if id == 48 {
             raw += (3 + c.up as u16) * (s.x[ASH] - 1) as u16
@@ -494,6 +502,9 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         o.draw = 1;
         return o;
     }
+    if install(z, c) {
+        return o;
+    }
     let mut exhaust = false;
     match id {
         250 => {
@@ -522,10 +533,6 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             o.after = k;
             o.draw = 1;
             fan(z);
-            return o;
-        }
-        FEEL_NO_PAIN => {
-            z.x[PAIN] += 3 + c.up;
             return o;
         }
         WALL | ROCK => (),
@@ -600,18 +607,6 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         }
         ETERNAL => {
             z.x[PLATE] += 9 + 3 * c.up;
-            return o;
-        }
-        PERSIST => {
-            z.x[HOLD_BLOCK] = 1;
-            return o;
-        }
-        DOUBLE_GUARD => {
-            z.x[DOUBLE_FIRST] = 1;
-            return o;
-        }
-        RETALIATE => {
-            z.x[BLOCK_HIT] += 6 + 2 * c.up;
             return o;
         }
         FASTEN => {
@@ -794,7 +789,6 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     }
     if exhaust {
         z.x[USED] = 1;
-        z.x[D] += z.x[PAIN];
         let bonus = exhaust_draw(z);
         if z.x[NO_DRAW] == 0 {
             o.draw += bonus

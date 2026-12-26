@@ -13,23 +13,29 @@ pub enum Event {
     Distribution,
     End,
     ForcedResume,
+    Install,
+    Retort,
+    Double,
+    ExhaustDraw,
+    Retrieve,
+    CopyAttack,
 }
 #[cfg(feature = "meter")]
 std::thread_local! {
     static CARDS:core::cell::RefCell<[u64;400]>=const{core::cell::RefCell::new([0;400])};
-    static STATS:core::cell::Cell<[u64;10]>=const{core::cell::Cell::new([0;10])};
+    static STATS:core::cell::Cell<[u64;16]>=const{core::cell::Cell::new([0;16])};
 }
 #[cfg(feature = "meter")]
 pub fn reset_meter() {
     CARDS.with(|x| x.borrow_mut().fill(0));
-    STATS.with(|x| x.set([0; 10]));
+    STATS.with(|x| x.set([0; 16]));
 }
 #[cfg(feature = "meter")]
 pub fn recipe_counts() -> [u64; 400] {
     CARDS.with(|x| *x.borrow())
 }
 #[cfg(feature = "meter")]
-pub fn event_counts() -> [u64; 10] {
+pub fn event_counts() -> [u64; 16] {
     STATS.with(|x| x.get())
 }
 #[inline]

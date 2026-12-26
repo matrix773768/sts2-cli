@@ -327,7 +327,7 @@ pub fn generation_view(g: &Game, s: &State) -> Result<Option<Game>, Fault> {
     if g.razor || s.x[LIVE] == 0 || s.x[CHOICE] == OFFER_CHOICE {
         return Ok(None);
     }
-    let c = attack_at(s.x[LIVE])?;
+    let c = result_at(s.x[LIVE])?;
     let j = if s.x[OVERFLOW] != 0 { g.n } else { slot(g, c)? };
     if j >= TYPES {
         return Err(Fault::Limit);
@@ -344,42 +344,75 @@ pub fn generation_mass(m: &Move) -> Option<u64> {
     match m.state.x[FORK] {
         DIRECT_FORK => Some(33),
         OFFER_FORK => Some(MENU_COUNT),
+        POWER_FORK => Some(POWER_MENU_COUNT),
         _ => None,
     }
 }
 /// Bijection to ordered samples without replacement. Ticket order is
 /// significant for the native choice indices, including ties.
-pub fn offer_at(i: u64) -> Result<[u8; 3], Fault> {
-    if i >= MENU_COUNT {
+fn menu_at(i: u64, n: u64, base: u8) -> Result<[u8; 3], Fault> {
+    if i >= n * (n - 1) * (n - 2) {
         return Err(Fault::Illegal);
     }
-    let a = 1 + (i / 992) as u8;
-    let mut b = 1 + ((i / 31) % 32) as u8;
+    let a = 1 + (i / ((n - 1) * (n - 2))) as u8;
+    let mut b = 1 + ((i / (n - 2)) % (n - 1)) as u8;
     if b >= a {
         b += 1
     }
-    let mut c = 1 + (i % 31) as u8;
+    let mut c = 1 + (i % (n - 2)) as u8;
     if c >= a.min(b) {
         c += 1
     }
     if c >= a.max(b) {
         c += 1
     }
-    Ok([a, b, c])
+    Ok([a + base, b + base, c + base])
 }
-pub fn offer_rank([a, b, c]: [u8; 3]) -> Result<u64, Fault> {
-    for x in [a, b, c] {
-        attack_at(x)?;
+fn menu_rank(ids: [u8; 3], n: u64, base: u8) -> Result<u64, Fault> {
+    if ids.iter().any(|&v| v <= base || u64::from(v - base) > n) {
+        return Err(Fault::Illegal);
     }
+    let [a, b, c] = ids.map(|v| v - base);
     if a == b || a == c || b == c {
         return Err(Fault::Illegal);
     }
-    Ok((a as u64 - 1) * 992
-        + (b - 1 - u8::from(b > a)) as u64 * 31
+    Ok((a as u64 - 1) * (n - 1) * (n - 2)
+        + (b - 1 - u8::from(b > a)) as u64 * (n - 2)
         + (c - 1 - u8::from(c > a) - u8::from(c > b)) as u64)
 }
+
+pub fn offer_at(i: u64) -> Result<[u8; 3], Fault> {
+    menu_at(i, 33, 0)
+}
+pub fn offer_rank(ids: [u8; 3]) -> Result<u64, Fault> {
+    menu_rank(ids, 33, 0)
+}
+pub fn power_at(i: u64) -> Result<[u8; 3], Fault> {
+    menu_at(i, 18, 64)
+}
+pub fn power_rank(ids: [u8; 3]) -> Result<u64, Fault> {
+    menu_rank(ids, 18, 64)
+}
+fn result_at(id: u8) -> Result<Card, Fault> {
+    if id < 65 {
+        return attack_at(id);
+    }
+    POWERS
+        .get((id - 65) as usize)
+        .copied()
+        .ok_or(Fault::Illegal)
+}
+pub fn power_capacity(g: &Game) -> Result<(), Fault> {
+    if g.n >= TYPES {
+        return Err(Fault::Limit);
+    }
+    for c in POWERS {
+        slot(g, c)?;
+    }
+    Ok(())
+}
 fn give(g: &Game, mut s: State, id: u8) -> Result<State, Fault> {
-    let c = attack_at(id)?;
+    let c = result_at(id)?;
     let k = slot(g, c)?;
     let k = if size(s.h) >= 10 && c.kind != WIND {
         g.n
@@ -434,7 +467,12 @@ pub fn reveal_generation(g: &Game, m: Move, ticket: u64) -> Result<State, Fault>
         return give(g, s, 1 + ticket as u8);
     }
     s.x[CHOICE] = OFFER_CHOICE;
-    s.x[LIVE..LIVE + 3].copy_from_slice(&offer_at(ticket)?);
+    let ids = if den == MENU_COUNT {
+        offer_at(ticket)?
+    } else {
+        power_at(ticket)?
+    };
+    s.x[LIVE..LIVE + 3].copy_from_slice(&ids);
     Ok(s)
 }
 pub fn choose_offer(g: &Game, mut s: State, act: u8) -> Result<Move, Fault> {
@@ -442,11 +480,18 @@ pub fn choose_offer(g: &Game, mut s: State, act: u8) -> Result<Move, Fault> {
         return Err(Fault::Illegal);
     }
     let ids = [s.x[LIVE], s.x[LIVE + 1], s.x[LIVE + 2]];
-    offer_rank(ids)?;
+    if ids[0] >= 65 {
+        power_rank(ids)?;
+    } else {
+        offer_rank(ids)?;
+    }
     s.x[LIVE..LIVE + 3].fill(0);
     s.x[CHOICE] = 0;
     if act != 101 {
         s = give(g, s, ids[(act - 98) as usize])?
+    }
+    if ids[0] >= 65 {
+        prune_history(g, &mut s)
     }
     event(Event::ResumeChoice);
     Ok(Move::new(s))
@@ -465,7 +510,7 @@ pub fn wake_redirect(g: &Game, s: &mut State) {
 // reaches the hand or its grant expires. Re-key known tops as well.
 pub(crate) fn fold_redirect(g: &Game, s: &mut State) -> usize {
     let k = core::mem::take(&mut s.x[OVERFLOW]) as usize - 1;
-    let id = attack_at(s.x[LIVE]).expect("active redirect");
+    let id = result_at(s.x[LIVE]).expect("active redirect");
     if let Some(dest) = g.cards[..k].iter().position(|x| *x == id) {
         for b in [&mut s.h, &mut s.b, &mut s.r] {
             if count(*b, k) != 0 {
@@ -489,7 +534,7 @@ pub fn retire_exhausted(g: &Game, mut s: State) -> Result<State, Fault> {
     if g.razor || s.x[CHOICE] != 0 || s.x[FORK] != 0 || s.x[WAIT] != 0 {
         return Err(Fault::Unsupported);
     }
-    let c = attack_at(s.x[LIVE])?;
+    let c = result_at(s.x[LIVE])?;
     let k = slot(g, c)?;
     if !matches!(c.kind, 29 | FIEND)
         || count(s.h | s.b | s.r, k) > 0

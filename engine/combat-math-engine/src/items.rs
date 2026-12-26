@@ -66,7 +66,7 @@ fn targeted(k: u8) -> bool {
     matches!(k, FIRE | 25 | 26)
 }
 pub fn bind_potions(s: &mut State, first: u8, second: u8) -> Result<(), Fault> {
-    let active = |k| matches!(k,1..=11|14..=19|21|24..=26|ATTACK_POTION);
+    let active = |k| matches!(k,1..=11|14..=19|21|24..=26|ATTACK_POTION|POWER_POTION);
     if !active(first) || !active(second) || s.x[SECOND_POTION] != 0 {
         return Err(Fault::Unsupported);
     }
@@ -108,6 +108,10 @@ pub(crate) fn consume(g: &Game, z: &mut Move, a: u8) {
         return;
     }
     match kind {
+        POWER_POTION => {
+            s.x[FORK] = POWER_FORK;
+            z.draw = 1;
+        }
         ATTACK_POTION => {
             s.x[FORK] = OFFER_FORK;
             z.draw = 1;
@@ -127,7 +131,7 @@ pub(crate) fn consume(g: &Game, z: &mut Move, a: u8) {
             }
         }
         2 => s.hit(if a == 92 { 3 } else { (a - 84) as usize }, 20),
-        3 => s.x[D] += 12,
+        3 => grant_block(s, 12, false, 1),
         4 => s.x[THORNS] += 3,
         5 => s.x[RITUAL] += 1,
         6 => s.x[DEX] += 2,
@@ -155,7 +159,7 @@ pub(crate) fn consume(g: &Game, z: &mut Move, a: u8) {
         14 => s.x[STEW] = 1,
         21 => s.x[DUPLICATE] += 1,
         17 => {
-            s.x[D] += 10;
+            grant_block(s, 10, false, 1);
             s.x[BANK] += 10
         }
         18 => match size(s.b) {

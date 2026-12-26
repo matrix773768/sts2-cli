@@ -7,6 +7,8 @@ extern crate std;
 use alloc::{vec, vec::Vec};
 mod arithmetic;
 pub(crate) use arithmetic::*;
+mod powers;
+pub use powers::*;
 mod generation;
 pub use generation::*;
 mod position;

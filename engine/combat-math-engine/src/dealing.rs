@@ -126,6 +126,15 @@ pub(crate) fn finish(mut state: State, row: (Bag, Bag, Bag, u64), after: usize) 
     state
 }
 pub fn branches(g: &Game, m: Move, physical_slots: bool) -> (u64, Vec<(State, u64)>) {
+    if m.draw == 0 && m.state.x[FORK] == 0 {
+        return (1, vec![(m.state, 1)]);
+    }
+    if let Some(v) = power_branches(g, m, physical_slots) {
+        return v;
+    }
+    plain_branches(g, m, physical_slots)
+}
+pub(crate) fn plain_branches(g: &Game, m: Move, physical_slots: bool) -> (u64, Mass) {
     if let Some(d) = generation_mass(&m) {
         return (
             d,
@@ -146,7 +155,7 @@ pub fn branches(g: &Game, m: Move, physical_slots: bool) -> (u64, Vec<(State, u6
     if m.state.x[FORK] != 0 {
         return special(g, m, physical_slots);
     }
-    if m.draw == 0 {
+    if m.draw == 0 && m.state.x[AUTOSTRIKE] == 0 {
         return (1, vec![(m.state, 1)]);
     }
     let (s, n) = prepare(m);

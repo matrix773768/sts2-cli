@@ -74,15 +74,16 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
         s.x[SHELL] = 21
     }
     // Arm at the start of turn end, before any block grants, in either inventory order.
-    if s.x[ORICHALCUM] > 0 && s.x[D] == 0 {
-        s.x[D] = 6
+    if s.x[ORICHALCUM] > 0 && armor(&s.x) == 0 {
+        grant_block(&mut s, 6, false, 1)
     }
     if s.x[PLATE] > 0 {
-        s.x[D] += s.x[PLATE];
+        let n = s.x[PLATE];
+        grant_block(&mut s, n, false, 1);
         s.x[PLATE] -= 1
     }
     if s.x[RIPPLE] == 1 {
-        s.x[D] += 4
+        grant_block(&mut s, 4, false, 1)
     }
     if s.x[RIPPLE] == 2 {
         s.x[RIPPLE] = 1
@@ -93,7 +94,9 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
     if s.x[PAIN] > 0 {
         for k in 0..g.n {
             if ghosted(g.cards[k], s, k) {
-                s.x[D] += s.x[PAIN] * count(s.h, k)
+                let n = s.x[PAIN];
+                let times = count(s.h, k);
+                grant_block(&mut s, n, false, times)
             }
         }
     }
@@ -148,7 +151,7 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
         if ghosted(g.cards[k], *t, k) {
             for _ in 0..count(t.h, k) {
                 take(&mut t.h, k);
-                out.draw += exhaust_draw(t)
+                out.draw += at_cleanup(t)
             }
         }
     }
@@ -186,7 +189,8 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
     y[STR] += y[FORM];
     if y[CLEAT] != 0 {
         y[CLEAT] = 0;
-        y[D] += 14
+        let block = armor(y) + 14;
+        set_guard(y, block)
     }
     if y[FLOWER] > 0 {
         y[FLOWER] = 1 + y[FLOWER] % 3;
@@ -292,7 +296,7 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
         out.cost += t.x[CONSEQUENCE];
         impact(t);
         hurt_now(&mut t.x);
-        t.x[D] += t.x[MANTLE];
+        grant_block(t, t.x[MANTLE], false, 1);
         burn(t);
         collapse(g, t);
         if t.won() {

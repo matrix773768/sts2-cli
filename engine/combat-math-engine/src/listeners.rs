@@ -1,6 +1,9 @@
 use crate::*;
 pub(crate) const FAN: usize = 47;
 pub(crate) fn skill(c: Card) -> bool {
+    if persistent(c.kind) {
+        return false;
+    }
     if let Some(r) = recipe(c) {
         return r.add == 0 && r.strike == 0;
     }
@@ -56,8 +59,8 @@ pub(crate) fn watch_card(z: &mut State, c: Card) {
         }
     }
     if c.hit != 0 {
-        if c.kind != 44 {
-            z.x[D] += z.x[RAGE]
+        if c.kind != 44 && z.x[BLOCK_HIT] == 0 {
+            grant_block(z, z.x[RAGE], false, 1)
         }
         if z.x[FAN] > 0 {
             z.x[FAN] += 1;
@@ -71,7 +74,7 @@ pub(crate) fn watch_card(z: &mut State, c: Card) {
 pub(crate) fn fan(z: &mut State) {
     if z.x[FAN] == 4 {
         z.x[FAN] = 1;
-        z.x[D] += 4
+        grant_block(z, 4, false, 1)
     }
 }
 pub(crate) fn burn(z: &mut State) {
@@ -82,6 +85,7 @@ pub(crate) fn burn(z: &mut State) {
     }
 }
 pub(crate) fn settle(y: &mut [u8; KEYS]) {
+    turn_reset(y);
     y[STR] -= y[SETUP];
     y[SETUP] = 0;
     y[RAGE] = 0;
@@ -113,5 +117,5 @@ pub(crate) fn thorns(s: State, m: &mut Move, i: u8) {
             m.state.hit(j, s.x[THORNS] + s.x[HEAT])
         }
     }
-    m.cost = raw.saturating_sub(s.x[D] as u16).try_into().unwrap();
+    m.cost = raw.saturating_sub(armor(&s.x)).try_into().unwrap();
 }
