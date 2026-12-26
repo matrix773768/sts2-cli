@@ -1,5 +1,8 @@
 use crate::*;
 pub fn play(g: &Game, s: State, act: u8) -> Move {
+    if s.x[CHOICE] == OFFER_CHOICE {
+        return choose_offer(g, s, act).expect("checked candidate");
+    }
     if forced_only(&s) {
         event(Event::ForcedResume);
     }
@@ -187,6 +190,7 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     }
     take(&mut z.h, k);
     if cheap {
+        z.x[E] -= grant_cost(s, c);
         z.x[CHEAP] = 0
     } else {
         z.x[E] -= op.fee
@@ -271,6 +275,9 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     }
     if o.cost > 0 {
         o.cost = pay(&mut z.x, o.cost);
+        if o.cost > 0 {
+            impact(z)
+        }
         if defeated(&z.x) {
             return o;
         }
@@ -333,6 +340,9 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         hits
     };
     if id == FIEND {
+        if z.x[ASH] != 0 {
+            z.x[ASH] += size(z.h);
+        }
         z.h = 0
     }
     if c.hit > 0 {
@@ -345,7 +355,9 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         }) as u16
             + s.x[STR] as u16
             + s.x[VIGOR] as u16;
-        z.x[VIGOR] = 0;
+        if id != PACT || hits != 0 {
+            z.x[VIGOR] = 0;
+        }
         if s.x[DUMMY] > 0 && has_strike(s, k) {
             raw += 3
         }
@@ -496,6 +508,10 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         }
         0 | 1 | 2 | 4 | 5 | 11 | 12 | 13 | 15 | 23 | 24 | 27 | 30 | 31 | 35 | 38 | 39 | 50 => (),
         SLAM | FLAME | HOWL | MANGLE | PACT | TEAR => (),
+        BLADE => {
+            z.x[FORK] = DIRECT_FORK;
+            exhaust = true;
+        }
         FIEND => exhaust = true,
         THRASH | PILLAGE => {
             z.x[FORK] = if id == THRASH {

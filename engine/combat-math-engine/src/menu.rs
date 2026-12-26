@@ -3,6 +3,10 @@ use crate::*;
 // 65..80 select from discard, 81 closes an optional selection, 82 uses the ampoule.
 pub fn legal(g: &Game, s: State, buf: &mut [u8; 96]) -> usize {
     let mut n = 0;
+    if s.x[CHOICE] == OFFER_CHOICE {
+        buf[..4].copy_from_slice(&[98, 99, 100, 101]);
+        return 4;
+    }
     if s.x[REFLECTED] > 0 {
         buf[0] = 0;
         return 1;
@@ -59,7 +63,7 @@ pub fn legal(g: &Game, s: State, buf: &mut [u8; 96]) -> usize {
             continue;
         }
         let free = s.x[CHEAP] == k as u8 + 1;
-        if free {
+        if free && grant_cost(s, c) <= s.x[E] {
             if c.target != 1 {
                 buf[n] = 88;
                 n += 1
@@ -98,6 +102,13 @@ pub fn auditor_menu(g: &Game, s: State, v: &mut [u8; 96]) -> usize {
         return 1;
     }
     let mut n = 0;
+    if s.x[CHOICE] == OFFER_CHOICE {
+        for i in (0..=3).rev() {
+            v[n] = 98 + i;
+            n += 1;
+        }
+        return n;
+    }
     for a in (0u8..=97).rev() {
         if s.x[STAMPEDE] == 2 && a != 0 {
             continue;
@@ -118,6 +129,7 @@ pub fn auditor_menu(g: &Game, s: State, v: &mut [u8; 96]) -> usize {
                 s.x[CHOICE] == 0
                     && s.x[CHEAP] != 0
                     && s.x[57] != 0
+                    && grant_cost(s, g.cards[s.x[CHEAP] as usize - 1]) <= s.x[E]
                     && g.cards[s.x[CHEAP] as usize - 1].target == 1
             }
             87 | 91 => {
@@ -134,7 +146,8 @@ pub fn auditor_menu(g: &Game, s: State, v: &mut [u8; 96]) -> usize {
             88..=90 => {
                 s.x[CHOICE] == 0 && s.x[CHEAP] > 0 && {
                     let card = g.cards[s.x[CHEAP] as usize - 1];
-                    !locked(g, s, card)
+                    grant_cost(s, card) <= s.x[E]
+                        && !locked(g, s, card)
                         && (if card.target == 1 {
                             s.x[(a - 88) as usize] > 0
                         } else {
@@ -174,7 +187,7 @@ pub fn auditor_menu(g: &Game, s: State, v: &mut [u8; 96]) -> usize {
                 s.x[CHOICE] == 0
                     && k < g.n
                     && !locked(g, s, c)
-                    && !matches!(c.kind, 3 | 33 | 36 | 53 | INFECTION | BLADE)
+                    && !matches!(c.kind, 3 | 33 | 36 | 53 | INFECTION)
                     && s.x[E] >= price(c, s, k)
                     && count(s.h, k) > u8::from(s.x[CHEAP] == k as u8 + 1)
                     && if c.target != 1 {

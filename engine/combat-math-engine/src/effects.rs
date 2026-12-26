@@ -48,15 +48,27 @@ pub(crate) fn random_fold(g: &Game, s: State, k: usize, verify: bool) -> (u64, M
         let mut y = s;
         take(&mut y.h, j);
         add(&mut y.r, k);
+        if y.x[ASH] > 0 {
+            y.x[ASH] += 1;
+        }
         y.x[USED] = 1;
         let mut base = c.hit as u16;
         if c.kind == 13 {
             base += (2 + c.up as u16) * g.strikes as u16
         }
+        if c.kind == 48 {
+            base += (3 + c.up as u16) * (s.x[ASH] - 1) as u16;
+        }
         if c.kind == SLAM {
             base = s.x[D] as u16
         }
-        let pct = if g.enemy == 103 && s.x[PH] > 0 {
+        if s.x[DUMMY] > 0 && has_strike(s, j) {
+            base += 3;
+        }
+        if s.x[CANNON] > 0 && c.up > 0 {
+            base += 3;
+        }
+        let pct = if (g.enemy == 103 && s.x[PH] > 0) || (g.enemy == 110 && s.x[SLIME] != 0) {
             70
         } else if s.x[PW] != 0 {
             75
@@ -553,7 +565,7 @@ pub(crate) const FORESEE: u8 = 14;
 pub(crate) const SLEEP: u8 = 53;
 pub(crate) const SHAWL: u8 = 54;
 pub(crate) fn unplayable(c: Card) -> bool {
-    ethereal(c) || c.kind == SLEEP || c.kind == INFECTION || c.kind == BLADE
+    ethereal(c) || c.kind == SLEEP || c.kind == INFECTION
 }
 pub(crate) fn pair(id: u8) -> Option<(u8, u8)> {
     match id {

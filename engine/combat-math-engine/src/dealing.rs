@@ -126,6 +126,20 @@ pub(crate) fn finish(mut state: State, row: (Bag, Bag, Bag, u64), after: usize) 
     state
 }
 pub fn branches(g: &Game, m: Move, physical_slots: bool) -> (u64, Vec<(State, u64)>) {
+    if let Some(d) = generation_mass(&m) {
+        return (
+            d,
+            (0..d)
+                .map(|i| {
+                    (
+                        reveal_generation(g, m, if physical_slots { d - 1 - i } else { i })
+                            .expect("admitted generation"),
+                        1,
+                    )
+                })
+                .collect(),
+        );
+    }
     if m.draw > 0 {
         event(Event::Distribution)
     }
@@ -148,6 +162,7 @@ pub fn branches(g: &Game, m: Move, physical_slots: bool) -> (u64, Vec<(State, u6
         }
         for &r in &deal.rows {
             let mut x = finish(s, r, m.after);
+            wake_redirect(g, &mut x);
             if m.intents != 0 {
                 x.x[PH] = phase
             }

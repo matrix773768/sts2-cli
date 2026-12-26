@@ -264,7 +264,7 @@ pub struct Card {
     pub block: u8,
     pub target: u8,
 }
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct Game {
     pub enemy: u8,
     pub n: usize,

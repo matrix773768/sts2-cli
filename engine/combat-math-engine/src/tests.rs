@@ -245,3 +245,190 @@ fn only_primitive_items_can_share_the_two_lanes() {
     assert_eq!(t.x[DEX], 2);
     assert_eq!(t.x[POT], 6);
 }
+fn generator() -> (Game, State) {
+    let mut g = Game::default();
+    g.enemy = 7;
+    g.n = 1;
+    g.cards[0] = Card {
+        kind: BLADE,
+        energy: 1,
+        ..Card::default()
+    };
+    let mut s = State {
+        h: one(0),
+        ..State::default()
+    };
+    s.x[HP] = 70;
+    s.x[1] = 70;
+    s.x[E] = 3;
+    s.x[ASH] = 1;
+    s.x[INJURIES] = 1;
+    s.x[WOUNDED] = 1;
+    s.x[STOMP] = 1;
+    (g, s)
+}
+#[test]
+fn support_is_bijective_and_skip_is_not_a_purchase() {
+    let (g, mut s) = generator();
+    s.x[POT] = ATTACK_POTION;
+    let m = play(&g, s, 82);
+    assert_eq!(generation_mass(&m), Some(32736));
+    for i in 0..MENU_COUNT {
+        let ids = offer_at(i).unwrap();
+        assert_eq!(offer_rank(ids).unwrap(), i);
+        assert_ne!(ids[0], ids[1]);
+        let v = reveal_generation(&g, m, i).unwrap();
+        assert_eq!(v.h, s.h);
+        assert_eq!(v.x[POT], 0);
+        assert_eq!(v.x[CHOICE], OFFER_CHOICE);
+        assert_eq!(choose_offer(&g, v, 101).unwrap().state.h, s.h);
+        let q = choose_offer(&g, v, 99).unwrap().state;
+        assert_eq!(q.x[136], ids[1]);
+        assert_eq!(q.h, s.h + one(1));
+    }
+    assert_eq!(offer_rank([1, 2, 1]), Err(Fault::Illegal));
+    assert_eq!(offer_rank([1, 2, 34]), Err(Fault::Illegal));
+    assert_eq!(reveal_generation(&g, m, MENU_COUNT), Err(Fault::Illegal));
+    let a = reveal_generation(&g, m, 0).unwrap();
+    let b = reveal_generation(&g, m, 1).unwrap();
+    assert_ne!(a, b);
+    assert_eq!(play(&g, a, 98), play(&g, b, 98));
+    assert_ne!(play(&g, a, 100), play(&g, b, 100));
+    assert_eq!(choose_offer(&g, a, 102), Err(Fault::Illegal));
+    assert_eq!(s.x[POT], ATTACK_POTION);
+}
+#[test]
+fn direct_is_not_a_menu_and_capacity_is_checked() {
+    let (mut g, s) = generator();
+    let m = play(&g, s, 1);
+    assert_eq!(generation_mass(&m), Some(33));
+    assert_eq!((m.state.x[E], m.state.x[ASH]), (2, 2));
+    let (d, v) = branches(&g, m, false);
+    assert_eq!(d, 33);
+    for (i, (y, w)) in v.iter().enumerate() {
+        assert_eq!(*w, 1);
+        let child = generation_view(&g, y).unwrap().unwrap();
+        assert_eq!(child.cards[1], ATTACKS[i]);
+        assert_eq!(child.n, 2);
+        assert_eq!(g.n, 1);
+        assert_eq!(y.x[CHOICE], 0);
+        let mut buf = [0; 96];
+        let n = legal(&child, *y, &mut buf);
+        assert!(n >= 2);
+        assert_eq!(y.x[CHEAP], if ATTACKS[i].kind == WIND { 0 } else { 2 });
+        for &a in &buf[..n] {
+            let _ = play(&child, *y, a);
+        }
+    }
+    g.n = 16;
+    assert_eq!(generation_capacity(&g), Err(Fault::Limit));
+    assert_eq!(reveal_generation(&g, m, 0), Err(Fault::Limit));
+    g.n = 15;
+    assert!(generation_capacity(&g).is_ok());
+    g.razor = true;
+    assert_eq!(generation_capacity(&g), Err(Fault::Unsupported));
+}
+#[test]
+fn grants_expire_and_distinct_fees_share_no_action() {
+    let (mut g, mut s) = generator();
+    g.cards[1] = ATTACKS[2];
+    g.n = 2;
+    s.h += one(1);
+    let m = play(&g, s, 1);
+    let mut v = reveal_generation(&g, m, 2).unwrap();
+    assert_eq!(count(v.h, 1), 2);
+    v.x[E] = 3;
+    let mut a = [0; 96];
+    let n = legal(&g, v, &mut a);
+    assert!(a[..n].contains(&88) && a[..n].contains(&5));
+    let paid = play(&g, v, 5).state;
+    let free = play(&g, v, 88).state;
+    assert_eq!((paid.x[E], free.x[E]), (0, 3));
+    assert_eq!((paid.x[CHEAP], free.x[CHEAP]), (2, 0));
+    assert_ne!(free, paid);
+    let t = play(&g, v, 0);
+    assert_eq!(t.state.x[CHEAP], 0);
+    for (s, _) in branches(&g, t, false).1 {
+        assert_eq!(count(s.h, 1), 2);
+        assert_eq!(s.x[CHEAP], 0)
+    }
+}
+#[test]
+fn overflow_and_recycle() {
+    let (g, mut s) = generator();
+    s.x[POT] = ATTACK_POTION;
+    s.h = 10;
+    let v = reveal_generation(&g, play(&g, s, 82), 0).unwrap();
+    let y = choose_offer(&g, v, 98).unwrap().state;
+    assert_eq!((y.r, size(y.h), y.x[CHEAP]), (one(1), 10, 0));
+    let mut w = y;
+    w.h = 9;
+    w.r = 0;
+    w.h += one(1);
+    wake_redirect(&g, &mut w);
+    assert_eq!(w.x[CHEAP], 2);
+    let m = play(&g, s, 1);
+    assert_eq!(
+        reveal_generation(
+            &g,
+            Move {
+                state: State {
+                    x: {
+                        let mut x = y.x;
+                        x[FORK] = DIRECT_FORK;
+                        x
+                    },
+                    ..y
+                },
+                ..m
+            },
+            0
+        ),
+        Err(Fault::Limit)
+    );
+    let fresh = reveal_generation(&g, m, 16).unwrap();
+    let child = generation_view(&g, &fresh).unwrap().unwrap();
+    let gone = play(&child, fresh, 88).state;
+    assert_eq!(gone.x[ASH], 3);
+    let clear = retire_exhausted(&g, gone).unwrap();
+    assert_eq!(clear.x[136], 0);
+    assert!(reveal_generation(&g, play(&g, clear, 1), 0).is_ok());
+}
+#[test]
+fn redirect_same_name_is_distinct_until_redrawn() {
+    let (mut g, mut s) = generator();
+    g.n = 2;
+    g.cards[1] = ATTACKS[2];
+    s.h = one(0) * 9 + one(1);
+    s.x[POT] = ATTACK_POTION;
+    let y = reveal_generation(&g, play(&g, s, 82), 0).unwrap();
+    let mut z = choose_offer(&g, y, 100).unwrap().state;
+    assert_eq!(z.r, one(2));
+    assert_eq!(z.x[CHEAP], 0);
+    let view = generation_view(&g, &z).unwrap().unwrap();
+    assert_eq!(view.n, 3);
+    take(&mut z.h, 0);
+    let mut m = Move::new(z);
+    m.draw = 1;
+    let a = branches(&view, m, false).1[0].0;
+    assert_eq!(count(a.h, 1), 2);
+    assert_eq!(count(a.h, 2), 0);
+    assert_eq!(a.x[CHEAP], 2);
+    let next = play(&view, z, 0).state;
+    assert_eq!(count(next.r, 1), 2);
+    assert_eq!(next.x[CHEAP], 0);
+}
+#[test]
+fn local_zero_does_not_override_tangled() {
+    let (g, mut s) = generator();
+    s.x[TANGLED] = 1;
+    let mut v = reveal_generation(&g, play(&g, s, 1), 2).unwrap();
+    let view = generation_view(&g, &v).unwrap().unwrap();
+    assert_eq!(play(&view, v, 88).state.x[E], 1);
+    let mut moves = [0; 96];
+    v.x[E] = 0;
+    let n = legal(&view, v, &mut moves);
+    assert_eq!(&moves[..n], &[0]);
+    v.x[NEXT_FREE] = 1;
+    assert!(legal(&view, v, &mut moves) > 1);
+}

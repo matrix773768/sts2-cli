@@ -66,7 +66,7 @@ fn targeted(k: u8) -> bool {
     matches!(k, FIRE | 25 | 26)
 }
 pub fn bind_potions(s: &mut State, first: u8, second: u8) -> Result<(), Fault> {
-    let active = |k| matches!(k,1..=11|14..=19|21|24..=26);
+    let active = |k| matches!(k,1..=11|14..=19|21|24..=26|ATTACK_POTION);
     if !active(first) || !active(second) || s.x[SECOND_POTION] != 0 {
         return Err(Fault::Unsupported);
     }
@@ -108,6 +108,10 @@ pub(crate) fn consume(g: &Game, z: &mut Move, a: u8) {
         return;
     }
     match kind {
+        ATTACK_POTION => {
+            s.x[FORK] = OFFER_FORK;
+            z.draw = 1;
+        }
         1 => {
             for k in 0..4 {
                 s.hit(k, 10)

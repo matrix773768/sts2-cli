@@ -162,6 +162,9 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
         t.h = stay
     }
 
+    if !g.razor && t.x[EDGE + 1] != 0 {
+        fold_redirect(g, t);
+    }
     dispatch(t, Signal::TurnCleanup);
     let y = &mut t.x;
     y[E] = 3;
@@ -287,6 +290,7 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
     t.x[WOUNDED] = t.x[WOUNDED].min(1);
     if t.x[MANTLE] > 0 {
         out.cost += t.x[CONSEQUENCE];
+        impact(t);
         hurt_now(&mut t.x);
         t.x[D] += t.x[MANTLE];
         burn(t);
@@ -299,6 +303,7 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
     if t.x[BURN] != 0 {
         hurt_now(&mut t.x);
         out.cost += pay(&mut t.x, s.x[BURN]);
+        impact(t);
         burn(t);
         collapse(g, t);
         if t.won() {
