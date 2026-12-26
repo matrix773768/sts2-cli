@@ -1,0 +1,81 @@
+// Conditional dealing. Grouped solver enumerates vectors using binomials;
+// verifier enumerates the distinct physical subsets independently.
+#[derive(Debug)]
+struct Deal{den:u64,rows:Vec<(Bag,Bag,Bag,u64)>}
+fn choose(n:u8,k:u8)->u64{
+    assert!(n>=k);
+    (1..=k.min(n-k)).fold(1,|v,r|v*(n-r+1)as u64/r as u64)
+}
+fn grouped(b:Bag,r:Bag,k:u8)->Deal{
+    let n=size(b);
+    let (prefix,pool,k,discard)=if n>=k{(0,b,k,r)}else{(b,r,(k-n).min(size(r)),0)};
+    fn walk(ix:usize,p:Bag,k:u8,pick:Bag,w:u64,v:&mut Vec<(Bag,Bag,Bag,u64)>){
+        if k==0{v.push((pick,0,0,w));return}
+        if p==0{return}
+        let j=p.trailing_zeros()as usize/8+ix;
+        let c=count(p,j-ix);
+        let q=if j==15{0}else{p>>(8*(j-ix+1))};
+        for a in 0..=c.min(k){
+            walk(j+1,q,k-a,pick+one(j)*a as u128,w*choose(c,a),v)
+        }
+    }
+    let den=choose(size(pool),k);let mut rows=vec![];
+    walk(0,pool,k,0,1,&mut rows);
+    for v in &mut rows{v.1=pool-v.0;v.0+=prefix;v.2=discard}
+    assert_eq!(rows.iter().map(|x|x.3).sum::<u64>(),den);
+    Deal{den,rows}
+}
+fn physical(b:Bag,r:Bag,k:u8)->Deal{
+    let expand=|x:Bag|(0..TYPES).flat_map(move|i|std::iter::repeat(i).take(count(x,i)as usize)).collect::<Vec<_>>();
+    let mut ids=expand(b);let mut h=0;let mut left=k as usize;let mut trash=r;
+    if left>ids.len(){
+        left-=ids.len();for j in ids{add(&mut h,j)}
+        ids=expand(r);left=left.min(ids.len());trash=0
+    }
+    let mut bag=0;for &j in &ids{add(&mut bag,j)}
+    fn take_set(i:usize,k:usize,m:&[usize],h:Bag,b:Bag,sum:&mut std::collections::BTreeMap<(Bag,Bag),u64>){
+        if k==0{*sum.entry((h,b)).or_default()+=1;return}
+        for j in i..=m.len()-k{
+            let piece=one(m[j]);
+            take_set(j+1,k-1,m,h+piece,b-piece,sum);
+        }
+    }
+    let mut counts=std::collections::BTreeMap::new();
+    take_set(0,left,&ids,h,bag,&mut counts);
+    Deal{den:counts.values().sum(),rows:counts.into_iter().map(|((h,b),w)|(h,b,trash,w)).collect()}
+}
+fn prepare(mut m:Move)->(State,u8){
+    let z=&mut m.state;
+    if z.x[FORK]!=0{return (*z,1)}
+    m.draw=m.draw.min(10-size(z.h));
+    while m.draw>0&&z.x[TOP]>0{
+        let k=z.x[TOP]as usize-1;
+        take(&mut z.b,k);add(&mut z.h,k);m.draw-=1;pop_top(z);
+    }
+    (*z,m.draw)
+}
+fn finish(mut state:State,row:(Bag,Bag,Bag,u64),after:usize)->State{
+    state.h+=row.0;state.b=row.1;state.r=row.2;
+    if after<TYPES{add(&mut state.r,after)}
+    after_throw(&mut state);
+    state
+}
+fn branches(g:&Game,m:Move,physical_slots:bool)->(u64,Vec<(State,u64)>){
+    if m.state.x[FORK]!=0{return special(g,m,physical_slots)}
+    if m.draw==0{return (1,vec![(m.state,1)])}
+    let (s,n)=prepare(m);
+    let deal=if physical_slots{physical(s.b,s.r,n)}else{grouped(s.b,s.r,n)};
+    let mut v=Vec::new();
+    for phase in 0..8{
+        if m.intents!=0&&m.intents&(1<<phase)==0{continue}
+        for &r in &deal.rows{
+            let mut x=finish(s,r,m.after);
+            if m.intents!=0{x.x[PH]=phase}
+            v.push((x,r.3*phase_mass(g.enemy,m.intents,phase)))
+        }
+        if m.intents==0{break}
+    }
+    let den=deal.den*phase_sum(g.enemy,m.intents);
+    assert_eq!(v.iter().map(|p|p.1).sum::<u64>(),den);
+    (den,v)
+}
