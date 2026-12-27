@@ -1,6 +1,6 @@
 //! Checked small-scenario API. Bulk adapters validate their larger profiles separately.
 use crate::*;
-pub const SCHEMA: &str = "combat-math/2/v0.113.0";
+pub const SCHEMA: &str = "combat-math/6/v0.113.0";
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Fault {
     Illegal,
@@ -46,12 +46,22 @@ impl Game {
             return Err(Fault::Limit);
         }
         for (j, &c) in self.cards[..self.n].iter().enumerate() {
-            if c.kind > 126
+            if c.kind > 126 && !matches!(c.kind, INJURY..=DOOR8)
                 || c.up > 1
                 || c.target > 3
-                || self.cards[..j]
-                    .iter()
-                    .any(|a| (a.kind, a.up) == (c.kind, c.up))
+                || if !self.razor && self.bins[j] != 0 {
+                    // High bit denotes a permanent distinct printed variant.
+                    let price = self.bins[j] < 128;
+                    let origin = usize::from((self.bins[j] & 127).wrapping_sub(1));
+                    origin >= j
+                        || self.bins[origin] != 0
+                        || self.cards[origin] != c
+                        || price && (c.hit == 0 || c.energy == 0)
+                } else {
+                    self.cards[..j]
+                        .iter()
+                        .any(|a| (a.kind, a.up) == (c.kind, c.up))
+                }
             {
                 return Err(Fault::Unsupported);
             }
@@ -215,5 +225,5 @@ impl<'a> Frame<'a> {
     }
 }
 pub fn forced_only(s: &State) -> bool {
-    s.x[STAMPEDE] == 2 || s.x[REFLECTED] > 0
+    s.x[ROLL_PENDING] != 0 || (s.x[STAMPEDE] == 2 && s.x[CHOICE] == 0) || s.x[REFLECTED] > 0
 }

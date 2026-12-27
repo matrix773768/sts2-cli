@@ -29,7 +29,10 @@ pub(crate) fn add(b: &mut Bag, k: usize) {
 pub(crate) const STEW: usize = 62;
 pub(crate) const LEAF_M: usize = 63;
 pub(crate) fn loc(base: usize, j: usize) -> usize {
-    if j < 3 {
+    if j == 4 {
+        assert!(matches!(base, HP | SHIELD | VUL | WEAK));
+        EXTRA_HP + base / 3
+    } else if j < 3 {
         base + j
     } else {
         assert_eq!(j, 3);
@@ -77,7 +80,7 @@ pub(crate) const RAMP: usize = 25;
 pub(crate) const POT: usize = 26;
 pub(crate) const WAIT: usize = 27;
 pub(crate) const SLIME: usize = 28;
-pub const KEYS: usize = 176;
+pub const KEYS: usize = 384;
 pub(crate) const PUZZLE: usize = 139;
 pub(crate) const PAPER_PHROG: usize = 140;
 pub(crate) const DARK: usize = 68;
@@ -101,6 +104,13 @@ pub(crate) fn exhaust_draw(z: &mut State) -> u8 {
     }
     extra
 }
+pub const PHOTON8: u8 = 209;
+pub const SOLAR8: u8 = 210;
+pub const DOOR8: u8 = 211;
+pub const STAR_LO: usize = 371;
+pub const STAR_HI: usize = 372;
+pub const DID_DOOM: usize = 373;
+pub(crate) const PUT_HAND: u8 = 22;
 pub(crate) const THROW: u8 = 13;
 pub(crate) fn dark(z: &mut State) {
     if z.x[DARK] > 0 {
@@ -114,6 +124,19 @@ pub(crate) fn dark(z: &mut State) {
     z.x[DARK] = 1
 }
 pub(crate) fn after_throw(z: &mut State) {
+    if z.x[CHOICE] == PUT_HAND && size(z.h) <= 1 {
+        if z.h != 0 {
+            let k = z.h.trailing_zeros() as usize / 8;
+            push_top(z, k);
+            add(&mut z.b, k);
+            z.h = 0;
+        }
+        z.x[D] += z.x[RAGE];
+        fan(z);
+        let held = core::mem::take(&mut z.x[WAIT]) as usize - 1;
+        dispose(z, held);
+        z.x[CHOICE] = 0;
+    }
     if z.x[CHOICE] == THROW && size(z.h) <= 1 {
         z.x[D] += z.x[RAGE];
         fan(z);
@@ -129,7 +152,7 @@ pub(crate) const TANGLED: usize = 49;
 pub(crate) const INFERNO: usize = 50;
 pub(crate) const BURN: usize = 51;
 pub(crate) fn ethereal(c: Card) -> bool {
-    matches!(c.kind, 3 | 33 | 36)
+    matches!(c.kind, 3 | 33 | 36 | VOID8)
 }
 pub(crate) fn spines(m: u8, j: usize) -> bool {
     (m as usize + 2 * j) % 3 == 1
@@ -229,10 +252,14 @@ impl State {
                 && self.x[1] == 0
                 && self.x[2] == 0
                 && self.x[57] == 0
+                && self.x[EXTRA_HP] == 0
                 && !matches!(self.x[FORK], SURPRISE | BROOD)
                 && self.x[DEFER] == 0
     }
     pub(crate) fn hit(&mut self, j: usize, n: u8) {
+        if j == 4 && self.x[EXTRA_HP] == 0 {
+            return;
+        }
         let (paid, shield) = absorb(255, self.x[loc(SHIELD, j)], n);
         let mut paid = 255 - paid;
         if paid > 0 && self.x[SLIP] & (1 << j) != 0 {
@@ -250,6 +277,14 @@ impl State {
             self.x[PH] = 2
         }
         if self.x[loc(HP, j)] == 0 {
+            retrieve(self, j);
+            if j < 4 {
+                self.x[DOOMED + j] = 0;
+                self.x[SNAP8 + j] = 0;
+                self.x[POISON_T + j] = 0;
+                self.x[DOOM_T + j] = 0;
+                self.x[DEBIL_T + j] = 0;
+            }
             self.x[loc(SHIELD, j)] = 0;
             self.x[loc(VUL, j)] = 0;
             self.x[loc(WEAK, j)] = 0;

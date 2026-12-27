@@ -305,7 +305,14 @@ fn slot(g: &Game, c: Card) -> Result<usize, Fault> {
         .iter()
         .position(|a| a.kind == c.kind && a.up == 0)
     {
-        if g.cards[j] != c || matches!(c.kind, 17 | THRASH) {
+        if g.cards[j] != c
+            || c.kind == THRASH
+            || (c.kind == 17
+                && !g.cards[..g.n]
+                    .iter()
+                    .enumerate()
+                    .any(|(k, v)| k != j && v.kind == 17))
+        {
             return Err(Fault::Unsupported);
         }
         Ok(j)
@@ -324,6 +331,15 @@ pub fn generation_capacity(g: &Game) -> Result<(), Fault> {
 }
 /// Base game plus one real, public result. Do not cache this by bag alone.
 pub fn generation_view(g: &Game, s: &State) -> Result<Option<Game>, Fault> {
+    if s.x[SOURCE_ID] != 0 {
+        if g.n >= TYPES || s.x[FREE_COPY] as usize != g.n + 1 || s.x[LIVE] != 0 || g.razor {
+            return Err(Fault::Unsupported);
+        }
+        let mut child = g.clone();
+        child.cards[g.n] = g.cards[s.x[SOURCE_ID] as usize - 1];
+        child.n += 1;
+        return Ok(Some(child));
+    }
     if g.razor || s.x[LIVE] == 0 || s.x[CHOICE] == OFFER_CHOICE {
         return Ok(None);
     }
@@ -413,7 +429,11 @@ pub fn power_capacity(g: &Game) -> Result<(), Fault> {
 }
 fn give(g: &Game, mut s: State, id: u8) -> Result<State, Fault> {
     let c = result_at(id)?;
-    let k = slot(g, c)?;
+    let k = if c.kind == 17 && s.x[STACKS] != 0 {
+        fresh_growth(g, &mut s, g.n)
+    } else {
+        slot(g, c)?
+    };
     let k = if size(s.h) >= 10 && c.kind != WIND {
         g.n
     } else {
@@ -511,7 +531,12 @@ pub fn wake_redirect(g: &Game, s: &mut State) {
 pub(crate) fn fold_redirect(g: &Game, s: &mut State) -> usize {
     let k = core::mem::take(&mut s.x[OVERFLOW]) as usize - 1;
     let id = result_at(s.x[LIVE]).expect("active redirect");
-    if let Some(dest) = g.cards[..k].iter().position(|x| *x == id) {
+    let target = if id.kind == 17 && s.x[STACKS] != 0 {
+        Some(fresh_growth(g, s, k))
+    } else {
+        g.cards[..k].iter().position(|x| *x == id)
+    };
+    if let Some(dest) = target {
         for b in [&mut s.h, &mut s.b, &mut s.r] {
             if count(*b, k) != 0 {
                 take(b, k);

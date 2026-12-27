@@ -57,7 +57,7 @@ pub(crate) fn short(g: &Game, mut s: State, a: u8) -> Move {
         let power = c.hit as u16
             + s.x[STR] as u16
             + if c.kind == 13 {
-                (2 + c.up as u16) * g.strikes as u16
+                (2 + c.up as u16) * owned_strikes(g, &s)
             } else {
                 0
             };

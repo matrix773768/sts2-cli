@@ -22,7 +22,7 @@ pub enum Event {
 }
 #[cfg(feature = "meter")]
 std::thread_local! {
-    static CARDS:core::cell::RefCell<[u64;400]>=const{core::cell::RefCell::new([0;400])};
+    static CARDS:core::cell::RefCell<[u64;512]>=const{core::cell::RefCell::new([0;512])};
     static STATS:core::cell::Cell<[u64;16]>=const{core::cell::Cell::new([0;16])};
 }
 #[cfg(feature = "meter")]
@@ -31,7 +31,7 @@ pub fn reset_meter() {
     STATS.with(|x| x.set([0; 16]));
 }
 #[cfg(feature = "meter")]
-pub fn recipe_counts() -> [u64; 400] {
+pub fn recipe_counts() -> [u64; 512] {
     CARDS.with(|x| *x.borrow())
 }
 #[cfg(feature = "meter")]

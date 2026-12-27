@@ -134,6 +134,18 @@ pub(crate) fn recipe(c: Card) -> Option<Recipe> {
             grow: 0,
             discard: false,
         },
+        (RICOCHET8, u) => Recipe {
+            fee: 2,
+            strike: 3,
+            guard: 0,
+            target: 3,
+            hits: 0,
+            random: 4 + u,
+            lane: 0,
+            add: 0,
+            grow: 0,
+            discard: false,
+        },
         (121, 0) => Recipe {
             fee: 1,
             strike: 7,

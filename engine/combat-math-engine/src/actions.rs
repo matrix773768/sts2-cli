@@ -1,5 +1,15 @@
 use crate::*;
 pub fn play(g: &Game, s: State, act: u8) -> Move {
+    if s.x[ROLL_PENDING] != 0 {
+        assert_eq!(act, 0);
+        let mut m = Move::new(s);
+        m.state.x[FORK] = ROLL_GROUP;
+        m.draw = 1;
+        return m;
+    }
+    if act >= 102 {
+        return fifth_play(g, s, act);
+    }
     if s.x[CHOICE] == OFFER_CHOICE {
         return choose_offer(g, s, act).expect("checked candidate");
     }
@@ -18,7 +28,7 @@ pub fn play(g: &Game, s: State, act: u8) -> Move {
         assert_eq!(s.x[STAMPEDE], 2);
         let mut z = s;
         z.x[DEFER] = 0;
-        let mut o = if z.won() {
+        let mut o = if z.won() || defeated(&z.x) {
             Move::new(z)
         } else {
             end_turn(g, z)
@@ -28,17 +38,101 @@ pub fn play(g: &Game, s: State, act: u8) -> Move {
     }
     if (1..=64).contains(&act) {
         let k = ((act - 1) / 4) as usize;
-        if s.x[DUPLICATE] > 0 || g.cards[k].kind == SPIRAL || s.x[TWICE] > 0 && g.cards[k].hit != 0
+        if (s.x[STEW] != 0 && has_strike(s, k))
+            || s.x[DUPLICATE] > 0
+            || g.cards[k].kind == SPIRAL
+            || s.x[TWICE] > 0 && g.cards[k].hit != 0
         {
             return repeat_card(g, s, act, k);
         }
     }
     let mut o = play_inner(g, s, act);
+    if (1..=3).contains(&s.x[CHOICE]) && o.state.x[CHOICE] == 0 {
+        o.state.x[USED] = 1;
+        let extra = exhaust_draw(&mut o.state);
+        if o.state.x[NO_DRAW] == 0 {
+            o.draw += extra
+        }
+    }
     complete_event(g, s, act, &mut o);
-    if (g.enemy == 115 && o.state.x[2] == 0) || (g.enemy == 116 && o.state.x[1] == 0) {
+    let slot = match act {
+        1..=64 => Some((act as usize - 1) / 4),
+        88..=90 | 93 => Some(s.x[CHEAP] as usize - 1),
+        _ => None,
+    };
+    if let Some(k) = slot {
+        if o.state.x[CHOICE] != 0
+            && (s.x[GLYPH + k] >= 48
+                || [
+                    FIFTH,
+                    NUNCHAKU,
+                    SHURIKEN,
+                    KUNAI,
+                    KUSA,
+                    SKILL_COUNT,
+                    RING,
+                    PIECE,
+                    SPINNER,
+                ]
+                .iter()
+                .any(|&j| s.x[j] != 0))
+        {
+            o.state.x[WAIT_RELIC] = k as u8 + 1;
+        } else {
+            apply_glyph(&mut o, k);
+            finish_relics(&mut o.state, printed(g, s, k));
+            on_fifth(g, &mut o.state)
+        }
+    } else if s.x[WAIT_RELIC] > 0 && o.state.x[CHOICE] == 0 {
+        let k = core::mem::take(&mut o.state.x[WAIT_RELIC]) as usize - 1;
+        apply_glyph(&mut o, k);
+        finish_relics(&mut o.state, printed(g, s, k));
+        on_fifth(g, &mut o.state)
+    }
+    if slot.is_some() || s.x[RESUME_SNAP] != 0 {
+        if s.x[SNAP8..SNAP8 + 4] != [0; 4] {
+            if o.state.x[CHOICE] != 0 {
+                o.state.x[RESUME_SNAP] = 1
+            } else if o.state.x[FORK] == 0 {
+                o.state.x[RESUME_SNAP] = 0;
+                tick_mark(g, &s, &mut o.state);
+            }
+        } else {
+            o.state.x[RESUME_SNAP] = 0;
+        }
+    }
+    if o.state.x[CHOICE] == 0 && !o.turn && !o.state.won() && o.state.x[NO_DRAW] == 0 {
+        if let Some(k) = slot {
+            if o.state.x[PIECE] != 0 && persistent(printed(g, s, k).kind) {
+                o.draw += 1
+            }
+        }
+        if o.state.x[SPINNER] != 0
+            && s.h != 0
+            && matches!(o.state.x[FORK], SWORD | CINDER | THRASH_FORK | PILLAGE_FORK)
+        {
+            o.state.x[EMPTY_AFTER] = 1;
+        }
+        if o.state.x[SPINNER] != 0
+            && o.draw == 0
+            && o.state.h == 0
+            && (s.h != 0 || s.x[WAIT_RELIC] != 0)
+        {
+            o.draw = 1
+        }
+    }
+    if s.x[RUINED] != 0 && o.state.x[STR] > s.x[STR] {
+        o.state.x[STR] += o.state.x[STR] - s.x[STR];
+        o.state.x[RUINED] = 0
+    }
+    if grip_dead(g, &o.state) {
         o.state.x[GRIP] = 0
     }
     if g.enemy == 113 {
+        if s.x[0] > 0 && o.state.x[0] == 0 && matches!(o.state.x[FORK], CINDER | PILLAGE_FORK) {
+            o.state.x[SPAWN_THEN] = o.state.x[FORK];
+            o.state.x[FORK] = SURPRISE;
+        }
         if o.state.x[FORK] == SURPRISE {
             o.state.x[NEST] = o.draw;
             o.draw = 1;
@@ -47,6 +141,10 @@ pub fn play(g: &Game, s: State, act: u8) -> Move {
     }
     if o.state.x[FORK] == BROOD {
         o.state.x[NEST] = o.draw;
+        o.draw = 1
+    }
+    if o.state.x[KUSA_WAIT] != 0 {
+        o.state.x[KUSA_WAIT] = 1 + o.draw;
         o.draw = 1
     }
     if !o.turn && o.cost > 0 {
@@ -58,6 +156,33 @@ pub fn play(g: &Game, s: State, act: u8) -> Move {
     o
 }
 pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
+    const LAMP: usize = 304;
+    let mut m = apply_inner(g, s, act);
+    if m.state.x[FORK] == SWORD && m.after < g.n {
+        // The attack has begun. Later attack-count rewards do not change
+        // the sampled damage or Pen Nib multiplier of this volley.
+        m.state.x[AT_LAUNCH] = 1 + u8::from(s.x[NIB] == 10);
+        m.state.x[LAUNCH_STR] = s.x[STR];
+    }
+    // Only card sources can capture. Artifact absorbs an application before
+    // this test. A single capturing card can affect several powers and targets.
+    if s.x[LAMP] != 0 && matches!(act,1..=64|88..=90|93) && s.x[CHOICE] == 0 {
+        let y = &mut m.state.x;
+        for j in 0..4 {
+            if y[loc(HP, j)] == 0 {
+                continue;
+            }
+            for i in [loc(VUL, j), loc(WEAK, j), drain_lane(j)] {
+                if y[i] > s.x[i] {
+                    y[i] += y[i] - s.x[i];
+                    y[LAMP] = 0;
+                }
+            }
+        }
+    }
+    m
+}
+fn apply_inner(g: &Game, s: State, act: u8) -> Move {
     if act == 0 {
         event(Event::End);
         if auto_check(g, s) {
@@ -73,11 +198,31 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     let z = &mut o.state;
     if (82..88).contains(&act) || act == 91 || act == 92 || (94..=97).contains(&act) {
         consume(g, &mut o, act);
+        finish_damage(g, s, &mut o.state);
         collapse(g, &mut o.state);
         return o;
     }
     if (65..82).contains(&act) {
         event(Event::ResumeChoice);
+        if z.x[CHOICE] == REDRAW {
+            replace_hand(&mut o, act);
+            after_pick(&mut o.state);
+            return o;
+        }
+        if z.x[CHOICE] == SEEK_OFFER {
+            let j = act as usize - 65;
+            let k = core::mem::take(&mut z.x[WAIT]) as usize - 1;
+            z.x[SEEK_SLOTS..SEEK_SLOTS + 3].fill(0);
+            extract(z, j);
+            dispose(z, k);
+            fan(z);
+            return o;
+        }
+        if z.x[CHOICE] == INSANITY {
+            change_price(g, z, act as usize - 65);
+            after_pick(z);
+            return o;
+        }
         if act == 81 {
             if (1..=3).contains(&s.x[CHOICE]) {
                 z.x[D] += z.x[RAGE]
@@ -95,12 +240,18 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             consume_fuel(g, &mut o, k);
             return o;
         }
-        if z.x[CHOICE] == THROW {
+        if matches!(z.x[CHOICE], THROW | PUT_HAND) {
             z.x[D] += z.x[RAGE];
             fan(z);
             take(&mut z.h, k);
-            add(&mut z.r, k);
-            add(&mut z.r, z.x[WAIT] as usize - 1);
+            if z.x[CHOICE] == PUT_HAND {
+                push_top(z, k);
+                add(&mut z.b, k)
+            } else {
+                add(&mut z.r, k)
+            }
+            let held = z.x[WAIT] as usize - 1;
+            dispose(z, held);
             z.x[CHOICE] = 0;
             z.x[WAIT] = 0;
             return o;
@@ -135,7 +286,36 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             push_top(z, k);
             z.x[CHOICE] = 0;
             z.x[D] += z.x[RAGE];
-            add(&mut z.r, z.x[WAIT] as usize - 1);
+            let held = z.x[WAIT] as usize - 1;
+            if z.x[AGAIN] != 0 {
+                let times = core::mem::take(&mut z.x[AGAIN]);
+                let a = core::mem::take(&mut z.x[REPEAT_ACT]);
+                z.x[WAIT] = 0;
+                fan(z);
+                z.x[E] += price(g.cards[held], *z, held);
+                add(&mut z.h, held);
+                return copies(g, *z, a, held, times);
+            }
+            if z.x[PARENT] > 0 {
+                let src = usize::from(z.x[PARENT] - 1);
+                if src < TYPES && g.cards[src].kind == HAVOC {
+                    z.x[PARENT] = 0;
+                    z.x[USED] = 1;
+                    let n = exhaust_draw(z);
+                    if z.x[NO_DRAW] == 0 && n > 0 {
+                        o.draw = n;
+                        o.after = src
+                    } else {
+                        add(&mut z.r, src)
+                    }
+                } else {
+                    dispose(z, held);
+                    z.x[FORK] = REJOIN;
+                    o.draw = 1;
+                }
+            } else {
+                dispose(z, held)
+            }
             z.x[WAIT] = 0;
         } else {
             add(&mut z.h, k);
@@ -162,7 +342,11 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         ((act as usize - 1) / 4, (act as usize - 1) % 4)
     };
     let c = printed(g, s, k);
-    let id = if c.kind == SALE { 0 } else { c.kind };
+    let id = match c.kind {
+        SALE | EXTRA_SALE => 0,
+        ANGER_SALE => 14,
+        _ => c.kind,
+    };
 
     let rule = recipe(c);
     let mut op = effect(
@@ -196,14 +380,21 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     } else {
         z.x[E] -= op.fee
     }
+    prepare_relics(z, c, s.x[E] - z.x[E]);
     expire_grant(z, k);
+    if z.x[PLAY_NUMBER] > 0 {
+        z.x[PLAY_NUMBER] = 5.min(z.x[PLAY_NUMBER] + 1)
+    }
     let original = after_use(g, z, k);
-    let k = hone(g, z, original);
+    let mut k = hone(g, z, original);
     if c.hit > 0 {
         z.x[NEXT_FREE] = z.x[NEXT_FREE].saturating_sub(1)
     }
-    let delayed = rule.is_some_and(|r| r.random != 0);
+    let delayed = rule.is_some_and(|r| r.random != 0) || (id == VOLLEY && s.x[E] != 0);
+    let brand_puzzle =
+        id == BRAND && z.x[PUZZLE] != 0 && z.x[NO_DRAW] == 0 && z.x[BARRIER] == 0 && z.b | z.r != 0;
     if !delayed
+        && !brand_puzzle
         && (z.h == 0 || !(matches!(id, BURNING_PACT | BRAND) || (id == TRUE_GRIT && c.up != 0)))
     {
         watch_card(z, c)
@@ -222,7 +413,7 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     if g.enemy == 120 {
         z.x[SLOW] += 1
     }
-    if g.enemy == 114 && skill(c) && z.x[30] > 0 {
+    if g.enemy == 114 && skill(c) && z.x[30] > 0 && z.x[SKILL_COUNT] == 0 {
         z.x[30] += 1;
         if z.x[30] == 11 {
             grant_block(z, 7, false, 1);
@@ -232,26 +423,43 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     if g.enemy == 111 && s.x[PH] != 0 && skill(c) {
         z.x[GATE] = 1
     }
+    // Activated note types, not the number of cards. WahCho and WahKi each carry two.
+    z.x[MELODY] |= match id {
+        WAH_CHO => 3,
+        WAH_KI => 5,
+        CHO_READY8 => 2,
+        KI_WHIP8 => 4,
+        WAH_HAMMER | WAH_BLAST8 | WAH_TOUCH8 | WAH_SWEEP8 => 1,
+        _ => 0,
+    };
     let shield = if id == SECOND_WIND {
         0
     } else if op.guard > 0 {
-        op.guard + s.x[DEX] + if matches!(id, 1 | 35) { s.x[FAST] } else { 0 }
+        op.guard
+            + core::mem::take(&mut z.x[STRETCH8])
+            + glyph(&s, k, 2)
+            + s.x[DEX]
+            + if matches!(id, 1 | 35) { s.x[FAST] } else { 0 }
     } else {
         0
     };
     let frail = (g.enemy == 18 && s.x[PH] == 2) || s.x[FRAIL] != 0;
-    let shield = if frail && shield > 0 && z.x[BRACE] != 0 {
-        z.x[BRACE] = 0;
-        (shield as u16 * 6 / 4) as u8
-    } else if frail {
-        shield * 3 / 4
+
+    let times = if id == 15 && s.x[USED] > 0 {
+        2
+    } else if id == DOOR8 && s.x[DID_DOOM] != 0 {
+        3
     } else {
-        shield
+        1
     };
-    let times = if id == 15 && s.x[USED] > 0 { 2 } else { 1 };
     if id == WALL && z.x[BLOCK_HIT] > 0 { /* ordered after HP loss */
-    } else if z.x[HOLD_BLOCK] != 0 || z.x[ATTEMPT] != 0 || z.x[BLOCK_HIT] != 0 {
-        card_gain(z, shield, times);
+    } else if frail
+        || armor(&z.x) + shield as u16 * times as u16 > 220
+        || z.x[HOLD_BLOCK] != 0
+        || z.x[ATTEMPT] != 0
+        || z.x[BLOCK_HIT] != 0
+    {
+        grant_scaled(z, shield, true, times, frail);
         if z.won() {
             return o;
         }
@@ -262,6 +470,9 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             z.x[BRACE] = 0
         }
         z.x[D] += block;
+    }
+    if id == 10 {
+        o.cost += 3
     }
     if id == 30 {
         o.cost += 1
@@ -276,27 +487,29 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         o.cost += 6
     }
     if o.cost > 0 {
-        o.cost = pay(&mut z.x, o.cost);
+        o.cost = self_cost(&mut z.x, o.cost);
         if o.cost > 0 {
             impact(z)
         }
         if defeated(&z.x) {
             return o;
         }
-        if z.x[PUZZLE] > 0 {
+        if o.cost != 0 && z.x[PUZZLE] > 0 {
             z.x[PUZZLE] = 0;
             if z.x[NO_DRAW] == 0 {
                 o.draw += 3
             }
         }
-        burn(z);
+        if o.cost != 0 {
+            burn(z);
+        }
         // Pay deferred Rupture only after the source resolves. Its own hits read s.
-        if id != BRAND || z.h == 0 {
+        if o.cost != 0 && (id != BRAND || z.h == 0 && !brand_puzzle) {
             z.x[STR] += s.x[BLOOD]
         }
     }
     if id == WALL && z.x[BLOCK_HIT] > 0 {
-        card_gain(z, shield, times);
+        grant_scaled(z, shield, true, times, frail);
         if z.won() {
             return o;
         }
@@ -310,6 +523,18 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             return o;
         }
     }
+    if id == VOLLEY {
+        fan(z);
+        if s.x[E] == 0 {
+            add(&mut z.r, k);
+            return o;
+        }
+        z.x[RANDOM_X] = s.x[E];
+        z.x[FORK] = SWORD;
+        o.draw = 1;
+        o.after = k;
+        return o;
+    }
     if id == HAVOC || id == SWORD {
         if g.razor && id == SWORD {
             z.x[PRE_SWORD] = 1 + c.up
@@ -322,8 +547,16 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     }
     let hits = if id == FIEND {
         size(z.h)
-    } else if id == THRASH {
+    } else if matches!(id, THRASH | DAGGER_SPRAY | WAH_KI) {
         2
+    } else if id == CELESTIAL {
+        3 + c.up
+    } else if id == WAH_BLAST8 {
+        1 + u8::from(s.x[MELODY] & 6 != 0)
+    } else if id == RHYTHM8 {
+        1 + s.x[MELODY].count_ones() as u8
+    } else if id == GUNK {
+        3
     } else if id == TEAR {
         s.x[INJURIES]
     } else if id == PACT && s.x[ASH] < 4 {
@@ -331,7 +564,7 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     } else if id == FLAME {
         4 + c.up
     } else if id == WIND {
-        s.x[E]
+        s.x[E] + s.x[CHEMICAL]
     } else if id == 50 && z.x[WOUNDED] == 2 {
         2 + c.up
     } else if id == 39 {
@@ -341,19 +574,14 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     } else {
         op.hits
     };
-    let hits = if s.x[STEW] > 0 && has_strike(s, k) {
-        assert!(matches!(id, 0 | 12 | 13));
-        2 * hits
-    } else {
-        hits
-    };
     if id == FIEND {
         if z.x[ASH] != 0 {
             z.x[ASH] += size(z.h);
         }
         z.h = 0
     }
-    if c.hit > 0 {
+    let no_shot = matches!(id, HOBBLE8..=RAIN8) && s.x[LODGED] != 0;
+    if c.hit > 0 && !no_shot {
         let mut raw = (if id == SLAM {
             s.x[D]
         } else if id == MIND {
@@ -372,8 +600,11 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         if s.x[CANNON] > 0 && c.up > 0 {
             raw += 3
         }
+        if id == MARCH8 {
+            raw += (4 + 2 * c.up as u16) * s.x[EXTRA_DRAWS].saturating_sub(1) as u16;
+        }
         if id == 13 {
-            raw += (2 + c.up as u16) * (g.strikes as u16 + s.x[COPIED_STRIKES] as u16)
+            raw += (2 + c.up as u16) * owned_strikes(g, &s)
         }
         if id == 48 {
             raw += (3 + c.up as u16) * (s.x[ASH] - 1) as u16
@@ -382,7 +613,18 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             raw += (2 + c.up as u16) * s.x[loc(VUL, j)] as u16
         }
         if id == 17 || rule.is_some_and(|r| r.grow != 0) {
-            raw += s.x[RAMP] as u16
+            raw += growth(&s, k) as u16
+        }
+        raw += glyph(&s, k, 1) as u16;
+        if s.x[GLYPH + k] > 0 {
+            raw += s.x[LIGHTER] as u16
+        }
+        if s.x[TRIPLE_HIT] != 0 && (id != PACT || hits != 0) {
+            raw *= 3;
+            z.x[TRIPLE_HIT] -= 1
+        }
+        if s.x[NIB] == 10 {
+            raw *= 2
         }
         let mul = if (g.enemy == 103 && s.x[PH] != 0) || (g.enemy == 110 && s.x[SLIME] != 0) {
             70
@@ -391,29 +633,51 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         } else {
             100
         };
-        for target in 0..4 {
+        // A simultaneous pulse uses the same Shrink modifier for every
+        // target. The next pulse observes the loss of its source.
+        let mut shrink_pulses = hits;
+        for target in 0..5 {
             if z.x[loc(HP, target)] == 0 || target != j && c.target != 2 {
                 continue;
             }
             let vul = if s.x[loc(VUL, target)] != 0 { 3 } else { 2 };
-            let hit = if vul == 3 && (s.x[PAPER_PHROG] > 0 || s.x[CRUEL] > 0) {
-                (raw as u32 * mul as u32 * (6 + s.x[PAPER_PHROG] + s.x[CRUEL]) as u32 / 400)
-                    .min(255) as u8
-            } else if g.enemy == 120 {
-                let boost = 10 + s.x[SLOW] as u32;
-                (raw as u32 * mul as u32 * vul as u32 * boost / 2000).min(255) as u8
-            } else if id == THRASH {
-                ((raw as u32 * 100 + fold_units(s) as u32) * mul as u32 * vul as u32 / 20000)
-                    .min(255) as u8
-            } else {
-                strike_points(raw, mul as u32, vul == 3)
+            let score = |mul: u32| {
+                if vul == 3
+                    && (s.x[PAPER_PHROG] > 0
+                        || s.x[CRUEL] > 0
+                        || target < 4 && s.x[DEBIL_T + target] != 0)
+                {
+                    (raw as u32 * mul as u32 * vulnerability(&s, target) / 400).min(255) as u8
+                } else if g.enemy == 120 {
+                    let boost = 10 + s.x[SLOW] as u32;
+                    (raw as u32 * mul as u32 * vul as u32 * boost / 2000).min(255) as u8
+                } else if id == THRASH {
+                    ((raw as u32 * 100 + fold_units(s) as u32) * mul as u32 * vul as u32 / 20000)
+                        .min(255) as u8
+                } else {
+                    strike_points(raw, mul as u32, vul == 3)
+                }
             };
+            let hit = score(mul);
+            let slipped = z.x[SLIP] & (1 << target) != 0;
             for done in 0..hits {
                 if z.x[loc(HP, target)] == 0 {
                     break;
                 }
                 event(Event::Hit);
-                z.hit(target, hit);
+                let damage = if done >= shrink_pulses {
+                    score(if s.x[PW] > 0 { 75 } else { 100 })
+                } else {
+                    hit
+                };
+                z.hit(target, damage);
+                hit_counter(z, target);
+                if matches!(id, HOBBLE8..=OMNI8) {
+                    splash_and_stick(z, target, id, if slipped { damage.min(1) } else { damage });
+                }
+                if g.enemy == 110 && target == 0 && s.x[SLIME] != 0 && z.x[0] == 0 {
+                    shrink_pulses = done + 1
+                }
                 if g.enemy == PHROG && s.x[PH] < 2 && z.x[0] == 0 {
                     if id == WIND {
                         z.x[29] = (hits - done - 1) * u8::try_from(raw).unwrap()
@@ -423,22 +687,36 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
                     }
                 }
                 if g.enemy == 105 && spines(s.x[PH], target) {
-                    if z.x[D] < 2 {
-                        impact(z)
+                    let amount = 2u16.saturating_sub(armor(&z.x));
+                    let left = armor(&z.x).saturating_sub(2);
+                    set_guard(&mut z.x, left);
+                    let paid = pay(&mut z.x, amount as u8);
+                    if paid > 0 {
+                        impact(z);
+                        if z.x[PUZZLE] != 0 {
+                            z.x[PUZZLE] = 0;
+                            o.draw += 3
+                        }
+                        burn(z)
                     }
-                    o.cost += 2u8.saturating_sub(z.x[D]);
-                    z.x[D] = z.x[D].saturating_sub(2);
+                    o.cost += paid;
+                    if defeated(&z.x) {
+                        return o;
+                    }
                 }
             }
             if id == FISTS {
-                z.x[D] += hit
+                // Full damage includes block and overkill. The reward is
+                // powered card block and observes both dexterity and Frail.
+                let n = if slipped { hit.min(1) } else { hit } as u16 + s.x[DEX] as u16;
+                grant_scaled(z, n.try_into().unwrap(), true, 1, frail)
             }
             if z.x[loc(HP, target)] > 0 {
                 if id == MANGLE {
                     if z.x[GATE] > 0 && matches!(g.enemy, 0 | 18) {
                         z.x[GATE] -= 1
                     } else {
-                        z.x[DRAIN + target] += 10 + 5 * c.up
+                        z.x[drain_lane(target)] += 10 + 5 * c.up
                     }
                 }
                 if id == 45 {
@@ -448,14 +726,19 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
                         z.x[loc(WEAK, target)] += 1 + c.up
                     }
                 }
-                if id == 24 {
+                if id == 24
+                    || id == SUCKER
+                    || (id == EYES && intent_damage(g.enemy, s, target).1 > 0)
+                {
                     if z.x[GATE] > 0 && matches!(g.enemy, 0 | 18) {
                         z.x[GATE] -= 1
                     } else {
                         z.x[loc(WEAK, target)] += 1 + c.up
                     }
                 }
-                let v = if id == 29 {
+                let v = if id == BEAM_CELL || id == FEAR8 || id == WAH_TOUCH8 {
+                    1 + c.up
+                } else if id == 29 {
                     s.x[loc(VUL, target)]
                 } else {
                     op.vulnerable
@@ -471,6 +754,7 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             }
         }
     }
+    on_fatal(c, g, z, j);
     if g.enemy == GARDEN && c.hit > 0 {
         skittish(s, z)
     }
@@ -492,20 +776,26 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     if z.won() {
         return o;
     }
-    if s.x[HORN] > 0 && c.hit > 0 && s.x[loc(HP, j)] > 0 && z.x[loc(HP, j)] == 0 {
-        assert_eq!(c.target, 1);
-        assert_eq!(s.x[NO_DRAW], 0);
-        z.x[E] += 1;
-        fan(z);
-        z.x[FORK] = ON_KILL;
-        o.after = k;
-        o.draw = 1;
-        return o;
-    }
+    let horn = if s.x[HORN] > 0 && c.hit > 0 {
+        let fallen = (0..4)
+            .filter(|&i| s.x[loc(HP, i)] > 0 && z.x[loc(HP, i)] == 0)
+            .count() as u8;
+        z.x[E] += fallen;
+        if fallen > 0 && matches!(c.kind, CINDER | 19) && s.x[NO_DRAW] == 0 {
+            fan(z);
+            z.x[FORK] = ON_KILL;
+            o.after = k;
+            o.draw = 1;
+            return o;
+        }
+        fallen
+    } else {
+        0
+    };
     if install(z, c) {
         return o;
     }
-    let mut exhaust = false;
+    let mut exhaust = s.x[FORCED_EXHAUST] != 0;
     match id {
         250 => {
             let r = rule.unwrap();
@@ -603,7 +893,12 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         }
         SHOCK => {
             exhaust = true;
-            shockwave(g, z, 3 + 2 * c.up)
+            shockwave(g, z, 3 + 2 * c.up);
+            for j in 0..5 {
+                if z.x[loc(VUL, j)] > s.x[loc(VUL, j)] {
+                    o.draw += s.x[VICIOUS]
+                }
+            }
         }
         ETERNAL => {
             z.x[PLATE] += 9 + 3 * c.up;
@@ -614,7 +909,7 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             return o;
         }
         OFFER => {
-            o.draw = 3 + 2 * c.up;
+            o.draw += 3 + 2 * c.up;
             z.x[E] += 2;
             exhaust = true
         }
@@ -622,7 +917,8 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             if matches!(g.enemy, 0 | 18) && z.x[GATE] > 0 {
                 z.x[GATE] -= 1
             } else {
-                z.x[loc(VUL, j)] += 1 + c.up
+                z.x[loc(VUL, j)] += 1 + c.up;
+                o.draw += s.x[VICIOUS]
             }
             z.x[STR] += z.x[loc(VUL, j)];
             exhaust = true
@@ -642,6 +938,12 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             return o;
         }
         BURNING_PACT | BRAND | TRUE_GRIT => {
+            if brand_puzzle {
+                // A self-payment may replace an empty or singleton choice before the player sees it.
+                z.x[CHOICE] = CHOOSE_FUEL;
+                z.x[WAIT] = k as u8 + 1;
+                return o;
+            }
             if z.h != 0 {
                 z.x[CHOICE] = CHOOSE_FUEL;
                 z.x[WAIT] = k as u8 + 1;
@@ -675,13 +977,20 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             z.x[CONSEQUENCE] += 1;
             return o;
         }
-        44 => {
+        SOLAR8 => {
+            let (lo, carry) = z.x[STAR_LO].overflowing_add(1 + c.up);
+            z.x[STAR_LO] = lo;
+            z.x[STAR_HI] += u8::from(carry)
+        }
+        DOOR8 => (),
+        PHOTON8 if z.won() => (),
+        44 | PHOTON8 => {
             z.x[WAIT] = k as u8 + 1;
-            z.x[CHOICE] = THROW;
+            z.x[CHOICE] = if id == PHOTON8 { PUT_HAND } else { THROW };
             if z.x[NO_DRAW] != 0 {
                 after_throw(z)
             } else {
-                o.draw = 1
+                o.draw = if id == PHOTON8 { 1 + c.up } else { 1 }
             }
             return o;
         }
@@ -691,7 +1000,8 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             if matches!(g.enemy, 0 | 18) && z.x[GATE] > 0 {
                 z.x[GATE] -= 1
             } else {
-                z.x[loc(VUL, j)] += 3 + c.up
+                z.x[loc(VUL, j)] += 3 + c.up;
+                o.draw += s.x[VICIOUS]
             }
         }
         CINDER => {
@@ -713,11 +1023,12 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             if matches!(g.enemy, 0 | 18) && z.x[GATE] > 0 {
                 z.x[GATE] -= 1
             } else {
-                z.x[loc(VUL, j)] += 1 + c.up
+                z.x[loc(VUL, j)] += 1 + c.up;
+                o.draw += s.x[VICIOUS]
             }
         }
         34 => summon(z, k, c),
-        6 | 7 => o.draw = op.draw,
+        6 | 7 => o.draw += op.draw,
         25 => {
             o.draw = 1;
             exhaust = true
@@ -727,26 +1038,182 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
             return o;
         }
         9 => exhaust = true,
-        10 => {
-            o.cost = 3;
+        10 => z.x[E] += 2 + c.up,
+        SPORE_MIND | FEED | SHIV | BACKSTAB | DEBRIS => exhaust = true,
+        RESTLESS => {
+            if z.h == 0 {
+                z.x[E] += 2 + c.up;
+                o.draw += 2 + c.up
+            }
+        }
+        LEADING => insert_token(g, z, SHIV, 2, true),
+        HEGEMONY => z.x[PENDING_ENERGY] += 2 + c.up,
+        WAH_KI => {
+            z.x[PENDING_ENERGY] += 1;
+            z.x[DRAW_SOON] += 1
+        }
+        SWEEP => o.draw += 1,
+        KNOW => {
+            inflict(g, z, j, WEAK, 1);
+            inflict(g, z, j, VUL, 1);
+            exhaust = c.up == 0
+        }
+        GUNK => insert_token(g, z, 25, 1, false),
+        COLLISION => insert_token(g, z, DEBRIS, 1, true),
+        SEEKER => {
+            if !z.won() && z.b != 0 {
+                assert_eq!(z.x[TOP], 0);
+                if size(z.b) == 1 {
+                    z.h += z.b;
+                    z.b = 0
+                } else {
+                    z.x[CHOICE] = SEEK_OFFER;
+                    z.x[WAIT] = k as u8 + 1;
+                    z.x[FORK] = SEEKER;
+                    o.draw = 1;
+                    return o;
+                }
+            }
+        }
+        MOMENTUM => z.x[PAID_ONCE] = 1,
+        TURBO8 => {
             z.x[E] += 2 + c.up;
-            burn(z);
-            z.x[STR] += z.x[BLOOD]
+            insert_token(g, z, VOID8, 1, false)
+        }
+        FEEDING8 => {
+            let n = 5 + 2 * c.up;
+            z.x[STR] += n;
+            z.x[FRENZY_WAIT] += n;
+        }
+        CHO_READY8 => z.x[ARROW_AIM] += 3 + 2 * c.up,
+        DEFY8 => inflict(g, z, j, WEAK, 1),
+        PUTREFY8 => {
+            exhaust = true;
+            inflict(g, z, j, WEAK, 2 + c.up);
+            let x = z.x[loc(VUL, j)];
+            inflict(g, z, j, VUL, 2 + c.up);
+            if z.x[loc(VUL, j)] > x {
+                o.draw += s.x[VICIOUS]
+            }
+        }
+        WAH_TOUCH8 | BOW_SMACK8 | WAH_BLAST8 => (),
+        KI_WHIP8 => z.x[PENDING_ENERGY] += 2 + c.up,
+        STRANGLE8 => {
+            if z.x[loc(HP, j)] > 0 {
+                if matches!(g.enemy, 0 | 18) && z.x[GATE] > 0 {
+                    z.x[GATE] -= 1
+                } else {
+                    z.x[SNAP8 + j] += 2 + c.up
+                }
+            }
+        }
+        MOURNING => {
+            insert_token(g, z, SADNESS, 1, true);
+            fan(z);
+            o.draw += horn;
+            return o;
+        }
+        SORROW => insert_token(g, z, SADNESS, 2, true),
+        VITRIOL => {
+            inflict(g, z, j, WEAK, 2 + c.up);
+            insert_token(g, z, SADNESS, 1, true);
+        }
+        FTL => {
+            if s.x[PLAY_NUMBER] <= 3 + c.up {
+                o.draw += 1
+            }
+        }
+        GREED | DEFILE | REAP | SUCKER | SLICE8 | FEAR8 | CELESTIAL | WAH_CHO | WAH_HAMMER => (),
+        NOT_YET => {
+            restore(&mut z.x, 10 + 3 * c.up);
+            exhaust = true
+        }
+        HATCHET => z.x[RETURNING] = k as u8 + 1,
+        TIME_BOMB => {
+            z.x[BOMB_TURNS] += 1;
+            z.x[BOMB_DAMAGE] = 40 + c.up * 10;
+        }
+        OUTMANEUVER => z.x[PENDING_ENERGY] += 2 + c.up,
+        ENTRENCH => {
+            let n = armor(&z.x);
+            if n > 0 {
+                grant_block(z, 1, false, 1);
+                set_guard(&mut z.x, n * 2)
+            }
+        }
+        EYES | BEAM_CELL | REBOUND | DAGGER_SPRAY => (),
+        // Recall requires a lodged arrow. Growth requires Sadness. Both
+        // dependencies are disproved by the initial support check in this domain.
+        RECALL8 | GROWTH8 | WAH_SWEEP8 | RHYTHM8 | MARCH8 => (),
+        GLITTER8 => {
+            let value = 5 + 2 * c.up + s.x[DEX];
+            z.x[BANK] += if frail { value * 3 / 4 } else { value }
+        }
+        HOBBLE8 => {
+            if !no_shot {
+                inflict(g, z, j, WEAK, c.up + 1);
+                inflict(g, z, j, VUL, c.up + 1)
+            }
+        }
+        BLOSSOM8 | HEAVY8 | RAIN8 | OMNI8 => (),
+        SNAKEBITE8 => afflict(g, z, j, POISON_T, 7 + 3 * c.up),
+        VENOM8 => afflict(g, z, j, POISON_T, 3 + c.up),
+        BLIGHT8 => {
+            let lost = s.x[loc(HP, j)].saturating_sub(z.x[loc(HP, j)]);
+            let blocked = s.x[loc(SHIELD, j)].saturating_sub(z.x[loc(SHIELD, j)]);
+            afflict(g, z, j, DOOM_T, lost.saturating_add(blocked))
+        }
+        DEBILITATE8 => afflict(g, z, j, DEBIL_T, 2 + c.up),
+        ROD_CARD => z.x[ROD_LEFT] += 2,
+        CHILL_CARD => {
+            let n = (0..4).filter(|&j| z.x[loc(HP, j)] != 0).count() as u8;
+            frost(z, n);
+            exhaust = c.up == 0
+        }
+        COLD_CARD => frost(z, 1),
+        COOL_CARD => {
+            frost(z, 1);
+            o.draw += 1 + c.up
+        }
+        BALL_CARD => channel_lightning(z),
+        COMPILE_CARD => o.draw += u8::from(z.x[ORB] != 0),
+        COIL_CARD => {
+            if z.x[ORB] == LIGHTNING && z.x[loc(HP, j)] != 0 {
+                let prior = *z;
+                for _ in 0..=c.up {
+                    z.hit(j, 3)
+                }
+                finish_damage(g, prior, z)
+            }
         }
         37 => {
             z.x[INFERNO] += 6 + 3 * c.up;
             z.x[BURN] += 1;
             return o;
         }
-        14 => add(&mut z.r, original),
+        14 => add(
+            &mut z.r,
+            if c.kind == ANGER_SALE {
+                if cheap {
+                    s.x[CHEAP] as usize - 1
+                } else {
+                    ((act - 1) / 4) as usize
+                }
+            } else {
+                original
+            },
+        ),
         16 | 46 => z.x[KEEP] += 1,
         47 => z.x[NEXT_FREE] += 1,
         48 => (),
         49 => {
+            if z.x[STAMPEDE] != 0 {
+                z.x[EXTRA_STAMP] += 1
+            }
             z.x[STAMPEDE] = 1;
             return o;
         }
-        17 => z.x[RAMP] += 5 + 5 * c.up,
+        17 => k = advance_instance(g, z, k, c.up),
         18 => {
             if z.x[NO_DRAW] == 0 {
                 o.draw = 3 + c.up
@@ -776,7 +1243,7 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
         }
         _ => unreachable!(),
     }
-    // Unique Sown Bash, no repeat or auto-play modifiers in this contract.
+    // Unique Sown Bash consumes its charge during either a voluntary or a forced play.
     if id == 2 && s.x[159] != 0 {
         z.x[E] += s.x[159];
         z.x[159] = 0
@@ -784,19 +1251,36 @@ pub(crate) fn play_inner(g: &Game, s: State, act: u8) -> Move {
     if z.x[CHOICE] == 0 {
         fan(z)
     }
+    o.draw += horn;
     if id != 18 && z.x[NO_DRAW] != 0 {
         o.draw = 0
     }
-    if exhaust {
+    if !exhaust {
+        reserve_top(z);
+        if id == REBOUND {
+            z.x[REDIRECT] += 1
+        }
+    }
+    if exhaust && matches!(id, 19 | 20) && z.x[CHOICE] != 0 {
+        // The source remains in play until the final recall or skip.
+    } else if exhaust {
         z.x[USED] = 1;
         let bonus = exhaust_draw(z);
+        if z.x[STICKS] != 0 && skill(c) {
+            z.x[STICKS] = 0;
+            if size(z.h) < 10 {
+                add(&mut z.h, k)
+            } else {
+                add(&mut z.r, k)
+            }
+        }
         if z.x[NO_DRAW] == 0 {
             o.draw += bonus
         }
     } else if o.draw > 0 || z.x[CHOICE] != 0 {
         o.after = k
     } else {
-        add(&mut z.r, k)
+        dispose(z, k)
     }
     o
 }

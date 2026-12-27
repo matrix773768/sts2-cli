@@ -7,13 +7,32 @@ pub fn legal(g: &Game, s: State, buf: &mut [u8; 96]) -> usize {
         buf[..4].copy_from_slice(&[98, 99, 100, 101]);
         return 4;
     }
-    if s.x[REFLECTED] > 0 {
+    if s.x[REFLECTED] > 0 || s.x[ROLL_PENDING] != 0 {
         buf[0] = 0;
         return 1;
     }
-    if s.x[STAMPEDE] == 2 {
+    if s.x[STAMPEDE] == 2 && s.x[CHOICE] == 0 {
         buf[0] = 0;
         return 1;
+    }
+    if s.x[CHOICE] == SEEK_OFFER {
+        for j in 0..g.n {
+            if s.x[SEEK_SLOTS..SEEK_SLOTS + 3].contains(&(j as u8 + 1)) {
+                buf[n] = 65 + j as u8;
+                n += 1
+            }
+        }
+        assert!(n > 0);
+        return n;
+    }
+    if s.x[CHOICE] == INSANITY {
+        for j in 0..g.n {
+            if touchable(g, &s, j) {
+                buf[n] = 65 + j as u8;
+                n += 1
+            }
+        }
+        return n;
     }
     if s.x[CHOICE] == UPGRADE_CHOICE {
         for j in 0..g.n {
@@ -35,7 +54,10 @@ pub fn legal(g: &Game, s: State, buf: &mut [u8; 96]) -> usize {
         return n;
     }
     if s.x[CHOICE] != 0 {
-        let items = if matches!(s.x[CHOICE], ASH_CHOICE | THROW | CHOOSE_FUEL) {
+        let items = if matches!(
+            s.x[CHOICE],
+            ASH_CHOICE | THROW | PUT_HAND | CHOOSE_FUEL | REDRAW
+        ) {
             s.h
         } else if matches!(s.x[CHOICE], CLEANSE | FORESEE) {
             s.b
@@ -50,7 +72,7 @@ pub fn legal(g: &Game, s: State, buf: &mut [u8; 96]) -> usize {
         }
         if !matches!(
             s.x[CHOICE],
-            9 | MEMORY_CHOICE | CLEANSE | THROW | FORESEE | CHOOSE_FUEL
+            9 | MEMORY_CHOICE | CLEANSE | THROW | PUT_HAND | FORESEE | CHOOSE_FUEL
         ) {
             buf[n] = 81;
             n += 1
@@ -68,9 +90,15 @@ pub fn legal(g: &Game, s: State, buf: &mut [u8; 96]) -> usize {
                 buf[n] = 88;
                 n += 1
             } else {
-                for j in 0..4 {
+                for j in 0..5 {
                     if s.x[loc(HP, j)] > 0 {
-                        buf[n] = if j == 3 { 93 } else { 88 + j as u8 };
+                        buf[n] = if j == 4 {
+                            120
+                        } else if j == 3 {
+                            93
+                        } else {
+                            88 + j as u8
+                        };
                         n += 1
                     }
                 }
@@ -84,9 +112,9 @@ pub fn legal(g: &Game, s: State, buf: &mut [u8; 96]) -> usize {
             buf[n] = a;
             n += 1
         } else {
-            for j in 0..4 {
+            for j in 0..5 {
                 if s.x[loc(HP, j)] > 0 {
-                    buf[n] = a + j as u8;
+                    buf[n] = if j == 4 { 102 + k as u8 } else { a + j as u8 };
                     n += 1
                 }
             }
@@ -97,7 +125,7 @@ pub fn legal(g: &Game, s: State, buf: &mut [u8; 96]) -> usize {
     n + 1
 }
 pub fn auditor_menu(g: &Game, s: State, v: &mut [u8; 96]) -> usize {
-    if s.x[REFLECTED] > 0 {
+    if s.x[REFLECTED] > 0 || s.x[ROLL_PENDING] != 0 {
         v[0] = 0;
         return 1;
     }
@@ -109,22 +137,52 @@ pub fn auditor_menu(g: &Game, s: State, v: &mut [u8; 96]) -> usize {
         }
         return n;
     }
+    if s.x[EXTRA_HP] > 0 && s.x[CHOICE] == 0 && s.x[STAMPEDE] != 2 {
+        for k in 0..g.n {
+            let c = printed(g, s, k);
+            let free = s.x[CHEAP] == k as u8 + 1;
+            if c.target != 1 || locked(g, s, c) || unplayable(c) {
+                continue;
+            }
+            if free && grant_cost(s, c) <= s.x[E] {
+                v[n] = 120;
+                n += 1
+            }
+            if count(s.h, k) > u8::from(free) && price(c, s, k) <= s.x[E] {
+                v[n] = 102 + k as u8;
+                n += 1
+            }
+        }
+        for (i, code) in [(POT, 118), (SECOND_POTION, 119)] {
+            if matches!(s.x[i], 2 | 25 | 26 | 37 | 39 | 48) {
+                v[n] = code;
+                n += 1
+            }
+        }
+    }
     for a in (0u8..=97).rev() {
-        if s.x[STAMPEDE] == 2 && a != 0 {
+        if s.x[STAMPEDE] == 2 && s.x[CHOICE] == 0 && a != 0 {
             continue;
         }
         let enabled = match a {
             0 => s.x[CHOICE] == 0,
-            81 => !matches!(s.x[CHOICE], 0 | 9 | 10 | 12 | 13 | 14 | 15 | 16 | 17),
+            81 => !matches!(
+                s.x[CHOICE],
+                0 | 9 | 10 | 12 | 13 | 14 | 15 | 16 | 17 | INSANITY | SEEK_OFFER | PUT_HAND
+            ),
             82 | 83 => {
                 s.x[CHOICE] == 0
                     && s.x[POT] != 0
-                    && (a == 83 || !matches!(s.x[POT], 2 | 25 | 26 | FAIRY))
+                    && (a == 83 || !matches!(s.x[POT], 2 | 25 | 26 | 37 | 39 | 48 | FAIRY))
             }
             84..=86 => {
-                s.x[CHOICE] == 0 && matches!(s.x[POT], 2 | 25 | 26) && s.x[(a - 84) as usize] != 0
+                s.x[CHOICE] == 0
+                    && matches!(s.x[POT], 2 | 25 | 26 | 37 | 39 | 48)
+                    && s.x[(a - 84) as usize] != 0
             }
-            92 => s.x[CHOICE] == 0 && matches!(s.x[POT], 2 | 25 | 26) && s.x[57] != 0,
+            92 => {
+                s.x[CHOICE] == 0 && matches!(s.x[POT], 2 | 25 | 26 | 37 | 39 | 48) && s.x[57] != 0
+            }
             93 => {
                 s.x[CHOICE] == 0
                     && s.x[CHEAP] != 0
@@ -136,11 +194,15 @@ pub fn auditor_menu(g: &Game, s: State, v: &mut [u8; 96]) -> usize {
                 s.x[CHOICE] == 0
                     && (pair(s.x[POT]).is_some()
                         || s.x[SECOND_POTION] != 0
-                            && (a == 91 || !matches!(s.x[SECOND_POTION], 2 | 25 | 26)))
+                            && (a == 91
+                                || !matches!(
+                                    s.x[SECOND_POTION],
+                                    2 | 25 | 26 | 37 | 39 | 48 | FAIRY
+                                )))
             }
             94..=97 => {
                 s.x[CHOICE] == 0
-                    && matches!(s.x[SECOND_POTION], 2 | 25 | 26)
+                    && matches!(s.x[SECOND_POTION], 2 | 25 | 26 | 37 | 39 | 48)
                     && s.x[loc(HP, (a - 94) as usize)] != 0
             }
             88..=90 => {
@@ -155,6 +217,8 @@ pub fn auditor_menu(g: &Game, s: State, v: &mut [u8; 96]) -> usize {
                         })
                 }
             }
+            65..=80 if s.x[CHOICE] == SEEK_OFFER => (0..3).any(|i| s.x[SEEK_SLOTS + i] == a - 64),
+            65..=80 if s.x[CHOICE] == INSANITY => touchable(g, &s, (a - 65) as usize),
             65..=80 if s.x[CHOICE] == 17 => {
                 let j = (a - 65) as usize;
                 count(s.h, j) != 0
@@ -170,7 +234,7 @@ pub fn auditor_menu(g: &Game, s: State, v: &mut [u8; 96]) -> usize {
             65..=80 => {
                 s.x[CHOICE] != 0
                     && count(
-                        if matches!(s.x[CHOICE], 11 | 13 | 16) {
+                        if matches!(s.x[CHOICE], 11 | 13 | 16 | REDRAW | PUT_HAND) {
                             s.h
                         } else if matches!(s.x[CHOICE], 12 | 14) {
                             s.b
@@ -187,7 +251,10 @@ pub fn auditor_menu(g: &Game, s: State, v: &mut [u8; 96]) -> usize {
                 s.x[CHOICE] == 0
                     && k < g.n
                     && !locked(g, s, c)
-                    && !matches!(c.kind, 3 | 33 | 36 | 53 | INFECTION)
+                    && !matches!(
+                        c.kind,
+                        3 | 33 | 36 | 53 | INFECTION | INJURY | SADNESS | VOID8
+                    )
                     && s.x[E] >= price(c, s, k)
                     && count(s.h, k) > u8::from(s.x[CHEAP] == k as u8 + 1)
                     && if c.target != 1 {

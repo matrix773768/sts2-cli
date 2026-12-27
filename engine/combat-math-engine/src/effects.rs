@@ -19,21 +19,6 @@ pub(crate) fn impact(s: &mut State) {
         s.x[INJURIES] += 1
     }
 }
-pub(crate) fn injury_count(s: State, i: u8, next: &mut State) {
-    if s.x[INJURIES] == 0 {
-        return;
-    }
-    let mut guard = s.x[D];
-    for j in 0..4 {
-        let (hit, n) = intent_damage(i, s, j);
-        for _ in 0..n {
-            if hit > guard {
-                impact(next)
-            }
-            guard = guard.saturating_sub(hit)
-        }
-    }
-}
 pub(crate) fn fold_units(s: State) -> u16 {
     u16::from_le_bytes([s.x[FOLD], s.x[FOLD + 1]])
 }
@@ -48,13 +33,17 @@ pub(crate) fn random_fold(g: &Game, s: State, k: usize, verify: bool) -> (u64, M
         let mut y = s;
         take(&mut y.h, j);
         add(&mut y.r, k);
+        y.x[USED] = 1;
         if y.x[ASH] > 0 {
             y.x[ASH] += 1;
         }
         y.x[USED] = 1;
-        let mut base = c.hit as u16;
+        let mut base = c.hit as u16 + glyph(&s, j, 1) as u16;
+        if c.kind == 17 {
+            base += growth(&s, j) as u16
+        }
         if c.kind == 13 {
-            base += (2 + c.up as u16) * g.strikes as u16
+            base += (2 + c.up as u16) * owned_strikes(g, &s)
         }
         if c.kind == 48 {
             base += (3 + c.up as u16) * (s.x[ASH] - 1) as u16;
@@ -88,6 +77,7 @@ pub(crate) fn random_fold(g: &Game, s: State, k: usize, verify: bool) -> (u64, M
     }
     (n, found)
 }
+#[cfg(test)]
 pub(crate) fn chain_draw(g: &Game, mut s: State, k: usize, verify: bool) -> (u64, Mass) {
     if size(s.h) >= 10 || s.x[NO_DRAW] != 0 || s.b == 0 && s.r == 0 {
         add(&mut s.r, k);
@@ -218,6 +208,9 @@ pub(crate) fn lose_card(g: &Game, z: &mut State, k: usize) -> u8 {
     if g.cards[k].kind == DRUM {
         z.x[E] += 2 + g.cards[k].up
     }
+    if g.cards[k].kind == HOWL && !g.razor && z.x[EDGE] != 0 {
+        z.x[HOWL_WAIT] = 1 + k as u8;
+    }
     take(&mut z.h, k);
     expire_grant(z, k);
     if z.x[CHEAP] == 1 + k as u8 {
@@ -227,30 +220,51 @@ pub(crate) fn lose_card(g: &Game, z: &mut State, k: usize) -> u8 {
     exhaust_draw(z)
 }
 pub(crate) fn sweep(g: &Game, z: &mut State, c: Card) {
-    let mut block = 5 + 2 * c.up + z.x[DEX];
-    if z.x[FRAIL] > 0 {
-        block = block * 3 / 4
-    }
+    let block = 5 + 2 * c.up + z.x[DEX];
+    let frail = z.x[FRAIL] > 0 || (g.enemy == 18 && z.x[PH] == 2);
     for j in 0..g.n {
         if g.cards[j].hit != 0 {
             continue;
         }
         for _ in 0..count(z.h, j) {
             assert_eq!(lose_card(g, z, j), 0);
-            z.x[D] += block
+            grant_scaled(z, block, true, 1, frail);
         }
     }
 }
 pub(crate) fn random_grit(g: &Game, s: State, k: usize, verify: bool) -> (u64, Mass) {
-    let mut out = vec![];
+    // Draw triggers run after the victim leaves the hand and before the
+    // source card reaches discard. Keep the cheap copy as one physical ticket.
+    let mut parts = vec![];
+    let mut spent = false;
     for (j, n) in items(s.h, verify) {
         let mut y = s;
-        assert_eq!(lose_card(g, &mut y, j), 0);
-        add(&mut y.r, k);
+        let bonus = lose_card(g, &mut y, j);
         fan(&mut y);
-        merge(&mut out, y, n)
+        let cheap = !spent && s.x[CHEAP] == j as u8 + 1;
+        spent |= cheap;
+        let paid = n - u64::from(cheap);
+        for (w, keep) in [(u64::from(cheap), false), (paid, true)] {
+            if w == 0 {
+                continue;
+            }
+            let mut next = y;
+            if keep {
+                next.x[CHEAP] = s.x[CHEAP]
+            }
+            if bonus == 0 || next.x[NO_DRAW] > 0 || next.won() {
+                add(&mut next.r, k);
+                parts.push((w, 1, vec![(next, 1)]))
+            } else {
+                let mut m = Move::new(next);
+                m.draw = bonus;
+                m.after = k;
+                let (d, r) = branches(g, m, verify);
+                parts.push((w, d, r))
+            }
+        }
     }
-    (size(s.h) as u64, out)
+    conditional(parts)
 }
 
 // Transform the snapshot of all Attacks, including cards whose prior
@@ -262,6 +276,10 @@ pub(crate) const ONE_TWO: u8 = 94;
 pub(crate) const PRIMAL: u8 = 95;
 pub(crate) const ROCK: u8 = 96;
 pub(crate) const DRUM: u8 = 97;
+pub(crate) const TRANSFORMED_STRIKES: usize = 351;
+pub(crate) fn owned_strikes(g: &Game, s: &State) -> u16 {
+    g.strikes as u16 + s.x[COPIED_STRIKES] as u16 - s.x[TRANSFORMED_STRIKES] as u16
+}
 pub(crate) fn boulders(g: &Game, z: &mut State) {
     let dest = (0..g.n).find(|&j| g.cards[j].kind == ROCK).unwrap();
     let mut n = 0;
@@ -271,6 +289,12 @@ pub(crate) fn boulders(g: &Game, z: &mut State) {
         }
         if z.x[CHEAP] == j as u8 + 1 {
             z.x[CHEAP] = 0
+        }
+        if count(z.h, j) > 0 && g.bins[j] == 0 {
+            z.x[MARK + j] = 0
+        }
+        if has_strike(*z, j) {
+            z.x[TRANSFORMED_STRIKES] += count(z.h, j)
         }
         n += count(z.h, j);
         z.h -= one(j) * count(z.h, j) as u128
@@ -327,8 +351,33 @@ pub(crate) fn forge(g: &Game, s: &mut State, k: usize, sweep: bool) {
 
 // Cascade has two distinct phases. During collection the pending prefix
 // is unavailable for shuffles or draws. Only afterwards are targets sampled.
-// Scope: one Cascade, at most two targets, at most one extra fixed draw
-// (Shrug It Off), no nested choices or on-damage triggers.
+// A selection preserves the current source and suspended suffix until
+// release. A forced power leaves play by installation.
+pub fn can_collect(c: Card) -> bool {
+    matches!(c.kind,0..=19|23..=33|35..=39|41..=43|46..=50|53..=54|56..=58|65..=68|70..=72|74|79|82..=83|86..=93|100|104|105|108|114|115|118..=122|130)
+}
+pub(crate) const PARENT: usize = 287;
+pub(crate) const QUEUE_TAIL: usize = 288;
+pub(crate) const REJOIN: u8 = 209;
+pub(crate) fn suspend_chain(s: &mut State, source: usize, tail: &[usize]) {
+    assert_eq!(s.x[CHOICE], 9);
+    assert!(tail.len() <= 3 && s.x[PARENT] == 0);
+    s.x[PARENT] = source as u8 + 1;
+    for (i, &j) in tail.iter().enumerate() {
+        s.x[QUEUE_TAIL + i] = j as u8 + 1
+    }
+}
+pub(crate) fn rejoin(g: &Game, mut s: State, verify: bool) -> (u64, Mass) {
+    let source = core::mem::take(&mut s.x[PARENT]) as usize - 1;
+    let mut tail = vec![];
+    for i in QUEUE_TAIL..QUEUE_TAIL + 3 {
+        let id = core::mem::take(&mut s.x[i]);
+        if id > 0 {
+            tail.push(usize::from(id - 1))
+        }
+    }
+    cascade_play(g, s, &tail, source, verify)
+}
 pub(crate) const CASCADE: u8 = 99;
 pub(crate) const ORDER_N: usize = 152;
 pub(crate) fn cascade_play(
@@ -343,23 +392,24 @@ pub(crate) fn cascade_play(
     }
     if queue.is_empty() {
         let mut z = s;
-        add(&mut z.r, source);
+        if source < TYPES {
+            add(&mut z.r, source)
+        }
         return (1, vec![(z, 1)]);
     }
     let k = queue[0];
     let c = g.cards[k];
-    assert!(matches!(
-        c.kind,
-        0..=5 | 7 | 11 | 12 | 13 | 23 | 24 | 39 | 41 | 47
-    ));
-    if ethereal(c) {
+    assert!(can_collect(c));
+    // A skill blocked by Smog goes to its result pile before target
+    // selection. The queue gate excludes non-discard result exceptions.
+    if unplayable(c) || smogged(g, &s, c) {
         let mut z = s;
         add(&mut z.r, k);
         return cascade_play(g, z, &queue[1..], source, physical);
     }
     let mut targets = if c.target == 1 {
-        (0..2u8)
-            .filter(|&j| s.x[j as usize] != 0)
+        (0..4u8)
+            .filter(|&j| s.x[loc(HP, j as usize)] != 0)
             .collect::<Vec<_>>()
     } else {
         vec![0]
@@ -374,13 +424,19 @@ pub(crate) fn cascade_play(
         assert_eq!(temp.x[CHEAP], 0);
         temp.x[CHEAP] = k as u8 + 1;
         add(&mut temp.h, k);
-        let action = play(g, temp, 88 + j);
-        assert_eq!(action.cost, 0);
-        assert_eq!(action.state.x[CHOICE], 0);
+        let action = play(g, temp, if j == 3 { 93 } else { 88 + j });
         let (den, branches) = branches(g, action, physical);
         let mut parts = vec![];
-        for (state, w) in branches {
-            let (d, v) = cascade_play(g, state, &queue[1..], source, physical);
+        for (mut state, w) in branches {
+            let (d, mut v) = if state.x[CHOICE] != 0 {
+                suspend_chain(&mut state, source, &queue[1..]);
+                (1, vec![(state, 1)])
+            } else {
+                cascade_play(g, state, &queue[1..], source, physical)
+            };
+            for (y, _) in &mut v {
+                y.x[REFLECTED] += action.cost
+            }
             parts.push((w, d, v))
         }
         let (d, v) = conditional(parts);
@@ -405,9 +461,16 @@ pub(crate) fn collect_chain(
         s.r = 0
     }
     let mut parts = vec![];
-    assert_eq!(s.x[TOP], 0);
-    for (j, w) in items(s.b, physical) {
+    let input = if s.x[TOP] > 0 {
+        one(s.x[TOP] as usize - 1)
+    } else {
+        s.b
+    };
+    for (j, w) in items(input, physical) {
         let mut y = s;
+        if y.x[TOP] > 0 {
+            pop_top(&mut y)
+        }
         take(&mut y.b, j);
         q.push(j);
         let (d, v) = collect_chain(g, y, q, k, physical);
@@ -436,6 +499,7 @@ pub(crate) fn set_guard(x: &mut [u8; KEYS], a: u16) {
     x[D] = v as u8;
     x[BANK_HIGH] = (v >> 8) as u8;
 }
+#[cfg(test)]
 pub(crate) fn card_gain(z: &mut State, value: u8, times: u8) {
     grant_block(z, value, true, times)
 }
@@ -445,6 +509,8 @@ pub(crate) fn start_guard(y: &mut [u8; KEYS], incoming: u16) {
     }
     let keep = if y[HOLD_BLOCK] != 0 {
         armor(y).saturating_sub(incoming)
+    } else if y[CLAMP] != 0 {
+        armor(y).saturating_sub(incoming).min(10)
     } else {
         0
     };
@@ -493,12 +559,52 @@ pub(crate) fn summon(z: &mut State, k: usize, c: Card) {
     }
 }
 
+pub const EXTRA_SALE: u8 = 131;
+pub const ANGER_SALE: u8 = 132;
 pub(crate) fn discount_hand(g: &Game, s: &mut State) {
+    // Snapshot before applying any cut: an instance must only move one price step.
+    let initial = s.h;
     for j in 0..g.n {
         let c = g.cards[j];
-        let n = count(s.h, j);
-        if n == 0 || c.hit == 0 || c.kind == SALE {
+        let n = count(initial, j);
+        if g.enemy == 112 && n > 0 && matches!(c.kind, SALE | 14) {
+            let tag = if c.kind == SALE {
+                EXTRA_SALE
+            } else {
+                ANGER_SALE
+            };
+            let bin = (0..g.n)
+                .find(|&x| g.cards[x].kind == tag && g.cards[x].up == c.up)
+                .expect("price classes");
+            for _ in 0..n {
+                take(&mut s.h, j);
+                add(&mut s.h, bin)
+            }
             continue;
+        }
+        if n == 0
+            || c.hit == 0
+            || matches!(c.kind, SALE | EXTRA_SALE | ANGER_SALE | WIND)
+            || (c.energy == 0 && g.enemy != 112)
+        {
+            continue;
+        }
+        if !g.razor {
+            // Separate equal attacks only while their effective fees differ.
+            // bins is one-based here. With RazorTooth it belongs to upgrades instead.
+            let source = if g.bins[j] == 0 {
+                j as u8 + 1
+            } else {
+                g.bins[j]
+            };
+            let next = (s.x[MARK + j] + 1).min(c.energy);
+            if let Some(dest) = (0..g.n).find(|&k| g.bins[k] == source && s.x[MARK + k] == next) {
+                for _ in 0..n {
+                    take(&mut s.h, j);
+                    add(&mut s.h, dest);
+                }
+                continue;
+            }
         }
         if c.kind == 0 && (0..g.n).any(|k| g.cards[k].kind == SALE && g.cards[k].up == c.up) {
             let alt = (0..g.n)
@@ -510,19 +616,25 @@ pub(crate) fn discount_hand(g: &Game, s: &mut State) {
             }
         } else {
             assert_eq!(n, 1);
-            s.x[MARK + j] = (s.x[MARK + j] + 1).min(c.energy)
+            s.x[MARK + j] = (s.x[MARK + j] + 1).min(c.energy + u8::from(g.enemy == 112))
         }
     }
 }
-// Stacked discounts on a one-cost Strike are equivalent to one. The
-// alternate bin goes back into the base group as the card is played.
+// Price classes saturate at base plus the maximum reachable surcharge.
+// The played instance loses its discount. Copies are made before expiration.
 pub(crate) fn after_use(g: &Game, z: &mut State, j: usize) -> usize {
+    if !g.razor && (1..=16).contains(&g.bins[j]) {
+        return usize::from(g.bins[j] - 1);
+    }
     z.x[MARK + j] = 0;
-    if g.cards[j].kind != SALE {
+    if !matches!(g.cards[j].kind, SALE | EXTRA_SALE | ANGER_SALE) {
         return j;
     }
     (0..g.n)
-        .find(|&k| g.cards[k].kind == 0 && g.cards[k].up == g.cards[j].up)
+        .find(|&k| {
+            g.cards[k].kind == (if g.cards[j].kind == ANGER_SALE { 14 } else { 0 })
+                && g.cards[k].up == g.cards[j].up
+        })
         .unwrap()
 }
 
@@ -539,7 +651,7 @@ pub(crate) const FORESEE: u8 = 14;
 pub(crate) const SLEEP: u8 = 53;
 pub(crate) const SHAWL: u8 = 54;
 pub(crate) fn unplayable(c: Card) -> bool {
-    ethereal(c) || c.kind == SLEEP || c.kind == INFECTION
+    ethereal(c) || c.kind == SADNESS || c.kind == INJURY || c.kind == SLEEP || c.kind == INFECTION
 }
 pub(crate) fn pair(id: u8) -> Option<(u8, u8)> {
     match id {
@@ -578,53 +690,187 @@ pub(crate) fn late_start(y: &mut [u8; KEYS]) {
 
 // Play-count modifiers stack additively. Resolve every copy (including
 // debuffs and changed Strength) before the single paid card is discarded.
-// The checked domain excludes on-play listeners, draw and new choices.
+// A Headbutt choice saves the remaining repeats. Draws may be grouped only
+// when no admitted effect can observe the intervening hand.
 pub(crate) const DUPLICATE: usize = 110;
 pub(crate) const FOE_STR: usize = 111;
 pub(crate) const SPIRAL: u8 = 55;
 pub(crate) const FIGHT: u8 = 56;
 pub(crate) const TWO_BURNS: u8 = 49;
+pub(crate) const AGAIN: usize = 291;
+pub(crate) const REPEAT_ACT: usize = 292;
 pub(crate) fn repeat_card(g: &Game, mut s: State, a: u8, k: usize) -> Move {
     let c = g.cards[k];
-    let j = ((a - 1) % 4) as usize;
     let bonus = u8::from(s.x[TWICE] > 0 && c.hit != 0);
     s.x[TWICE] -= bonus;
-    let times = 1 + u8::from(c.kind == SPIRAL) + u8::from(s.x[DUPLICATE] > 0) + bonus;
+    let times = 1
+        + u8::from(s.x[STEW] > 0 && has_strike(s, k))
+        + u8::from(c.kind == SPIRAL)
+        + u8::from(s.x[DUPLICATE] > 0)
+        + bonus;
+    s.x[DUPLICATE] = s.x[DUPLICATE].saturating_sub(1);
+    let mut m = copies(g, s, a, k, times);
+    if s.x[SPINNER] != 0
+        && m.state.h == 0
+        && m.draw == 0
+        && m.state.x[CHOICE] == 0
+        && m.state.x[NO_DRAW] == 0
+        && m.state.x[FORK] == 0
+        && !m.state.won()
+        && !defeated(&m.state.x)
+    {
+        m.draw = 1
+    }
+    m
+}
+pub(crate) fn copies(g: &Game, mut s: State, a: u8, k: usize, times: u8) -> Move {
+    let c = g.cards[k];
     assert!(matches!(
         c.kind,
-        0 | 1 | 2 | 4 | 5 | 12 | 13 | 16 | 24 | CINDER | SPIRAL | FIGHT | 39 | 47 | ROCK | 23
+        0 | 1
+            | 2
+            | 8
+            | 9
+            | 10
+            | 15
+            | 18
+            | 19
+            | 25
+            | 28
+            | 32
+            | 37
+            | 41
+            | 43
+            | 48
+            | 54
+            | 68
+            | 70
+            | 71
+            | 72
+            | 74
+            | 86
+            ..=92
+                | 118
+                | 121
+                | 4
+                | 5
+                | 6
+                | 7
+                | 11
+                | 12
+                | 13
+                | 14
+                | 16
+                | 17
+                | 24
+                | 26
+                | 27
+                | 29
+                | 30
+                | 31
+                | 38
+                | 39
+                | 47
+                | 50
+                | CINDER
+                | SPIRAL
+                | FIGHT
+                | ROCK
+                | 23
+                | SLAM
+                | DAGGER
+                | CLASH
+                | FINESSE
+                | FLASH
+                | MIND
+                | LAST_GUARD
+                | LAST_STRIKE
+                | EYES
+                | BEAM_CELL
+                | DAGGER_SPRAY
     ));
-    assert!(
-        s.x[HORN] == 0 && s.x[FAN] == 0 && s.x[LETTER] == 0 && s.x[ASH] == 0 && s.x[PAPER] == 0
-    );
-    s.x[DUPLICATE] = s.x[DUPLICATE].saturating_sub(1);
+    let discard = !persistent(c.kind) && !matches!(c.kind, 9 | 25 | 29 | 41);
+    if c.kind != SPIRAL {
+        assert!(
+            s.x[HORN] == 0
+                && s.x[LETTER] == 0
+                && (s.x[ASH] == 0 || s.x[STEW] != 0 && has_strike(s, k))
+                && s.x[PAPER] == 0
+        )
+    }
     let mut cnt = 0;
+    let mut draws = 0;
+    let mut cost = 0;
     for n in 0..times {
         if n > 0 {
             add(&mut s.h, k);
-            s.x[E] += price(c, s, k)
+            if a >= 88 {
+                s.x[CHEAP] = 1 + k as u8
+            } else {
+                s.x[E] += price(c, s, k)
+            }
         }
-        let out = play_inner(g, s, a);
-        if out.state.won() {
+        let mut out = play_inner(g, s, a);
+        cost += out.cost;
+        if out.state.won() || defeated(&out.state.x) {
+            out.cost = cost;
             return out;
         }
-        assert_eq!(out.cost, 0);
+        if out.cost > 0 {
+            hurt_now(&mut out.state.x)
+        }
         s = out.state;
+        finish_relics(&mut s, c);
+        if matches!(s.x[FORK], SURPRISE | BROOD) {
+            // Victory over the original target cancels further repetitions.
+            // The source already moved (or is held by out.after), so the
+            // remaining event is solely the spawn and its suspended draw.
+            assert_eq!(s.x[0], 0);
+            out.state = s;
+            out.cost = cost;
+            out.state.x[NEST] = out.draw;
+            out.draw = 1;
+            return out;
+        }
+        if s.x[CHOICE] == 9 || s.x[FORK] == SWORD {
+            s.x[AGAIN] = times - 1 - n;
+            if s.x[AGAIN] > 0 && s.x[CHOICE] == 9 {
+                s.x[REPEAT_ACT] = a
+            }
+            out.cost = cost;
+            out.state = s;
+            return out;
+        }
         if s.x[FORK] == CINDER {
             s.x[FORK] = 0;
             cnt += 1
         } else {
-            assert!(out.draw == 0 && s.x[CHOICE] == 0);
-            take(&mut s.r, k);
+            assert_eq!(s.x[CHOICE], 0);
+            assert_eq!(s.x[FORK], 0);
+            if out.draw > 0 {
+                // No intermediate player stop. The recipe whitelist excludes
+                // hand / deck observers and draw listeners between payments.
+                assert_eq!(out.after, if c.kind == 25 { TYPES } else { k });
+                draws += out.draw;
+            } else if discard {
+                take(&mut s.r, k)
+            }
         }
-        // Iron Wave still grants block on replay even after the first hit kills.
-        if c.target == 1 && s.x[loc(HP, j)] == 0 && !matches!(c.kind, 5 | 47) {
-            break;
-        }
+        // A dead target stops taking hits, but each remaining repetition
+        // still runs the card start / end hooks while combat is active.
     }
     let mut z = Move::new(s);
-    if cnt == 0 {
-        add(&mut z.state.r, k)
+    z.cost = cost;
+    if draws > 0 {
+        assert_eq!(cnt, 0);
+        z.draw = draws;
+        if discard {
+            z.after = k
+        }
+    } else if cnt == 0 {
+        if discard {
+            add(&mut z.state.r, k)
+        }
     } else {
         z.draw = 1;
         z.after = k;
@@ -667,7 +913,9 @@ pub(crate) const CANNON: usize = 116;
 pub(crate) const GHOST: usize = 117;
 pub(crate) const SELECT_GHOST: u8 = 15;
 pub(crate) fn ghosted(c: Card, s: State, j: usize) -> bool {
-    ethereal(c) || matches!(c.kind, 61..=63) || (s.x[GHOST + j / 8] & (1 << (j % 8))) != 0
+    ethereal(c)
+        || matches!(c.kind, 61..=63 | DEFILE | FEAR8 | DEFY8)
+        || (s.x[GHOST + j / 8] & (1 << (j % 8))) != 0
 }
 pub(crate) fn mark_ethereal(g: &Game, s: &mut State, j: usize) {
     assert!(count(s.h, j) > 0 && !ghosted(g.cards[j], *s, j));

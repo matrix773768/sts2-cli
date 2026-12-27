@@ -100,32 +100,166 @@ pub(crate) fn physical(b: Bag, r: Bag, k: u8) -> Deal {
             .collect(),
     }
 }
+/// Draw through attacks up to a non-attack or hand capacity. An unordered
+/// k-prefix A has weight product(binomial(n_i,a_i)) / binomial(N,k).
+/// If we stop on type j, multiply by n_j/(N-k). We may move a whole
+/// all-attack bag before shuffling. The source stays out until completion.
+pub(crate) fn prefix_run(
+    g: &Game,
+    mut s: State,
+    source: usize,
+    physical_slots: bool,
+) -> (u64, Mass) {
+    let done = |mut y: State| {
+        add(&mut y.r, source);
+        (1, vec![(y, 1)])
+    };
+    if s.x[NO_DRAW] > 0 {
+        return done(s);
+    }
+    while s.x[TOP] != 0 && size(s.h) < 10 {
+        let j = s.x[TOP] as usize - 1;
+        pop_top(&mut s);
+        take(&mut s.b, j);
+        add(&mut s.h, j);
+        if g.cards[j].hit == 0 {
+            return done(s);
+        }
+    }
+    loop {
+        let room = 10 - size(s.h);
+        if room == 0 {
+            return done(s);
+        }
+        if s.b == 0 {
+            s.b = core::mem::take(&mut s.r)
+        }
+        if s.b == 0 {
+            return done(s);
+        }
+        let n = size(s.b);
+        let mut att = 0;
+        for i in 0..g.n {
+            if g.cards[i].hit != 0 {
+                att += one(i) * count(s.b, i) as u128
+            }
+        }
+        if att == s.b && n <= room {
+            s.h += s.b;
+            s.b = 0;
+            continue;
+        }
+        let mut den = 1;
+        let mut rows = vec![];
+        for k in 0..=room.min(size(att)) {
+            let capped = k == room;
+            if !capped && s.b == att {
+                continue;
+            }
+            let part = choose(n, k) * if capped { 1 } else { u64::from(n - k) };
+            let common = den / gcd64(den, part) * part;
+            if common != den {
+                for (_, w) in &mut rows {
+                    *w *= common / den;
+                }
+            }
+            den = common;
+            let sub = if physical_slots {
+                physical(att, 0, k)
+            } else {
+                grouped(att, 0, k)
+            };
+            for (pick, _, _, mass) in sub.rows {
+                let mut x = s;
+                x.h += pick;
+                x.b -= pick;
+                add(&mut x.r, source);
+                let base = mass * (den / part);
+                if capped {
+                    rows.push((x, base));
+                    continue;
+                }
+                for (j, w) in items(s.b - att, false) {
+                    let mut y = x;
+                    take(&mut y.b, j);
+                    add(&mut y.h, j);
+                    rows.push((y, w * base))
+                }
+            }
+        }
+        assert_eq!(rows.iter().map(|r| r.1).sum::<u64>(), den);
+        return (den, rows);
+    }
+}
+// Uniform subset of up to three physical cards, neither drawn nor
+// removed until selection. The adapter rejects distinct instances tied
+// under the native sort, where display order could disclose future order.
+pub(crate) fn seek_law(s: State, verify: bool) -> (u64, Mass) {
+    let k = size(s.b).min(3);
+    let deal = if verify {
+        physical(s.b, 0, k)
+    } else {
+        grouped(s.b, 0, k)
+    };
+    let mut rows = vec![];
+    for (picked, _, _, w) in deal.rows {
+        let mut t = s;
+        let mut i = SEEK_SLOTS;
+        for j in 0..TYPES {
+            for _ in 0..count(picked, j) {
+                t.x[i] = j as u8 + 1;
+                i += 1
+            }
+        }
+        rows.push((t, w));
+    }
+    (deal.den, rows)
+}
 pub(crate) fn prepare(mut m: Move) -> (State, u8) {
     let z = &mut m.state;
     if z.x[FORK] != 0 {
         return (*z, 1);
     }
     m.draw = m.draw.min(10 - size(z.h));
+    if z.x[EXTRA_DRAWS] != 0 {
+        // Top, ordinary bag and a single reshuffle are disjoint. The played
+        // source is still out of the discard pile until this draw is complete.
+        if m.turn {
+            z.x[EXTRA_DRAWS] = 1
+        } else {
+            z.x[EXTRA_DRAWS] += m.draw.min(size(z.b) + size(z.r))
+        }
+    }
     while m.draw > 0 && z.x[TOP] > 0 {
         let k = z.x[TOP] as usize - 1;
         take(&mut z.b, k);
         add(&mut z.h, k);
+        on_draw(z, 1);
+        void_payment(z, one(k));
         m.draw -= 1;
         pop_top(z);
     }
     (*z, m.draw)
 }
 pub(crate) fn finish(mut state: State, row: (Bag, Bag, Bag, u64), after: usize) -> State {
+    if state.x[ABACUS] != 0 && size(row.0) > size(state.b) {
+        grant_block(&mut state, 6, false, 1)
+    }
+    on_draw(&mut state, size(row.0));
+    void_payment(&mut state, row.0);
     state.h += row.0;
     state.b = row.1;
     state.r = row.2;
     if after < TYPES {
-        add(&mut state.r, after)
+        dispose(&mut state, after)
     }
     after_throw(&mut state);
     state
 }
 pub fn branches(g: &Game, m: Move, physical_slots: bool) -> (u64, Vec<(State, u64)>) {
+    if m.state.x[KUSA_WAIT] != 0 {
+        return after_third(g, m, physical_slots);
+    }
     if m.draw == 0 && m.state.x[FORK] == 0 {
         return (1, vec![(m.state, 1)]);
     }

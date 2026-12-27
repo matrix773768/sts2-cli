@@ -11,6 +11,11 @@ pub(crate) fn skill(c: Card) -> bool {
         && !matches!(
             c.kind,
             3 | 8
+                | INJURY
+                | VOID8
+                | SADNESS
+                | DEBRIS
+                | SPORE_MIND
                 | 25
                 | 33
                 | 36
@@ -33,11 +38,14 @@ pub(crate) fn skill(c: Card) -> bool {
                 | ETERNAL
         )
 }
+pub(crate) fn smogged(g: &Game, s: &State, c: Card) -> bool {
+    g.enemy == 111 && s.x[GATE] != 0 && skill(c)
+}
 pub(crate) fn locked(g: &Game, s: State, c: Card) -> bool {
     if c.kind == CLASH {
         return (0..g.n).any(|i| count(s.h, i) > 0 && g.cards[i].hit == 0);
     }
-    g.enemy == 111 && s.x[GATE] != 0 && skill(c)
+    smogged(g, &s, c)
 }
 pub(crate) fn collapse(g: &Game, s: &mut State) {
     if g.enemy == 110 && s.x[0] == 0 {
@@ -53,13 +61,13 @@ pub(crate) fn watch_card(z: &mut State, c: Card) {
         z.x[LETTER] += 1;
         if z.x[LETTER] == 4 {
             z.x[LETTER] = 1;
-            for k in 0..4 {
+            for k in 0..5 {
                 z.hit(k, 5)
             }
         }
     }
     if c.hit != 0 {
-        if c.kind != 44 && z.x[BLOCK_HIT] == 0 {
+        if !matches!(c.kind, 44 | PHOTON8) && z.x[BLOCK_HIT] == 0 {
             grant_block(z, z.x[RAGE], false, 1)
         }
         if z.x[FAN] > 0 {
@@ -79,13 +87,27 @@ pub(crate) fn fan(z: &mut State) {
 }
 pub(crate) fn burn(z: &mut State) {
     if z.x[INFERNO] > 0 {
-        for j in 0..4 {
+        if z.x[ROLL_PENDING] != 0 {
+            z.x[LATE_PULSE] = z.x[LATE_PULSE].saturating_add(z.x[INFERNO]);
+            return;
+        }
+        for j in 0..5 {
             z.hit(j, z.x[INFERNO]);
         }
     }
 }
 pub(crate) fn settle(y: &mut [u8; KEYS]) {
     turn_reset(y);
+    y[REDIRECT] = 0;
+    if y[FIFTH] != 0 {
+        y[FIFTH_LEFT] = 5
+    }
+    y[STR] -= y[FLEX_END] + y[TRINKET_END];
+    y[FLEX_END] = 0;
+    y[STR] -= y[FRENZY_WAIT];
+    y[FRENZY_WAIT] = 0;
+    y[MELODY] = 0;
+    y[TRINKET_END] = 0;
     y[STR] -= y[SETUP];
     y[SETUP] = 0;
     y[RAGE] = 0;
@@ -100,22 +122,4 @@ pub(crate) fn settle(y: &mut [u8; KEYS]) {
     y[CHEAP] = 0;
     y[FAN] = y[FAN].min(1);
     y[LETTER] = y[LETTER].min(1);
-}
-pub(crate) fn thorns(s: State, m: &mut Move, i: u8) {
-    if s.x[THORNS] == 0 && s.x[HEAT] == 0 {
-        return;
-    }
-    let mut raw = 0u16;
-    for j in 0..4 {
-        m.state.x[loc(SHIELD, j)] = 0;
-        let (d, n) = intent_damage(i, s, j);
-        for _ in 0..n {
-            if m.state.x[loc(HP, j)] == 0 {
-                break;
-            }
-            raw += d as u16;
-            m.state.hit(j, s.x[THORNS] + s.x[HEAT])
-        }
-    }
-    m.cost = raw.saturating_sub(armor(&s.x)).try_into().unwrap();
 }

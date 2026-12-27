@@ -20,7 +20,12 @@ pub(crate) fn intent_damage(i: u8, s: State, j: usize) -> (u8, u8) {
         103 => [(0, 0), (8, 1), (14, 1)][m],
         104 => ([9, 12, 7][m] + k, 1),
         105 => [(0, 0), (4, 3), (8, 1)][(m + 2 * j) % 3],
-        106 => (slime_attack(s, j), 1),
+        106 => {
+            let d = slime_attack(s, j);
+            (d, u8::from(d > 0))
+        }
+        SMALL_MIX..=MEDIUM_LEAF => thicket_attack(i, &s, j),
+        SWARM => swarm_attack(&s, j),
         INK => ink_attack(s, j),
         118 => {
             if m == 0 || j == 1 {
@@ -31,7 +36,10 @@ pub(crate) fn intent_damage(i: u8, s: State, j: usize) -> (u8, u8) {
         }
         117 | 129 => {
             if j == 0 {
-                ((if i == 129 { 9 } else { 12 }) * (s.x[PH] / 3), 1)
+                (
+                    (if i == 129 { 9 } else { 12 }) * (s.x[PH] / 3),
+                    u8::from(m >= 3),
+                )
             } else {
                 [(0, 0), (9, 1), (12, 1)][m % 3]
             }
@@ -54,28 +62,78 @@ pub(crate) fn intent_damage(i: u8, s: State, j: usize) -> (u8, u8) {
     // A positive attack reads its target-local Strength once per hit before
     // Weak, Vulnerable and temporary reductions. Zero denotes a non-attack.
     let pair = if pair.0 != 0 {
-        (pair.0 + s.x[FOE_STR + j], pair.1)
+        (pair.0 + s.x[strength_lane(j)], pair.1)
     } else {
         pair
     };
-    let mult = (if s.x[loc(WEAK, j)] > 0 { 3 } else { 4 }) * (if s.x[PV] > 0 { 3 } else { 2 });
+    let mult = (if s.x[loc(WEAK, j)] > 0 {
+        if j < 4 && s.x[DEBIL_T + j] > 0 {
+            2
+        } else {
+            3
+        }
+    } else {
+        4
+    }) * (if s.x[PV] > 0 { 3 } else { 2 });
     let scale = if s.x[GIANT] != 0 && s.x[loc(VUL, j)] != 0 {
         16
     } else {
         8
     };
     (
-        (pair.0.saturating_sub(s.x[DRAIN + j]) as u16 * mult / scale) as u8,
+        (pair.0.saturating_sub(s.x[drain_lane(j)]) as u16
+            * mult
+            * (if j < 4 && s.x[SHRINK8 + j] != 0 {
+                7
+            } else {
+                10
+            })
+            / (10 * scale)) as u8,
         pair.1,
     )
 }
+pub(crate) const HOWL_WAIT: usize = 337;
 pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
+    s.x[DID_DOOM] = 0;
+    if s.x[HOWL_WAIT] != 0 {
+        let j = core::mem::take(&mut s.x[HOWL_WAIT]) as usize - 1;
+        assert_eq!(g.cards[j].kind, HOWL);
+        assert_eq!(s.x[CHEAP], 0);
+        if s.x[ASH] > 0 {
+            s.x[ASH] -= 1
+        }
+        // One public Howl exits Exhaust before the turn-end grants. Recycle
+        // the same printed action, so the resolved instance enters discard.
+        add(&mut s.h, j);
+        s.x[CHEAP] = 1 + j as u8;
+        event(Event::AutoPlay);
+        let auto = play(g, s, 88);
+        assert_eq!((auto.draw, auto.cost, auto.state.x[FORK]), (0, 0, 0));
+        s = auto.state;
+        if s.won() {
+            let mut stop = Move::new(s);
+            stop.turn = true;
+            return stop;
+        }
+    }
     if g.enemy == 122 {
         s.x[SHELL] = 21
+    }
+    let prior = s;
+    early_end(&mut s);
+    finish_damage(g, prior, &mut s);
+    if s.won() {
+        let mut stop = Move::new(s);
+        stop.turn = true;
+        return stop;
     }
     // Arm at the start of turn end, before any block grants, in either inventory order.
     if s.x[ORICHALCUM] > 0 && armor(&s.x) == 0 {
         grant_block(&mut s, 6, false, 1)
+    }
+    if s.x[CLOAK] != 0 && s.h != 0 {
+        let n = size(s.h);
+        grant_block(&mut s, n, false, 1)
     }
     if s.x[PLATE] > 0 {
         let n = s.x[PLATE];
@@ -91,18 +149,47 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
     if s.x[DARK] != 0 {
         s.x[DARK] = s.x[DARK].saturating_add(1)
     }
-    if s.x[PAIN] > 0 {
+    if s.x[PAIN] > 0 || s.x[ASHES] != 0 {
         for k in 0..g.n {
             if ghosted(g.cards[k], s, k) {
                 let n = s.x[PAIN];
                 let times = count(s.h, k);
-                grant_block(&mut s, n, false, times)
+                grant_block(&mut s, n, false, times);
+                for _ in 0..times {
+                    ashes(&mut s)
+                }
             }
         }
     }
+    if s.x[PARRY] != 0 && armor(&s.x) >= 10 && (0..4).filter(|&j| s.x[loc(HP, j)] > 0).count() > 1 {
+        let mut m = Move::new(s);
+        m.turn = true;
+        m.draw = 1;
+        m.state.x[FORK] = SHIELD_FORK;
+        return m;
+    }
+    if passive(&mut s) {
+        let mut m = Move::new(s);
+        m.turn = true;
+        m.draw = 1;
+        return m;
+    }
+    let prior = s;
+    enemy_boundary(&mut s);
+    finish_damage(g, prior, &mut s);
+    after_shield(g, s)
+}
+pub(crate) fn after_shield(g: &Game, mut s: State) -> Move {
+    if s.x[POISON_T..POISON_T + 4] != [0; 4] {
+        tick_poison(g, &mut s)
+    }
     let mut out = Move::new(s);
     out.turn = true;
-    out.draw = 5;
+    out.draw = 5 + core::mem::take(&mut out.state.x[DRAW_SOON]);
+    out.state.x[SNAP8..SNAP8 + 4].fill(0);
+    if out.state.x[PLAY_NUMBER] > 0 {
+        out.state.x[PLAY_NUMBER] = 1
+    }
     if s.x[CLARITY] > 0 {
         out.draw += 1;
         out.state.x[CLARITY] -= 1
@@ -116,21 +203,20 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
     if s.x[STAMPEDE] == 2 {
         out.state.x[STAMPEDE] = 1
     }
+    if out.state.won() {
+        out.draw = 0;
+        return out;
+    }
     let mut incoming = s.x[GRIP] as u16;
     if g.enemy == PHROG {
         let k = (0..g.n).find(|&a| g.cards[a].kind == INFECTION).unwrap();
         incoming += 3 * count(s.h, k) as u16
     }
-    for j in 0..4 {
-        let (hit, n) = intent_damage(g.enemy, s, j);
-        incoming += hit as u16 * n as u16
+    incoming = resolve_hits(g, s, &mut out, incoming);
+    if defeated(&out.state.x) {
+        out.draw = 0;
+        return out;
     }
-    out.cost = incoming.saturating_sub(armor(&s.x)).try_into().unwrap();
-    injury_count(s, g.enemy, &mut out.state);
-    if s.x[MAX_LIFE] > 0 {
-        life_turn(g, s, &mut out)
-    }
-    thorns(s, &mut out, g.enemy);
     if g.enemy == 110 {
         collapse(g, &mut out.state)
     }
@@ -158,7 +244,12 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
     if t.x[KEEP] == 0 {
         t.r += t.h;
         let stay = (0..g.n)
-            .filter(|&k| g.cards[k].kind == SLEEP)
+            .filter(|&k| {
+                matches!(
+                    g.cards[k].kind,
+                    SLEEP | RESTLESS | REAP | SADNESS | SNAKEBITE8
+                ) || t.x[GLYPH + k] >> 4 == 5
+            })
             .map(|k| one(k) * count(t.h, k) as u128)
             .sum::<u128>();
         t.r -= stay;
@@ -170,14 +261,17 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
     }
     dispatch(t, Signal::TurnCleanup);
     let y = &mut t.x;
-    y[E] = 3;
+    retain_energy(y, &mut out.draw);
     start_guard(y, incoming);
     y[USED] = 0;
     y[NO_DRAW] = 0;
     y[KEEP] = y[KEEP].saturating_sub(1);
     y[DUPLICATE] = 0;
     for j in 0..4 {
+        y[DEBIL_T + j] = y[DEBIL_T + j].saturating_sub(1);
         y[DRAIN + j] = 0;
+        y[SHRINK8 + j] = y[SHRINK8 + j].saturating_sub(1);
+        y[SHACKLED] = 0;
         y[loc(SHIELD, j)] = 0;
         y[loc(VUL, j)] = y[loc(VUL, j)].saturating_sub(1);
         y[loc(WEAK, j)] = y[loc(WEAK, j)].saturating_sub(1);
@@ -185,6 +279,7 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
     y[PW] = y[PW].saturating_sub(1);
     y[PV] = y[PV].saturating_sub(1);
     late_start(y);
+    y[E] += core::mem::take(&mut y[PENDING_ENERGY]);
     y[E] += y[BONUS_ENERGY];
     y[STR] += y[FORM];
     if y[CLEAT] != 0 {
@@ -247,8 +342,10 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
             out.intents = slime_move(g, t)
         }
         105 => (),
+        SMALL_MIX..=MEDIUM_LEAF => out.intents = thicket_turn(g, t, m),
+        SWARM => arm_roll(y),
         114 => out.intents = spores(y, m),
-        119 => out.intents = ink_turn(y),
+        119 => (),
         118 => out.intents = mist(g, t, m),
         117 | 129 => out.intents = twigs_and_spores(g, t, m),
         115 | 116 => {
@@ -275,7 +372,14 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
         STALKER | CLAM | GARDEN => out.intents = dock_turn(g.enemy, s, y),
         124 => y[PH] = m + 1,
         120..=123 => elite_turn(g.enemy, y, m),
-        107..=113 => new_turn(g, t, m),
+        107..=113 => {
+            // The adjacent minion expires after attacking. Its draw joins the
+            // next hand, but the energy grant precedes the normal refresh.
+            if g.enemy == 111 && m == 2 && y[1] != 0 && y[HORN] != 0 {
+                out.draw += 1
+            }
+            new_turn(g, t, m)
+        }
         104 => {
             if m == 0 {
                 y[PW] = 1
@@ -291,28 +395,103 @@ pub(crate) fn end_turn(g: &Game, mut s: State) -> Move {
         out.draw = 0;
         return out;
     }
+    // End-of-side damage follows every actor's intent, including status creation.
+    if t.x[DOOM_T..DOOM_T + 4] != [0; 4] {
+        doom_end(g, t);
+        // A side-end Doom kill stuns the corpse slugs after they acted,
+        // before the next intent is committed. Resume the old telegraph.
+        if g.enemy == 107 && t.x[STUN] == 1 {
+            t.x[PH] = m
+        }
+    }
+    demise_tick(g, t);
+    if t.won() {
+        out.draw = 0;
+        return out;
+    }
+    reset_orb(t);
+    let prior = *t;
+    before_hand(g, t);
+    finish_damage(g, prior, t);
+    if t.won() {
+        out.draw = 0;
+        return out;
+    }
     t.x[WOUNDED] = t.x[WOUNDED].min(1);
     if t.x[MANTLE] > 0 {
-        out.cost += t.x[CONSEQUENCE];
-        impact(t);
-        hurt_now(&mut t.x);
+        let amount = t.x[CONSEQUENCE];
+        let billed = self_cost(&mut t.x, amount);
+        out.cost += billed;
+        if billed > 0 {
+            impact(t);
+            if t.x[PUZZLE] != 0 {
+                t.x[PUZZLE] = 0;
+                out.draw += 3;
+            }
+            t.x[STR] += t.x[BLOOD];
+            hurt_now(&mut t.x);
+            let prior = *t;
+            burn(t);
+            finish_damage(g, prior, t);
+        }
         grant_block(t, t.x[MANTLE], false, 1);
-        burn(t);
         collapse(g, t);
-        if t.won() {
+        // The registered turn-start cluster completes both charges.
+        if defeated(&t.x) || (t.won() && t.x[BURN] == 0) {
             out.draw = 0;
             return out;
         }
     }
     if t.x[BURN] != 0 {
-        hurt_now(&mut t.x);
-        out.cost += pay(&mut t.x, s.x[BURN]);
-        impact(t);
-        burn(t);
+        let billed = self_cost(&mut t.x, s.x[BURN]);
+        if billed > 0 {
+            hurt_now(&mut t.x);
+            out.cost += billed;
+            impact(t);
+            if t.x[PUZZLE] != 0 {
+                t.x[PUZZLE] = 0;
+                out.draw += 3;
+            }
+            t.x[STR] += t.x[BLOOD];
+            let prior = *t;
+            burn(t);
+            finish_damage(g, prior, t);
+        }
         collapse(g, t);
         if t.won() {
             out.draw = 0
         }
+    }
+    if out.intents != 0 && !t.won() {
+        // Erase a coordinate only after the entire roll has completed.
+        // Equal-weight Cartesian factors retain their original marginals.
+        let x = &t.x;
+        match g.enemy {
+            106 if !(0..4).any(|j| x[loc(HP, j)] > 0 && x[loc(SLIME, j)] == 4) => {
+                out.intents = (out.intents & 3) | ((out.intents >> 4) & 3)
+            }
+            115 if x[2] == 0 => out.intents = 1,
+            114 | 116 if x[1] == 0 => out.intents = 1,
+            SMALL_MIX..=MEDIUM_LEAF | 117 | 129 => {
+                let lane = if g.enemy == SMALL_MIX { 2 } else { 1 };
+                let mut mask = 0;
+                for n in 0..6 {
+                    if out.intents & (1 << n) == 0 {
+                        continue;
+                    }
+                    let a = if x[lane] == 0 { 0 } else { n % 3 };
+                    let b = if x[0] == 0 { 0 } else { n / 3 };
+                    mask |= 1 << (a + 3 * b)
+                }
+                out.intents = mask;
+            }
+            _ => (),
+        }
+    }
+    if g.enemy == INK && !t.won() {
+        // Marginalize inactive coordinates. A turn-start reaction can remove
+        // an actor after it rolled, but before the next public observation.
+        out.intents = ink_turn(&mut t.x);
     }
     out
 }
@@ -329,49 +508,6 @@ pub(crate) const WIND: u8 = 64;
 pub(crate) const HUNGER: u8 = 65;
 pub(crate) const FAIRY: u8 = 23;
 pub(crate) const LOSS_PENALTY: u8 = 128;
-pub(crate) fn pay(y: &mut [u8; KEYS], n: u8) -> u8 {
-    if y[MAX_LIFE] == 0 {
-        return n;
-    }
-    let lost = y[LIFE].min(n);
-    if lost == 0 {
-        return 0;
-    }
-    y[LIFE] -= lost;
-    if y[SKULL] == 1 && y[LIFE] <= y[MAX_LIFE] / 2 {
-        y[STR] += 3;
-        y[SKULL] = 2
-    }
-    if y[LIFE] > 0 {
-        return lost;
-    }
-    if y[POT] == FAIRY {
-        y[POT] = 0;
-        y[LIFE] = ((y[MAX_LIFE] as u16 * 3 / 10) as u8).max(1);
-        assert_eq!(y[SKULL], 0);
-        return lost;
-    }
-    lost + LOSS_PENALTY
-}
-pub(crate) fn defeated(y: &[u8; KEYS]) -> bool {
-    y[MAX_LIFE] > 0 && y[LIFE] == 0
-}
-pub(crate) fn life_turn(g: &Game, s: State, out: &mut Move) {
-    assert_eq!(s.x[PET] + s.x[GRIP] + s.x[THORNS], 0);
-    let mut armor = s.x[D];
-    out.cost = 0;
-    for j in 0..4 {
-        let (hit, n) = intent_damage(g.enemy, s, j);
-        for _ in 0..n {
-            out.cost += pay(&mut out.state.x, hit.saturating_sub(armor));
-            armor = armor.saturating_sub(hit);
-            if defeated(&out.state.x) {
-                return;
-            }
-        }
-    }
-}
-
 // Conditional intent choices, unblocked hit counters, decaying plate,
 // and one after-attack grant per living gardener per player turn.
 pub(crate) const STALKER: u8 = 125;
@@ -399,13 +535,6 @@ pub(crate) fn dock_damage(i: u8, m: u8, k: u8, j: usize) -> (u8, u8) {
 pub(crate) fn dock_turn(i: u8, s: State, y: &mut [u8; KEYS]) -> u8 {
     let m = s.x[PH];
     if i == STALKER {
-        let (hit, n) = intent_damage(i, s, 0);
-        let unguarded = if hit == 0 {
-            0
-        } else {
-            n.saturating_sub(s.x[D] / hit)
-        };
-        y[BOOST] += 3 * unguarded;
         y[FRAIL] = u8::from(m == 1);
         let options = if s.x[LAST_SWING] == m + 1 {
             7 ^ (1 << m)
@@ -541,6 +670,9 @@ pub(crate) fn spawn_mass(g: &Game, mut m: Move, audit: bool) -> (u64, Mass) {
 // The additional slots below are public counters. Slugs resume the exact
 // telegraphed move after their ally dies; the telegraph is not discarded.
 pub(crate) const STUN: usize = 44;
+pub(crate) fn slug_stunned(wait: u8, j: usize) -> bool {
+    wait == 1 || wait & (2 << j) != 0
+}
 pub(crate) const FRAIL: usize = 45;
 pub(crate) const PET: usize = 46;
 pub(crate) const CLEANSE: u8 = 12;
@@ -624,7 +756,7 @@ pub(crate) fn new_attack(i: u8, s: State, j: usize) -> (u8, u8) {
             }
         }
         107 => {
-            if s.x[STUN] != 0 {
+            if slug_stunned(s.x[STUN], j) {
                 (0, 0)
             } else {
                 let k = s.x[BOOST];
@@ -675,9 +807,8 @@ pub(crate) fn new_turn(g: &Game, s: &mut State, m: u8) {
         }
         113 => {
             if m < 3 {
-                let pay = y[WALLET].min(20);
-                y[WALLET] -= pay;
-                y[TAKEN] += pay;
+                // A dead thief does not debit the wallet, even if it still applies Weak.
+                theft(y);
                 if m == 1 {
                     y[PW] = 2
                 }
@@ -698,10 +829,12 @@ pub(crate) fn new_turn(g: &Game, s: &mut State, m: u8) {
             y[GATE] = 0;
             if m == 1 && y[SLIME] < 5 {
                 y[1] = 8;
+                y[DOOMED + 1] = 0;
                 y[SLIME] += 1
             }
             if m == 2 {
                 y[1] = 0;
+                y[DOOMED + 1] = 0;
                 y[VUL + 1] = 0;
                 y[WEAK + 1] = 0;
                 y[FOE_STR + 1] = 0
@@ -710,12 +843,21 @@ pub(crate) fn new_turn(g: &Game, s: &mut State, m: u8) {
         }
         107 => {
             y[FRAIL] = y[FRAIL].saturating_sub(1);
-            if y[STUN] != 0 {
-                y[STUN] = 0;
+            let wait = core::mem::take(&mut y[STUN]);
+            if wait & 128 != 0 || wait == 1 {
+                y[STUN] = wait & 14;
+                if wait & 64 != 0 {
+                    y[FRAIL] += 2
+                }
                 y[PH] = m
             } else {
                 for j in 0..3 {
-                    if y[j] > 0 && (m as usize + j + y[28 + j] as usize) % 3 == 1 {
+                    if y[j] == 0 {
+                        continue;
+                    }
+                    if slug_stunned(wait, j) {
+                        y[28 + j] = (y[28 + j] + 2) % 3;
+                    } else if (m as usize + j + y[28 + j] as usize) % 3 == 1 {
                         y[FRAIL] += 2
                     }
                 }

@@ -480,7 +480,7 @@ fn power_law_and_recovery() {
     let mut b = s;
     b.x[EDGE] = 65;
     assert_eq!(reveal_generation(&g, play(&g, b, 82), 0), Err(Fault::Limit));
-    assert_eq!(core::mem::size_of::<State>(), 224)
+    assert_eq!(core::mem::size_of::<State>(), 432)
 }
 #[test]
 fn physical_grant_and_block_history() {
