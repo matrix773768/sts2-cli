@@ -1,0 +1,81 @@
+{
+  "root": "start",
+  "nodes": {
+    "start": [
+      {
+        "name": "A",
+        "paid": 4,
+        "leaf": 0,
+        "branches": []
+      },
+      {
+        "name": "B",
+        "paid": 1,
+        "leaf": 5,
+        "branches": [
+          [
+            "red",
+            "1/2",
+            0,
+            "R"
+          ],
+          [
+            "blue",
+            "1/2",
+            0,
+            "S"
+          ]
+        ]
+      }
+    ],
+    "R": [
+      {
+        "name": "attack",
+        "paid": 0,
+        "leaf": 0,
+        "branches": [
+          [
+            "next",
+            1,
+            0,
+            "X"
+          ]
+        ]
+      },
+      {
+        "name": "block",
+        "paid": 8,
+        "leaf": 0,
+        "branches": []
+      }
+    ],
+    "S": [
+      {
+        "name": "attack",
+        "paid": 8,
+        "leaf": 0,
+        "branches": []
+      },
+      {
+        "name": "block",
+        "paid": 4,
+        "leaf": 0,
+        "branches": []
+      }
+    ],
+    "X": [
+      {
+        "name": "strike",
+        "paid": 6,
+        "leaf": 0,
+        "branches": []
+      },
+      {
+        "name": "wait",
+        "paid": 9,
+        "leaf": 0,
+        "branches": []
+      }
+    ]
+  }
+}
