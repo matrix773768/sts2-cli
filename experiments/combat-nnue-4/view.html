@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NNUE 4 · 预算与战损</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#162d31;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:36px 4%}header{border-top:5px solid #096b64;padding-top:15px}
+h1{font-size:clamp(25px,4vw,42px);margin:10px 0 8px;letter-spacing:-.025em}h2{font-size:22px;margin:0 0 6px}
+p{max-width:860px;margin:8px 0 12px;color:#425b60}section{border:1px solid #d7dfda;padding:22px;background:#fff;border-radius:9px;margin:20px 0}
+nav,.opts{display:flex;gap:14px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between;font-size:13px;color:#036b62;font-weight:600}
+select{padding:7px;border-radius:5px;background:white;border:1px solid #729694;font:inherit}
+a{color:#016a65}.pos{color:#006758}.neg{color:#a4492a}.scroll{overflow:auto}table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap}
+th{background:#eaf1ed;font-weight:600;color:#39595b}td,th{padding:7px 11px;border-bottom:1px solid #e0e7e3}td:first-child,th:first-child{text-align:left}
+tr:hover td{background:#f4f6f0}.key{font-weight:650;color:#00695f}.g{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+svg{width:100%;height:auto;display:block;min-width:630px}svg text{font:14px "Segoe UI","Microsoft YaHei",sans-serif;fill:#24494a}
+@media(max-width:850px){.g{display:block}section{padding:14px}}
+</style>
+<main><header><nav><span>COMBAT / NNUE 04　·　铁甲 A10　·　开发研究</span><a href="REPORT.md">主报告 ↗</a></nav>
+<h1>同一份算力，该多看局面还是深入搜索？</h1>
+<p>锁定单网和在线预算。以普通 8 票的实测 CPU 为基准。你可以切换入口组和战斗类别，查看定向搜索相对每项对照的配对差。</p></header>
+<section><h2>定向升级能省下多少 HP</h2><div class="opts"><label>入口　<select id="panel"><option value="L">数学主组 L</option><option value="R">独立复查 R</option><option value="H">现场搜索子集 H</option><option value="N">原生 FULL</option></select></label>
+<label>类别　<select id="room"><option>Normal</option><option>Weak</option></select></label></div>
+<p id="caption"></p><div class="scroll" id="forest"></div>
+<p>正数表示定向升级省血。线段为供体配对重抽的 95% 区间。H 是 L 的子集，原生只取指定 a 链。死亡和饮药请结合下表判断。</p><div id="means" class="scroll"></div></section>
+<section><h2>标签预算与覆盖</h2><p>B4 至 B64 为普通续走。Only 全菜单搜索，Rand 随机升级，Focus 定向升级。后两项在完整 B4 上追加局部搜索，表中列出追加部分的菜单数和包含公共成本的 CPU。</p>
+<div id="cost" class="scroll"></div></section>
+<div class="g"><section><h2>选择与后续执行</h2><p>选项分别由普通和搜索续策报价决定，再交同一续策执行。正数表示搜索报价选得更好。共 656 个调参菜单。</p><div id="pass" class="scroll"></div></section>
+<section><h2>外层票数与选错代价</h2><p>第一批选项，第二批搜索续策 32 票评价。单位为 HP。此处每个菜单的计算量随票数增加。</p><div id="votes" class="scroll"></div></section></div>
+<p>μ 为便宜续策，G1、G3a 为历史学生。Raw 省略配对校正，Same 在定向位置继续使用普通标签。T 和 TG 为现场 24 票搜索。只展示研究结果，未接入正式策略。</p>
+</main><script>
+'use strict'
+const db=/*__RESULTS__*/, $=id=>document.getElementById(id)
+const f=(x,n=3)=>Number(x).toFixed(n)
+const table=(name,head,body)=>{$(name).innerHTML='<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr class="'+(r[0].startsWith('Focus')?'key':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function show(){
+ const panel=$('panel').value, room=$('room').value, nat=panel==='N', arm=nat?'Focusa':'Focus'
+ const match=r=>r.room===room&&(nat||r.group===panel)
+ const data=(nat?db.NATIVE_PAIRS:db.PAIRED).filter(r=>match(r)&&r.test===arm)
+ const names=new Set([arm,...data.map(r=>r.base)])
+ const means=(nat?db.NATIVE_AVG:db.AVERAGES).filter(r=>match(r)&&names.has(r.arm))
+ const limit=Math.ceil(10*Math.max(.05,...data.flatMap(r=>[Math.abs(r.lo),Math.abs(r.hi)])))/10
+ const x=v=>415+265*v/limit
+ const height=34*data.length+55
+ const t=(a,y,s,align='start')=>'<text x="'+a+'" y="'+y+'" text-anchor="'+align+'">'+s+'</text>'
+ let chart='<svg role="img" aria-label="供体配对战损差" viewBox="0 0 950 '+height+'">'
+ for(const a of [-limit,-limit/2,0,limit/2,limit]){chart+='<path d="M'+x(a)+' 29 V'+(height-12)+'" stroke="'+(a?'#d8e3e0':'#536e70')+'"/>'+t(x(a),19,f(a,2),'middle')}
+ chart+=t(12,19,'对照')+t(730,19,'省血均值　[95% 区间]')
+ data.forEach((r,j)=>{const y=47+j*34,c=r.lo>0?'#087a69':r.hi<0?'#b54621':'#657e85'
+ chart+=t(12,y+5,r.base)+'<path d="M'+x(r.lo)+' '+y+' H'+x(r.hi)+'" stroke="'+c+'" stroke-width="3"/><circle cx="'+x(r.gain)+'" cy="'+y+'" r="5" fill="'+c+'"/>'+t(730,y+5,f(r.gain)+'　['+f(r.lo)+', '+f(r.hi)+']')})
+ $('forest').innerHTML=chart+'</svg>'
+ $('caption').textContent=arm+'　·　'+data[0].n+' 个供体　·　'+(nat?'原生实战，每个供体一次主计分':'每个供体 '+(panel==='H'?8:16)+' 个共同条件')
+ table('means',['策略','实付 HP ↓','每场药数','每场毫秒',nat?'死亡数':'未完场数'],means.map(r=>[r.arm,f(r.paid),f(r.drink),f(r.wall),nat?r.death:r.unfinished]))
+}
+$('panel').onchange=show;$('room').onchange=show;show()
+table('cost',['方案','菜单','外层票','CPU 秒','占基准','墙钟秒','单项遮罩'],db.COSTS.map(r=>[r.policy,r.menus,r.n,f(r.cpu,1),f(100*r.ratio,1)+'%',f(r.wall,1),r.masked]))
+table('pass',['续策','平均节省','改选时节省'],db.HANDOFF.filter(r=>r.base==='O').map(r=>[r.tail,f(r.saved),f(r.changed_mean)]))
+table('votes',['票数','普通','搜索'],db.VOTES.filter(r=>r.teacher==='ordinary').map(r=>[r.outer,f(r.regret),f(db.VOTES.find(u=>u.teacher==='search'&&u.outer===r.outer).regret)]))
+</script></html>
