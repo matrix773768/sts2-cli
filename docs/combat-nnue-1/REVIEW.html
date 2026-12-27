@@ -1,0 +1,2272 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COMBAT-NNUE-1 · 搜索代价和逐根复价</title>
+<style>
+:root{--ink:#152c3c;--teal:#087265;--bad:#b04321;--muted:#48606b;--edge:#d9e2e5}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:32px 20px 76px}section{background:white;padding:22px 26px;margin-top:20px;border:1px solid var(--edge);border-radius:13px}
+h1,h2,p{margin:.4em 0}h1{font-size:clamp(22px,4vw,34px)}h2{font-size:20px}p,small{color:var(--muted)}small{font-size:13px}
+.k{letter-spacing:.12em;color:var(--teal);font-size:13px;font-weight:bold}
+.track{background:#eff3f4;display:flex;height:17px;border-radius:4px;overflow:hidden}
+.bar{background:#275473}.net{background:#dc973d}.gain{background:#16927e}.loss{background:#d46943}
+.mode,summary{display:grid;align-items:center;gap:14px;grid-template-columns:150px 1fr 110px 86px;padding:8px 0}
+.num{text-align:right}.mode b{font-weight:600}details{border-top:1px solid var(--edge)}
+summary{cursor:pointer;grid-template-columns:minmax(240px,1.1fr) 1fr 90px 90px;padding:12px 0}
+summary:hover{background:#f7fbfc}summary strong:before{content:"▸ ";color:var(--teal)}details[open] summary strong:before{content:"▾ "}
+.green{color:var(--teal)}.red{color:var(--bad)}.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;margin:10px 0;text-align:right}
+th,td{padding:7px 11px;border-bottom:1px solid #e7eeee}th{color:var(--muted);font-size:13px;background:#f1f6f7}
+th:first-child,td:first-child{text-align:left}td.pick{background:#dbefe8;color:#075448;font-weight:700}
+.note{padding:8px 12px;border-left:3px solid var(--teal);background:#f3f8f7}
+@media(max-width:700px){main{padding:18px 9px}section{padding:14px 12px}.mode{grid-template-columns:88px 1fr 68px 61px;gap:6px;font-size:13px}summary{grid-template-columns:1fr 80px 80px;gap:6px}summary strong{grid-column:1/-1}td,th{padding:6px}}
+</style><main><div class="k">COMBAT-NNUE-1　/　L4　·　2026-12-27</div>
+<h1>什么时候值得更新战斗记忆？</h1>
+<p>第一幕普通战历史开发组。28 个战斗根来自 26 个开局，同池 268 个候选。所有代价越低越好。</p>
+<section><h2>每条边维护的代价</h2>
+<p>横条为 E2 的整根时间。深蓝含候选生成、复制、转移和差分记录，橙色为实际报价时间。每次报价平均对应 86.1 次试探。</p>
+<div class="mode"><small>实现</small><small>平均耗时</small><small class="num">毫秒 / 根</small><small class="num">μs / 报价</small></div>
+<div class="mode"><b>完整重算</b><div class="track"><i class="bar" style="width:76.4812%"></i><i class="net" style="width:1.8022%"></i></div><b class="num">473.18</b><span class="num">3.157</span></div>
+<div class="mode"><b>沿边记差分</b><div class="track"><i class="bar" style="width:75.8817%"></i><i class="net" style="width:2.1390%"></i></div><b class="num">471.59</b><span class="num">3.747</span></div>
+<div class="mode"><b>实时维护</b><div class="track"><i class="bar" style="width:98.6427%"></i><i class="net" style="width:1.3573%"></i></div><b class="num">604.44</b><span class="num">2.377</span></div>
+<div class="mode"><b>只对照根快照</b><div class="track"><i class="bar" style="width:75.4870%"></i><i class="net" style="width:2.1254%"></i></div><b class="num">469.12</b><span class="num">3.723</span></div>
+<p class="note">报价最快的实时维护版，整根耗时增加 27.7%。其余三种方法的配对区间重叠，默认保留完整重算。</p></section>
+<section><h2>报价准不准，选完后付多少？</h2><p>前两列以共同条件续策 V 为参照。后两列使用各自的首段和执行规则，另以两批各 72 票复价。全部单位为 HP。</p>
+<div class="scroll"><table><tr><th>方法</th><th>报价 MAE</th><th>首段后悔</th><th>接固定续策</th><th>按自身策略执行</th></tr>
+<tr><td>旧小网 E2</td><td>3.765</td><td>0.699</td><td>10.608</td><td>11.073</td></tr>
+<tr><td>新网直接报价</td><td>19.045</td><td>1.364</td><td>11.274</td><td>11.274</td></tr>
+<tr><td>新网展开一次</td><td>6.816</td><td>0.746</td><td>10.674</td><td>10.570</td></tr>
+<tr><td>新网展开两次</td><td>1.973</td><td>0.251</td><td>10.221</td><td>9.528</td></tr>
+<tr><td>推到终局 T0</td><td>1.069</td><td>0.260</td><td>10.152</td><td>10.152</td></tr>
+<tr><td>改选再推演 T1</td><td>0.714</td><td>0.208</td><td>10.213</td><td>9.543</td></tr>
+</table></div><p>新网 E2 相对 E0 少付 1.746 HP，95% 供体区间 [0.850, 2.817]。相对 T1 少付 0.016 HP，区间 [−0.345, 0.462]。本次是数学模拟，不代表正式策略的整战收益。</p></section>
+<section><h2>展开查看每场的全部候选</h2>
+<p>按 E0 到 E2 的首段后悔改善排序。绿条为改善，橙条为恶化。右侧依次列出后悔减少和自身策略少付的 HP。点击标题可见数学引擎动作编号序列、该片段已付和各方法总报价。浅绿底标出每列首选。</p>
+<details><summary><strong>11338 · Fogmog</strong><span class="track"><i class="gain" style="width:100.00%"></i></span><b class="num green">+6.035</b><span class="num">+11.132</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>82 21 1 1 0</code></td><td>0</td>
+<td class="">15.042</td>
+<td class="">26.308</td>
+<td class="">22.836</td>
+<td class="">17.329</td>
+<td class="">23.000</td>
+<td class="">21.618</td>
+</tr>
+<tr><td><code>82 21 25 0</code></td><td>1</td>
+<td class="">18.151</td>
+<td class="">32.077</td>
+<td class="">29.204</td>
+<td class="">21.572</td>
+<td class="">28.417</td>
+<td class="">28.056</td>
+</tr>
+<tr><td><code>82 21 1 0</code></td><td>0</td>
+<td class="">18.282</td>
+<td class="">33.212</td>
+<td class="">30.610</td>
+<td class="">22.097</td>
+<td class="">31.417</td>
+<td class="">30.389</td>
+</tr>
+<tr><td><code>21 25 1 0</code></td><td>1</td>
+<td class="pick">11.793</td>
+<td class="">28.056</td>
+<td class="pick">17.792</td>
+<td class="pick">12.569</td>
+<td class="pick">14.500</td>
+<td class="pick">14.729</td>
+</tr>
+<tr><td><code>21 1 1 0</code></td><td>0</td>
+<td class="">12.057</td>
+<td class="">29.228</td>
+<td class="">19.480</td>
+<td class="">13.127</td>
+<td class="">16.875</td>
+<td class="">15.965</td>
+</tr>
+<tr><td><code>82 21 1 25 0</code></td><td>1</td>
+<td class="">15.037</td>
+<td class="pick">25.258</td>
+<td class="">20.767</td>
+<td class="">16.830</td>
+<td class="">19.833</td>
+<td class="">20.764</td>
+</tr>
+<tr><td><code>1 21 1 0</code></td><td>0</td>
+<td class="">13.176</td>
+<td class="">32.437</td>
+<td class="">22.259</td>
+<td class="">14.518</td>
+<td class="">19.333</td>
+<td class="">19.396</td>
+</tr>
+<tr><td><code>82 1 21 1 0</code></td><td>0</td>
+<td class="">16.082</td>
+<td class="">28.941</td>
+<td class="">25.676</td>
+<td class="">18.753</td>
+<td class="">25.042</td>
+<td class="">25.083</td>
+</tr>
+<tr><td><code>21 1 25 0</code></td><td>1</td>
+<td class="">11.793</td>
+<td class="">28.056</td>
+<td class="">17.792</td>
+<td class="">12.569</td>
+<td class="">14.500</td>
+<td class="">14.729</td>
+</tr>
+<tr><td><code>1 1 21 0</code></td><td>0</td>
+<td class="">14.191</td>
+<td class="">34.459</td>
+<td class="">25.051</td>
+<td class="">16.209</td>
+<td class="">21.875</td>
+<td class="">22.299</td>
+</tr>
+<tr><td><code>25 1 1 0</code></td><td>1</td>
+<td class="">14.557</td>
+<td class="">34.111</td>
+<td class="">24.021</td>
+<td class="">15.929</td>
+<td class="">21.500</td>
+<td class="">21.396</td>
+</tr>
+</table></div></details>
+<details><summary><strong>20706 · Living Fog</strong><span class="track"><i class="gain" style="width:95.17%"></i></span><b class="num green">+5.743</b><span class="num">+6.951</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>25 9 0</code></td><td>4</td>
+<td class="">6.083</td>
+<td class="">29.892</td>
+<td class="pick">13.880</td>
+<td class="">7.695</td>
+<td class="">7.000</td>
+<td class="">6.660</td>
+</tr>
+<tr><td><code>25 1 0</code></td><td>9</td>
+<td class="">10.542</td>
+<td class="pick">29.744</td>
+<td class="">13.941</td>
+<td class="">11.083</td>
+<td class="">10.875</td>
+<td class="">10.674</td>
+</tr>
+<tr><td><code>9 1 0</code></td><td>4</td>
+<td class="">6.792</td>
+<td class="">43.034</td>
+<td class="">24.246</td>
+<td class="">9.879</td>
+<td class="">7.833</td>
+<td class="">8.931</td>
+</tr>
+<tr><td><code>9 1 9 0</code></td><td>0</td>
+<td class="pick">2.792</td>
+<td class="">39.034</td>
+<td class="">20.246</td>
+<td class="pick">5.879</td>
+<td class="pick">3.833</td>
+<td class="pick">4.931</td>
+</tr>
+<tr><td><code>25 0</code></td><td>9</td>
+<td class="">11.083</td>
+<td class="">34.892</td>
+<td class="">18.880</td>
+<td class="">12.695</td>
+<td class="">12.000</td>
+<td class="">11.660</td>
+</tr>
+<tr><td><code>9 9 0</code></td><td>0</td>
+<td class="">4.423</td>
+<td class="">46.169</td>
+<td class="">25.656</td>
+<td class="">10.062</td>
+<td class="">6.000</td>
+<td class="">6.938</td>
+</tr>
+<tr><td><code>9 0</code></td><td>4</td>
+<td class="">8.423</td>
+<td class="">50.169</td>
+<td class="">29.656</td>
+<td class="">14.062</td>
+<td class="">10.000</td>
+<td class="">10.938</td>
+</tr>
+<tr><td><code>1 0</code></td><td>9</td>
+<td class="">11.792</td>
+<td class="">48.034</td>
+<td class="">29.246</td>
+<td class="">14.879</td>
+<td class="">12.833</td>
+<td class="">13.931</td>
+</tr>
+</table></div></details>
+<details><summary><strong>4114 · Corpse Slugs</strong><span class="track"><i class="gain" style="width:75.14%"></i></span><b class="num green">+4.535</b><span class="num">+5.403</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>1 1 17</code></td><td>0</td>
+<td class="">15.000</td>
+<td class="pick">45.954</td>
+<td class="">20.800</td>
+<td class="">15.198</td>
+<td class="">15.083</td>
+<td class="">15.194</td>
+</tr>
+<tr><td><code>1 1 18</code></td><td>0</td>
+<td class="">16.178</td>
+<td class="">58.274</td>
+<td class="">23.043</td>
+<td class="">15.760</td>
+<td class="">15.083</td>
+<td class="">15.417</td>
+</tr>
+<tr><td><code>1 1 5 0</code></td><td>10</td>
+<td class="">10.417</td>
+<td class="">53.005</td>
+<td class="">24.127</td>
+<td class="">13.591</td>
+<td class="">10.750</td>
+<td class="">10.708</td>
+</tr>
+<tr><td><code>2 2 18</code></td><td>0</td>
+<td class="">15.000</td>
+<td class="">52.619</td>
+<td class="">24.324</td>
+<td class="">15.562</td>
+<td class="">15.083</td>
+<td class="">15.306</td>
+</tr>
+<tr><td><code>3 3 19</code></td><td>0</td>
+<td class="">15.000</td>
+<td class="">49.433</td>
+<td class="">19.690</td>
+<td class="">15.223</td>
+<td class="">15.083</td>
+<td class="">15.174</td>
+</tr>
+<tr><td><code>1 5 17</code></td><td>0</td>
+<td class="">10.903</td>
+<td class="">54.535</td>
+<td class="">19.048</td>
+<td class="pick">10.695</td>
+<td class="">11.167</td>
+<td class="">10.660</td>
+</tr>
+<tr><td><code>2 5 18</code></td><td>0</td>
+<td class="pick">10.000</td>
+<td class="">58.028</td>
+<td class="">21.073</td>
+<td class="">11.879</td>
+<td class="">11.167</td>
+<td class="">11.062</td>
+</tr>
+<tr><td><code>1 17</code></td><td>0</td>
+<td class="">16.143</td>
+<td class="">48.038</td>
+<td class="">44.158</td>
+<td class="">18.521</td>
+<td class="">10.750</td>
+<td class="pick">10.014</td>
+</tr>
+<tr><td><code>5 2 18</code></td><td>0</td>
+<td class="">10.000</td>
+<td class="">58.028</td>
+<td class="">21.073</td>
+<td class="">11.879</td>
+<td class="">11.167</td>
+<td class="">11.062</td>
+</tr>
+<tr><td><code>5 2 17</code></td><td>0</td>
+<td class="">11.378</td>
+<td class="">57.293</td>
+<td class="">21.179</td>
+<td class="">12.315</td>
+<td class="">11.667</td>
+<td class="">11.507</td>
+</tr>
+<tr><td><code>5 3 19</code></td><td>0</td>
+<td class="">13.683</td>
+<td class="">54.602</td>
+<td class="pick">17.297</td>
+<td class="">11.161</td>
+<td class="pick">10.083</td>
+<td class="">10.771</td>
+</tr>
+<tr><td><code>1 2 17</code></td><td>0</td>
+<td class="">15.000</td>
+<td class="">54.968</td>
+<td class="">20.995</td>
+<td class="">15.232</td>
+<td class="">16.167</td>
+<td class="">15.812</td>
+</tr>
+</table></div></details>
+<details><summary><strong>4930 · Slithering Strangler</strong><span class="track"><i class="gain" style="width:62.03%"></i></span><b class="num green">+3.743</b><span class="num">+3.618</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>29 18 0</code></td><td>0</td>
+<td class="">8.316</td>
+<td class="">20.602</td>
+<td class="">15.016</td>
+<td class="">8.824</td>
+<td class="">8.792</td>
+<td class="">8.021</td>
+</tr>
+<tr><td><code>29 19 0</code></td><td>4</td>
+<td class="">12.371</td>
+<td class="">26.732</td>
+<td class="">18.161</td>
+<td class="">12.933</td>
+<td class="">13.042</td>
+<td class="">12.014</td>
+</tr>
+<tr><td><code>29 0</code></td><td>4</td>
+<td class="">12.487</td>
+<td class="">29.561</td>
+<td class="">20.710</td>
+<td class="">14.814</td>
+<td class="">14.000</td>
+<td class="">13.403</td>
+</tr>
+<tr><td><code>18 11 3 29 0</code></td><td>0</td>
+<td class="pick">0.042</td>
+<td class="">4.542</td>
+<td class="pick">0.482</td>
+<td class="pick">0.042</td>
+<td class="pick">0.042</td>
+<td class="pick">0.271</td>
+</tr>
+<tr><td><code>18 3 11 29 0</code></td><td>0</td>
+<td class="">0.042</td>
+<td class="">5.488</td>
+<td class="">0.576</td>
+<td class="">0.042</td>
+<td class="">0.042</td>
+<td class="">0.271</td>
+</tr>
+<tr><td><code>11 19 3 29 0</code></td><td>4</td>
+<td class="">4.000</td>
+<td class="pick">4.318</td>
+<td class="">4.093</td>
+<td class="">4.000</td>
+<td class="">4.000</td>
+<td class="">4.014</td>
+</tr>
+<tr><td><code>18 11 29 0</code></td><td>0</td>
+<td class="">0.375</td>
+<td class="">8.074</td>
+<td class="">1.279</td>
+<td class="">0.375</td>
+<td class="">0.375</td>
+<td class="">1.090</td>
+</tr>
+<tr><td><code>19 11 3 29 0</code></td><td>4</td>
+<td class="">4.000</td>
+<td class="">4.659</td>
+<td class="">4.099</td>
+<td class="">4.000</td>
+<td class="">4.000</td>
+<td class="">4.014</td>
+</tr>
+<tr><td><code>11 19 2 29 0</code></td><td>0</td>
+<td class="">0.042</td>
+<td class="">4.542</td>
+<td class="">0.482</td>
+<td class="">0.042</td>
+<td class="">0.042</td>
+<td class="">0.271</td>
+</tr>
+<tr><td><code>11 18 29 0</code></td><td>0</td>
+<td class="">0.375</td>
+<td class="">8.074</td>
+<td class="">1.279</td>
+<td class="">0.375</td>
+<td class="">0.375</td>
+<td class="">1.090</td>
+</tr>
+<tr><td><code>19 3 11 29 0</code></td><td>4</td>
+<td class="">4.000</td>
+<td class="">5.482</td>
+<td class="">4.099</td>
+<td class="">4.000</td>
+<td class="">4.000</td>
+<td class="">4.014</td>
+</tr>
+<tr><td><code>19 10 3 29 0</code></td><td>0</td>
+<td class="">7.875</td>
+<td class="">12.938</td>
+<td class="">10.497</td>
+<td class="">7.875</td>
+<td class="">8.000</td>
+<td class="">6.799</td>
+</tr>
+<tr><td><code>11 19 29 0</code></td><td>4</td>
+<td class="">4.083</td>
+<td class="">8.856</td>
+<td class="">4.565</td>
+<td class="">4.083</td>
+<td class="">4.083</td>
+<td class="">4.299</td>
+</tr>
+</table></div></details>
+<details><summary><strong>6802 · Nibbits</strong><span class="track"><i class="gain" style="width:60.41%"></i></span><b class="num green">+3.646</b><span class="num">+3.528</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>25 2 0</code></td><td>5</td>
+<td class="">19.310</td>
+<td class="">88.532</td>
+<td class="">38.031</td>
+<td class="">25.898</td>
+<td class="">23.125</td>
+<td class="">25.438</td>
+</tr>
+<tr><td><code>25 1 0</code></td><td>5</td>
+<td class="">18.816</td>
+<td class="">92.934</td>
+<td class="">39.419</td>
+<td class="">31.376</td>
+<td class="">30.417</td>
+<td class="">31.701</td>
+</tr>
+<tr><td><code>25 2 84 0</code></td><td>5</td>
+<td class="">19.372</td>
+<td class="">61.431</td>
+<td class="pick">37.150</td>
+<td class="pick">24.905</td>
+<td class="pick">21.958</td>
+<td class="pick">24.514</td>
+</tr>
+<tr><td><code>25 2 83 0</code></td><td>5</td>
+<td class="">21.232</td>
+<td class="">72.066</td>
+<td class="">41.609</td>
+<td class="">28.283</td>
+<td class="">25.667</td>
+<td class="">28.271</td>
+</tr>
+<tr><td><code>25 2 85 0</code></td><td>5</td>
+<td class="">19.422</td>
+<td class="pick">60.358</td>
+<td class="">39.378</td>
+<td class="">28.128</td>
+<td class="">25.667</td>
+<td class="">28.160</td>
+</tr>
+<tr><td><code>25 1 83 0</code></td><td>5</td>
+<td class="">21.354</td>
+<td class="">75.256</td>
+<td class="">47.655</td>
+<td class="">32.722</td>
+<td class="">39.125</td>
+<td class="">37.514</td>
+</tr>
+<tr><td><code>25 5 0</code></td><td>0</td>
+<td class="">14.463</td>
+<td class="">103.096</td>
+<td class="">42.089</td>
+<td class="">31.027</td>
+<td class="">30.958</td>
+<td class="">32.146</td>
+</tr>
+<tr><td><code>25 1 84 0</code></td><td>5</td>
+<td class="">18.704</td>
+<td class="">67.528</td>
+<td class="">39.472</td>
+<td class="">30.974</td>
+<td class="">30.083</td>
+<td class="">31.042</td>
+</tr>
+<tr><td><code>25 5 83 0</code></td><td>0</td>
+<td class="">17.304</td>
+<td class="">80.424</td>
+<td class="">52.704</td>
+<td class="">33.479</td>
+<td class="">36.792</td>
+<td class="">35.014</td>
+</tr>
+<tr><td><code>25 5 84 0</code></td><td>0</td>
+<td class="">14.417</td>
+<td class="">67.137</td>
+<td class="">42.149</td>
+<td class="">30.572</td>
+<td class="">29.958</td>
+<td class="">30.681</td>
+</tr>
+<tr><td><code>25 5 85 0</code></td><td>0</td>
+<td class="pick">14.254</td>
+<td class="">67.183</td>
+<td class="">43.402</td>
+<td class="">33.193</td>
+<td class="">30.542</td>
+<td class="">33.042</td>
+</tr>
+<tr><td><code>84 5 21 0</code></td><td>0</td>
+<td class="">65.397</td>
+<td class="">60.782</td>
+<td class="">74.914</td>
+<td class="">51.499</td>
+<td class="">32.417</td>
+<td class="">32.951</td>
+</tr>
+<tr><td><code>2 25 0</code></td><td>5</td>
+<td class="">18.875</td>
+<td class="">94.386</td>
+<td class="">40.377</td>
+<td class="">31.316</td>
+<td class="">28.250</td>
+<td class="">32.306</td>
+</tr>
+</table></div></details>
+<details><summary><strong>26042 · Slimes</strong><span class="track"><i class="gain" style="width:41.89%"></i></span><b class="num green">+2.528</b><span class="num">+4.229</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>36 4 1 19</code></td><td>0</td>
+<td class="">6.418</td>
+<td class="">38.063</td>
+<td class="">10.427</td>
+<td class="">4.775</td>
+<td class="">5.083</td>
+<td class="">5.451</td>
+</tr>
+<tr><td><code>36 4 1 17</code></td><td>0</td>
+<td class="">4.697</td>
+<td class="">34.411</td>
+<td class="">8.046</td>
+<td class="pick">2.493</td>
+<td class="pick">2.708</td>
+<td class="">3.708</td>
+</tr>
+<tr><td><code>36 4 3 0</code></td><td>0</td>
+<td class="">11.073</td>
+<td class="">47.067</td>
+<td class="">23.320</td>
+<td class="">10.748</td>
+<td class="">9.958</td>
+<td class="">10.903</td>
+</tr>
+<tr><td><code>35 3 1 20</code></td><td>0</td>
+<td class="">7.166</td>
+<td class="">21.594</td>
+<td class="">7.128</td>
+<td class="">3.332</td>
+<td class="">4.042</td>
+<td class="pick">3.451</td>
+</tr>
+<tr><td><code>35 1 1 20</code></td><td>0</td>
+<td class="">7.561</td>
+<td class="">30.436</td>
+<td class="pick">6.548</td>
+<td class="">3.583</td>
+<td class="">4.542</td>
+<td class="">3.951</td>
+</tr>
+<tr><td><code>33 1 1 20</code></td><td>0</td>
+<td class="pick">4.481</td>
+<td class="">31.979</td>
+<td class="">6.846</td>
+<td class="">2.579</td>
+<td class="">2.708</td>
+<td class="">3.465</td>
+</tr>
+<tr><td><code>35 3 2 20</code></td><td>0</td>
+<td class="">6.388</td>
+<td class="pick">17.824</td>
+<td class="">10.291</td>
+<td class="">5.546</td>
+<td class="">5.958</td>
+<td class="">6.236</td>
+</tr>
+<tr><td><code>34 2 2 20</code></td><td>0</td>
+<td class="">6.157</td>
+<td class="">26.784</td>
+<td class="">10.896</td>
+<td class="">4.774</td>
+<td class="">5.042</td>
+<td class="">5.361</td>
+</tr>
+<tr><td><code>33 3 3 20</code></td><td>0</td>
+<td class="">7.166</td>
+<td class="">21.594</td>
+<td class="">7.128</td>
+<td class="">3.332</td>
+<td class="">4.042</td>
+<td class="">3.451</td>
+</tr>
+<tr><td><code>33 3 2 20</code></td><td>0</td>
+<td class="">5.994</td>
+<td class="">27.329</td>
+<td class="">9.042</td>
+<td class="">4.608</td>
+<td class="">5.917</td>
+<td class="">5.840</td>
+</tr>
+<tr><td><code>36 4 2 19</code></td><td>0</td>
+<td class="">9.439</td>
+<td class="">30.614</td>
+<td class="">13.866</td>
+<td class="">7.153</td>
+<td class="">7.292</td>
+<td class="">8.424</td>
+</tr>
+<tr><td><code>35 2 2 20</code></td><td>0</td>
+<td class="">9.149</td>
+<td class="">23.354</td>
+<td class="">10.610</td>
+<td class="">5.961</td>
+<td class="">6.250</td>
+<td class="">5.826</td>
+</tr>
+<tr><td><code>35 1 20</code></td><td>0</td>
+<td class="">4.846</td>
+<td class="">34.167</td>
+<td class="">22.787</td>
+<td class="">6.458</td>
+<td class="">4.708</td>
+<td class="">4.090</td>
+</tr>
+</table></div></details>
+<details><summary><strong>18786 · Overgrowth Crawlers</strong><span class="track"><i class="gain" style="width:29.80%"></i></span><b class="num green">+1.799</b><span class="num">+1.625</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>29 45 17</code></td><td>0</td>
+<td class="">9.996</td>
+<td class="">36.851</td>
+<td class="pick">18.175</td>
+<td class="pick">9.870</td>
+<td class="">8.667</td>
+<td class="">9.188</td>
+</tr>
+<tr><td><code>29 45 18</code></td><td>0</td>
+<td class="">12.717</td>
+<td class="">41.775</td>
+<td class="">23.241</td>
+<td class="">13.702</td>
+<td class="">9.958</td>
+<td class="">11.181</td>
+</tr>
+<tr><td><code>29 45 0</code></td><td>6</td>
+<td class="">13.486</td>
+<td class="pick">36.534</td>
+<td class="">24.843</td>
+<td class="">13.772</td>
+<td class="">10.375</td>
+<td class="">10.986</td>
+</tr>
+<tr><td><code>45 5 29</code></td><td>0</td>
+<td class="">12.057</td>
+<td class="">42.226</td>
+<td class="">25.255</td>
+<td class="">11.053</td>
+<td class="pick">7.458</td>
+<td class="pick">8.646</td>
+</tr>
+<tr><td><code>45 5 17</code></td><td>0</td>
+<td class="pick">8.492</td>
+<td class="">40.443</td>
+<td class="">24.555</td>
+<td class="">12.915</td>
+<td class="">7.750</td>
+<td class="">8.986</td>
+</tr>
+<tr><td><code>45 29</code></td><td>0</td>
+<td class="">12.518</td>
+<td class="">42.238</td>
+<td class="">26.348</td>
+<td class="">18.175</td>
+<td class="">8.708</td>
+<td class="">9.396</td>
+</tr>
+<tr><td><code>45 17</code></td><td>0</td>
+<td class="">12.631</td>
+<td class="">40.427</td>
+<td class="">29.842</td>
+<td class="">17.840</td>
+<td class="">8.417</td>
+<td class="">8.944</td>
+</tr>
+<tr><td><code>30 45 17</code></td><td>0</td>
+<td class="">11.822</td>
+<td class="">42.017</td>
+<td class="">22.876</td>
+<td class="">13.748</td>
+<td class="">10.292</td>
+<td class="">11.139</td>
+</tr>
+<tr><td><code>30 46 18</code></td><td>0</td>
+<td class="">16.913</td>
+<td class="">60.556</td>
+<td class="">30.567</td>
+<td class="">24.294</td>
+<td class="">22.042</td>
+<td class="">21.139</td>
+</tr>
+<tr><td><code>30 45 18</code></td><td>0</td>
+<td class="">14.434</td>
+<td class="">58.996</td>
+<td class="">24.977</td>
+<td class="">18.667</td>
+<td class="">13.250</td>
+<td class="">15.194</td>
+</tr>
+<tr><td><code>29 46 17</code></td><td>0</td>
+<td class="">15.553</td>
+<td class="">59.580</td>
+<td class="">26.530</td>
+<td class="">19.369</td>
+<td class="">13.750</td>
+<td class="">15.868</td>
+</tr>
+</table></div></details>
+<details><summary><strong>1642 · Slithering Strangler</strong><span class="track"><i class="gain" style="width:26.58%"></i></span><b class="num green">+1.604</b><span class="num">+2.056</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>82 1 1 33</code></td><td>0</td>
+<td class="">9.379</td>
+<td class="pick">23.233</td>
+<td class="">14.028</td>
+<td class="">9.841</td>
+<td class="">10.292</td>
+<td class="">9.368</td>
+</tr>
+<tr><td><code>82 1 2 33</code></td><td>0</td>
+<td class="">7.636</td>
+<td class="">28.252</td>
+<td class="">13.246</td>
+<td class="">8.959</td>
+<td class="">8.500</td>
+<td class="">9.396</td>
+</tr>
+<tr><td><code>82 1 1 0</code></td><td>0</td>
+<td class="">9.882</td>
+<td class="">60.697</td>
+<td class="">29.489</td>
+<td class="">17.468</td>
+<td class="">17.625</td>
+<td class="">20.389</td>
+</tr>
+<tr><td><code>1 82 1 33</code></td><td>0</td>
+<td class="">9.041</td>
+<td class="">25.921</td>
+<td class="">19.141</td>
+<td class="">11.845</td>
+<td class="">12.333</td>
+<td class="">11.403</td>
+</tr>
+<tr><td><code>82 1 33</code></td><td>0</td>
+<td class="pick">4.987</td>
+<td class="">26.552</td>
+<td class="">26.300</td>
+<td class="">13.246</td>
+<td class="">9.000</td>
+<td class="">9.757</td>
+</tr>
+<tr><td><code>2 82 1 33</code></td><td>0</td>
+<td class="">8.744</td>
+<td class="">29.764</td>
+<td class="">16.229</td>
+<td class="">9.936</td>
+<td class="">10.833</td>
+<td class="">10.910</td>
+</tr>
+<tr><td><code>82 2 2 33</code></td><td>0</td>
+<td class="">7.125</td>
+<td class="">31.624</td>
+<td class="pick">11.893</td>
+<td class="pick">7.954</td>
+<td class="pick">7.875</td>
+<td class="pick">7.764</td>
+</tr>
+<tr><td><code>1 82 2 33</code></td><td>0</td>
+<td class="">8.875</td>
+<td class="">30.453</td>
+<td class="">16.065</td>
+<td class="">9.175</td>
+<td class="">10.458</td>
+<td class="">10.729</td>
+</tr>
+</table></div></details>
+<details><summary><strong>8514 · Two Tailed Rats</strong><span class="track"><i class="gain" style="width:24.17%"></i></span><b class="num green">+1.458</b><span class="num">+1.340</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>22 5 0</code></td><td>2</td>
+<td class="pick">5.333</td>
+<td class="">23.456</td>
+<td class="">8.424</td>
+<td class="pick">5.333</td>
+<td class="pick">5.333</td>
+<td class="pick">6.042</td>
+</tr>
+<tr><td><code>23 5 0</code></td><td>4</td>
+<td class="">6.917</td>
+<td class="pick">14.247</td>
+<td class="pick">7.633</td>
+<td class="">6.891</td>
+<td class="">6.917</td>
+<td class="">7.500</td>
+</tr>
+<tr><td><code>22 0</code></td><td>7</td>
+<td class="">10.333</td>
+<td class="">28.456</td>
+<td class="">13.424</td>
+<td class="">10.333</td>
+<td class="">10.333</td>
+<td class="">11.042</td>
+</tr>
+<tr><td><code>23 0</code></td><td>9</td>
+<td class="">11.917</td>
+<td class="">19.247</td>
+<td class="">12.633</td>
+<td class="">11.891</td>
+<td class="">11.917</td>
+<td class="">12.500</td>
+</tr>
+<tr><td><code>21 5 0</code></td><td>11</td>
+<td class="">12.958</td>
+<td class="">42.410</td>
+<td class="">15.946</td>
+<td class="">12.958</td>
+<td class="">13.000</td>
+<td class="">12.778</td>
+</tr>
+<tr><td><code>21 0</code></td><td>16</td>
+<td class="">17.958</td>
+<td class="">47.410</td>
+<td class="">20.946</td>
+<td class="">17.958</td>
+<td class="">18.000</td>
+<td class="">17.778</td>
+</tr>
+<tr><td><code>33 0</code></td><td>1</td>
+<td class="">8.721</td>
+<td class="">59.794</td>
+<td class="">25.365</td>
+<td class="">9.329</td>
+<td class="">9.500</td>
+<td class="">12.292</td>
+</tr>
+<tr><td><code>9 5 0</code></td><td>11</td>
+<td class="">17.018</td>
+<td class="">39.918</td>
+<td class="">25.566</td>
+<td class="">17.301</td>
+<td class="">18.458</td>
+<td class="">18.854</td>
+</tr>
+<tr><td><code>5 5 0</code></td><td>6</td>
+<td class="">13.721</td>
+<td class="">64.794</td>
+<td class="">30.365</td>
+<td class="">14.329</td>
+<td class="">15.375</td>
+<td class="">17.271</td>
+</tr>
+<tr><td><code>11 5 0</code></td><td>11</td>
+<td class="">17.068</td>
+<td class="">33.417</td>
+<td class="">23.439</td>
+<td class="">16.925</td>
+<td class="">18.000</td>
+<td class="">18.319</td>
+</tr>
+</table></div></details>
+<details><summary><strong>3818 · Fossil Stalker</strong><span class="track"><i class="gain" style="width:13.12%"></i></span><b class="num green">+0.792</b><span class="num">+3.993</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>5 29</code></td><td>0</td>
+<td class="pick">21.188</td>
+<td class="">43.565</td>
+<td class="">28.628</td>
+<td class="">25.519</td>
+<td class="pick">25.042</td>
+<td class="">27.215</td>
+</tr>
+<tr><td><code>29</code></td><td>0</td>
+<td class="">26.595</td>
+<td class="">43.161</td>
+<td class="">37.657</td>
+<td class="">27.990</td>
+<td class="">28.583</td>
+<td class="">30.181</td>
+</tr>
+<tr><td><code>5 5 1 0</code></td><td>4</td>
+<td class="">26.343</td>
+<td class="">60.758</td>
+<td class="">46.723</td>
+<td class="">41.293</td>
+<td class="">36.292</td>
+<td class="">33.153</td>
+</tr>
+<tr><td><code>1 29</code></td><td>0</td>
+<td class="">22.523</td>
+<td class="">40.252</td>
+<td class="pick">27.711</td>
+<td class="pick">24.872</td>
+<td class="">25.500</td>
+<td class="pick">25.590</td>
+</tr>
+<tr><td><code>5 17 0</code></td><td>9</td>
+<td class="">23.544</td>
+<td class="">41.742</td>
+<td class="">30.397</td>
+<td class="">30.974</td>
+<td class="">29.667</td>
+<td class="">26.118</td>
+</tr>
+<tr><td><code>5 5 0</code></td><td>4</td>
+<td class="">34.740</td>
+<td class="">73.180</td>
+<td class="">59.079</td>
+<td class="">50.533</td>
+<td class="">39.250</td>
+<td class="">40.472</td>
+</tr>
+<tr><td><code>17 1 0</code></td><td>14</td>
+<td class="">24.384</td>
+<td class="pick">36.705</td>
+<td class="">28.202</td>
+<td class="">26.690</td>
+<td class="">26.125</td>
+<td class="">26.382</td>
+</tr>
+<tr><td><code>5 1 0</code></td><td>9</td>
+<td class="">31.343</td>
+<td class="">65.758</td>
+<td class="">51.723</td>
+<td class="">46.293</td>
+<td class="">41.292</td>
+<td class="">38.153</td>
+</tr>
+</table></div></details>
+<details><summary><strong>4858 · Gremlin Merc</strong><span class="track"><i class="gain" style="width:11.28%"></i></span><b class="num green">+0.681</b><span class="num">+0.924</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>13 9 5 0</code></td><td>3</td>
+<td class="">18.014</td>
+<td class="pick">27.316</td>
+<td class="pick">17.988</td>
+<td class="">18.199</td>
+<td class="pick">14.708</td>
+<td class="">15.403</td>
+</tr>
+<tr><td><code>13 9 1 0</code></td><td>3</td>
+<td class="">18.319</td>
+<td class="">28.589</td>
+<td class="">19.171</td>
+<td class="">18.606</td>
+<td class="">16.375</td>
+<td class="">16.451</td>
+</tr>
+<tr><td><code>13 9 9 0</code></td><td>0</td>
+<td class="pick">16.251</td>
+<td class="">27.822</td>
+<td class="">18.669</td>
+<td class="pick">16.946</td>
+<td class="">15.500</td>
+<td class="pick">14.722</td>
+</tr>
+<tr><td><code>13 5 1 0</code></td><td>8</td>
+<td class="">20.558</td>
+<td class="">28.272</td>
+<td class="">21.042</td>
+<td class="">21.453</td>
+<td class="">17.125</td>
+<td class="">17.674</td>
+</tr>
+<tr><td><code>9 9 5 0</code></td><td>6</td>
+<td class="">21.014</td>
+<td class="">30.316</td>
+<td class="">20.988</td>
+<td class="">21.199</td>
+<td class="">17.708</td>
+<td class="">18.403</td>
+</tr>
+<tr><td><code>13 9 0</code></td><td>3</td>
+<td class="">19.251</td>
+<td class="">30.822</td>
+<td class="">21.669</td>
+<td class="">19.946</td>
+<td class="">18.500</td>
+<td class="">17.722</td>
+</tr>
+<tr><td><code>9 9 1 0</code></td><td>6</td>
+<td class="">21.319</td>
+<td class="">31.589</td>
+<td class="">22.171</td>
+<td class="">21.606</td>
+<td class="">19.375</td>
+<td class="">19.451</td>
+</tr>
+<tr><td><code>13 5 0</code></td><td>8</td>
+<td class="">23.014</td>
+<td class="">32.316</td>
+<td class="">22.988</td>
+<td class="">23.199</td>
+<td class="">19.708</td>
+<td class="">20.403</td>
+</tr>
+<tr><td><code>5 9 9 0</code></td><td>6</td>
+<td class="">21.014</td>
+<td class="">30.316</td>
+<td class="">20.988</td>
+<td class="">21.199</td>
+<td class="">17.708</td>
+<td class="">18.403</td>
+</tr>
+</table></div></details>
+<details><summary><strong>32298 · Cultists</strong><span class="track"><i class="gain" style="width:1.84%"></i></span><b class="num green">+0.111</b><span class="num">+1.590</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>25 21 1 0</code></td><td>0</td>
+<td class="">2.007</td>
+<td class="">37.927</td>
+<td class="">7.263</td>
+<td class="">1.321</td>
+<td class="pick">0.875</td>
+<td class="pick">1.090</td>
+</tr>
+<tr><td><code>25 21 1 82 0</code></td><td>0</td>
+<td class="">5.512</td>
+<td class="">37.511</td>
+<td class="">19.757</td>
+<td class="">5.365</td>
+<td class="">4.667</td>
+<td class="">4.660</td>
+</tr>
+<tr><td><code>25 21 0</code></td><td>0</td>
+<td class="">3.061</td>
+<td class="">47.399</td>
+<td class="">13.430</td>
+<td class="">2.349</td>
+<td class="">1.458</td>
+<td class="">1.729</td>
+</tr>
+<tr><td><code>82 21 25 1 0</code></td><td>0</td>
+<td class="pick">1.172</td>
+<td class="pick">17.078</td>
+<td class="pick">5.389</td>
+<td class="">1.413</td>
+<td class="">1.125</td>
+<td class="">1.257</td>
+</tr>
+<tr><td><code>25 82 21 1 0</code></td><td>0</td>
+<td class="">2.297</td>
+<td class="">22.433</td>
+<td class="">7.128</td>
+<td class="">2.424</td>
+<td class="">2.250</td>
+<td class="">1.910</td>
+</tr>
+<tr><td><code>21 25 82 1 0</code></td><td>0</td>
+<td class="">2.848</td>
+<td class="">20.728</td>
+<td class="">11.838</td>
+<td class="">1.797</td>
+<td class="">1.000</td>
+<td class="">1.382</td>
+</tr>
+<tr><td><code>21 1 82 25 0</code></td><td>0</td>
+<td class="">2.546</td>
+<td class="">23.814</td>
+<td class="">13.258</td>
+<td class="">1.618</td>
+<td class="">1.000</td>
+<td class="">1.465</td>
+</tr>
+<tr><td><code>25 21 82 1 0</code></td><td>0</td>
+<td class="">2.973</td>
+<td class="">27.704</td>
+<td class="">12.134</td>
+<td class="">1.956</td>
+<td class="">1.125</td>
+<td class="">1.424</td>
+</tr>
+<tr><td><code>82 21 25 2 0</code></td><td>0</td>
+<td class="">3.151</td>
+<td class="">23.296</td>
+<td class="">8.184</td>
+<td class="">3.253</td>
+<td class="">2.917</td>
+<td class="">2.993</td>
+</tr>
+<tr><td><code>82 21 26 2 0</code></td><td>0</td>
+<td class="">5.911</td>
+<td class="">22.759</td>
+<td class="">10.046</td>
+<td class="">6.406</td>
+<td class="">5.708</td>
+<td class="">5.875</td>
+</tr>
+<tr><td><code>21 25 1 0</code></td><td>0</td>
+<td class="">1.723</td>
+<td class="">36.025</td>
+<td class="">6.673</td>
+<td class="pick">1.193</td>
+<td class="">0.875</td>
+<td class="">1.146</td>
+</tr>
+<tr><td><code>1 21 82 25 0</code></td><td>0</td>
+<td class="">2.671</td>
+<td class="">32.094</td>
+<td class="">13.883</td>
+<td class="">1.787</td>
+<td class="">1.125</td>
+<td class="">1.507</td>
+</tr>
+</table></div></details>
+<details><summary><strong>15258 · Sewer Clam</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">+0.069</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>25 5 1 0</code></td><td>11</td>
+<td class="">13.923</td>
+<td class="">17.918</td>
+<td class="">16.187</td>
+<td class="">15.116</td>
+<td class="pick">14.125</td>
+<td class="">15.014</td>
+</tr>
+<tr><td><code>25 5 0</code></td><td>11</td>
+<td class="">15.375</td>
+<td class="">19.484</td>
+<td class="">18.457</td>
+<td class="">19.422</td>
+<td class="">19.000</td>
+<td class="">18.403</td>
+</tr>
+<tr><td><code>25 1 0</code></td><td>11</td>
+<td class="">15.375</td>
+<td class="">20.321</td>
+<td class="">19.566</td>
+<td class="">20.072</td>
+<td class="">19.000</td>
+<td class="">19.139</td>
+</tr>
+<tr><td><code>25 5 1 1 0</code></td><td>11</td>
+<td class="pick">13.917</td>
+<td class="pick">16.371</td>
+<td class="pick">13.732</td>
+<td class="pick">14.241</td>
+<td class="">14.125</td>
+<td class="pick">14.819</td>
+</tr>
+<tr><td><code>1 5 1 0</code></td><td>11</td>
+<td class="">13.936</td>
+<td class="">18.074</td>
+<td class="">16.569</td>
+<td class="">15.066</td>
+<td class="">14.917</td>
+<td class="">15.264</td>
+</tr>
+<tr><td><code>25 1 1 0</code></td><td>11</td>
+<td class="">14.544</td>
+<td class="">18.652</td>
+<td class="">17.392</td>
+<td class="">17.166</td>
+<td class="">16.333</td>
+<td class="">16.417</td>
+</tr>
+<tr><td><code>1 5 0</code></td><td>11</td>
+<td class="">15.375</td>
+<td class="">19.626</td>
+<td class="">18.960</td>
+<td class="">19.241</td>
+<td class="">18.417</td>
+<td class="">18.236</td>
+</tr>
+<tr><td><code>1 1 0</code></td><td>11</td>
+<td class="">15.375</td>
+<td class="">20.442</td>
+<td class="">20.092</td>
+<td class="">19.831</td>
+<td class="">19.000</td>
+<td class="">18.826</td>
+</tr>
+</table></div></details>
+<details><summary><strong>7514 · Mawler</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">+0.368</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>5 5 1 0</code></td><td>0</td>
+<td class="">16.347</td>
+<td class="">26.285</td>
+<td class="">22.676</td>
+<td class="">19.823</td>
+<td class="">17.000</td>
+<td class="">16.854</td>
+</tr>
+<tr><td><code>5 17 0</code></td><td>5</td>
+<td class="pick">15.141</td>
+<td class="pick">22.639</td>
+<td class="pick">21.056</td>
+<td class="pick">17.433</td>
+<td class="pick">15.292</td>
+<td class="pick">16.299</td>
+</tr>
+<tr><td><code>5 5 0</code></td><td>0</td>
+<td class="">20.776</td>
+<td class="">30.747</td>
+<td class="">25.767</td>
+<td class="">22.249</td>
+<td class="">18.208</td>
+<td class="">19.743</td>
+</tr>
+<tr><td><code>5 1 1 0</code></td><td>5</td>
+<td class="">16.013</td>
+<td class="">26.758</td>
+<td class="">24.542</td>
+<td class="">20.375</td>
+<td class="">17.875</td>
+<td class="">19.333</td>
+</tr>
+<tr><td><code>17 1 0</code></td><td>10</td>
+<td class="">18.102</td>
+<td class="">24.845</td>
+<td class="">23.245</td>
+<td class="">18.781</td>
+<td class="">18.125</td>
+<td class="">18.826</td>
+</tr>
+<tr><td><code>5 1 0</code></td><td>5</td>
+<td class="">21.347</td>
+<td class="">31.285</td>
+<td class="">27.676</td>
+<td class="">24.823</td>
+<td class="">22.000</td>
+<td class="">21.854</td>
+</tr>
+<tr><td><code>17 0</code></td><td>10</td>
+<td class="">20.141</td>
+<td class="">27.639</td>
+<td class="">26.056</td>
+<td class="">22.433</td>
+<td class="">20.292</td>
+<td class="">21.299</td>
+</tr>
+<tr><td><code>5 0</code></td><td>5</td>
+<td class="">25.776</td>
+<td class="">35.747</td>
+<td class="">30.767</td>
+<td class="">27.249</td>
+<td class="">23.208</td>
+<td class="">24.743</td>
+</tr>
+</table></div></details>
+<details><summary><strong>30994 · Vine Shambler</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">+0.167</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>37 5 5 1 0</code></td><td>4</td>
+<td class="pick">27.298</td>
+<td class="pick">35.901</td>
+<td class="pick">29.968</td>
+<td class="pick">22.013</td>
+<td class="pick">18.292</td>
+<td class="pick">18.562</td>
+</tr>
+<tr><td><code>37 5 5 0</code></td><td>4</td>
+<td class="">36.477</td>
+<td class="">40.833</td>
+<td class="">34.329</td>
+<td class="">27.297</td>
+<td class="">21.458</td>
+<td class="">21.132</td>
+</tr>
+<tr><td><code>37 5 1 0</code></td><td>9</td>
+<td class="">32.298</td>
+<td class="">40.901</td>
+<td class="">34.968</td>
+<td class="">27.013</td>
+<td class="">23.292</td>
+<td class="">23.562</td>
+</tr>
+<tr><td><code>5 5 1 0</code></td><td>4</td>
+<td class="">34.724</td>
+<td class="">40.019</td>
+<td class="">33.568</td>
+<td class="">26.597</td>
+<td class="">20.917</td>
+<td class="">20.806</td>
+</tr>
+<tr><td><code>37 5 5 41 0</code></td><td>4</td>
+<td class="">32.132</td>
+<td class="">39.389</td>
+<td class="">33.031</td>
+<td class="">26.570</td>
+<td class="">18.292</td>
+<td class="">20.153</td>
+</tr>
+<tr><td><code>5 5 0</code></td><td>4</td>
+<td class="">44.440</td>
+<td class="">44.914</td>
+<td class="">37.970</td>
+<td class="">30.175</td>
+<td class="">22.750</td>
+<td class="">22.201</td>
+</tr>
+<tr><td><code>5 5 41 0</code></td><td>4</td>
+<td class="">38.662</td>
+<td class="">43.340</td>
+<td class="">36.590</td>
+<td class="">29.056</td>
+<td class="">20.792</td>
+<td class="">21.535</td>
+</tr>
+<tr><td><code>37 5 1 41 0</code></td><td>9</td>
+<td class="">29.573</td>
+<td class="">40.142</td>
+<td class="">33.880</td>
+<td class="">25.975</td>
+<td class="">21.917</td>
+<td class="">22.972</td>
+</tr>
+</table></div></details>
+<details><summary><strong>23130 · Punch Construct</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">+1.611</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>17</code></td><td>0</td>
+<td class="">40.819</td>
+<td class="">12.832</td>
+<td class="pick">13.464</td>
+<td class="">19.518</td>
+<td class="">18.208</td>
+<td class="">18.382</td>
+</tr>
+<tr><td><code>1 1 17</code></td><td>0</td>
+<td class="">38.359</td>
+<td class="pick">12.132</td>
+<td class="">14.396</td>
+<td class="pick">19.163</td>
+<td class="">18.417</td>
+<td class="pick">18.243</td>
+</tr>
+<tr><td><code>1 1 0</code></td><td>0</td>
+<td class="pick">16.344</td>
+<td class="">17.343</td>
+<td class="">23.937</td>
+<td class="">19.743</td>
+<td class="">20.750</td>
+<td class="">19.993</td>
+</tr>
+<tr><td><code>1 17</code></td><td>0</td>
+<td class="">40.819</td>
+<td class="">12.397</td>
+<td class="">13.464</td>
+<td class="">19.518</td>
+<td class="">18.208</td>
+<td class="">18.382</td>
+</tr>
+<tr><td><code>5 17</code></td><td>0</td>
+<td class="">47.046</td>
+<td class="">14.574</td>
+<td class="">18.145</td>
+<td class="">21.993</td>
+<td class="">17.542</td>
+<td class="">18.889</td>
+</tr>
+<tr><td><code>1 5 17</code></td><td>0</td>
+<td class="">47.046</td>
+<td class="">13.918</td>
+<td class="">18.145</td>
+<td class="">21.993</td>
+<td class="pick">17.458</td>
+<td class="">18.833</td>
+</tr>
+<tr><td><code>1 1 5 17</code></td><td>0</td>
+<td class="">27.183</td>
+<td class="">13.901</td>
+<td class="">22.484</td>
+<td class="">19.388</td>
+<td class="">18.500</td>
+<td class="">19.465</td>
+</tr>
+<tr><td><code>5 5 17</code></td><td>0</td>
+<td class="">53.618</td>
+<td class="">16.247</td>
+<td class="">17.014</td>
+<td class="">26.977</td>
+<td class="">19.750</td>
+<td class="">21.167</td>
+</tr>
+<tr><td><code>1 5 5 17</code></td><td>0</td>
+<td class="">29.181</td>
+<td class="">15.434</td>
+<td class="">26.203</td>
+<td class="">21.703</td>
+<td class="">21.333</td>
+<td class="">22.285</td>
+</tr>
+</table></div></details>
+<details><summary><strong>484 · Inklets</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">+0.729</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>82 21 5 5 0</code></td><td>4</td>
+<td class="pick">4.167</td>
+<td class="">20.286</td>
+<td class="">4.821</td>
+<td class="">4.169</td>
+<td class="pick">4.167</td>
+<td class="">4.319</td>
+</tr>
+<tr><td><code>82 21 5 9 0</code></td><td>7</td>
+<td class="">8.583</td>
+<td class="">38.887</td>
+<td class="">8.955</td>
+<td class="">8.590</td>
+<td class="">8.583</td>
+<td class="">8.625</td>
+</tr>
+<tr><td><code>82 21 5 0</code></td><td>12</td>
+<td class="">13.583</td>
+<td class="">43.887</td>
+<td class="">13.955</td>
+<td class="">13.590</td>
+<td class="">13.583</td>
+<td class="">13.625</td>
+</tr>
+<tr><td><code>82 22 6 6 0</code></td><td>0</td>
+<td class="">4.458</td>
+<td class="">18.512</td>
+<td class="">5.142</td>
+<td class="">4.458</td>
+<td class="">4.458</td>
+<td class="pick">2.924</td>
+</tr>
+<tr><td><code>82 23 7 7 0</code></td><td>4</td>
+<td class="">4.167</td>
+<td class="pick">6.959</td>
+<td class="pick">4.559</td>
+<td class="pick">4.167</td>
+<td class="">4.167</td>
+<td class="">4.319</td>
+</tr>
+<tr><td><code>22 6 6 0</code></td><td>0</td>
+<td class="">4.798</td>
+<td class="">28.157</td>
+<td class="">5.743</td>
+<td class="">4.821</td>
+<td class="">4.750</td>
+<td class="">3.646</td>
+</tr>
+<tr><td><code>23 7 7 0</code></td><td>4</td>
+<td class="">4.261</td>
+<td class="">12.614</td>
+<td class="">5.164</td>
+<td class="">4.167</td>
+<td class="">4.167</td>
+<td class="">4.319</td>
+</tr>
+<tr><td><code>22 6 6 83 0</code></td><td>0</td>
+<td class="">4.500</td>
+<td class="">24.709</td>
+<td class="">5.370</td>
+<td class="">4.500</td>
+<td class="">4.500</td>
+<td class="">3.194</td>
+</tr>
+<tr><td><code>21 5 5 0</code></td><td>4</td>
+<td class="">4.628</td>
+<td class="">30.472</td>
+<td class="">8.300</td>
+<td class="">4.247</td>
+<td class="">4.167</td>
+<td class="">4.903</td>
+</tr>
+<tr><td><code>82 14 6 0</code></td><td>8</td>
+<td class="">12.458</td>
+<td class="">26.512</td>
+<td class="">13.142</td>
+<td class="">12.458</td>
+<td class="">12.458</td>
+<td class="">10.924</td>
+</tr>
+</table></div></details>
+<details><summary><strong>9498 · Overgrowth Crawlers</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">+0.083</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>21 9 0</code></td><td>6</td>
+<td class="">37.537</td>
+<td class="pick">53.617</td>
+<td class="">42.548</td>
+<td class="pick">24.324</td>
+<td class="">18.250</td>
+<td class="">18.743</td>
+</tr>
+<tr><td><code>21 1 5 0</code></td><td>1</td>
+<td class="">41.508</td>
+<td class="">78.053</td>
+<td class="">57.502</td>
+<td class="">31.061</td>
+<td class="">18.333</td>
+<td class="">19.472</td>
+</tr>
+<tr><td><code>21 5 0</code></td><td>1</td>
+<td class="">42.893</td>
+<td class="">91.080</td>
+<td class="">82.601</td>
+<td class="">44.718</td>
+<td class="">30.625</td>
+<td class="">31.667</td>
+</tr>
+<tr><td><code>9 21 0</code></td><td>6</td>
+<td class="">37.285</td>
+<td class="">55.452</td>
+<td class="">42.483</td>
+<td class="">25.088</td>
+<td class="">18.583</td>
+<td class="">18.889</td>
+</tr>
+<tr><td><code>21 10 0</code></td><td>6</td>
+<td class="">35.204</td>
+<td class="">64.444</td>
+<td class="pick">42.372</td>
+<td class="">32.079</td>
+<td class="">24.833</td>
+<td class="">26.354</td>
+</tr>
+<tr><td><code>1 21 5 0</code></td><td>1</td>
+<td class="">39.684</td>
+<td class="">82.879</td>
+<td class="">65.428</td>
+<td class="">34.086</td>
+<td class="">22.125</td>
+<td class="">23.292</td>
+</tr>
+<tr><td><code>9 1 0</code></td><td>6</td>
+<td class="">41.158</td>
+<td class="">67.775</td>
+<td class="">49.167</td>
+<td class="">26.057</td>
+<td class="">19.000</td>
+<td class="">19.160</td>
+</tr>
+<tr><td><code>21 5 2 0</code></td><td>1</td>
+<td class="">39.261</td>
+<td class="">82.626</td>
+<td class="">71.417</td>
+<td class="">39.112</td>
+<td class="">27.875</td>
+<td class="">28.771</td>
+</tr>
+<tr><td><code>5 1 21 0</code></td><td>1</td>
+<td class="">39.684</td>
+<td class="">82.879</td>
+<td class="">65.428</td>
+<td class="">34.086</td>
+<td class="">22.125</td>
+<td class="">23.292</td>
+</tr>
+<tr><td><code>5 2 21 0</code></td><td>1</td>
+<td class="">40.286</td>
+<td class="">85.379</td>
+<td class="">75.003</td>
+<td class="">40.906</td>
+<td class="">28.500</td>
+<td class="">29.438</td>
+</tr>
+<tr><td><code>9 5 0</code></td><td>1</td>
+<td class="">40.535</td>
+<td class="">76.262</td>
+<td class="">51.672</td>
+<td class="">24.456</td>
+<td class="pick">15.542</td>
+<td class="pick">16.132</td>
+</tr>
+<tr><td><code>21 41 0</code></td><td>0</td>
+<td class="pick">30.214</td>
+<td class="">75.593</td>
+<td class="">43.979</td>
+<td class="">32.729</td>
+<td class="">18.583</td>
+<td class="">17.604</td>
+</tr>
+</table></div></details>
+<details><summary><strong>15282 · Two Tailed Rats</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">+0.028</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>27 9 37 3 0</code></td><td>0</td>
+<td class="pick">0.833</td>
+<td class="pick">0.000</td>
+<td class="pick">0.867</td>
+<td class="pick">0.833</td>
+<td class="pick">0.833</td>
+<td class="pick">1.229</td>
+</tr>
+<tr><td><code>27 9 37 1 0</code></td><td>6</td>
+<td class="">7.292</td>
+<td class="">6.454</td>
+<td class="">7.360</td>
+<td class="">7.292</td>
+<td class="">7.292</td>
+<td class="">7.361</td>
+</tr>
+<tr><td><code>27 9 37 0</code></td><td>6</td>
+<td class="">7.970</td>
+<td class="">8.712</td>
+<td class="">8.064</td>
+<td class="">7.810</td>
+<td class="">7.792</td>
+<td class="">8.028</td>
+</tr>
+<tr><td><code>27 9 38 3 0</code></td><td>0</td>
+<td class="">1.212</td>
+<td class="">0.000</td>
+<td class="">1.295</td>
+<td class="">1.063</td>
+<td class="">1.000</td>
+<td class="">1.257</td>
+</tr>
+<tr><td><code>9 37 26 2 0</code></td><td>6</td>
+<td class="">8.174</td>
+<td class="">8.721</td>
+<td class="">7.869</td>
+<td class="">7.917</td>
+<td class="">7.792</td>
+<td class="">8.007</td>
+</tr>
+<tr><td><code>9 38 26 2 0</code></td><td>0</td>
+<td class="">1.125</td>
+<td class="">3.959</td>
+<td class="">1.925</td>
+<td class="">1.125</td>
+<td class="">1.125</td>
+<td class="">1.785</td>
+</tr>
+<tr><td><code>27 9 39 3 0</code></td><td>0</td>
+<td class="">2.042</td>
+<td class="">0.000</td>
+<td class="">2.197</td>
+<td class="">2.042</td>
+<td class="">2.042</td>
+<td class="">2.160</td>
+</tr>
+<tr><td><code>9 37 25 1 0</code></td><td>6</td>
+<td class="">6.417</td>
+<td class="">8.405</td>
+<td class="">6.650</td>
+<td class="">6.417</td>
+<td class="">6.417</td>
+<td class="">6.326</td>
+</tr>
+<tr><td><code>38 9 26 2 0</code></td><td>0</td>
+<td class="">1.125</td>
+<td class="">3.959</td>
+<td class="">1.925</td>
+<td class="">1.125</td>
+<td class="">1.125</td>
+<td class="">1.785</td>
+</tr>
+<tr><td><code>27 9 37 2 0</code></td><td>6</td>
+<td class="">7.864</td>
+<td class="">7.162</td>
+<td class="">7.510</td>
+<td class="">7.742</td>
+<td class="">7.333</td>
+<td class="">7.160</td>
+</tr>
+<tr><td><code>37 9 26 2 0</code></td><td>6</td>
+<td class="">8.174</td>
+<td class="">8.721</td>
+<td class="">7.869</td>
+<td class="">7.917</td>
+<td class="">7.792</td>
+<td class="">8.007</td>
+</tr>
+<tr><td><code>9 39 26 2 0</code></td><td>6</td>
+<td class="">7.792</td>
+<td class="">6.000</td>
+<td class="">8.035</td>
+<td class="">7.792</td>
+<td class="">7.792</td>
+<td class="">7.583</td>
+</tr>
+<tr><td><code>9 38 25 1 0</code></td><td>6</td>
+<td class="">7.205</td>
+<td class="">8.616</td>
+<td class="">7.294</td>
+<td class="">6.953</td>
+<td class="">6.875</td>
+<td class="">6.993</td>
+</tr>
+</table></div></details>
+<details><summary><strong>15114 · Gremlin Merc</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">-0.306</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>37 9 5 1 0</code></td><td>11</td>
+<td class="pick">17.208</td>
+<td class="pick">25.758</td>
+<td class="pick">22.985</td>
+<td class="pick">18.306</td>
+<td class="pick">16.292</td>
+<td class="pick">16.694</td>
+</tr>
+<tr><td><code>37 9 5 0</code></td><td>11</td>
+<td class="">19.354</td>
+<td class="">31.498</td>
+<td class="">26.628</td>
+<td class="">21.225</td>
+<td class="">19.625</td>
+<td class="">20.271</td>
+</tr>
+<tr><td><code>37 9 1 0</code></td><td>11</td>
+<td class="">19.655</td>
+<td class="">33.121</td>
+<td class="">27.388</td>
+<td class="">22.029</td>
+<td class="">19.542</td>
+<td class="">22.069</td>
+</tr>
+<tr><td><code>37 9 1 1 0</code></td><td>11</td>
+<td class="">18.042</td>
+<td class="">29.868</td>
+<td class="">24.553</td>
+<td class="">19.548</td>
+<td class="">17.750</td>
+<td class="">17.840</td>
+</tr>
+<tr><td><code>9 5 1 0</code></td><td>11</td>
+<td class="">19.499</td>
+<td class="">32.039</td>
+<td class="">26.956</td>
+<td class="">21.679</td>
+<td class="">19.625</td>
+<td class="">21.139</td>
+</tr>
+<tr><td><code>37 5 1 1 0</code></td><td>16</td>
+<td class="">19.958</td>
+<td class="">26.517</td>
+<td class="">25.067</td>
+<td class="">20.231</td>
+<td class="">19.167</td>
+<td class="">19.000</td>
+</tr>
+<tr><td><code>9 1 1 0</code></td><td>11</td>
+<td class="">20.890</td>
+<td class="">33.663</td>
+<td class="">28.589</td>
+<td class="">23.270</td>
+<td class="">20.875</td>
+<td class="">23.292</td>
+</tr>
+<tr><td><code>9 5 0</code></td><td>11</td>
+<td class="">21.325</td>
+<td class="">36.943</td>
+<td class="">29.457</td>
+<td class="">24.005</td>
+<td class="">21.250</td>
+<td class="">23.771</td>
+</tr>
+<tr><td><code>5 9 1 0</code></td><td>11</td>
+<td class="">19.499</td>
+<td class="">32.039</td>
+<td class="">26.956</td>
+<td class="">21.679</td>
+<td class="">19.625</td>
+<td class="">21.139</td>
+</tr>
+<tr><td><code>5 9 0</code></td><td>11</td>
+<td class="">21.325</td>
+<td class="">36.943</td>
+<td class="">29.457</td>
+<td class="">24.005</td>
+<td class="">21.250</td>
+<td class="">23.771</td>
+</tr>
+</table></div></details>
+<details><summary><strong>14194 · Sewer Clam</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">+0.014</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>9 9 29 1 0</code></td><td>1</td>
+<td class="">8.650</td>
+<td class="pick">9.868</td>
+<td class="pick">7.862</td>
+<td class="pick">8.454</td>
+<td class="">9.125</td>
+<td class="pick">9.632</td>
+</tr>
+<tr><td><code>9 9 0</code></td><td>1</td>
+<td class="pick">8.534</td>
+<td class="">10.958</td>
+<td class="">9.305</td>
+<td class="">9.459</td>
+<td class="pick">8.667</td>
+<td class="">9.944</td>
+</tr>
+<tr><td><code>9 9 29 0</code></td><td>1</td>
+<td class="">8.740</td>
+<td class="">10.906</td>
+<td class="">8.891</td>
+<td class="">9.189</td>
+<td class="">9.125</td>
+<td class="">9.694</td>
+</tr>
+<tr><td><code>9 29 1 1 0</code></td><td>6</td>
+<td class="">13.128</td>
+<td class="">13.365</td>
+<td class="">11.008</td>
+<td class="">12.178</td>
+<td class="">12.917</td>
+<td class="">13.569</td>
+</tr>
+<tr><td><code>9 1 1 0</code></td><td>6</td>
+<td class="">13.953</td>
+<td class="">14.736</td>
+<td class="">13.337</td>
+<td class="">13.813</td>
+<td class="">13.792</td>
+<td class="">14.806</td>
+</tr>
+<tr><td><code>9 29 1 0</code></td><td>6</td>
+<td class="">13.650</td>
+<td class="">14.868</td>
+<td class="">12.862</td>
+<td class="">13.454</td>
+<td class="">14.125</td>
+<td class="">14.632</td>
+</tr>
+<tr><td><code>9 0</code></td><td>6</td>
+<td class="">13.534</td>
+<td class="">15.958</td>
+<td class="">14.305</td>
+<td class="">14.459</td>
+<td class="">13.667</td>
+<td class="">14.944</td>
+</tr>
+<tr><td><code>9 29 0</code></td><td>6</td>
+<td class="">13.740</td>
+<td class="">15.906</td>
+<td class="">13.891</td>
+<td class="">14.189</td>
+<td class="">14.125</td>
+<td class="">14.694</td>
+</tr>
+</table></div></details>
+<details><summary><strong>14282 · Fossil Stalker</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">+0.000</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>82 21 37 9 1 0</code></td><td>14</td>
+<td class="">17.611</td>
+<td class="">24.031</td>
+<td class="">21.143</td>
+<td class="">17.535</td>
+<td class="">16.875</td>
+<td class="">15.924</td>
+</tr>
+<tr><td><code>82 21 37 9 0</code></td><td>14</td>
+<td class="">24.367</td>
+<td class="">35.126</td>
+<td class="">30.000</td>
+<td class="">24.056</td>
+<td class="">20.458</td>
+<td class="">18.472</td>
+</tr>
+<tr><td><code>82 21 37 0</code></td><td>14</td>
+<td class="">41.114</td>
+<td class="">57.638</td>
+<td class="">46.357</td>
+<td class="">42.611</td>
+<td class="">28.125</td>
+<td class="">24.632</td>
+</tr>
+<tr><td><code>41 45 45 45</code></td><td>0</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+</tr>
+</table></div></details>
+<details><summary><strong>8410 · Slimes</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">+0.069</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>41 17 1 22</code></td><td>0</td>
+<td class="pick">0.000</td>
+<td class="">1.514</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+</tr>
+<tr><td><code>41 17 22</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">4.369</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>41 17 1 3 0</code></td><td>0</td>
+<td class="">0.417</td>
+<td class="">3.789</td>
+<td class="">0.620</td>
+<td class="">0.417</td>
+<td class="">0.417</td>
+<td class="">1.417</td>
+</tr>
+<tr><td><code>41 18 21</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">1.464</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>41 17 83 22</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">3.813</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>41 18 3 21</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.363</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>41 18 2 21</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.694</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>21 41 18 82</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.615</td>
+<td class="">0.000</td>
+<td class="">0.027</td>
+<td class="">0.375</td>
+<td class="">0.257</td>
+</tr>
+<tr><td><code>22 41 17 1 82</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.486</td>
+<td class="">0.027</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>21 41 18 3 82</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="pick">0.000</td>
+<td class="">0.075</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>21 41 18 3 0</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">1.483</td>
+<td class="">0.014</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.104</td>
+</tr>
+<tr><td><code>41 17 2 22</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">1.412</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+</table></div></details>
+<details><summary><strong>23114 · Vine Shambler</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">+0.000</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>82 25 41 0</code></td><td>8</td>
+<td class="">8.000</td>
+<td class="">20.675</td>
+<td class="">8.000</td>
+<td class="">8.000</td>
+<td class="">8.000</td>
+<td class="">8.000</td>
+</tr>
+<tr><td><code>82 25 0</code></td><td>8</td>
+<td class="">8.875</td>
+<td class="">27.014</td>
+<td class="">9.119</td>
+<td class="">8.875</td>
+<td class="">8.875</td>
+<td class="">8.840</td>
+</tr>
+<tr><td><code>82 41 1 0</code></td><td>8</td>
+<td class="">9.000</td>
+<td class="">29.297</td>
+<td class="">9.719</td>
+<td class="">9.000</td>
+<td class="">9.000</td>
+<td class="">9.410</td>
+</tr>
+<tr><td><code>82 45 25 1</code></td><td>0</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+</tr>
+</table></div></details>
+<details><summary><strong>18778 · Cubex Construct</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">-0.014</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>25 21 0</code></td><td>0</td>
+<td class="">0.380</td>
+<td class="">11.900</td>
+<td class="">1.391</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+</tr>
+<tr><td><code>25 21 82 0</code></td><td>0</td>
+<td class="pick">0.000</td>
+<td class="">6.486</td>
+<td class="">0.872</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>25 21 83 0</code></td><td>0</td>
+<td class="">1.042</td>
+<td class="">9.654</td>
+<td class="">3.192</td>
+<td class="">1.392</td>
+<td class="">1.292</td>
+<td class="">1.778</td>
+</tr>
+<tr><td><code>21 37 37 25 0</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>21 37 37 25 82 0</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>21 37 37 25 83 0</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>37 37 25 1 0</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>37 37 25 1 82 0</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>37 37 25 21 0</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>37 37 25 21 82 0</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>37 37 25 21 83 0</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>37 37 25 0</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">1.212</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>37 37 25 1 83 0</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+<tr><td><code>37 37 25 82 0</code></td><td>0</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.014</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+<td class="">0.000</td>
+</tr>
+</table></div></details>
+<details><summary><strong>2202 · Sewer Clam</strong><span class="track"><i class="gain" style="width:0.00%"></i></span><b class="num ">+0.000</b><span class="num">+0.000</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>84 25 45 33 1</code></td><td>0</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+<td class="pick">0.000</td>
+</tr>
+</table></div></details>
+<details><summary><strong>19162 · Snapping Jaxfruit</strong><span class="track"><i class="loss" style="width:9.90%"></i></span><b class="num red">-0.597</b><span class="num">+0.965</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>84 5 5 1 0</code></td><td>3</td>
+<td class="pick">8.745</td>
+<td class="pick">37.587</td>
+<td class="">16.826</td>
+<td class="">12.226</td>
+<td class="pick">10.042</td>
+<td class="pick">9.688</td>
+</tr>
+<tr><td><code>84 5 1 0</code></td><td>8</td>
+<td class="">13.745</td>
+<td class="">42.587</td>
+<td class="">21.826</td>
+<td class="">17.226</td>
+<td class="">15.042</td>
+<td class="">14.688</td>
+</tr>
+<tr><td><code>84 5 5 0</code></td><td>3</td>
+<td class="">11.103</td>
+<td class="">44.142</td>
+<td class="">20.927</td>
+<td class="">15.109</td>
+<td class="">12.833</td>
+<td class="">12.993</td>
+</tr>
+<tr><td><code>84 9 1 0</code></td><td>9</td>
+<td class="">13.083</td>
+<td class="">49.873</td>
+<td class="">18.247</td>
+<td class="">13.855</td>
+<td class="">13.083</td>
+<td class="">12.514</td>
+</tr>
+<tr><td><code>84 5 9 0</code></td><td>8</td>
+<td class="">12.718</td>
+<td class="">46.772</td>
+<td class="">20.658</td>
+<td class="">15.737</td>
+<td class="">14.125</td>
+<td class="">12.965</td>
+</tr>
+<tr><td><code>84 5 5 2 0</code></td><td>3</td>
+<td class="">9.506</td>
+<td class="">41.004</td>
+<td class="">18.122</td>
+<td class="pick">11.698</td>
+<td class="">10.125</td>
+<td class="">10.285</td>
+</tr>
+<tr><td><code>84 5 10 0</code></td><td>8</td>
+<td class="">12.000</td>
+<td class="">42.928</td>
+<td class="pick">16.417</td>
+<td class="">13.278</td>
+<td class="">13.750</td>
+<td class="">12.972</td>
+</tr>
+<tr><td><code>84 1 9 0</code></td><td>13</td>
+<td class="">18.301</td>
+<td class="">55.733</td>
+<td class="">25.252</td>
+<td class="">19.597</td>
+<td class="">18.167</td>
+<td class="">17.792</td>
+</tr>
+<tr><td><code>85 5 5 2 0</code></td><td>3</td>
+<td class="">9.465</td>
+<td class="">42.431</td>
+<td class="">21.068</td>
+<td class="">13.129</td>
+<td class="">11.833</td>
+<td class="">10.701</td>
+</tr>
+<tr><td><code>84 5 2 0</code></td><td>8</td>
+<td class="">14.506</td>
+<td class="">46.004</td>
+<td class="">23.122</td>
+<td class="">16.698</td>
+<td class="">15.125</td>
+<td class="">15.285</td>
+</tr>
+<tr><td><code>84 9 2 0</code></td><td>13</td>
+<td class="">15.708</td>
+<td class="">46.289</td>
+<td class="">23.262</td>
+<td class="">17.464</td>
+<td class="">17.458</td>
+<td class="">16.882</td>
+</tr>
+</table></div></details>
+<details><summary><strong>23986 · Fossil Stalker</strong><span class="track"><i class="loss" style="width:15.19%"></i></span><b class="num red">-0.917</b><span class="num">-1.278</span></summary>
+<div class="scroll"><table><tr><th>动作词</th><th>已付</th><th>旧 E2</th><th>新 E0</th><th>新 E1</th><th>新 E2</th><th>T1</th><th>参照 V</th></tr>
+<tr><td><code>21 5 5 1 0</code></td><td>4</td>
+<td class="pick">15.625</td>
+<td class="">38.858</td>
+<td class="">20.140</td>
+<td class="pick">15.626</td>
+<td class="">16.250</td>
+<td class="">15.250</td>
+</tr>
+<tr><td><code>21 5 5 0</code></td><td>4</td>
+<td class="">18.417</td>
+<td class="">46.250</td>
+<td class="">26.389</td>
+<td class="">17.836</td>
+<td class="">19.167</td>
+<td class="">18.431</td>
+</tr>
+<tr><td><code>21 5 1 0</code></td><td>9</td>
+<td class="">20.625</td>
+<td class="">43.858</td>
+<td class="">25.140</td>
+<td class="">20.626</td>
+<td class="">21.250</td>
+<td class="">20.250</td>
+</tr>
+<tr><td><code>21 5 1 37 0</code></td><td>9</td>
+<td class="">15.708</td>
+<td class="pick">28.340</td>
+<td class="pick">17.085</td>
+<td class="">15.708</td>
+<td class="pick">15.708</td>
+<td class="pick">14.333</td>
+</tr>
+<tr><td><code>5 5 1 0</code></td><td>4</td>
+<td class="">18.417</td>
+<td class="">46.619</td>
+<td class="">26.331</td>
+<td class="">17.827</td>
+<td class="">19.167</td>
+<td class="">18.431</td>
+</tr>
+<tr><td><code>21 5 37 0</code></td><td>9</td>
+<td class="">18.625</td>
+<td class="">36.217</td>
+<td class="">21.783</td>
+<td class="">18.833</td>
+<td class="">18.625</td>
+<td class="">17.208</td>
+</tr>
+<tr><td><code>5 5 0</code></td><td>4</td>
+<td class="">21.333</td>
+<td class="">54.223</td>
+<td class="">32.972</td>
+<td class="">22.737</td>
+<td class="">22.208</td>
+<td class="">20.861</td>
+</tr>
+<tr><td><code>21 37 1 0</code></td><td>14</td>
+<td class="">20.708</td>
+<td class="">33.340</td>
+<td class="">22.085</td>
+<td class="">20.708</td>
+<td class="">20.708</td>
+<td class="">19.333</td>
+</tr>
+</table></div></details>
+</section><p>共同候选和公开规则沿用 SOLVE-10。已付已计入总价。尾部抽样近似不构成精确最优性证书。离线文件无外部资源。</p></main></html>
