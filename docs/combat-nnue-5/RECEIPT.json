@@ -1,0 +1,128 @@
+{
+  "base": "5098a183a03b986e6a586935585d7192d6ca3ba7",
+  "lock": "bdf28a0bbdb7aa7a13caa708d45cf9021a87440df3234067255e0a029c404711",
+  "start": {
+    "start": "2026-12-28T11:41:43.8185104+08:00",
+    "base": "5098a183a03b986e6a586935585d7192d6ca3ba7",
+    "free": 113927749632,
+    "branch": "research/m1-rep-9d2a",
+    "kit": "9d082de39a902716f54453cbc52c5651de8e65764c94450232f3ceafd6cca1ea",
+    "old": [
+      "experiments/bv9-entomancer/",
+      "experiments/outer-bv-9/"
+    ],
+    "threshold": 100000000000
+  },
+  "tier": "L+",
+  "models": {
+    "a51": "dcb4ee1df66ff52036f5da38dc612e3c143b183394d76f27003e7e2cc1a40806",
+    "b51": "63c19856c29b9b596de5f94a0f90f8783db060a052a1907cdb3fef68e7fe8581",
+    "a173": "278dc85a994b8e2f8adead906d50554b9850b094b81425141128dcdb656d0d07",
+    "b173": "e531748fc9241dc88eef3c7a036ef080ee79ea98bb37891c5f28d22add395a4e",
+    "standard": "5095b749d3037298524acd0eaa204bd4379c6716759b92376225853702eec9f7",
+    "expensive": "0751de628dbc2ddcc5a1a8dce94478720e1043a4c387cccda9669551496f51a0"
+  },
+  "audit": {
+    "checked": 6168,
+    "lock": "bdf28a0bbdb7aa7a13caa708d45cf9021a87440df3234067255e0a029c404711",
+    "date": "2026-12-28T12:56:19.972853+08:00",
+    "g3": 32,
+    "ranking": {
+      "repriced": 4244,
+      "math": 3765,
+      "native": 1756
+    },
+    "rare": 2
+  },
+  "stats": {
+    "omissions": [
+      [
+        "transfer",
+        18,
+        2
+      ],
+      [
+        "transfer",
+        35,
+        3
+      ],
+      [
+        "transfer",
+        45,
+        3
+      ]
+    ],
+    "kit": [
+      {
+        "mode": "math",
+        "planned_pairs": 384,
+        "outcome_pairs": {
+          "ok->ok": 384
+        },
+        "incomplete": false,
+        "hp_saved_common_success": {
+          "worlds": 96,
+          "entries": 96,
+          "pairs": 384,
+          "mean": -0.09375,
+          "bootstrap95": [
+            -0.3776041666666667,
+            0.15625
+          ],
+          "mean_drop_largest_gain": -0.13421052631578947
+        },
+        "timed_pairs": 384,
+        "pairs_with_p": 0,
+        "mean_time_ratio": 0.9731041322181133,
+        "max_new_over_p": null
+      },
+      {
+        "mode": "math",
+        "planned_pairs": 384,
+        "outcome_pairs": {
+          "ok->ok": 384
+        },
+        "incomplete": false,
+        "hp_saved_common_success": {
+          "worlds": 96,
+          "entries": 96,
+          "pairs": 384,
+          "mean": 0.0390625,
+          "bootstrap95": [
+            -0.18229166666666666,
+            0.25
+          ],
+          "mean_drop_largest_gain": -0.013157894736842105
+        },
+        "timed_pairs": 384,
+        "pairs_with_p": 0,
+        "mean_time_ratio": 0.9743596189769878,
+        "max_new_over_p": null
+      }
+    ],
+    "panel_trials": 20,
+    "max_p": [
+      3.891003547601192,
+      "4",
+      "results"
+    ],
+    "paired": 129
+  },
+  "resources": {
+    "receipts": 113,
+    "failed": 12,
+    "active": 0,
+    "disk_min": 110191411200,
+    "peak_job": 3462197248,
+    "overlap_bound": 4480864256,
+    "limit_per_job": 8000000000,
+    "allocated": 789227008,
+    "reserved": 1073741824
+  },
+  "run": "sts2-assets/experiment-logs/combat-nnue-5/run01",
+  "evidence_sha": "b6c36058778bb44f6897ffef0d608726eea42e6390c214f7195c3e8f4278a90b",
+  "files": 6050,
+  "bytes": 1605093723,
+  "code_sha": "e3a58a4cbd3c2b444b0e7281e4a20cd4230b4a7596bcad0588ca7053fc90e7d6",
+  "zip": "COMBAT-NNUE-5-results.zip"
+}
