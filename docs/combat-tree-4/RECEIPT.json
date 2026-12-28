@@ -1,0 +1,198 @@
+{
+  "task": "COMBAT-TREE-4",
+  "tier": "L+",
+  "target_met": false,
+  "teacher": "E58",
+  "student": "NNUE-5 J51/J173 + work 50",
+  "base": "1ec238676649d24f13939ffd6157052d8df2cf94",
+  "launch": "2026-12-28T14:37:38+08:00",
+  "pre_bundle": "2026-12-28T15:21:15.905813+08:00",
+  "wall_s": 2617.905813,
+  "input": {
+    "time": "2026-12-28T14:38:33.804078+08:00",
+    "base": "1ec238676649d24f13939ffd6157052d8df2cf94",
+    "free": 111905271808,
+    "kit": "0befe57eec38441a0e41a0818c730282e6b0fb5c83994631c00bd68fa57da0f2",
+    "versions": [
+      "26789c8c33c773bc6efec44121276874e3de6fe8dcb3dc970ca0428e8f5a22bc",
+      "dcb4ee1df66ff52036f5da38dc612e3c143b183394d76f27003e7e2cc1a40806",
+      "278dc85a994b8e2f8adead906d50554b9850b094b81425141128dcdb656d0d07",
+      "93512788325fcbae9d858a88f8df40f82e0ba6d6cbbad54f12f45828f6f05371",
+      "7620812403e594459e7af61d27b21daffb38f3b226e3f437b272463fa0f243f4",
+      "468a0132a73211ffc1bbee7dc2a9543c258909d5143cc3c87a62ed77475a8608",
+      "998fa0c7ab3f0fdfb63d7ce61419c3ee26f5af82f26f915d09c22950c688bc52"
+    ]
+  },
+  "scope": "historical development migration only",
+  "jobs": {
+    "count": 34,
+    "failed": [
+      [
+        "runner4",
+        "v1",
+        "pilotA",
+        "24"
+      ],
+      [
+        "score4",
+        "test",
+        "weak",
+        "native"
+      ],
+      [
+        "score4",
+        "native",
+        "test",
+        "weak"
+      ],
+      [
+        "cross4"
+      ]
+    ],
+    "active": 0,
+    "peak_job": 2244288512,
+    "sum_peak_bound": 2601648128,
+    "min_free": 110893637632,
+    "job_cap": 8000000000
+  },
+  "audit": {
+    "models": {
+      "aF51": "b8e41b590c840c2c8963ee0a16d814271d3a692bb8bd5b0ebfbc395024f40a6d",
+      "aR51": "1ef073db7541b68460696d0f09735fd33ca4c1c2457c2b877a10b2870297a50e",
+      "aV51": "90f195be88d3fe8d186f339770209f9f90d870a182d75cb54ab5eb4ea59912b3",
+      "aQ51": "e268164b2ae4f2e6494f476fd63037026013758ca06c18a6f785e84daa999a83",
+      "aJ51": "d8321931c83bf3bd3def54dbbe4939e86db5c6cbbd5600f6f34605c9a1ab5b14",
+      "aT51": "e133f05c21fea095382083a742a327595124326c6161a2070b05af16d1e0a393",
+      "aK51": "3f34336231313edcf5c9605c177a2846bf209918d8986efef3fe96164b4e69e7",
+      "aF173": "e440d0444422de822388f1e9c8062d9f617ebb79edbb8cec4d09bb8787168969",
+      "aR173": "94f6af2753b4419edaa0c7a2b21b58d0670812114dbae8fd17c98ac9996f05d2",
+      "aV173": "6efe076a42d82ecf8304f1f3d0c6edd6fa68093a36346c2cd1582926370495b4",
+      "aQ173": "af881c3ee175f820847d64ba8637b2fcc566577d2a1d5e6e94e7ba5f03538052",
+      "aJ173": "37ebe4af2ba984485ecfd2f3870132a7881af7e42d8f433d00733640da8c2512",
+      "aT173": "d3570c582ef8d69871d7b728593c94b0210a7fbb3e65b383603ae659f7b7fede",
+      "aK173": "0655eb218e47222ce34cd79936f92a1ba902121b1415d9d9f090a349bcf41e99"
+    },
+    "primary": {
+      "status_pairs": {
+        "ok->ok": 1024
+      },
+      "paid_saved": {
+        "worlds": 128,
+        "pairs": 1024,
+        "mean": 0.0947265625,
+        "ci95": [
+          -0.0830078125,
+          0.2783203125
+        ],
+        "positive_tie_negative": [
+          21,
+          88,
+          19
+        ],
+        "without_largest_absolute": 0.05610236220472441
+      },
+      "extra_drinks": {
+        "worlds": 128,
+        "pairs": 1024,
+        "mean": -0.001953125,
+        "ci95": [
+          -0.0068359375,
+          0.001953125
+        ],
+        "positive_tie_negative": [
+          1,
+          125,
+          2
+        ],
+        "without_largest_absolute": 0.0
+      },
+      "mean_time_ratio": 0.9711977238609893,
+      "max_new_over_p": null
+    },
+    "cv": {
+      "checked": 1877,
+      "cv": 1040,
+      "raw": 837,
+      "negative_corrected": 63
+    },
+    "cross": {
+      "score": [
+        {
+          "stratum": "test",
+          "worlds": 128,
+          "conditions": 4,
+          "n": 1024,
+          "checked": [
+            "G:D",
+            "Glegacy:D",
+            "M0:D",
+            "Fd:D",
+            "E58:D",
+            "E58:S",
+            "M50:S",
+            "Ftree:S",
+            "G:E58"
+          ]
+        },
+        {
+          "stratum": "weak",
+          "worlds": 24,
+          "conditions": 4,
+          "n": 192,
+          "checked": [
+            "G:D",
+            "Glegacy:D",
+            "M0:D",
+            "Fd:D",
+            "E58:D",
+            "E58:S",
+            "M50:S",
+            "Ftree:S",
+            "G:E58"
+          ]
+        },
+        {
+          "stratum": "native",
+          "worlds": 32,
+          "conditions": 1,
+          "n": 64,
+          "checked": [
+            "E58:S",
+            "M50:S",
+            "r:S",
+            "P:S"
+          ]
+        }
+      ],
+      "pilot": [
+        18,
+        23
+      ],
+      "roles": {
+        "legacy": 3000,
+        "banned": 136,
+        "later": 28
+      },
+      "lock": "5596b48fa86304a87d88b0fde21bdbbec1fd3e524bc7fbba8c9a4418cf2fc651"
+    },
+    "replay": {
+      "frames": 43139,
+      "games": 9120,
+      "old": 105,
+      "forced_frames": 554,
+      "forced": 108
+    },
+    "physical": {
+      "native": 224,
+      "actions": 3107,
+      "later": 116,
+      "later_actions": 2371
+    }
+  },
+  "run": "sts2-assets/experiment-logs/combat-tree-4/run01",
+  "bundle": "COMBAT-TREE-4-results.zip",
+  "private_count": 1887,
+  "private_bytes": 950874127,
+  "code_sha": "8f79020c00318fd50fe1928c721319c1b7fd38d7d0340e30ae3cf2539288ef6b",
+  "private_sha": "7859e01b6bb18309ffc3a03bb4ebe3af1221e898c2abaa5fd7f0b862395d16d7"
+}
