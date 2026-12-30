@@ -1,0 +1,38 @@
+{
+  "stage": "M",
+  "base": "4757900878b21afe5ba252e52298fba01ad72d5e",
+  "utc": "2026-12-30T15:36:28.821304+00:00",
+  "free": 93178638336,
+  "archive": "c20e6a03b3a62d3b9a1a711cd1254f0e1017040fbefe54659e045243b36bffdb",
+  "freeze": {
+    "scope": "OPTIMAL-1/2/3 Ironclad A10 V0_113_0, unlimited HP, paid HP only, public information. Unchanged historic research and production.",
+    "dev": "F01-06",
+    "transfer": "F07-15",
+    "versions": "iid,A1,A2,ctrl,time,pool,base,wide,w4,ask,ask0,tail,clock,plan,plan0,demand,equal,wideC,due2,due3,due4,due5",
+    "historical": "A1,A2,time,pool,base,wideC,demand,clock,plan0,plan,equal,tail",
+    "primary": "A2, no takeover. 9 transfer cells equal weighted after exact root weights. <=0.25 mean <=0.75 worst, speed >=2x vs full state including setup, B <=0.1 extra with time savings. No promotion.",
+    "strategic": "plan vs plan0, equal and clock. demand vs wideC, same one extra slot. due2..5 are soft commitments, +10 for miss only in proposals. Recompute on reveal. No additional priority for fast kill in scoring.",
+    "origin": "A1 marginals, greedy one segment proxy. P historical opportunity costs, by original clusters including new injuries. Missing historical options remain unknown.",
+    "horizon": "6 future, tail 3+0.32*h only in planner. True-deal distribution to 12,16. Unfinished mass not victory. Check against original fractions to 1e-8. Ties rounded 1e-9 then damage/vulnerable/payment/word.",
+    "windows": "A2 top overlap pressure among first 4 nonindependent adjacent pairs. ctrl nearest other by joint support and TV. clock shifts to first dependent pair for <=36 HP if first pair dependent. time smears future attack only. B stock largest remainders.",
+    "dev_change": "M1: high pressure missed free window on F05. Add clock based on two plain 18-damage turns, preserve A2. ask loses 0.368 on F02. Add minimum-payment hold plus competing soft deadline nominations. Test against same width and saturated menus, keep loss cases.",
+    "proof": "tail: OP3 integer strict lower=upper, all moves, depth 3, hp<=18, e=3, no immediate win. No exact tables accessible to other actors.",
+    "score": "separate true visit mass with no pre-peek. miss+rank telescopes. Missing not zero. Performance single-thread cold decision, trajectory and finite full REF same rules, rotate order, median and slow, <=10% for time matches. disk GB 75/72/70."
+  },
+  "sha256": {
+    "experiments/combat-frontier-1/front.rs": "50e9e895e70899dda6fdb448da74f5b0e9d1ab8049ca7a477e9301fdc4ee3df4",
+    "experiments/combat-frontier-1/build.py": "914c3cda6ef3541d4ff9327cbf8cb4c0fb32609fa6fb458d753be2958a0bba5d",
+    "experiments/combat-frontier-1/matrix.py": "47328d3608c9d78c2320a4c8fc6fe3d0821237b710d446a6b4f15a1f52c40173",
+    "experiments/combat-frontier-1/matrix.csv": "4c593dc2ae7aba553a8ea758859e5c134b3360d60dd509ea1bd0b8dbd2f0c81d",
+    "docs/combat-optimal-1/ROOTS.csv": "0837c6290a1c039f385b4ca2db49584ad122a571ab5d657fd1841e1459b33da7",
+    "docs/combat-optimal-1/RULES.md": "26d4991bf2ef505630ea335ce2a7f27a3366d9b5a26451a674b01b6406f4ea2e",
+    "docs/combat-optimal-2/ROOTS.csv": "40dd6d0b1ab9db51459072a9f08d46e695a91ad00b15c461bbac6347b04ca761",
+    "docs/combat-optimal-2/RULES.md": "ce718bb39a341ac3e0b79c5c0ac28c26c555345ffb0057516412c155868f0dd9",
+    "docs/combat-optimal-3/ROOTS.csv": "5905149f76b51e407c5b1fa5a9a404a3e4e8bed3b4b5cf3234927df8318fab17",
+    "docs/combat-optimal-3/RULES.md": "e024423fc369bafe1089f12650df670d15c44d97e3ce7838ef4b0aa63d66136d",
+    "docs/combat-optimal-4/ROOTS.csv": "338bd118ff925da0eda1c6ee6672bfc37fb60093bca291fe5771a358b09a64c0",
+    "docs/combat-optimal-4/RULES.md": "3e47c7f377c486861fac8911830d6c65dfc48f7eae70d6f5732d759cd22a6348",
+    "experiments/combat-optimal-3/kernel.rs": "f05e2b0702e100c6bdac77920194d2701bae72c2acf84cb305b0d9eb4bbb4db9",
+    "experiments/combat-optimal-4/kernel.rs": "5432b8af9cb7ad2954150911f98a638daba23cfd0f642007a088f40a08ede96e"
+  }
+}

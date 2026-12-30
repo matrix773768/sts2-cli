@@ -1,0 +1,25 @@
+{
+  "stage": "L",
+  "base": "4757900878b21afe5ba252e52298fba01ad72d5e",
+  "utc": "2026-12-30T15:40:27.253760+00:00",
+  "free": 93154074624,
+  "archive": "c20e6a03b3a62d3b9a1a711cd1254f0e1017040fbefe54659e045243b36bffdb",
+  "freeze": {
+    "dev": "16-19",
+    "test": "20-23",
+    "modes": "A1,A2,clock, K0 K1 K2 Kspecial",
+    "cap": 1,
+    "sim": "12 paired fresh virtual paths per public root before initial hand. Deny in T1..3. A1 lookahead 2, choose largest signed total extra cost tie S D B special. Reuse chosen resource only within that root; compare K-special, uniform equal 4-way mixture, cheapest A1 and primary A2. Full true-deal independent evaluation for each fixed arm, no selection from outcomes.",
+    "track": "first future pair conditions hand 2 on tracked count in hand 1. If tracked P,R,F arrives, allow true reveal or activation before projected continuation. Untracked future bonus draw suppressed; current real reveal always exact.",
+    "budget": "6, depths12 and16, no strict takeover",
+    "changes": "4-future pilot: tracking one count alone barely changed special-only choices. Restore physical triggered reveal/activation on selected resource before transfer."
+  },
+  "sha256": {
+    "experiments/combat-frontier-1/front.rs": "4e417b53145ad634a1ac8ab6c79044c91fa83a231dcc5ccde50b80aad503ee5e",
+    "experiments/combat-frontier-1/build.py": "914c3cda6ef3541d4ff9327cbf8cb4c0fb32609fa6fb458d753be2958a0bba5d",
+    "experiments/combat-frontier-1/extension.py": "1bc3c6c339e2775d8e416a7f89d8c4ca4583f5b0201799f92cbbb3495dabe45b",
+    "experiments/combat-frontier-1/history.py": "4044902c876d3a17cd9e091afec07281886cd030fdcf95555017466430fa941d",
+    "experiments/combat-frontier-1/matrix.py": "47328d3608c9d78c2320a4c8fc6fe3d0821237b710d446a6b4f15a1f52c40173",
+    "experiments/combat-frontier-1/matrix.csv": "4c593dc2ae7aba553a8ea758859e5c134b3360d60dd509ea1bd0b8dbd2f0c81d"
+  }
+}
