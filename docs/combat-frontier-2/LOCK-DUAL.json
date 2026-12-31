@@ -1,0 +1,206 @@
+{
+  "base": "5554f49059d380bb5e0c9a1013ab783b39c5ba47",
+  "utc": "2026-12-30T17:04:46.828396+00:00",
+  "free": 92469997568,
+  "plan": {
+    "dev": [
+      [
+        7,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        7,
+        19
+      ]
+    ],
+    "additional": [
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        7,
+        16
+      ],
+      [
+        7,
+        17
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        7,
+        20
+      ],
+      [
+        7,
+        21
+      ],
+      [
+        7,
+        22
+      ],
+      [
+        7,
+        23
+      ],
+      [
+        7,
+        24
+      ],
+      [
+        7,
+        25
+      ],
+      [
+        7,
+        26
+      ],
+      [
+        7,
+        27
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        8,
+        22
+      ]
+    ],
+    "arms": "D21,M21,D00,D10,D20,D11",
+    "reference": "OP4 exact opening values, equal cells and original HP weights, no training. Old records are historical. Also compare P and actual T paired finite worlds separately, without reading held-out multi-world outcomes before this lock.",
+    "main": "D21 versus M21. Same legal current segments and choice after reveals. Only future forecast allocates total scheduled hit equally across the two potential attackers in M instead of assigning each attack to its true source. No change to total when both alive, each target retains its own block. D00 forgets inventory, D10 and D20 drop the bonus draw, D11 restores only one hand.",
+    "evaluation": "13th zero-based turn and later use 3 + 0.9 sum remaining, zero on death of all enemies. Live decisions bind and re-select throughout. Dxy x real future hands, first y branch at P/R. Capped future vulnerability only at renewal. Score all openings to 24 rounds then 40 if necessary. Unfinished mass kept unresolved. Complete 29 new cells primary, Nibbits and Seapunk reported separately, no winner selection. Seek mean gap <=.25 worst <=.75 descriptively, positive contribution in both and dropping best group. Quantify timing and real choices. Not a substitute for locked speed test.",
+    "schedule": "5 starting HP pairs per batch, split on resource failure, no cross-world tables at bench, WARM caches for scoring only. Complete 1 of each first, then all. 2 independent workers initially. Keep unfinished in denominator if review cutoff. Extra results only.",
+    "count": 540
+  },
+  "sha256": {
+    "sts2-rep/experiments/combat-frontier-2/applications.py": "c13e26d0a66b30239511b478e511c7bb289dc218ebfbe40c358d2948cf4442f2",
+    "sts2-rep/experiments/combat-frontier-2/appscore.py": "66f1ee269b59a01bc043c3be8b52e4fefa003655efc2700ee71db7ff0b04aebb",
+    "sts2-rep/experiments/combat-frontier-2/bridge.py": "568dc404586682fc194ed960df0212ecf5978b013c11a4599d1e81e808509536",
+    "sts2-rep/experiments/combat-frontier-2/compact_test.py": "29f576a9fa64c1b8327f3f4a6007f6311d7697be3962cdfc5e88851686739253",
+    "sts2-rep/experiments/combat-frontier-2/dev_native.py": "7e746bd0646ab5b6c5db36b1ec74b4e68fac6faf5d20cc76cc40f50f5ed9a427",
+    "sts2-rep/experiments/combat-frontier-2/duotest.py": "07cdb2f3bc1529908cd560ec199aa6a3592054dacb29449a65bd194171788e0e",
+    "sts2-rep/experiments/combat-frontier-2/examples.py": "e608e053bfc7384eb492405f32f014293a7f464c966ba8af227bfb11d4cea156",
+    "sts2-rep/experiments/combat-frontier-2/instrument.py": "45fc4d6573f233530aad2c4dd429c0324390ad158566964869dc8e2df1240c4e",
+    "sts2-rep/experiments/combat-frontier-2/lab.py": "6c9e377f4ad9397bee4db05b28fa0c387a09df218e29dd061c929821807da6ad",
+    "sts2-rep/experiments/combat-frontier-2/length.py": "226b19216b0e2790e8e5d3f0b0334ea733d6036b85649acc00954523e3378e9e",
+    "sts2-rep/experiments/combat-frontier-2/make.py": "4d4fdf95bb3d68af535ebd6dd655f728cd76eddda2c651ce9e327b944023f4f2",
+    "sts2-rep/experiments/combat-frontier-2/mechanism.py": "e0b8c9489b9407dcca94ef218c18afd6792ee4cb7716c47362f49ae80fa0cdc7",
+    "sts2-rep/experiments/combat-frontier-2/menu.py": "779d52c00fe50117045204762b0ceb7364df409612cc3a26e45a1e69fe1520e0",
+    "sts2-rep/experiments/combat-frontier-2/meter.py": "b74a0a1e519478c2c57a3910dd81cab857736c65e024c7be271b07c680b7b3f6",
+    "sts2-rep/experiments/combat-frontier-2/native_build.py": "54d3bd0666b8d7e3628f19c844935e1dee35365a6b827811701e5a8fc1e62a99",
+    "sts2-rep/experiments/combat-frontier-2/native_env.py": "492600e43e444de1a59f3935bbb7fb3808daeb7b6302f18f92e6c904979ddc45",
+    "sts2-rep/experiments/combat-frontier-2/native_ext.py": "e88dc4eb2399c67cdaf4b94bc8deb1d69728300e30316975225d520ddc0c5bf3",
+    "sts2-rep/experiments/combat-frontier-2/native_trial.py": "16e62b59614b1c81bdff0543bf5db9282f6f89c30a36460f72117f22175b470f",
+    "sts2-rep/experiments/combat-frontier-2/pairs.py": "16d93cc1cafb21ccb7f3255f370e2b77cbe70da61b1efb59f9aed84c775bb66c",
+    "sts2-rep/experiments/combat-frontier-2/pilot.py": "5ee11c2cf20fcddffb861912cfb6ac7389ea5f60d3214811fbac13fdc4e2c2c0",
+    "sts2-rep/experiments/combat-frontier-2/pilot_time.py": "cec0c7dbc536b4bdecbfb11e789da4482176e8c42eea5d6a5907052424b4ec0c",
+    "sts2-rep/experiments/combat-frontier-2/probe_t.py": "68e71bc783bc7d6c94679d6a99dd61092db7603504a6694756342698bbeda8cd",
+    "sts2-rep/experiments/combat-frontier-2/recheck.py": "b8d0e9ddc3edc4e838b0fe4cd4928b9aa7a244f5d4607bc53627ca9538aac7b5",
+    "sts2-rep/experiments/combat-frontier-2/review_t.py": "c1e0500681c88e1bed33c118c185e6bfbe938248eaa89bc4af2ce5bb2faa94ad",
+    "sts2-rep/experiments/combat-frontier-2/tflow.py": "f261f31895d1ed8ec649873465e09e14e002b1ebbfd054998c702a542d88c193",
+    "sts2-rep/experiments/combat-frontier-2/tlink.py": "78dd411430a8d3f1445e93954e6de2edd1c507be4c00ac35de8ce0f5b76ca427",
+    "sts2-rep/experiments/combat-frontier-2/tqueue.py": "376f8ab4f6d887b6a76acc5a76d1b2e69db8a6ac475662f1da3c3c454ae66538",
+    "sts2-rep/experiments/combat-frontier-2/transfer.py": "57be7bb7139a47bb673a71385aef2d22bb6a22e3370a19a242fc74c7c72ba064",
+    "sts2-rep/experiments/combat-frontier-2/trial.py": "f227ffc785f9e744a9b16249e1231fbe154ae0d5c2010ac5813769ada40ec395",
+    "sts2-rep/experiments/combat-frontier-2/tworlds.py": "35295f0f67935f04c744640766894c2bd68158f2c3723657f54a63d0fa5067b7",
+    "sts2-rep/experiments/combat-frontier-2/bridge.rs": "4e51e9a7b6a9354ac6667f76410251e3fef977b45e24641b04e9f84fcb3a3062",
+    "sts2-rep/experiments/combat-frontier-2/close.rs": "542a4b46cb94c70a96c2458716f6b80cf5054694cbf53dcd6cb931580550034c",
+    "sts2-rep/experiments/combat-frontier-2/duo.rs": "848037b0337001374f9a91a762ecbe69c63af25508242f105b5729480f07a73a",
+    "sts2-rep/experiments/combat-frontier-2/fast.rs": "87746113aa621984c8884dade988886509e8bcbbb9569c3f891b0f9138c86db1",
+    "sts2-rep/experiments/combat-frontier-2/meter.rs": "ca81c8a4f7fa5025000e7e7301a1bb3d717fd6c9ba4760f7b51d263071e59603",
+    "sts2-rep/experiments/combat-frontier-2/native.rs": "668867653d8a06a380af59fb6100c88bd4376ee983d52b6613868ae425150a84",
+    "sts2-rep/experiments/combat-frontier-2/native_supply.rs": "8c4ebdc4d7c4c3c6ea09c7c412b67a921f1c8fd8913ce3cfa2cc396d1426280b",
+    "sts2-rep/experiments/combat-frontier-2/pair_act.rs": "ffb7ad65eb43c1520855b0605623c307f20549cfa44cccfd1ec0920893a661fc",
+    "sts2-rep/experiments/combat-frontier-2/pair_score.rs": "4c0f08b33421e950d2809223f5743c12bad2f37958f37e8f95b07664234d0de8",
+    "sts2-rep/experiments/combat-frontier-2/plan.rs": "938f519909f406514e071c872bff0d5ca83713083f2da52a7390a865ae8ed5bd",
+    "sts2-rep/experiments/combat-frontier-2/run.rs": "b5e91ee7bb194bbff24c747a7f9734e3ac93f776d9b1a72cdc04124f04e3efda",
+    "sts2-rep/experiments/combat-frontier-2/surface.rs": "6f43d14d3229a9b6b9582567ddd6c5e36398fd1e936e09c10ba1c179d8b59b49",
+    "combat-frontier-2/duo2.exe": "a73ea778bca39daea17860907556077026c59483601217dd4d53ed1cd593e149",
+    "combat-frontier-2/duo2-dev.csv": "453fb496d7b9e353f92fd1ce81c564f10f312a15ad71cd196b73a2c25238d22d",
+    "sts2-rep/docs/combat-optimal-4/ROOTS.csv": "338bd118ff925da0eda1c6ee6672bfc37fb60093bca291fe5771a358b09a64c0",
+    "sts2-rep/docs/combat-frontier-2/DEPTH.md": "86239cbf76636ad426b6dd09904c2518822e2c83aa2f39f8b069e267732e75d8",
+    "sts2-rep/docs/combat-frontier-2/PAIRED.json": "b084be6a86cf69b19e79764dbdcf9a51fa6388eea286aeb4ddaea11929ab666f"
+  }
+}
