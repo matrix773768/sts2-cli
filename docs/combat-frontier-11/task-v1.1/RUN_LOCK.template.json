@@ -1,0 +1,233 @@
+{
+  "status": "TEMPLATE_NOT_LOCKED",
+  "project": "COMBAT-FRONTIER-11",
+  "version": "1.1",
+  "reference_commit": "e819cec734b4269a1a4abf0a6f17e4fb5ca1583e",
+  "actual_head": null,
+  "build_hashes": null,
+  "public_projection_version": null,
+  "event_contract": {
+    "primary_boundary": "PlayerTurnStart before player reset, triggers and draw",
+    "terminal": "native settled HP including realized healing, death zero",
+    "terminal_override": true,
+    "horizons": [
+      1,
+      2,
+      4
+    ],
+    "terminal_mean": true,
+    "conditional_variance_hp_squared": true,
+    "separate_death_probability_head_required": false,
+    "risk_penalty": 0,
+    "complete_distribution_required": false,
+    "process_label_schema_hash": null,
+    "first_observed_choice": "D or M, record early T; never skip an intermediate choice",
+    "arrival_and_missingness_contract": null,
+    "amount_on_infeasible": "undefined_masked",
+    "unknown_as_negative": false
+  },
+  "sources_and_split": {
+    "legacy_assets_with_eligibility": null,
+    "history_exposure_and_alias_audit": null,
+    "donor_partition_hash": null,
+    "isolation_and_exclusions": null,
+    "historical_154_role": "DEV_regression_only",
+    "confirmation_freshness": null,
+    "repeat_policy_and_condition_schema": null,
+    "capability_sources_and_exposure_audit": null,
+    "mechanism_shift_panel_hash": null,
+    "witness_eval_panel_hash": null,
+    "legal_replay_and_opaque_fields_audit": null
+  },
+  "targets": {
+    "primary_continuation": "frozen Plan immediately after commitment",
+    "primary_policy_hash": null,
+    "sensitivity_policy": "frozen TREE-10",
+    "native_terminal_labels_separate_from_td": true,
+    "branch_and_candidate_policy_bridge": null
+  },
+  "fit": {
+    "pilot_encoders": [
+      "Pool",
+      "Full",
+      "Hier"
+    ],
+    "chosen_encoder": null,
+    "baseline_weights": null,
+    "evidence_sources": null,
+    "train_seed_list": null,
+    "source_counts_N_G_V_E": null,
+    "absolute_pair_process_moment_correction_weights": null,
+    "train_budget_and_checkpoint_rule": null,
+    "deployment_seed": null,
+    "selected_weights_hash": null,
+    "simulator_stream_separation": null,
+    "main": "KB",
+    "minimum": [
+      "K0",
+      "KA",
+      "KB"
+    ],
+    "design_fields": [
+      "ability_pretrain",
+      "ability_finetune",
+      "W_pretrain",
+      "W_finetune"
+    ],
+    "design": {
+      "K0": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "Kpre": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "Kjoint": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "KA": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "KB": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "MC_TD_contract": null,
+    "ability_and_witness_loss_weights": null,
+    "paired_initialization_and_batch_hash": null,
+    "stage_source_and_cost_by_arm": null,
+    "actual_data_fractions": null,
+    "ability_readback_and_process_controls": null,
+    "train_graph_and_export_hashes": null
+  },
+  "confirm": {
+    "primary_pair": [
+      "Plan-Leaf[KB]",
+      "Plan"
+    ],
+    "secondary_pairs": [
+      [
+        "Plan-Leaf[KA]",
+        "Plan-Leaf[K0]"
+      ],
+      [
+        "P-New[KB]",
+        "P-compat"
+      ],
+      [
+        "Plan-E[KB]",
+        "Plan-Leaf[KB]"
+      ],
+      [
+        "Plan-E[KB]",
+        "Extra"
+      ]
+    ],
+    "cells": [
+      "1Elite",
+      "1Boss",
+      "2Elite",
+      "2Boss"
+    ],
+    "primary_endpoint": "mean settlement HP, donor within cell, then equal cells",
+    "unit": "donor",
+    "paired_resamples": 10000,
+    "bootstrap_seed": 11021,
+    "equivalence_time_ratio": [
+      0.9,
+      1.1
+    ],
+    "max_single_fight_ratio_to_P": 20,
+    "technical_regression_margin_hp": -0.5,
+    "technical_regression_margin_win_pp": -1.0,
+    "fixed_root_gain_challenge_hp": 0.25,
+    "whole_fight_gain_challenge_hp": 0.5,
+    "gain_ci_lower_must_exceed": 0,
+    "whole_fight_point_win_delta_pp_min": 0,
+    "locked_arms_and_controls": null,
+    "fixed_root_list_and_union_rule": null,
+    "moment_panel_and_bin_edges": null,
+    "whole_fight_and_short_fight_manifests": null,
+    "independent_stream_manifest": null,
+    "repeated_timing_protocol": null,
+    "review_coverage": null,
+    "bootstrap_empty_cell_rule": "discard replicate and disclose count",
+    "permitted_fallbacks": null,
+    "technical_failure_policy": null,
+    "fixed_root_training_pair": [
+      "Plan-Leaf[KB]",
+      "Plan-Leaf[KA]"
+    ],
+    "primary_feasibility_metric_and_panel": null,
+    "paired_reporting_and_multiplicity": null,
+    "unknown_and_proof_counts": null,
+    "inference_W_calls_required": 0,
+    "predeclared_failure_branch": null
+  },
+  "limits": {
+    "wall_clock_and_seal_reserve": null,
+    "resource_limits": null,
+    "read_only_official_assets": true,
+    "blind_set_authorized_by_this_document": false,
+    "push": false,
+    "promote": false,
+    "start_next_round": false
+  },
+  "changes_before_confirmation": [],
+  "lock_time": null,
+  "lock_chain": null,
+  "release": {
+    "research_copy_only": true,
+    "explicit_start_required": true,
+    "allow_online_conditional_actions": false,
+    "allow_online_witness_access": false,
+    "allow_post_reveal_inputs_at_C": false,
+    "legacy_proposer_frozen": true
+  },
+  "ability": {
+    "decoder": "structured query decoder",
+    "pilot_control": "fixed heads on common questions",
+    "stages": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "P5": "reserved",
+    "query_schema_hash": null,
+    "public_query_generator_hash": null,
+    "deployment_query_budget": null,
+    "train_only_questions_isolated": true,
+    "window_stop_and_binding_rules": null,
+    "conditional_moment_convention": "p,m1,m2 and reach; mask undefined conditional amounts",
+    "partial_bounds_and_unknown_rule": null,
+    "optimal_vs_satisfying_action_masks": null,
+    "witness_replay_coverage": null,
+    "W_input_boundary": [
+      "D",
+      "M"
+    ],
+    "W_is_offline_only": true,
+    "W_topk": [
+      1,
+      4
+    ],
+    "W_trial_budget": null,
+    "inference_pruning_audit": null,
+    "differential_reference_trace": null
+  }
+}
