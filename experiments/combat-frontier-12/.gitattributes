@@ -1,0 +1,14 @@
+# Preserve exact signed bytes, including the Windows writer's final line endings.
+*.py -text whitespace=cr-at-eol
+*.rs -text whitespace=cr-at-eol
+.gitattributes text eol=lf
+# These frozen sources include exactly one additional newline in the signed digest.
+baseline12.py whitespace=cr-at-eol,-blank-at-eof
+binding12.py whitespace=cr-at-eol,-blank-at-eof
+mechanisms12.py whitespace=cr-at-eol,-blank-at-eof
+native12.py whitespace=cr-at-eol,-blank-at-eof
+net12.py whitespace=cr-at-eol,-blank-at-eof
+opportunity12.py whitespace=cr-at-eol,-blank-at-eof
+recover12.py whitespace=cr-at-eol,-blank-at-eof
+review12.py whitespace=cr-at-eol,-blank-at-eof
+runtime12.py whitespace=cr-at-eol,-blank-at-eof
